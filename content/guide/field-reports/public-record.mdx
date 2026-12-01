@@ -93,6 +93,12 @@ Numbers are as reported, and the badges show how solid they are. Wrote one of th
 - **Lesson:** loops between agents need budgets and livelock detection just as much as single-agent loops.
 - **Source:** [AI agent API cost horror stories](https://baeseokjae.github.io/posts/ai-agent-api-cost-horror-story-2026/) <Evidence level="anecdotal" />
 </Accordion>
+<Accordion title="A self-hosted factory on two mini PCs (Dmitry Kudryavtsev, Nov 2026)">
+- **Loop:** ambient factory loop (Layer 3) around goal loops (Layer 2): forge issues and labels start agent sessions on per-project VMs; scheduled Markdown jobs with capped outputs.
+- **Worked:** agents react to PR comments and failing checks; work can be queued from a phone; no keys on agent VMs.
+- **Hurt:** a deprecated credential proxy, no inbound webhooks (polling instead), poisoned code through approved merges still possible; no numbers reported.
+- **Read more:** [A factory in the home lab](/guide/factories/home-lab) · [original write-up](https://kudmitry.com/articles/self-hosted-software-development-factory/) <Evidence level="anecdotal" />
+</Accordion>
 </Accordions>
 
 <FieldReportCTA />
