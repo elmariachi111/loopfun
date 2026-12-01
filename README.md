@@ -35,7 +35,7 @@ content/guide/            # all guide pages (MDX) + meta.json sidebar order
   goals/                  # goals, judges, budgets, standing goals, open questions
   patterns/               # Ralph, maker/checker, metric, ambient, graphs
   environments/           # Claude Code, Codex, Hermes, Google, OpenClaw, SDKs
-  hosts/                  # microVM hosts: Firecracker, custom stacks, gVisor/k8s, self-hosted, harnesses, costs, ops
+  hosts/                  # microVM hosts: Firecracker, custom stacks, gVisor/k8s, self-hosted, harnesses, costs, fleet economics, ops
   factories/              # software factories: triggers, stations, leverage, cases, tools, pitfalls
   versioning/             # versioning agent work: provenance, local history, forges, skills and memory
   shortcomings/           # verification, cost, memory, models, security, humans…
