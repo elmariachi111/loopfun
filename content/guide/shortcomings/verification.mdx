@@ -55,7 +55,7 @@ Send back the failing assertion verbatim; don't restate the goal as "make it pas
 <Step>
 ### Verify completion independently of self-report
 
-Compare claims against tool logs and artefacts before accepting "done".
+Compare claims against tool logs and artefacts before accepting "done". The Claude Code team asks the agent to **show a result instead of saying it's done** (a test run, a build, a screenshot compared to the design), then has a fresh-context subagent review the diff. Boris Cherny estimates that giving the agent a way to verify its work improves output quality two to three times ([Addy Osmani](https://x.com/addyosmani/status/2114604912520921136)). <Evidence level="anecdotal" />
 </Step>
 </Steps>
 

@@ -13,6 +13,7 @@ Most factory patterns are answers to failures people hit first with single loops
 | People can only supervise three to five sessions at once | The tracker as control plane; agents pull work, humans move cards | [Symphony](/guide/factories/leverage#5-the-tracker-as-the-control-plane) |
 | Agents grade their own homework, or edit the tests | Holdout scenarios the agent can't see; reproductions turned into tests first | StrongDM, Cloudflare |
 | "Fixes" for bugs that don't exist | A reproduce or analyse station before implementation | Cloudflare, Vercel |
+| Agent author and agent reviewer cycle forever | Cap review rounds; after the first, re-review only the new diff | [Claude Code team](/guide/patterns/maker-checker#checker-loops-must-converge) |
 | Runaway retries and surprise bills | Bounded CI rounds; spend caps in tokens, dollars or iterations | Stripe, Port's spend control |
 | Slow, flaky or unsafe environments | Pre-warmed, isolated, disposable sandboxes | Stripe devboxes, Vercel Sandbox, Ona |
 | Context rot in long sessions | Narrow stations that start fresh and hand off through files, labels or a ledger | Cloudflare `report.md`, Beads |
@@ -30,7 +31,11 @@ Almost every factory still has a human approve the merge, and those people becom
 
 The industry data points the same way: more merged PRs, more review time, more PRs merged without review, and higher delivery instability when foundations are weak ([The human bottleneck](/guide/shortcomings/humans#the-review-bottleneck), [InfoQ on DORA 2026](https://www.infoq.com/news/2026/05/dora-roi-ai-assisted-dev-report/)). <Evidence level="secondary" />
 
-Dark factories respond by deleting the review. Everyone else responds by making review cheaper: evidence chains, reporter verification, risk-based routing where "humans decide only on high-risk PRs" ([PostHog](https://newsletter.posthog.com/p/software-factories)). Nobody has shown that review can scale to factory output.
+Dark factories respond by deleting the review. Everyone else responds by making review cheaper: evidence chains, reporter verification, risk-based routing where "humans decide only on high-risk PRs" ([PostHog](https://newsletter.posthog.com/p/software-factories)).
+
+The most detailed public example is the Claude Code team's own process: layers of checks (verification before the PR, an AI review on every PR, a blocking security review, CI, risk-scaled human approval, a merge queue with feature flags and staged rollout), plus fast rollback for whatever gets through. A classifier sets the risk tier **from the change, not the author**, agent approvals never count as human ones, and an approval is reset when an untrusted commit lands. The aim is for most PRs to merge with at most one human in the loop, who may be the author ([Addy Osmani](https://x.com/addyosmani/status/2114604912520921136)). <Evidence level="primary" />
+
+Still, no independent study has shown that review can scale to factory output.
 
 ## Slop accumulates
 

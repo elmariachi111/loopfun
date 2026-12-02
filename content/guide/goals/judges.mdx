@@ -71,6 +71,12 @@ When a check fails, a naive retry says "make the test pass", which turns the *sy
 </Accordion>
 </Accordions>
 
+## Judging the judge
+
+A judge is software, and it needs its own tests. The Claude Code team scores its AI reviewer **every day** against a collection of past PRs that caused incidents, with engineers confirming where each bug was. Every new incident joins the set, and the reviewer is rescored whenever its prompts, tools or model change. Because recall is easy to buy with noise, they also track how people handle each comment (fixed, rejected, intentional, didn't matter) and run the reviewer on PRs known to be clean ([Addy Osmani](https://x.com/addyosmani/status/2114604912520921136)). <Evidence level="primary" />
+
+When the reviewer misses something, their question is **what wasn't in the model's context**, and the answer becomes a `CLAUDE.md` line, a skill or a new check. A judge that never ends the loop is a problem too: see [Checker loops must converge](/guide/patterns/maker-checker#checker-loops-must-converge).
+
 ## Cheap judges are a cost lever
 
 Judges run after *every* turn, so their cost matters. Hermes reports the judge call is small, around 200 output tokens per turn, and documents routing it to a cheap model such as Gemini Flash ([docs](https://hermes-agent.nousresearch.com/docs/user-guide/features/goals)). Claude Code defaults to Haiku. And the cheapest judge is no model at all: if the goal is "tests pass", check the exit code **before** asking any model anything. See [Model choice](/guide/shortcomings/model-choice).

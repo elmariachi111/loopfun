@@ -44,12 +44,19 @@ The most important lesson from Anthropic's write-up may be this: when the team m
 
 Checker design is not a one-time decision. Every model upgrade is a reason to check whether the checker is still earning its cost.
 
+## Checker loops must converge
+
+When maker and checker are both agents, they can argue forever. The Claude Code team saw one PR go **more than fifty rounds overnight** between an agent author and an agent reviewer before someone stopped it by hand. Running `git blame` on what the reviewer kept flagging showed that about 59% was code from the first pass: each round found a few more *old* bugs, not new ones ([Addy Osmani](https://x.com/addyosmani/status/2114604912520921136)). <Evidence level="primary" />
+
+Their fixes: after three rounds the author is asked to rethink the approach, later rounds review only the new diff, findings name the whole class of bug so it can be fixed in one go, and issues already raised aren't raised again. They now track **cycles-to-pass** alongside recall. The underlying reason: a human dismisses a nit in a second, but an agent author turns it into another commit and another review round.
+
 ## Designing a good checker
 
 - **Make it independent.** A different model, a fresh context, or no model at all (tests, linters).
 - **Check the world, not the story.** Run the app, query the system. Don't just read the maker's summary.
 - **Protect it from the maker.** If the maker can edit the tests, the checker can be defeated. See [Verification](/guide/shortcomings/verification).
 - **Keep the goal fixed on retry.** Send back the failing assertion, not a rewritten objective ([DEV](https://dev.to/reporails/loop-engineering-how-to-stop-your-agent-reward-hacking-its-own-checks-4fpn)).
+- **Cap the rounds.** A checker that never lets go is a [stuck loop](/guide/shortcomings/reliability#stuck-loops) with extra steps.
 
 ## Further reading
 
