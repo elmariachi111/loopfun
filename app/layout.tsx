@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     template: `%s | ${appName}`,
   },
   description:
-    'A field guide to loop engineering: patterns, hints and tools for designing agentic loops, where to run them (harnesses, microVM hosts, software factories) and the failure modes to plan for.',
+    'A field guide to loop engineering: designing agentic loops, choosing models, hosting them (harnesses, microVMs), running software factories, coding guardrails and the failure modes to plan for.',
   applicationName: appName,
   openGraph: {
     type: 'website',

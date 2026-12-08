@@ -16,7 +16,7 @@ You can also fix any page with its "Improve this page" link, or argue with it vi
 
 ## What's in the guide
 
-Patterns, hints and tools for designing agentic loops: goals that can be checked, the harnesses that run them (Claude Code, Codex, Hermes, Antigravity, OpenClaw), microVM hosts that sleep between tasks, software factories, how to version what self-improving agents change, and the failure modes to plan for. Every claim links to its source. Built with [Fumadocs](https://fumadocs.dev) on Next.js and exported as a static site.
+Patterns, hints and tools for designing agentic loops: goals that can be checked, the harnesses that run them (Claude Code, Codex, Hermes, Antigravity, OpenClaw), microVM hosts that sleep between tasks, software factories and the coding guardrails behind them, model choice, how to version what self-improving agents change, and the failure modes to plan for. Every claim links to its source. Built with [Fumadocs](https://fumadocs.dev) on Next.js and exported as a static site.
 
 ## Development
 

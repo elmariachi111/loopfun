@@ -7,7 +7,7 @@ export function GET() {
   return renderOgImage({
     title: 'Loop engineering, in the field',
     description:
-      'Patterns, hints and tools for designing agentic loops: checkable goals, harnesses, microVM hosts, software factories and the failure modes to plan for.',
+      'Designing agentic loops: checkable goals, model choice, hosting, software factories, coding guardrails and the failure modes to plan for.',
   });
 }
 

@@ -4,7 +4,7 @@ export const appName = 'loop.fun';
 export const appTagline = 'A field guide to loop engineering';
 /** One-line mission, repeated in the site footer. */
 export const missionStatement =
-  'Patterns, hints and tools for designing the loops that keep agents working, and for widening the set of loops you can think of.';
+  'Patterns, hints and tools for designing the loops that keep agents working: goals, model choice, hosting, software factories and coding guardrails.';
 export const socialLinks = [
   { label: 'Bluesky', href: 'https://bsky.app/profile/loopfun.bsky.social' },
   { label: 'X', href: 'https://x.com/loop_dot_fun' },
