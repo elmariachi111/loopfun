@@ -10,6 +10,7 @@
     "home-lab",
     "tools",
     "pitfalls",
-    "why-factories-fail"
+    "why-factories-fail",
+    "guardrails-in-code"
   ]
 }
