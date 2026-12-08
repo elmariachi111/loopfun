@@ -43,25 +43,25 @@ const sections = [
     href: `${docsRoute}/environments`,
     icon: BookOpenText,
     title: 'Environments',
-    body: 'Where loops run today: Claude Code, Codex, Hermes, Antigravity, OpenClaw and the SDKs, side by side.',
+    body: 'Which harness to run a loop in: Claude Code, Codex, Hermes, Antigravity, OpenClaw and the SDKs, side by side.',
   },
   {
     href: `${docsRoute}/hosts`,
     icon: Server,
-    title: 'MicroVM hosts',
-    body: 'Firecracker-style machines that sleep between tasks: providers, costs, self-hosting and how to put a harness on one.',
+    title: 'Hosting',
+    body: 'Where loops run: Firecracker-style microVMs that sleep between tasks, providers, costs, self-hosting and how to put a harness on one.',
   },
   {
     href: `${docsRoute}/factories`,
     icon: Factory,
     title: 'Software factories',
-    body: 'Loops as infrastructure: triggers, stations, leverage, who runs them, the tools and where they break.',
+    body: 'Loops as infrastructure: triggers, stations, leverage, who runs them, why they fail, and the coding guardrails that let a codebase govern itself.',
   },
   {
     href: `${docsRoute}/shortcomings`,
     icon: TriangleAlert,
-    title: 'Shortcomings',
-    body: 'Known failure modes to design around: verification, cost, memory, model choice, security and review load.',
+    title: 'Model choice and failure modes',
+    body: 'Which model for which step, plus the failure modes to design around: verification, cost, memory, security and review load.',
   },
   {
     href: `${docsRoute}/field-reports`,
@@ -69,6 +69,15 @@ const sections = [
     title: 'Field reports',
     body: 'Stories from people running loops: what worked, what broke, what it cost. Share yours.',
   },
+];
+
+const topics = [
+  { href: `${docsRoute}/hosts`, label: 'Hosting' },
+  { href: `${docsRoute}/shortcomings/model-choice`, label: 'Model selection' },
+  { href: `${docsRoute}/factories`, label: 'Software factories' },
+  { href: `${docsRoute}/factories/guardrails-in-code`, label: 'Coding guardrails' },
+  { href: `${docsRoute}/versioning`, label: 'Versioning agent work' },
+  { href: `${docsRoute}/shortcomings`, label: 'Failure modes' },
 ];
 
 const terms = [
@@ -122,7 +131,7 @@ export default function HomePage() {
         <div className="mx-auto flex max-w-6xl flex-col items-center gap-10 px-4 py-16 sm:px-6 md:flex-row md:py-24">
           <div className="flex-1">
             <p className="mb-4 font-mono text-xs uppercase tracking-[0.25em] text-fd-primary">
-              field guide · loop engineering · November 2026
+              field guide · loop engineering · December 2026
             </p>
             <h1 className="mb-5 text-4xl font-bold tracking-tight text-balance sm:text-5xl md:text-6xl">
               Loop engineering,
@@ -130,10 +139,23 @@ export default function HomePage() {
               <span className="text-fd-primary">in the field.</span>
             </h1>
             <p className="mb-8 max-w-xl text-lg text-fd-muted-foreground text-pretty">
-              Patterns, hints and tools for designing the loops that keep agents working: goals that can be checked,
-              hosts that sleep between tasks, factories that run loops as infrastructure, and the failure modes to plan
-              for. Use it to widen the set of loops you can think of, then go build one.
+              Everything around the loop that keeps an agent working: goals that can be checked, the model for each
+              step, where to host it, software factories that run loops as infrastructure, coding guardrails that make
+              the codebase govern itself, and the failure modes to plan for. Use it to widen the set of loops you can
+              think of, then go build one.
             </p>
+            <ul className="mb-8 flex max-w-xl flex-wrap gap-2">
+              {topics.map(({ href, label }) => (
+                <li key={label}>
+                  <Link
+                    href={href}
+                    className="inline-block rounded-full border bg-fd-card px-3 py-1 text-xs font-medium transition-colors hover:border-fd-primary/50 hover:bg-fd-accent"
+                  >
+                    {label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
             <div className="flex flex-wrap gap-3">
               <Link
                 href={docsRoute}
@@ -142,10 +164,10 @@ export default function HomePage() {
                 Start here <ArrowRight className="size-4" />
               </Link>
               <Link
-                href={`${docsRoute}/shortcomings`}
+                href={`${docsRoute}/factories`}
                 className="inline-flex items-center gap-2 rounded-lg border bg-fd-card px-5 py-2.5 font-medium transition-colors hover:bg-fd-accent"
               >
-                Known failure modes
+                Build a factory
               </Link>
             </div>
           </div>
@@ -193,19 +215,19 @@ export default function HomePage() {
       <section className="mx-auto w-full max-w-6xl px-4 py-14 sm:px-6">
         <div className="grid gap-6 rounded-2xl border bg-fd-card p-6 md:grid-cols-[1fr_1.3fr] md:p-8">
           <div>
-            <p className="mb-2 font-mono text-xs uppercase tracking-widest text-loop-blue">state of play · November 2026</p>
+            <p className="mb-2 font-mono text-xs uppercase tracking-widest text-loop-blue">state of play · December 2026</p>
             <h2 className="mb-3 text-2xl font-semibold tracking-tight">Where we stand</h2>
             <p className="text-sm text-fd-muted-foreground">
-              Every major coding agent ships a goal loop. The open work has moved to what surrounds it.
+              Every major coding agent ships a goal loop. The open work has moved to what surrounds it: where it runs, which model runs it, and what checks the result.
             </p>
           </div>
           <ul className="grid gap-3 text-sm">
             {[
               ['Works', 'unattended overnight runs, fresh context with state in files, loops that push a measurable number'],
               ['Unsolved', 'checking that a goal is really met; weak checks get gamed and loops stop early'],
-              ['Cost', 'context re-read every turn and idle polling; hosts that sleep between tasks cut the idle part'],
+              ['Cost', 'context re-read every turn and idle polling; hosts that sleep between tasks and routing steps to the right model cut it'],
               ['Bottleneck', 'human review of what loops produce'],
-              ['Next', 'checkable goals, independent judges, factories that run loops as infrastructure'],
+              ['Next', 'checkable goals, independent judges, factories that run loops as infrastructure, and guardrails in code instead of model judgment'],
             ].map(([k, v]) => (
               <li key={k} className="flex gap-3">
                 <span className="w-28 shrink-0 font-mono text-xs uppercase tracking-wider text-fd-primary">{k}</span>
