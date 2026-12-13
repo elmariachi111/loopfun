@@ -36,7 +36,7 @@ content/guide/            # all guide pages (MDX) + meta.json sidebar order
   patterns/               # Ralph, maker/checker, metric, ambient, graphs
   environments/           # Claude Code, Codex, Hermes, Google, OpenClaw, SDKs
   hosts/                  # microVM hosts: Firecracker, custom stacks, gVisor/k8s, self-hosted, harnesses, costs, fleet economics, ops
-  factories/              # software factories: triggers, stations, leverage, cases, tools, pitfalls
+  factories/              # software factories: triggers, stations, leverage, cases, tools, factories as code, pitfalls
   versioning/             # versioning agent work: provenance, local history, forges, skills and memory
   shortcomings/           # verification, cost, memory, models, security, humans…
   field-reports/          # community stories + summaries of public ones
