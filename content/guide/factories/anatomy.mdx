@@ -65,6 +65,8 @@ This is the [context-and-memory](/guide/shortcomings/context-and-memory) problem
 
 Stripe calls its pipelines **blueprints**: "a sequence of nodes where some nodes run deterministic code, and other nodes run an agentic loop". Running linters and pushing the branch are hard-coded; fixing CI failures gets an agent. And the agent gets a fixed budget: "At most two rounds of CI. If the code doesn't pass after the second push, the branch goes back to the human engineer" ([ByteByteGo](https://blog.bytebytego.com/p/how-stripes-minions-ship-1300-prs)). <Evidence level="secondary" />
 
+Warp's [Open Factory Spec](/guide/factories/factory-as-code) also calls its workflow a **blueprint**, but goes the other way: its transitions between stages are "semantic rather than mechanistic", decided by an agent ([Warp](https://www.warp.dev/blog/factory-blueprints-a-new-format-for-defining-software-factories-as-code)). Same word, opposite default.
+
 The same instinct appears in GitHub's guidance for its Markdown-defined Agentic Workflows: use them for tasks that benefit from flexibility, **not** for core build and release processes that need strict reproducibility ([htek.dev](https://htek.dev/articles/github-agentic-workflows-hands-on-guide)).
 
 ## How a run ends

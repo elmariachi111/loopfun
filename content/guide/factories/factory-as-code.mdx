@@ -1,0 +1,135 @@
+---
+title: Factories as code
+description: Warp's Open Factory Spec describes a whole factory in versioned files. What it defines, how it maps to loops, and what it leaves open.
+seoTitle: The Open Factory Spec and factories as code
+icon: FileCode
+---
+
+<Callout title="Snapshot, December 2026">
+  This page summarises Warp's [Open Factory Spec announcement](https://www.warp.dev/blog/introducing-the-open-factory-spec-an-open-specification-for-software-factories)
+  (10 December 2026), the [spec repository](https://github.com/warpdotdev/open-factory-spec) and its normative
+  [`SPEC.md`](https://github.com/warpdotdev/open-factory-spec/blob/main/SPEC.md), which is **`v0.1`**. We didn't read
+  the JSON schemas, so field-level detail comes from the README and `SPEC.md` only. It's three days old as we write this. Field names and layout will change; check the repo before building
+  on any detail here. Warp sells a product that implements the spec, so read the motivation as a vendor's pitch.
+</Callout>
+
+## The idea
+
+Until now, a factory's design lived in many places: prompts in one tool, triggers in another, stage logic in glue code, review rules in people's heads. The [published factories](/guide/factories/who-runs-them) are mostly in-house builds, and none of them can be lifted out and run somewhere else.
+
+Warp's argument is that **the factory itself should be source code**, the way infrastructure became Terraform. Its opening line: "The systems that build software should be engineered with the same rigor as the software they produce" ([Warp](https://www.warp.dev/blog/introducing-the-open-factory-spec-an-open-specification-for-software-factories)). <Evidence level="primary" />
+
+The benefits it claims are the ones you'd expect from anything-as-code:
+
+- **Versioning.** Changes to the factory go through pull requests and can be rolled back.
+- **Reproducibility.** The same definition runs for another team or in another environment.
+- **Extensibility.** Factories are composed from reusable agents, workflows, skills and evaluation criteria.
+- **Improvability.** Because the configuration is explicit, you can measure it and tune it over time.
+
+The last point is the one that matters most for loop engineering. [Inside the factory](/guide/factories/anatomy#how-a-run-ends) argues that **a failed run is a bug report against the factory**. That only works if "the factory" is something you can diff.
+
+## What a spec factory contains
+
+A factory is a `factory.yaml` file plus a directory of Markdown and YAML files. The README and `SPEC.md` list these parts ([repo](https://github.com/warpdotdev/open-factory-spec), [SPEC.md](https://github.com/warpdotdev/open-factory-spec/blob/main/SPEC.md)): <Evidence level="primary" />
+
+| Part | Where it lives | What it is |
+| --- | --- | --- |
+| **Factory definition** | `factory.yaml` | The shared base: `schemaVersion: "0.1"`, repositories and forges, worker defaults (a model or a harness), secret **names**, a network policy and the blueprint |
+| **Blueprint** | `factory.yaml` | The workflow: **stages**, the **transitions** between them and the **gates** where a person must approve |
+| **Workers** | `workers/<name>/worker.md` | The agents. Exactly one is the **Foreman**, which routes work; the rest are specialists (triage, planning, implementation, review). Each inherits from the factory's defaults and can override model, harness, runner, secrets and MCP servers |
+| **Automations** | `automations/<name>/automation.md` | Triggers and prompts that start work from code events, schedules or alerts |
+| **Webhooks** | `webhooks/<name>.yaml` | Authenticated third-party sources that feed automations |
+| **Runners** | `runners/<name>.yaml` | The sandboxes: Linux, macOS or Windows, with setup commands |
+| **Skills** | `skills/`, `workers/<name>/skills/` | Reusable playbooks in the [Agent Skills](/guide/versioning/skills-and-memory#skills-as-files) `SKILL.md` format, shared or scoped to one worker |
+| **Scorers** | `scorers/<slug>/scorer.md` | Model-as-judge evaluators. The file body is the rubric; labels carry scores around a `passingScore`, and a `samplingRate` sets what share of runs get graded |
+| **Benchmarks** | `benchmarks/<suite>/` | Repeatable tasks pinned to exact commit SHAs "so benchmark trials are reproducible", run across named configurations that swap the model or harness per worker |
+
+The blog post groups the same things differently (agents, workflows, automations, governance, evaluation), so expect the vocabulary to settle over the next versions. "Governance", for instance, has no section of its own in `SPEC.md`: it amounts to gates, secret names and the network policy.
+
+### Blueprints: stages, transitions, gates
+
+The blueprint is the part Warp introduced a week earlier, in a [post on Factory Blueprints](https://www.warp.dev/blog/factory-blueprints-a-new-format-for-defining-software-factories-as-code) (2 December 2026). Three primitives:
+
+- **Stages** are work one worker does. A stage runs inline if its worker is the one already in charge; otherwise it's dispatched as a **child run** with explicit `inputs` and `outputs`. Stages can nest.
+- **Transitions** move work to the next stage. Warp calls them "semantic rather than mechanistic", so an agent can reason about which path a piece of work should take: a schema change goes through a reviewed spec, a simple bug goes straight from triage to implementation. Edges are tried in order, and `SPEC.md` requires that `end` be reachable from `start`.
+- **Gates** pause a stage "until a human response satisfies `outputs`". Later transitions can branch on the answer.
+
+In the README's example, a blueprint reads roughly like this. It's abridged; see the repo for the real syntax:
+
+```yaml
+blueprint:
+  worker: foreman
+  start:
+    to: triage
+  stages:
+    triage:
+      worker: task-worker
+      prompt: Research and assess the scope of the incoming task.
+      to:
+        - when: …          # a natural-language condition
+          to: spec
+    spec:
+      gates: [schema_signoff]   # a person signs off here
+      …
+    implement: …
+    handoff:
+      worker: foreman
+      to: end
+```
+
+## How it maps to this guide
+
+Almost every part of the spec has a page here. What's new isn't the parts but **writing all of them down in one place, in one format**.
+
+| Spec part | Loop concept | Where the guide covers it |
+| --- | --- | --- |
+| Automations, webhooks | [Ambient and scheduled loops](/guide/patterns/ambient-loops) | [What starts a factory](/guide/factories/triggers) |
+| Stages | One narrow station per job, each a goal loop | [Inside the factory](/guide/factories/anatomy#one-agent-per-station) |
+| Blueprint, transitions | The state machine that lives outside the agents | [Graphs and teams](/guide/patterns/graphs-and-teams) |
+| Foreman | A coordinator agent routing work, like Gas Town's Mayor or Factory's coordinator Droid | [Tools and vendors](/guide/factories/tools) |
+| Gates | The human checkpoint | [Judges](/guide/goals/judges#a-human-checkpoint) |
+| Runners | Disposable, pre-warmed environments | [Where the leverage is](/guide/factories/leverage#2-environments-that-are-ready-before-the-agent-is), [Hosts](/guide/hosts) |
+| Skills | Versioned agent know-how | [Skills, memory and state](/guide/versioning/skills-and-memory) |
+| Scorers | A different model as judge | [Judges](/guide/goals/judges#a-different-model-as-judge) |
+| Benchmarks | Evals for the factory itself, so a model or prompt change is tested before it ships | [Improve the factory, not the output](/guide/factories/leverage#improve-the-factory-not-the-output) |
+
+<Flow
+  steps={['Change factory.yaml', 'Review the PR', 'Run benchmarks', 'Compare scores', 'Merge or revert']}
+  repeat="failed and flawed runs become new benchmark tasks"
+  caption="The loop around the factory, once the factory is a repository. Scorers and benchmarks are what make the middle steps possible."
+/>
+
+## Why it matters for loop engineers
+
+- **The factory becomes reviewable.** A change to a stage prompt or a gate is a diff someone can read, which is the same move [Versioning agent work](/guide/versioning) argues for with skills and memory.
+- **Evaluation is part of the format.** Most specs describe how work runs. This one also describes how runs are **graded** (scorers) and how configurations are **compared** (benchmarks pinned to commits). That's the "fix the factory, not the output" loop given a file layout.
+- **Portability is the stated goal.** The README says teams and tool authors can build "their own compatible runtimes, editor integrations, CI checks, and shared factory templates without locking into a single provider". Warp calls its own Warp Factories "one implementation of this specification". <Evidence level="primary" />
+- **Secrets and egress are declared, not embedded.** `factory.yaml` lists secret names only; values "MUST never appear in Factory files". A `networkPolicy` of `{}` denies all non-platform egress. Those are two legs of the [lethal trifecta](/guide/factories/pitfalls#prompt-injection-through-the-front-door) made visible in review.
+- **Vendor extensions are fenced off.** Unknown keys are rejected unless they start with `x-`, and runtimes are told to put their own settings under a namespaced key such as `x-warp`. That keeps the portable part honest.
+- **It's MIT-licensed**, including for commercial use.
+
+## Compared with other specs
+
+| | Open Factory Spec | [OpenAI Symphony](/guide/factories/tools#open-source-orchestrators-and-specs) | [GitHub Agentic Workflows](/guide/factories/tools#open-source-orchestrators-and-specs) |
+| --- | --- | --- | --- |
+| **Describes** | The whole factory: workers, workflow, triggers, sandboxes, evaluation | How an orchestrator turns a tracker into a control plane | One workflow per Markdown file |
+| **State lives in** | The runtime (not specified in what we read) | The issue tracker | GitHub Actions runs |
+| **Runs on** | Warp Factories today; other runtimes invited | An Elixir reference implementation | GitHub Actions |
+| **Evaluation built in** | Yes: scorers and benchmarks | No | No |
+| **Status** | `v0.1`, maintained by Warp | Engineering preview | GA since October 2026 |
+
+## What it leaves open
+
+- **One vendor, one implementation.** Warp maintains the spec "initially" and says it will open development "to broader ecosystem participation over time". No other company is named as supporting it, and we found no second runtime. A spec with one implementation is a product's config format until someone else implements it. Compare Agent Skills, which only became a shared standard once several harnesses adopted it and it moved to a foundation.
+- **Portable files, runtime-defined events.** Trigger provider and event names, and filter keys, are "runtime-defined", and `SPEC.md` doesn't list valid harness types. Claude Code and Codex aren't mentioned. So the blueprint, workers and scorers may move between runtimes, but automations will likely need rewriting.
+- **Transitions are semantic.** A rule like "if the scope is unclear" is decided by a model, not by code. That's flexible, but it's exactly the kind of judgment [Guardrails in code](/guide/factories/guardrails-in-code) argues you should push into determinism where you can. Stripe's [blueprints](/guide/factories/anatomy#deterministic-where-possible-agentic-where-needed) (same word, different thing) mix deterministic nodes with agentic ones for this reason.
+- **Scorers are model judges.** Useful, but they share the [failure modes of model judges](/guide/goals/judges#how-judges-fail). A factory that scores itself with the same family of model that did the work can drift without noticing; see [Why factories fail](/guide/factories/why-factories-fail).
+- **No budgets, stop conditions or retries.** `SPEC.md` v0.1 has no spend caps, iteration limits or retry rules, so those stay in the runtime. Stripe's "at most two rounds of CI" is exactly the kind of rule you'd want in a reviewable file. Without them, a definition says what the factory does but not [when it should stop](/guide/goals/budgets-and-lifecycle).
+- **It's a snapshot of today's factories.** Foreman, stages and gates describe the level 3 and 4 factories on [the five-level ladder](/guide/factories#shapiros-five-levels). Whether that shape survives is part of the [debate](/guide/factories/pitfalls#is-factory-the-wrong-word).
+
+## Read the original
+
+- [Warp: Introducing the Open Factory Spec](https://www.warp.dev/blog/introducing-the-open-factory-spec-an-open-specification-for-software-factories), 10 December 2026
+- [The spec repository](https://github.com/warpdotdev/open-factory-spec) (README, `SPEC.md`, JSON schemas) and [example factories](https://github.com/warpdotdev/warp-factory-examples/tree/main/examples)
+- [Warp: Factory Blueprints](https://www.warp.dev/blog/factory-blueprints-a-new-format-for-defining-software-factories-as-code), 2 December 2026
+- [Warp's spec landing page](https://www.warp.dev/open-source/open-factory-spec)
