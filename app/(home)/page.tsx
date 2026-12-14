@@ -121,19 +121,19 @@ const starterFeatures = [
 function StarterRepo() {
   return (
     <section className="mx-auto w-full max-w-6xl px-4 pt-14 sm:px-6">
-      <div className="grid gap-8 rounded-2xl bg-fd-primary p-6 text-fd-primary-foreground shadow-lg md:grid-cols-[1fr_auto] md:items-center md:p-8">
+      <div className="grid gap-8 rounded-2xl bg-fd-foreground p-6 text-fd-background shadow-lg md:grid-cols-[1fr_auto] md:items-center md:p-8">
         <div>
-          <p className="mb-2 flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-fd-primary-foreground/85">
+          <p className="mb-2 flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-fd-background/75">
             <GitFork className="size-4" aria-hidden="true" /> starter repo · MIT
           </p>
           <h2 className="mb-2 text-2xl font-semibold tracking-tight">A software factory you can fork</h2>
-          <p className="mb-4 max-w-3xl text-fd-primary-foreground/85 text-pretty">
+          <p className="mb-4 max-w-3xl text-fd-background/75 text-pretty">
             This guide, turned into a template repository: a small web app whose quality gates are code you own, so a
             coding agent gets fast, deterministic answers from tools and saves its judgment for the rest.
           </p>
           <ul className="grid max-w-3xl gap-x-6 gap-y-1 text-sm min-[1120px]:grid-cols-2">
             {starterFeatures.map((feature) => (
-              <li key={feature} className="border-l-2 border-fd-primary-foreground/50 pl-3">
+              <li key={feature} className="border-l-2 border-fd-primary pl-3">
                 {feature}
               </li>
             ))}
@@ -142,13 +142,13 @@ function StarterRepo() {
         <div className="flex flex-wrap items-center gap-3 md:flex-col">
           <a
             href={starterRepoUrl}
-            className="inline-flex items-center justify-center gap-2 rounded-lg bg-fd-primary-foreground px-6 py-3 text-lg font-semibold text-fd-primary shadow-md transition-opacity hover:opacity-90"
+            className="inline-flex items-center justify-center gap-2 rounded-lg bg-fd-primary px-6 py-3 text-lg font-semibold text-fd-primary-foreground shadow-md transition-opacity hover:opacity-90"
           >
             <GitHubMark className="size-5" /> Use the template
           </a>
           <Link
             href={`${docsRoute}/factories/starter-repo`}
-            className="inline-flex items-center justify-center gap-1.5 rounded-md border border-fd-primary-foreground/50 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-fd-primary-foreground/10"
+            className="inline-flex items-center justify-center gap-1.5 rounded-md border border-fd-background/40 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-fd-background/10"
           >
             How it works <ArrowRight className="size-3.5" />
           </Link>
