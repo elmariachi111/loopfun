@@ -4,11 +4,14 @@ import {
   BookOpenText,
   Boxes,
   Compass,
+  Cpu,
   Crosshair,
   Factory,
+  GitBranch,
   GitFork,
   NotebookPen,
   Server,
+  ShieldCheck,
   TriangleAlert,
 } from 'lucide-react';
 import type { Metadata } from 'next';
@@ -73,17 +76,23 @@ const sections = [
   },
 ];
 
-const topics = [
-  { href: `${docsRoute}/hosts`, label: 'Hosting' },
-  { href: `${docsRoute}/shortcomings/model-choice`, label: 'Model selection' },
-  { href: `${docsRoute}/factories`, label: 'Software factories' },
+// The five large links in the hero: the parts of the knowledge base people come for.
+const heroLinks = [
+  {
+    href: `${docsRoute}/factories`,
+    icon: Factory,
+    title: 'Software factories',
+    body: 'Loops as infrastructure, started by events',
+  },
+  { href: `${docsRoute}/hosts`, icon: Server, title: 'Hosting', body: 'MicroVMs that sleep between tasks' },
   {
     href: `${docsRoute}/factories/guardrails-in-code`,
-    label: 'Coding guardrails',
+    icon: ShieldCheck,
+    title: 'Guardrails',
+    body: "Rules in code an agent can't talk past",
   },
-  { href: `${docsRoute}/factories/starter-repo`, label: 'Factory starter repo' },
-  { href: `${docsRoute}/versioning`, label: 'Versioning agent work' },
-  { href: `${docsRoute}/shortcomings`, label: 'Failure modes' },
+  { href: `${docsRoute}/versioning`, icon: GitBranch, title: 'Versioning', body: 'When git stops capturing agent work' },
+  { href: `${docsRoute}/shortcomings/model-choice`, icon: Cpu, title: 'Models', body: 'Which model for which step' },
 ];
 
 // Newest first. Add an entry when a page is added or substantially rewritten; keep it to the last few.
@@ -277,9 +286,6 @@ export default function HomePage() {
       <section className="loop-hero-bg border-b">
         <div className="mx-auto flex max-w-6xl flex-col items-center gap-10 px-4 py-16 sm:px-6 md:flex-row md:py-24">
           <div className="flex-1">
-            <p className="mb-4 font-mono text-xs uppercase tracking-[0.25em] text-fd-primary">
-              knowledge base · updated {formatDate(recentlyUpdated[0].date)}
-            </p>
             <h1 className="mb-5 text-4xl font-bold tracking-tight text-balance sm:text-5xl md:text-6xl">
               Agent loops and
               <br />
@@ -288,32 +294,33 @@ export default function HomePage() {
             <p className="mb-8 max-w-2xl text-lg text-fd-muted-foreground text-pretty">
               A sourced knowledge base on keeping coding agents working toward a goal, and on where it breaks.
             </p>
-            <ul className="mb-8 flex max-w-xl flex-wrap gap-2">
-              {topics.map(({ href, label }) => (
-                <li key={label}>
+            <ul className="grid max-w-2xl grid-cols-2 gap-3 lg:grid-cols-3">
+              {heroLinks.map(({ href, icon: Icon, title, body }) => (
+                <li key={title}>
                   <Link
                     href={href}
-                    className="inline-block rounded-full border bg-fd-card px-3 py-1 text-xs font-medium transition-colors hover:border-fd-primary/50 hover:bg-fd-accent"
+                    className="group flex h-full flex-col rounded-xl border bg-fd-card p-3 transition-colors sm:p-4 hover:border-fd-primary/50 hover:bg-fd-accent"
                   >
-                    {label}
+                    <span className="flex items-center gap-2 font-semibold tracking-tight sm:mb-1 sm:text-lg">
+                      <Icon className="size-5 shrink-0 text-fd-primary" aria-hidden="true" />
+                      {title}
+                    </span>
+                    <span className="hidden text-sm text-fd-muted-foreground sm:block">{body}</span>
                   </Link>
                 </li>
               ))}
+              <li>
+                <Link
+                  href={docsRoute}
+                  className="flex h-full flex-col justify-between rounded-xl bg-fd-primary p-3 text-fd-primary-foreground sm:p-4 transition-opacity hover:opacity-90"
+                >
+                  <span className="flex items-center gap-2 font-semibold tracking-tight sm:mb-1 sm:text-lg">
+                    Start here <ArrowRight className="size-5" aria-hidden="true" />
+                  </span>
+                  <span className="hidden text-sm opacity-85 sm:block">The whole guide, section by section</span>
+                </Link>
+              </li>
             </ul>
-            <div className="flex flex-wrap gap-3">
-              <Link
-                href={docsRoute}
-                className="inline-flex items-center gap-2 rounded-lg bg-fd-primary px-5 py-2.5 font-medium text-fd-primary-foreground transition-opacity hover:opacity-90"
-              >
-                Start here <ArrowRight className="size-4" />
-              </Link>
-              <Link
-                href={`${docsRoute}/sources`}
-                className="inline-flex items-center gap-2 rounded-lg border bg-fd-card px-5 py-2.5 font-medium transition-colors hover:bg-fd-accent"
-              >
-                Source library
-              </Link>
-            </div>
           </div>
           <div className="flex shrink-0 justify-center">
             <HeroSpiral />
