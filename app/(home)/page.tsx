@@ -15,6 +15,7 @@ import type { Metadata } from 'next';
 import { docsRoute, starterRepoUrl } from '@/lib/shared';
 import { siteJsonLd } from '@/lib/seo';
 import { JsonLd } from '@/components/json-ld';
+import { GitHubMark } from '@/components/github-mark';
 import { HeroSpiral } from '@/components/hero-spiral';
 
 export const metadata: Metadata = {
@@ -121,36 +122,36 @@ const starterFeatures = [
 function StarterRepo() {
   return (
     <section className="mx-auto w-full max-w-6xl px-4 pt-14 sm:px-6">
-      <div className="grid gap-8 rounded-2xl border-2 border-fd-primary/40 bg-fd-card p-6 md:grid-cols-[1fr_auto] md:items-center md:p-8">
+      <div className="grid gap-8 rounded-2xl bg-fd-foreground p-6 text-fd-background shadow-lg md:grid-cols-[1fr_auto] md:items-center md:p-8">
         <div>
-          <p className="mb-2 flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-fd-primary">
+          <p className="mb-2 flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-fd-background/75">
             <GitFork className="size-4" aria-hidden="true" /> starter repo · MIT
           </p>
           <h2 className="mb-2 text-2xl font-semibold tracking-tight">A software factory you can fork</h2>
-          <p className="mb-4 max-w-3xl text-fd-muted-foreground text-pretty">
+          <p className="mb-4 max-w-3xl text-fd-background/75 text-pretty">
             This guide, turned into a template repository: a small web app whose quality gates are code you own, so a
             coding agent gets fast, deterministic answers from tools and saves its judgment for the rest.
           </p>
           <ul className="grid max-w-3xl gap-x-6 gap-y-1 text-sm min-[1120px]:grid-cols-2">
             {starterFeatures.map((feature) => (
-              <li key={feature} className="border-l-2 border-fd-primary/40 pl-3">
+              <li key={feature} className="border-l-2 border-fd-primary pl-3">
                 {feature}
               </li>
             ))}
           </ul>
         </div>
-        <div className="flex flex-wrap gap-3 md:flex-col">
+        <div className="flex flex-wrap items-center gap-3 md:flex-col">
           <a
             href={starterRepoUrl}
-            className="inline-flex items-center justify-center gap-2 rounded-lg bg-fd-primary px-5 py-2.5 font-medium text-fd-primary-foreground transition-opacity hover:opacity-90"
+            className="inline-flex items-center justify-center gap-2 rounded-lg bg-fd-primary px-6 py-3 text-lg font-semibold text-fd-primary-foreground shadow-md transition-opacity hover:opacity-90"
           >
-            <GitFork className="size-4" aria-hidden="true" /> Use the template
+            <GitHubMark className="size-5" /> Use the template
           </a>
           <Link
             href={`${docsRoute}/factories/starter-repo`}
-            className="inline-flex items-center justify-center gap-2 rounded-lg border bg-fd-background px-5 py-2.5 font-medium transition-colors hover:bg-fd-accent"
+            className="inline-flex items-center justify-center gap-1.5 rounded-md border border-fd-background/40 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-fd-background/10"
           >
-            How it works <ArrowRight className="size-4" />
+            How it works <ArrowRight className="size-3.5" />
           </Link>
         </div>
       </div>

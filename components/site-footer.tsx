@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { LoopMark } from '@/components/loop-mark';
 import { cn } from '@/lib/cn';
-import { appName, missionStatement, repoUrl, siteUrl, socialLinks } from '@/lib/shared';
+import { appName, missionStatement, repoUrl, siteUrl, socialLinks, starterRepoUrl } from '@/lib/shared';
 
 const linkClass = 'underline-offset-2 transition-colors hover:text-fd-foreground hover:underline';
 
@@ -29,8 +29,8 @@ export function SiteFooter({ inColumn = false }: { inColumn?: boolean } = {}) {
             <p className="max-w-md text-pretty">{missionStatement}</p>
           </div>
         </div>
-        <div className="flex flex-col gap-1 sm:items-end">
-          <nav aria-label="Social" className="flex gap-4">
+        <div className="flex flex-col gap-1 sm:shrink-0 sm:items-end">
+          <nav aria-label="Links" className="flex flex-wrap gap-x-4 gap-y-1">
             {socialLinks.map(({ label, href }) => (
               <a key={label} href={href} target="_blank" rel="noreferrer me" className={linkClass}>
                 {label}
@@ -38,6 +38,9 @@ export function SiteFooter({ inColumn = false }: { inColumn?: boolean } = {}) {
             ))}
             <a href={repoUrl} target="_blank" rel="noreferrer" className={linkClass}>
               GitHub
+            </a>
+            <a href={starterRepoUrl} target="_blank" rel="noreferrer" className={linkClass}>
+              Template
             </a>
           </nav>
           <p>
