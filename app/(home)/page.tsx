@@ -136,10 +136,11 @@ function StarterRepo() {
           <p className="mb-2 flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-fd-background/75">
             <GitFork className="size-4" aria-hidden="true" /> starter repo · MIT
           </p>
-          <h2 className="mb-2 text-2xl font-semibold tracking-tight">A software factory you can fork</h2>
+          <h2 className="mb-2 text-2xl font-semibold tracking-tight">Fork your own software factory</h2>
           <p className="mb-4 max-w-3xl text-fd-background/75 text-pretty">
-            This guide, turned into a template repository: a small web app whose quality gates are code you own, so a
-            coding agent gets fast, deterministic answers from tools and saves its judgment for the rest.
+            This template repository condenses this guide&apos;s best practices into one codebase. Fork it for free, use
+            it as the foundation for your factory and max out your coding agents on speed, efficiency and quality,
+            instantly.
           </p>
           <ul className="grid max-w-3xl gap-x-6 gap-y-1 text-sm min-[1120px]:grid-cols-2">
             {starterFeatures.map((feature) => (
