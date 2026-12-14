@@ -96,30 +96,8 @@ html > body[data-scroll-locked] {
   animation: loop-orbit 9s linear infinite;
 }
 
-/* Home hero: three nested loops turning the same way. Periods are 1:2:4, so the dots line up at the top
-   every 16s. */
-.loop-orbit-inner,
-.loop-orbit-mid,
-.loop-orbit-outer {
-  transform-origin: center;
-  transform-box: view-box;
-  animation: loop-orbit linear infinite;
-}
-.loop-orbit-inner {
-  animation-duration: 4s;
-}
-.loop-orbit-mid {
-  animation-duration: 8s;
-}
-.loop-orbit-outer {
-  animation-duration: 16s;
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .loop-orbit,
-  .loop-orbit-inner,
-  .loop-orbit-mid,
-  .loop-orbit-outer {
+  .loop-orbit {
     animation: none;
   }
 }

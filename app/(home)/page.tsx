@@ -4,11 +4,14 @@ import {
   BookOpenText,
   Boxes,
   Compass,
+  Cpu,
   Crosshair,
   Factory,
+  GitBranch,
   GitFork,
   NotebookPen,
   Server,
+  ShieldCheck,
   TriangleAlert,
 } from 'lucide-react';
 import type { Metadata } from 'next';
@@ -16,6 +19,7 @@ import { docsRoute, starterRepoUrl } from '@/lib/shared';
 import { siteJsonLd } from '@/lib/seo';
 import { JsonLd } from '@/components/json-ld';
 import { GitHubMark } from '@/components/github-mark';
+import { HeroSpiral } from '@/components/hero-spiral';
 
 export const metadata: Metadata = {
   alternates: { canonical: '/' },
@@ -72,17 +76,23 @@ const sections = [
   },
 ];
 
-const topics = [
-  { href: `${docsRoute}/hosts`, label: 'Hosting' },
-  { href: `${docsRoute}/shortcomings/model-choice`, label: 'Model selection' },
-  { href: `${docsRoute}/factories`, label: 'Software factories' },
+// The five large links in the hero: the parts of the knowledge base people come for.
+const heroLinks = [
+  {
+    href: `${docsRoute}/factories`,
+    icon: Factory,
+    title: 'Software factories',
+    body: 'Loops as infrastructure, started by events',
+  },
+  { href: `${docsRoute}/hosts`, icon: Server, title: 'Hosting', body: 'MicroVMs that sleep between tasks' },
   {
     href: `${docsRoute}/factories/guardrails-in-code`,
-    label: 'Coding guardrails',
+    icon: ShieldCheck,
+    title: 'Guardrails',
+    body: "Rules in code an agent can't talk past",
   },
-  { href: `${docsRoute}/factories/starter-repo`, label: 'Factory starter repo' },
-  { href: `${docsRoute}/versioning`, label: 'Versioning agent work' },
-  { href: `${docsRoute}/shortcomings`, label: 'Failure modes' },
+  { href: `${docsRoute}/versioning`, icon: GitBranch, title: 'Versioning', body: 'When git stops capturing agent work' },
+  { href: `${docsRoute}/shortcomings/model-choice`, icon: Cpu, title: 'Models', body: 'Which model for which step' },
 ];
 
 // Newest first. Add an entry when a page is added or substantially rewritten; keep it to the last few.
@@ -126,10 +136,11 @@ function StarterRepo() {
           <p className="mb-2 flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-fd-background/75">
             <GitFork className="size-4" aria-hidden="true" /> starter repo · MIT
           </p>
-          <h2 className="mb-2 text-2xl font-semibold tracking-tight">A software factory you can fork</h2>
+          <h2 className="mb-2 text-2xl font-semibold tracking-tight">Fork your own software factory</h2>
           <p className="mb-4 max-w-3xl text-fd-background/75 text-pretty">
-            This guide, turned into a template repository: a small web app whose quality gates are code you own, so a
-            coding agent gets fast, deterministic answers from tools and saves its judgment for the rest.
+            This template repository condenses this guide&apos;s best practices into one codebase. Fork it for free, use
+            it as the foundation for your factory and max out your coding agents on speed, efficiency and quality,
+            instantly.
           </p>
           <ul className="grid max-w-3xl gap-x-6 gap-y-1 text-sm min-[1120px]:grid-cols-2">
             {starterFeatures.map((feature) => (
@@ -269,87 +280,6 @@ const milestones = [
   },
 ];
 
-// Three nested loops (inner tool loop, goal loop, outer loop) around one goal, all turning clockwise.
-// Each orbit has a faint track, a trailing arc of the same angle and a dot at the arc's head.
-const orbits = [
-  {
-    r: 100,
-    className: 'loop-orbit-outer',
-    track: 'stroke-fd-border',
-    arc: 'stroke-fd-primary',
-    dot: 'fill-fd-primary',
-    dotR: 7,
-    width: 3,
-  },
-  {
-    r: 72,
-    className: 'loop-orbit-mid',
-    track: 'stroke-loop-blue/40',
-    arc: 'stroke-loop-blue',
-    dot: 'fill-loop-blue',
-    dotR: 5,
-    width: 2.5,
-  },
-  {
-    r: 46,
-    className: 'loop-orbit-inner',
-    track: 'stroke-fd-muted-foreground/30',
-    arc: 'stroke-fd-muted-foreground/70',
-    dot: 'fill-fd-muted-foreground',
-    dotR: 3.5,
-    width: 2,
-  },
-];
-
-// The arc covers the same angle on every orbit and ends at 12 o'clock, where the dot sits.
-const ARC_DEGREES = 68.75;
-
-function HeroLoop() {
-  return (
-    <svg viewBox="0 0 240 240" className="w-56 sm:w-64" aria-hidden="true">
-      {orbits.map(({ r, className, track, arc, dot, dotR, width }) => {
-        const circumference = 2 * Math.PI * r;
-        const arcLength = (circumference * ARC_DEGREES) / 360;
-        return (
-          <g key={r}>
-            <circle
-              cx="120"
-              cy="120"
-              r={r}
-              className={`fill-none ${track}`}
-              strokeWidth="1.5"
-              strokeDasharray={r === 100 ? undefined : '3 6'}
-            />
-            <g className={className}>
-              <circle
-                cx="120"
-                cy="120"
-                r={r}
-                className={`fill-none ${arc}`}
-                strokeWidth={width}
-                strokeDasharray={`${arcLength} ${circumference - arcLength}`}
-                strokeLinecap="round"
-                transform={`rotate(${-90 - ARC_DEGREES} 120 120)`}
-              />
-              <circle cx="120" cy={120 - r} r={dotR} className={dot} />
-            </g>
-          </g>
-        );
-      })}
-      <circle cx="120" cy="120" r="24" className="fill-fd-card stroke-fd-border" strokeWidth="1.5" />
-      <text
-        x="120"
-        y="120"
-        textAnchor="middle"
-        dominantBaseline="central"
-        className="fill-fd-muted-foreground font-mono text-[9px] uppercase tracking-widest"
-      >
-        goal
-      </text>
-    </svg>
-  );
-}
-
 export default function HomePage() {
   return (
     <main className="flex flex-1 flex-col">
@@ -357,9 +287,6 @@ export default function HomePage() {
       <section className="loop-hero-bg border-b">
         <div className="mx-auto flex max-w-6xl flex-col items-center gap-10 px-4 py-16 sm:px-6 md:flex-row md:py-24">
           <div className="flex-1">
-            <p className="mb-4 font-mono text-xs uppercase tracking-[0.25em] text-fd-primary">
-              knowledge base · updated {formatDate(recentlyUpdated[0].date)}
-            </p>
             <h1 className="mb-5 text-4xl font-bold tracking-tight text-balance sm:text-5xl md:text-6xl">
               Agent loops and
               <br />
@@ -368,35 +295,36 @@ export default function HomePage() {
             <p className="mb-8 max-w-2xl text-lg text-fd-muted-foreground text-pretty">
               A sourced knowledge base on keeping coding agents working toward a goal, and on where it breaks.
             </p>
-            <ul className="mb-8 flex max-w-xl flex-wrap gap-2">
-              {topics.map(({ href, label }) => (
-                <li key={label}>
+            <ul className="grid max-w-2xl grid-cols-2 gap-3 lg:grid-cols-3">
+              {heroLinks.map(({ href, icon: Icon, title, body }) => (
+                <li key={title}>
                   <Link
                     href={href}
-                    className="inline-block rounded-full border bg-fd-card px-3 py-1 text-xs font-medium transition-colors hover:border-fd-primary/50 hover:bg-fd-accent"
+                    className="group flex h-full flex-col rounded-xl border bg-fd-card p-3 transition-colors sm:p-4 hover:border-fd-primary/50 hover:bg-fd-accent"
                   >
-                    {label}
+                    <span className="flex items-center gap-2 font-semibold tracking-tight sm:mb-1 sm:text-lg">
+                      <Icon className="size-5 shrink-0 text-fd-primary" aria-hidden="true" />
+                      {title}
+                    </span>
+                    <span className="hidden text-sm text-fd-muted-foreground sm:block">{body}</span>
                   </Link>
                 </li>
               ))}
+              <li>
+                <Link
+                  href={docsRoute}
+                  className="flex h-full flex-col justify-between rounded-xl bg-fd-primary p-3 text-fd-primary-foreground sm:p-4 transition-opacity hover:opacity-90"
+                >
+                  <span className="flex items-center gap-2 font-semibold tracking-tight sm:mb-1 sm:text-lg">
+                    Start here <ArrowRight className="size-5" aria-hidden="true" />
+                  </span>
+                  <span className="hidden text-sm opacity-85 sm:block">The whole guide, section by section</span>
+                </Link>
+              </li>
             </ul>
-            <div className="flex flex-wrap gap-3">
-              <Link
-                href={docsRoute}
-                className="inline-flex items-center gap-2 rounded-lg bg-fd-primary px-5 py-2.5 font-medium text-fd-primary-foreground transition-opacity hover:opacity-90"
-              >
-                Start here <ArrowRight className="size-4" />
-              </Link>
-              <Link
-                href={`${docsRoute}/sources`}
-                className="inline-flex items-center gap-2 rounded-lg border bg-fd-card px-5 py-2.5 font-medium transition-colors hover:bg-fd-accent"
-              >
-                Source library
-              </Link>
-            </div>
           </div>
           <div className="flex shrink-0 justify-center">
-            <HeroLoop />
+            <HeroSpiral />
           </div>
         </div>
       </section>
