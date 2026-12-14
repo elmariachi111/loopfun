@@ -1,5 +1,5 @@
 ---
-title: Remedies we're exploring
+title: Remedies to explore
 description: "Three proposals for problems this guide documents: a control plane for loop side effects, off-peak token routing and loop-native reporting. Not products."
 icon: FlaskConical
 ---
@@ -7,7 +7,7 @@ icon: FlaskConical
 <Callout type="warn" title="This section is speculative">
   These pages are the maintainers of this guide thinking out loud. **Nothing here is built, and nothing is for sale.**
   The market notes come from web research done in November 2026, most of it secondary reporting and vendor
-  material, and they'll drift quickly. Read them as a discussion draft, and tell us where we're wrong.
+  material, and they'll drift quickly. Read them as a discussion draft, and say where they're wrong.
 </Callout>
 
 ## Why this section exists
@@ -20,7 +20,7 @@ The [shortcomings](/guide/shortcomings) section maps what goes wrong with loops.
 
 ## The problems, restated
 
-| What we keep seeing | Where the guide documents it | Remedy |
+| What keeps coming up | Where the guide documents it | Remedy |
 |---|---|---|
 | Every loop rebuilds credentials, retries, rate limits, budgets and state storage for each external tool it touches. A re-run iteration can repeat a side effect (a second email, a second call). | [Reliability](/guide/shortcomings/reliability), [Security](/guide/shortcomings/security) | [A control plane for loop side effects](/guide/remedies/control-plane) |
 | Loops pay interactive prices for work that could wait hours, and polling while waiting costs more still. | [Cost](/guide/shortcomings/cost), [Pacing](/guide/goals/budgets-and-lifecycle#pacing-what-a-goal-costs-while-it-waits) | [Off-peak tokens and arbitrage](/guide/remedies/off-peak-tokens) |
@@ -50,12 +50,12 @@ So the sensible order is probably:
 3. **Control.** Budgets, circuit breakers and idempotency for side effects, once the log shows where the money and the damage actually go.
 4. **Route.** Deadline-aware routing to flex, batch and off-peak tiers, with savings reported per goal.
 
-## What we're deliberately not proposing
+## What's deliberately not proposed
 
 - **Another harness or agent framework.** Every vendor already ships one. These services should sit *beside* Claude Code, Codex, Hermes or a hand-rolled loop, not replace them.
 - **Use-case agents.** No "sales loop" or "support loop". Use-case-neutral or nothing.
 - **Reselling anyone's subscription quota.** See the note on [idle capacity](/guide/remedies/off-peak-tokens#two-meanings-of-idle-capacity).
 
-## Tell us we're wrong
+## Say where it's wrong
 
 Each page has a "Disagree? Discuss" link that opens a GitHub issue. The most useful feedback is a [field report](/guide/field-reports) saying *"we built this ourselves, here's what it took"* or *"we tried, and here's why it didn't matter"*.

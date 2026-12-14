@@ -39,7 +39,7 @@ The gap isn't tracing. It's that **none of these tools model the loop's lifecycl
     ['Run', 'One attempt, ending as achieved, budget-limited, abandoned or interrupted.'],
     ['Iteration', 'One pass of the loop, with a progress signal: did the diff, metric, test count or task list change?'],
     ['Step', 'Model call, tool call or judge verdict, as OTel GenAI spans.'],
-    ['Outcome', 'What happened in the end, and how sure we are. See achievement triage below.'],
+    ['Outcome', 'What happened in the end, and how certain that is. See achievement triage below.'],
   ]}
 />
 
@@ -65,7 +65,7 @@ Each detector should come with a **dollar figure** ("this goal spent $31 in iter
 
 ## Achievement triage
 
-The part we think is most underserved. Every finished run gets an **outcome class**, and the operator gets a review queue sorted by what most needs a human.
+The part that looks most underserved. Every finished run gets an **outcome class**, and the operator gets a review queue sorted by what most needs a human.
 
 <Defs
   items={[
@@ -83,7 +83,7 @@ The queue ranks runs by roughly **blast radius × uncertainty**: a "claimed" out
 Two headline metrics fall out of this:
 
 - **Cost per verified achievement.** Tokens and dollars divided by goals that passed an independent check. The metric [Cost](/guide/shortcomings/cost) argues for.
-- **False-done rate.** The share of "claimed" outcomes that later fail verification. The most direct measure of the [verification](/guide/shortcomings/verification) problem we know of.
+- **False-done rate.** The share of "claimed" outcomes that later fail verification. The most direct measure of the [verification](/guide/shortcomings/verification) problem.
 
 ## The low-hanging version
 

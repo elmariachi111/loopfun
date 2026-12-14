@@ -8,7 +8,7 @@ Orientation for coding agents working on this repo. Read this first. Humans shou
 
 The guide's intent:
 - **Explain concepts and trade-offs, don't document commands.** Readers already use agents. Command flags live in the tools' own docs, linked from our pages.
-- **Every claim links to its source**, and shaky claims carry an evidence badge. Honesty about limits ("we couldn't confirm this") beats a confident guess.
+- **Every claim links to its source**, and shaky claims carry an evidence badge. Honesty about limits ("couldn't be confirmed") beats a confident guess.
 - **Snapshot, not spec.** The space moves monthly. Pages say when they were researched and that readers should check vendor docs.
 - License: CC BY 4.0 (content). Contributions follow `CONTRIBUTING.md`: no secrets, failures welcome, disclose interests.
 
@@ -67,6 +67,7 @@ Gotchas:
 
 ## Writing rules (short form; full version in `brand/STYLEGUIDE.md`)
 
+- **Community voice, not a company's.** loop.fun is an open knowledge base (CC BY 4.0), not a product. Don't write "our repo", "our take" or "we recommend": say "this guide", "the maintainers" or just state the point. Companion projects (like the starter repo) are "maintained alongside this guide", not "ours". An inclusive "we" for everyone running loops ("so we can learn from each other") is fine, and so are quotes.
 - **No em dashes** anywhere. Use a period, colon or parentheses. Check with `grep -rn "—" content/`.
 - Sentence case for headings. Short paragraphs. **Bold the key phrase.** British-leaning spelling is used in places ("behaviour", "centre"); match the page you're editing.
 - Tag claims with `<Evidence />`: vendor docs or papers = primary; reporting = secondary; one person's numbers = anecdotal; sources disagree = contested.

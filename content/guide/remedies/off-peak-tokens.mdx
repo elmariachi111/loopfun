@@ -88,11 +88,11 @@ Most of the "arbitrage" here is really **scheduling**: matching each piece of wo
 | **Pass through** | Route over each provider's own batch and flex APIs, using the customer's own keys | No resale; transparent pricing; keeps provider caches and data terms intact | Every provider's tier semantics differ and keep changing |
 | **Build a market** | Run an order book for spare capacity, or rent spot GPUs and serve open-weight models | Real spread to capture | Capital, compliance, settlement, model provenance and data-handling questions. Not low-hanging. |
 
-Our current lean: **pass through, with the customer's keys, plus the deadline scheduler.** It's the version that needs no capital, takes no position on pricing, and is useful on day one. The market-building version is interesting, but it's a different company.
+The current lean: **pass through, with the customer's keys, plus the deadline scheduler.** It's the version that needs no capital, takes no position on pricing, and is useful on day one. The market-building version is interesting, but it would be a business of its own, not a shared service.
 
 ## Open questions
 
-- How much loop work is actually deferrable? We'd want [field reports](/guide/field-reports) with real splits before believing "most of it".
+- How much loop work is actually deferrable? It needs [field reports](/guide/field-reports) with real splits before believing "most of it".
 - Do flex tiers stay cheap once loops pile into them? A tier priced for occasional sheddable traffic may change when it becomes the default for agents.
 - Is time-of-day pricing a trend or a one-provider experiment?
 
