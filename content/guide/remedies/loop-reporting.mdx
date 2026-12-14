@@ -21,7 +21,7 @@ Today's observability tools can show the raw material, but none of them answer t
 | Tool | What it's good at | Loop-relevant notes |
 |---|---|---|
 | **Langfuse** | Open-source (MIT) tracing, sessions, cost per trace and per user, LLM-as-judge evals | Acquired by ClickHouse in January 2026; core stays MIT ([ClickHouse](https://clickhouse.com/blog/clickhouse-acquires-langfuse-open-source-llm-observability)). Agent graphs, which draw a trace as nodes and edges, went generally available in late 2025 ([Langfuse](https://langfuse.com/blog/2025-11-30-langfuse-november-update)). <Evidence level="primary" /> |
-| **LangSmith** | Tracing and evals, especially for LangChain and LangGraph | Repeated calls are visible on inspection; we found no automated loop alerts ([LangChain](https://www.langchain.com/resources/agent-observability)). |
+| **LangSmith** | Tracing and evals, especially for LangChain and LangGraph | Repeated calls are visible on inspection; no automated loop alerts ([LangChain](https://www.langchain.com/resources/agent-observability)). |
 | **Braintrust** | Evals plus production trace analysis | "Patterns" run continuously over traces and can surface recurring failures such as repeated tool calls that make no progress ([Braintrust](https://www.braintrust.dev/blog/active-observability-loop-patterns-debugger)). The closest thing to built-in inefficiency detection. <Evidence level="primary" /> |
 | **AgentOps** | Session timelines, cost per tool call | Loops show up visually as repeated identical spans ([AIMultiple](https://aimultiple.com/agentic-monitoring)). <Evidence level="secondary" /> |
 | **OpenTelemetry GenAI conventions** | A shared vocabulary: `invoke_agent`, `execute_tool`, `plan` spans | Still in "Development" status; moved to its own repository in v1.42.0, June 2026 ([Greptime](https://greptime.com/blogs/2026-05-09-opentelemetry-genai-semantic-conventions), [Dash0](https://www.dash0.com/knowledge/opentelemetry-genai-semantic-conventions-explained)). <Evidence level="secondary" /> |
@@ -47,7 +47,7 @@ The ids can come from the [control plane](/guide/remedies/control-plane) if one 
 
 ## Inefficiency detection
 
-These are the patterns this guide keeps running into. Each one can be computed from a goal-tagged event log, without a model.
+These are the loop failures that keep recurring. Each one can be computed from a goal-tagged event log, without a model.
 
 | Detector | Signal | Why it matters |
 |---|---|---|

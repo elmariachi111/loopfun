@@ -65,8 +65,6 @@ blaze test    # rerun only tests affected by your edit
 
 blaze states the design goal plainly: it "rebuilds your edits in milliseconds, so an agent can check every change it makes." Upstream is moving too: Rust has a [fast-builds goal for 2026](https://rust-lang.github.io/rust-project-goals/2026/roadmap-fast-builds.html) and a [parallel front end on nightly](https://blog.rust-lang.org/2026/11/16/enabling-parallel-frontend-on-nightly).
 
-Ronacher also mentions an agent-written CPython bytecode compiler in Rust from Astral that reportedly emits identical output across the top 10,000 PyPI packages. We could only find a post on X about it and couldn't read it, so treat that as **unconfirmed**.
-
 ## 3. Agents build a language: Blood
 
 [Blood](https://blood-lang.org/) is the project behind the essay's title. Its site describes "a safe systems programming language with zero `unsafe`, typed effects, ownership & value semantics, and a self-hosting compiler", compiling to native code and wasm with no garbage collector. Refinement types prove bounds at compile time. The repository ([anomalyco/blood](https://github.com/anomalyco/blood), MIT) is from Anomaly.
@@ -87,7 +85,7 @@ and the `bgrep` page shows a line of its SIMD prefilter:
 let vc1: simd<u8, 32> = std.simd.u8x32.splat(c1)
 ```
 
-**What we couldn't confirm.** Ronacher writes that Blood was first built in under 12 hours, now has about 35k commits and stores code in SQLite. The public repo shows two commits (the source isn't published yet), and the site says only that the compiler keeps the program "in a typed store, one definition per hash". Its benchmark numbers also differ between the home page and the changelog. Wait for the compiler release before drawing conclusions. <Evidence level="anecdotal" />
+**The claims run ahead of the public record.** Ronacher writes that Blood was first built in under 12 hours, now has about 35k commits and stores code in SQLite. The public repo shows two commits (the source isn't published yet), and the site says only that the compiler keeps the program "in a typed store, one definition per hash". Its benchmark numbers also differ between the home page and the changelog. Wait for the compiler release before drawing conclusions. <Evidence level="anecdotal" />
 
 ## 4. Humans design a language for agents
 

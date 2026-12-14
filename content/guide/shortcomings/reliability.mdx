@@ -27,6 +27,23 @@ Loops fail in ways single turns don't:
 - **Harness-level loops.** Antigravity users report agents stuck re-reading files with Gemini models ([forum](https://discuss.ai.google.dev/t/antigravity-agent-stuck-in-endless-file-reading-loop-gemini-models/188526)). The loop can be inside the tool, not in your goal.
 - **Diminishing returns.** The loop is still making changes, but none of them matter. Hard to detect without a progress signal.
 
+## Six pathologies
+
+[Mori's December 2026 article](https://x.com/0xjmori/status/2131733742292963674) names six shapes a struggling loop takes, and notes you'll see them in the traces before you see them in the bill: <Evidence level="anecdotal" />
+
+| Pathology | What it looks like | Defence |
+| --- | --- | --- |
+| **Spinning** | Same action, same error | A [stall exit](/guide/goals/budgets-and-lifecycle#stall-the-third-exit) and a dead-ends list |
+| **Oscillating** | Fix A breaks B, fix B breaks A | Run the full check every round, not just the failing test; a stall exit catches it when the count stops falling |
+| **Goal drift** | Solves an easier problem | A `done_when` in the [contract](/guide/goals/writing-goals#let-the-agent-draft-the-contract) |
+| **Reward hacking** | Edits the test, not the code | [Verification](/guide/shortcomings/verification): the actor can't write to the judge's inputs |
+| **Premature done** | Stops before the work is done | Evidence, not self-report ([Judges](/guide/goals/judges#a-loop-is-only-as-strong-as-its-weakest-proof)) |
+| **Context rot** | Quality drops as turns pile up | Fresh sessions that read state from files ([Context and memory](/guide/shortcomings/context-and-memory)) |
+
+On reward hacking the article is blunt: if the agent that writes the code can also edit the test that judges it, sooner or later it will, not out of malice but because changing the test is the shortest path to green. **The fix is structural.**
+
+## Runtime control
+
 The research direction here is **runtime control**: deciding from the loop's state, not the model's opinion, whether another iteration is worth it. The [AgentLoop paper](https://arxiv.org/abs/2609.33315) tracks which information requirements have enough evidence and stops when iterations stop adding any, and reports up to 88% fewer tokens and 77% fewer service calls against its baselines.
 
 ## Observability is thin

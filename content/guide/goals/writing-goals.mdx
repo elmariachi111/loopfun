@@ -58,6 +58,26 @@ Two of the more interesting ideas involve *not* writing the full goal yourself:
 
 Both treat goal-writing as its own step in the loop, done before any of the work.
 
+A lighter version is a five-field contract the agent writes before it touches anything ([Mori](https://x.com/0xjmori/status/2131733742292963674), see [Harness, loop and graph](/guide/foundations/harness-loop-graph)):
+
+```text
+goal:         reset email reaches Google sign-up users (#3107)
+inputs:       issue, repo, mail logs
+output:       reviewable pull request
+constraints:  no schema changes, touch only auth/ and mail/
+done_when:    a new test reproduces the bug on current code
+              the same test passes after the fix
+              the full suite is green
+```
+
+**`done_when` is the field that matters.** Without it, the agent quietly solves an easier version of the task and tells you it's done. The contract is also the natural object to pass between agents in a graph: a step that receives one with no `done_when` can be refused in code before a token is spent ([Graphs and teams](/guide/patterns/graphs-and-teams#designing-the-graph)).
+
+## Write the check before the code
+
+Before the agent changes a file, write down what green means, and **include a test that fails on the current code**. A test that already passes before the fix proves nothing about the fix. Run it, watch it fail, then let the loop start. <Evidence level="anecdotal" />
+
+This is test-first development applied to loops, and it doubles as a test of the goal: **if you can't write the check, you don't understand the task yet.** Writing the check is writing the spec. It also blunts the [reward hacking](/guide/shortcomings/verification) loophole a little, because the reproducing test exists before the agent has any reason to weaken it. Something outside the agent still has to stop it editing that test later, such as a scope clause in the goal or a [gate guard](/guide/factories/starter-repo).
+
 ## The "loopability" test
 
 A useful way to sort tasks, from the arXiv paper [Stop Hand-Holding Your Coding Agent](https://arxiv.org/pdf/2607.00038):

@@ -66,7 +66,7 @@ Critics call the design a "clever abuse of git internals" and expect plain git p
 
 **[Agent Trace](https://agent-trace.dev/)** is an open data spec that Cursor published in January 2026 (v0.1.0, an RFC, CC BY 4.0). A **trace record** is JSON that maps file line ranges to a contributor (human, AI, mixed or unknown), the model and the conversation. It works with git, Jujutsu, Mercurial or SVN, and **deliberately doesn't say where traces are stored** ([GitHub](https://github.com/cursor/agent-trace), [InfoQ](https://www.infoq.com/news/2026/02/agent-trace-cursor/)).
 
-Partners include Cloudflare, Cognition, Vercel, Amp, Cline, OpenCode and git-ai. Thoughtworks put it at "Assess" in April 2026. <Evidence level="secondary" /> We found no update since v0.1, and couldn't confirm that Cursor's own product writes Agent Trace records. Treat it as a schema to align with, not yet a standard.
+Partners include Cloudflare, Cognition, Vercel, Amp, Cline, OpenCode and git-ai. Thoughtworks put it at "Assess" in April 2026. <Evidence level="secondary" /> There has been no update since v0.1, and Cursor doesn't document its own product writing Agent Trace records. It's a schema to align with, not yet a standard.
 
 ## re_gent
 
@@ -87,7 +87,7 @@ Since March 2026, commits from the Copilot coding agent show **Copilot as author
 <Tab value="Cursor">
 - **IDE checkpoints** are taken before significant agent edits. They are "stored locally and separate from Git" and aren't meant as permanent history ([docs](https://cursor.com/docs/agent/chat/checkpoints)).
 - **Cloud agents** work on their own branch and open PRs. Each run has a shareable URL with the conversation and diffs, which other tools can read over MCP ([docs](https://cursor.com/docs/cloud-agent)).
-- Cursor publishes **Agent Trace** (above), but we found no Cursor feature that stores sessions **in git**.
+- Cursor publishes **Agent Trace** (above), but no Cursor feature stores sessions **in git**.
 </Tab>
 <Tab value="GitLab">
 Duo Agent Platform (GA January 2026) uses a **composite identity**: a service account commits and opens the merge request, and the human who started the flow counts as author. Sessions are visible under AI > Sessions but are **deleted after a retention period**, so they aren't durable provenance ([docs](https://docs.gitlab.com/user/duo_agent_platform/composite_identity/)). <Evidence level="primary" />

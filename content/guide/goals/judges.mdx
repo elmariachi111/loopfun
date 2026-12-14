@@ -42,6 +42,19 @@ The most expensive judge, and the one that doesn't scale. Often still the only o
 
 The paper's rule: if a model judge is unavoidable, **a different model should judge, never the same agent approving itself.**
 
+## A loop is only as strong as its weakest proof
+
+The same idea, ranked by evidence rather than by judge, from [Mori's December 2026 article](https://x.com/0xjmori/status/2131733742292963674) (see [Harness, loop and graph](/guide/foundations/harness-loop-graph)): <Evidence level="anecdotal" />
+
+| Strength | Evidence | Example |
+| --- | --- | --- |
+| Weakest | **Self-report** | "Looks good", "should pass", "I'm confident" |
+| | **Independent** | A reviewer in a fresh context, asked one narrow question |
+| | **Observed** | The trace shows the test actually ran, not just "I ran it" |
+| Strongest | **Deterministic** | Tests exit 0, the build compiles, the schema validates |
+
+**A loop is only as strong as the weakest thing it accepts as proof.** If any path through it accepts the model's own word, it's a self-report loop, however many steps it has. "Observed" is the [world judge](#transcript-vs-world) idea applied to the agent's own claims: check the tool log, not the summary.
+
 ## Transcript vs. world
 
 A subtle but important distinction: what does the judge *look at*?
@@ -70,6 +83,20 @@ The condition is subjective or impossible, so the loop runs until the budget is 
 When a check fails, a naive retry says "make the test pass", which turns the *symptom* into the new goal. A better retry keeps the original goal fixed and appends the failing assertion verbatim ([DEV: stop your agent reward-hacking its own checks](https://dev.to/reporails/loop-engineering-how-to-stop-your-agent-reward-hacking-its-own-checks-4fpn)).
 </Accordion>
 </Accordions>
+
+## Feedback, not verdicts
+
+A judge that only says "red" tells the agent almost nothing. Useful feedback says **what was expected, what happened, where to look and what was already tried** ([Mori](https://x.com/0xjmori/status/2131733742292963674)):
+
+```text
+FAILED      test_reset_email_google_user
+EXPECTED    1 email queued to user@...
+SAW         0 emails, returned early (auth/reset.py:44)
+FENCE       auth/ and mail/ only
+DEAD ENDS   resend via queue
+```
+
+Expected versus saw turns a red light into a direction. The fence restates the scope. **The dead-ends list stops attempt three from quietly turning back into attempt one**, and it's the same list a [stall exit](/guide/goals/budgets-and-lifecycle#stall-the-third-exit) compares against. This is the constructive side of the retry-prompt problem above: keep the goal fixed and hand back facts, not a new goal.
 
 ## Cheap judges are a cost lever
 

@@ -99,6 +99,13 @@ const heroLinks = [
 const recentlyUpdated = [
   {
     date: '2026-12-14',
+    href: `${docsRoute}/foundations/harness-loop-graph`,
+    section: 'Foundations',
+    title: 'Harness, loop and graph',
+    body: 'Space, time and route: a three-layer split for finding which layer broke before you blame the model.',
+  },
+  {
+    date: '2026-12-14',
     href: `${docsRoute}/factories/starter-repo`,
     section: 'Software factories',
     title: 'A factory starter repo',
@@ -110,13 +117,6 @@ const recentlyUpdated = [
     section: 'Software factories',
     title: 'Languages for nobody',
     body: 'Languages and Rust toolchains built by or for agents, where each stands, and what a stricter compiler buys a factory.',
-  },
-  {
-    date: '2026-12-13',
-    href: `${docsRoute}/factories/factory-as-code`,
-    section: 'Software factories',
-    title: 'Factories as code',
-    body: "Warp's Open Factory Spec: a whole factory as versioned files, how it maps to loops, and what v0.1 leaves open.",
   },
 ];
 

@@ -32,13 +32,71 @@ A fixed pipeline of specialised loops. See [Maker/checker](/guide/patterns/maker
 
 ## "Graph engineering"
 
-In July 2026 Peter Steinberger asked on X whether the field had moved "from loops to graphs". The post reportedly drew millions of views and a wave of "graph engineering" articles ([Towards Data Science](https://towardsdatascience.com/graph-engineering-for-ai-agents-from-prompts-and-loops-to-workflows/), [Louis Bouchard](https://www.louisbouchard.ai/graph-engineering-explained/), [Zero Future Tech](https://zerofuturetech.substack.com/p/graph-engineering-why-ai-agents-are)). Hamel Husain's response, "Loop Engineering Is Dead", was widely read as a joke ([WiLine](https://wec.wiline.com/docs/news/loop-engineering-graph-engineering-what-survives/)). <Evidence level="contested" />
+On 18 July 2026 Peter Steinberger asked on X: "Are we still talking loops or did we shift to graphs yet?" A screenshot in [Mori's December 2026 article](https://x.com/0xjmori/status/2131733742292963674) shows the post at about 3.1 million views. It set off a wave of "graph engineering" articles ([Towards Data Science](https://towardsdatascience.com/graph-engineering-for-ai-agents-from-prompts-and-loops-to-workflows/), [Louis Bouchard](https://www.louisbouchard.ai/graph-engineering-explained/), [Zero Future Tech](https://zerofuturetech.substack.com/p/graph-engineering-why-ai-agents-are)). <Evidence level="secondary" />
+
+The best-known reply, "Loop Engineering is dead. Long live Graph Engineering!", was widely read as a joke ([WiLine](https://wec.wiline.com/docs/news/loop-engineering-graph-engineering-what-survives/)).
 
 The sober take, shared by most commentators:
 
 - **A loop is a graph with one node that points back at itself.** Graphs contain loops; they don't replace them ([Analytics Vidhya](https://www.analyticsvidhya.com/blog/2026/08/agent-harness-loop-graph-engineering/)).
 - **Loop engineering is about making one agent reliable; graph engineering is about coordinating many.** They're different layers, not successive eras.
-- **It's not new.** AutoGen, Google's ADK and LangGraph supported multi-agent graphs well before the term trended ([Data Engineer Things](https://blog.dataengineerthings.org/graph-engineering-explained-like-youre-new-here-018973b9b52e)). Some argue the shape of the agent graph matters less than the infrastructure underneath it ([iii.dev](https://iii.dev/blog/loops-graphs-and-the-layer-that-matters/)).
+- **It's not new.** AutoGen, Google's ADK and LangGraph supported multi-agent graphs well before the term trended ([Data Engineer Things](https://blog.dataengineerthings.org/graph-engineering-explained-like-youre-new-here-018973b9b52e)). In January 2024 LangChain's Harrison Chase was already describing LangGraph as a way to build state machines ("state machine = labeled, directed graph"), quoted in [Mori's article](https://x.com/0xjmori/status/2131733742292963674). Some argue the shape of the agent graph matters less than the infrastructure underneath it ([iii.dev](https://iii.dev/blog/loops-graphs-and-the-layer-that-matters/)).
+
+## Designing the graph
+
+[Mori's December 2026 article](https://x.com/0xjmori/status/2131733742292963674) gives the most concrete design advice in the graph-engineering wave. It's one practitioner's checklist, not measured results. <Evidence level="anecdotal" /> Its starting point: **a loop is a graph with one node and an arrow back to itself**, and you need more nodes only once several loops have to hand work to each other. See [Harness, loop and graph](/guide/foundations/harness-loop-graph) for the rest of the framing.
+
+### Five parts and four shapes
+
+| Part | What it is | Example |
+| --- | --- | --- |
+| **Node** | One bounded job | Reproduce, fix, verify |
+| **Edge** | A real dependency | This output feeds that input |
+| **State** | What survives between nodes | Issue, plan, attempts, dead ends |
+| **Router** | Picks the next edge | Code or a model, reading the state |
+| **Gate** | An edge that needs proof | Tests pass, a human says yes |
+
+Every agent system you'll read about is built from four shapes. A single bug fix can use all of them:
+
+| Shape | Form | In a bug fix |
+| --- | --- | --- |
+| **Chain** | A → B → C | Reproduce → fix → verify |
+| **Router** | A → (B \| C \| D) | Triage: a bug goes to reproduce, a question goes to answer |
+| **Fan-out / join** | A → (B, C, D) → E | Verify runs unit, end-to-end, lint and type checks at once |
+| **Cycle** | A → B → check → A | Fix → verify → fix, at most three times |
+
+### Rules that make a graph help
+
+- **The early-start test.** Most arrows in a workflow diagram are habits, the order someone happened to think of the steps. For each arrow ask: what breaks if B starts before A finishes? If the answer is "nothing", delete the arrow and run them in parallel. An audit of other callers can start before the fix lands; the pull request can't.
+- **Edges are contracts.** Weak graphs pass free text and the next node guesses what the last one meant. Strong graphs pass a typed object and check it in code: a fix node that receives a [contract](/guide/goals/writing-goals#let-the-agent-draft-the-contract) with no `done_when` fails before a token is spent. **Code for plumbing, model for judgment.**
+- **Every fan-out needs a join rule.** Three branches go out, two come back, one times out. Decide in advance what happens:
+
+  | Join | Meaning | Use it for |
+  | --- | --- | --- |
+  | **All** | Every branch must pass | Verification: unit and end-to-end and lint |
+  | **Any** | The first good result wins | Trying several approaches at once |
+  | **Quorum** | K of N must agree | Three reviewers, two must agree |
+  | **Settled** | Keep whatever came back | Research, noting which branches failed |
+
+- **Side effects go after the pause.** A graph that runs for an hour will be interrupted: a crash, a rate limit, a human who has to approve. When it resumes, the interrupted step usually starts again from the top, so any side effect before the pause runs twice. Pause, then `open_pr()`; or make the step idempotent (`open_pr_if_missing()`). Never `open_pr()` and then pause.
+- **Split where things fail separately.** Two steps that break for different reasons are two nodes; two that always break together are one.
+- **Give every worker its own context.** Four agents in one context aren't a team; they're one agent wearing four hats, and the first opinion written down becomes everyone's.
+- **If the answer never changes, it's code.** Merging, sorting, deduplicating and counting are plain functions with zero tokens. Use a model only where a different answer could also be right.
+- **Freeze what passed.** Once a node clears its gate, its output is read-only. When something fails, rerun only that node with its feedback. Rerunning good work is a free chance to break it.
+
+### Gate on the price of undo
+
+Gates should be priced by **how hard a mistake is to take back**, not by how confident the model is:
+
+| Undo price | Examples | Gate |
+| --- | --- | --- |
+| One-click undo | Docs, tests, one function | Ships on green |
+| Cleanup undo | Shared helpers, auth, schemas | Green, plus a trace and a second opinion |
+| No undo | Migrations, deletes, emails, money | A human signs |
+
+"You're the slowest and most expensive node in the graph." The goal isn't an agent that never needs you; it's **putting you only where a mistake can't be taken back.** See [Humans](/guide/shortcomings/humans) for what happens to attention when every change asks for it.
+
+And the article's warning about all of the above: **don't build the graph first.** Start with a harness and one loop, watch it do the job, collect traces, and formalise only the nodes that earn it.
 
 ## What gets harder with more loops
 

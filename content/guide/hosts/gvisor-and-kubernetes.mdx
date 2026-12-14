@@ -33,7 +33,7 @@ If you already run Kubernetes, or you need hundreds of agents on infrastructure 
 
 A Kubernetes SIG Apps project that adds a `Sandbox` resource: a single, stable, isolated pod with a persistent identity, which is what an agent needs and a normal Deployment isn't. Install its controller on any cluster, choose a runtime class (gVisor or Kata), and optionally keep a **warm pool** so new agents start in about half a second instead of ten ([Kubernetes blog](https://kubernetes.io/blog/2026/03/20/running-agents-on-kubernetes-with-agent-sandbox), [docs](https://agent-sandbox.sigs.k8s.io/docs/)).
 
-On **GKE**, Agent Sandbox has been generally available since May 2026 and can **suspend idle sandboxes and resume them in seconds** using GKE Pod Snapshots, which require gVisor ([Google Cloud blog](https://cloud.google.com/blog/products/containers-kubernetes/bringing-you-agent-sandbox-on-gke-and-agent-substrate)). Whether Pod Snapshots themselves are out of preview is unclear from the docs. <Evidence level="contested" />
+On **GKE**, Agent Sandbox has been generally available since May 2026 and can **suspend idle sandboxes and resume them in seconds** using GKE Pod Snapshots, which require gVisor ([Google Cloud blog](https://cloud.google.com/blog/products/containers-kubernetes/bringing-you-agent-sandbox-on-gke-and-agent-substrate)). The docs don't say whether Pod Snapshots themselves are out of preview. <Evidence level="contested" />
 
 ### Agent Substrate: many agents, few pods
 
