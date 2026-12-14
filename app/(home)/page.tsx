@@ -218,42 +218,80 @@ const milestones = [
   },
 ];
 
+// Three nested loops (inner tool loop, goal loop, outer loop) around one goal, all turning clockwise.
+// Each orbit has a faint track, a trailing arc of the same angle and a dot at the arc's head.
+const orbits = [
+  {
+    r: 100,
+    className: 'loop-orbit-outer',
+    track: 'stroke-fd-border',
+    arc: 'stroke-fd-primary',
+    dot: 'fill-fd-primary',
+    dotR: 7,
+    width: 3,
+  },
+  {
+    r: 72,
+    className: 'loop-orbit-mid',
+    track: 'stroke-loop-blue/40',
+    arc: 'stroke-loop-blue',
+    dot: 'fill-loop-blue',
+    dotR: 5,
+    width: 2.5,
+  },
+  {
+    r: 46,
+    className: 'loop-orbit-inner',
+    track: 'stroke-fd-muted-foreground/30',
+    arc: 'stroke-fd-muted-foreground/70',
+    dot: 'fill-fd-muted-foreground',
+    dotR: 3.5,
+    width: 2,
+  },
+];
+
+// The arc covers the same angle on every orbit and ends at 12 o'clock, where the dot sits.
+const ARC_DEGREES = 68.75;
+
 function HeroLoop() {
   return (
     <svg viewBox="0 0 240 240" className="w-56 sm:w-64" aria-hidden="true">
-      <circle cx="120" cy="120" r="100" className="fill-none stroke-fd-border" strokeWidth="1.5" />
-      <g className="loop-orbit">
-        {/* a trailing arc that ends exactly at the orbiting dot (top of the circle) */}
-        <circle
-          cx="120"
-          cy="120"
-          r="100"
-          className="fill-none stroke-fd-primary"
-          strokeWidth="3"
-          strokeDasharray="120 508"
-          strokeLinecap="round"
-          transform="rotate(-158.75 120 120)"
-        />
-        <circle cx="120" cy="20" r="7" className="fill-fd-primary" />
-      </g>
-      <circle
-        cx="120"
-        cy="120"
-        r="62"
-        className="fill-none stroke-loop-blue/60"
-        strokeWidth="1.5"
-        strokeDasharray="3 6"
-      />
-      <g className="loop-orbit-slow">
-        <circle cx="120" cy="58" r="4.5" className="fill-loop-blue" />
-      </g>
-      <circle cx="120" cy="120" r="26" className="fill-fd-card stroke-fd-border" strokeWidth="1.5" />
+      {orbits.map(({ r, className, track, arc, dot, dotR, width }) => {
+        const circumference = 2 * Math.PI * r;
+        const arcLength = (circumference * ARC_DEGREES) / 360;
+        return (
+          <g key={r}>
+            <circle
+              cx="120"
+              cy="120"
+              r={r}
+              className={`fill-none ${track}`}
+              strokeWidth="1.5"
+              strokeDasharray={r === 100 ? undefined : '3 6'}
+            />
+            <g className={className}>
+              <circle
+                cx="120"
+                cy="120"
+                r={r}
+                className={`fill-none ${arc}`}
+                strokeWidth={width}
+                strokeDasharray={`${arcLength} ${circumference - arcLength}`}
+                strokeLinecap="round"
+                transform={`rotate(${-90 - ARC_DEGREES} 120 120)`}
+              />
+              <circle cx="120" cy={120 - r} r={dotR} className={dot} />
+            </g>
+          </g>
+        );
+      })}
+      <circle cx="120" cy="120" r="24" className="fill-fd-card stroke-fd-border" strokeWidth="1.5" />
       <text
         x="120"
         y="120"
         textAnchor="middle"
         dominantBaseline="central"
-        className="fill-fd-muted-foreground font-mono text-[10px] uppercase tracking-widest"
+        className="fill-fd-muted-foreground font-mono text-[9px] uppercase tracking-widest"
       >
         goal
       </text>
