@@ -53,6 +53,7 @@ There are no tests. `npm run build` fails on broken MDX or frontmatter, so it is
    ```
 4. **Add new sources to `content/guide/sources.mdx`**, in a section for the topic (see the existing "… research" sections near the end).
 5. Link generously to other guide pages (`/guide/goals/judges` etc.); cross-links are a big part of the value.
+6. **Add new or substantially rewritten pages to "Recently updated"** on the home page: the `recentlyUpdated` array in `app/(home)/page.tsx`, newest first. Keep the last three or so and drop the oldest.
 
 ## MDX components (from `components/mdx.tsx`)
 
