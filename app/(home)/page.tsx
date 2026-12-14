@@ -126,11 +126,11 @@ function StarterRepo() {
             <GitFork className="size-4" aria-hidden="true" /> starter repo · MIT
           </p>
           <h2 className="mb-2 text-2xl font-semibold tracking-tight">A software factory you can fork</h2>
-          <p className="mb-4 max-w-2xl text-fd-muted-foreground">
+          <p className="mb-4 max-w-3xl text-fd-muted-foreground text-pretty">
             This guide, turned into a template repository: a small web app whose quality gates are code you own, so a
             coding agent gets fast, deterministic answers from tools and saves its judgment for the rest.
           </p>
-          <ul className="grid max-w-2xl gap-x-6 gap-y-1 text-sm sm:grid-cols-2">
+          <ul className="grid max-w-3xl gap-x-6 gap-y-1 text-sm min-[1120px]:grid-cols-2">
             {starterFeatures.map((feature) => (
               <li key={feature} className="border-l-2 border-fd-primary/40 pl-3">
                 {feature}
