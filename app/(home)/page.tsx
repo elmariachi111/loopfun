@@ -15,6 +15,7 @@ import type { Metadata } from 'next';
 import { docsRoute, starterRepoUrl } from '@/lib/shared';
 import { siteJsonLd } from '@/lib/seo';
 import { JsonLd } from '@/components/json-ld';
+import { HeroSpiral } from '@/components/hero-spiral';
 
 export const metadata: Metadata = {
   alternates: { canonical: '/' },
@@ -268,87 +269,6 @@ const milestones = [
   },
 ];
 
-// Three nested loops (inner tool loop, goal loop, outer loop) around one goal, all turning clockwise.
-// Each orbit has a faint track, a trailing arc of the same angle and a dot at the arc's head.
-const orbits = [
-  {
-    r: 100,
-    className: 'loop-orbit-outer',
-    track: 'stroke-fd-border',
-    arc: 'stroke-fd-primary',
-    dot: 'fill-fd-primary',
-    dotR: 7,
-    width: 3,
-  },
-  {
-    r: 72,
-    className: 'loop-orbit-mid',
-    track: 'stroke-loop-blue/40',
-    arc: 'stroke-loop-blue',
-    dot: 'fill-loop-blue',
-    dotR: 5,
-    width: 2.5,
-  },
-  {
-    r: 46,
-    className: 'loop-orbit-inner',
-    track: 'stroke-fd-muted-foreground/30',
-    arc: 'stroke-fd-muted-foreground/70',
-    dot: 'fill-fd-muted-foreground',
-    dotR: 3.5,
-    width: 2,
-  },
-];
-
-// The arc covers the same angle on every orbit and ends at 12 o'clock, where the dot sits.
-const ARC_DEGREES = 68.75;
-
-function HeroLoop() {
-  return (
-    <svg viewBox="0 0 240 240" className="w-56 sm:w-64" aria-hidden="true">
-      {orbits.map(({ r, className, track, arc, dot, dotR, width }) => {
-        const circumference = 2 * Math.PI * r;
-        const arcLength = (circumference * ARC_DEGREES) / 360;
-        return (
-          <g key={r}>
-            <circle
-              cx="120"
-              cy="120"
-              r={r}
-              className={`fill-none ${track}`}
-              strokeWidth="1.5"
-              strokeDasharray={r === 100 ? undefined : '3 6'}
-            />
-            <g className={className}>
-              <circle
-                cx="120"
-                cy="120"
-                r={r}
-                className={`fill-none ${arc}`}
-                strokeWidth={width}
-                strokeDasharray={`${arcLength} ${circumference - arcLength}`}
-                strokeLinecap="round"
-                transform={`rotate(${-90 - ARC_DEGREES} 120 120)`}
-              />
-              <circle cx="120" cy={120 - r} r={dotR} className={dot} />
-            </g>
-          </g>
-        );
-      })}
-      <circle cx="120" cy="120" r="24" className="fill-fd-card stroke-fd-border" strokeWidth="1.5" />
-      <text
-        x="120"
-        y="120"
-        textAnchor="middle"
-        dominantBaseline="central"
-        className="fill-fd-muted-foreground font-mono text-[9px] uppercase tracking-widest"
-      >
-        goal
-      </text>
-    </svg>
-  );
-}
-
 export default function HomePage() {
   return (
     <main className="flex flex-1 flex-col">
@@ -395,7 +315,7 @@ export default function HomePage() {
             </div>
           </div>
           <div className="flex shrink-0 justify-center">
-            <HeroLoop />
+            <HeroSpiral />
           </div>
         </div>
       </section>

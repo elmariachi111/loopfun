@@ -131,7 +131,7 @@ Sentence case for every heading and title ("What holds loops back", not "What Ho
 | **Badge** | Metadata (evidence level) | Fully rounded, 1px border, mono 10.5px uppercase |
 | **Left rule** | A quotation | 4px red left border |
 
-**Motion:** only slow rotation (9s and 24s per turn) of dots on rings, and always disabled under `prefers-reduced-motion`. Nothing bounces, nothing fades in.
+**Motion:** only slow rotation (9s and 24s per turn) of dots on rings, and always disabled under `prefers-reduced-motion`. Nothing bounces, nothing fades in. The one exception is the home page hero (`components/hero-spiral.tsx`): the agent circles the front ring at 9s per lap while finished laps sink away, shrinking and fading with age, as a picture of history piling up behind the current iteration.
 
 **Icons:** [Lucide](https://lucide.dev) only, outline style, at the stroke width of the surrounding text. Page and section icons are set by name in frontmatter / `meta.json` (e.g. `icon: Radar`).
 
