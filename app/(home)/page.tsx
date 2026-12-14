@@ -80,6 +80,40 @@ const topics = [
   { href: `${docsRoute}/shortcomings`, label: 'Failure modes' },
 ];
 
+// Newest first. Add an entry when a page is added or substantially rewritten; keep it to the last few.
+const recentlyUpdated = [
+  {
+    date: '2026-12-13',
+    href: `${docsRoute}/factories/factory-as-code`,
+    section: 'Software factories',
+    title: 'Factories as code',
+    body: "Warp's Open Factory Spec: a whole factory as versioned files, how it maps to loops, and what v0.1 leaves open.",
+  },
+  {
+    date: '2026-12-08',
+    href: `${docsRoute}/factories/guardrails-in-code`,
+    section: 'Software factories',
+    title: 'Guardrails in code',
+    body: 'Push agent judgment into code you own, from types and lints to formal proofs.',
+  },
+  {
+    date: '2026-12-01',
+    href: `${docsRoute}/hosts/fleet-economics`,
+    section: 'Hosting',
+    title: 'Fleets on agent clouds',
+    body: 'Eight hosting products built for agents, and what a fleet of 3 to 100 agents costs on each.',
+  },
+];
+
+function formatDate(iso: string) {
+  return new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-GB', {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+    timeZone: 'UTC',
+  });
+}
+
 const terms = [
   ['Loop', 'The execution mechanism: observe, decide, act, check, repeat.'],
   ['Goal', 'The objective that persists across iterations and decides when to stop.'],
@@ -175,6 +209,31 @@ export default function HomePage() {
             <HeroLoop />
           </div>
         </div>
+      </section>
+
+      <section className="mx-auto w-full max-w-6xl px-4 pt-14 sm:px-6">
+        <h2 className="mb-2 text-2xl font-semibold tracking-tight">Recently updated</h2>
+        <p className="mb-6 max-w-2xl text-fd-muted-foreground">New and rewritten pages, newest first.</p>
+        <ul className="grid gap-4 md:grid-cols-3">
+          {recentlyUpdated.map(({ date, href, section, title, body }) => (
+            <li key={href}>
+              <Link
+                href={href}
+                className="group flex h-full flex-col rounded-xl border bg-fd-card p-5 transition-colors hover:border-fd-primary/50 hover:bg-fd-accent"
+              >
+                <span className="mb-2 font-mono text-xs uppercase tracking-wider text-fd-muted-foreground">
+                  <time dateTime={date}>{formatDate(date)}</time>
+                  <span className="text-loop-blue"> · {section}</span>
+                </span>
+                <span className="mb-1 flex items-center gap-1 font-semibold">
+                  {title}
+                  <ArrowRight className="size-4 opacity-0 transition-opacity group-hover:opacity-100" />
+                </span>
+                <span className="text-sm text-fd-muted-foreground">{body}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </section>
 
       <section className="mx-auto w-full max-w-6xl px-4 py-14 sm:px-6">
