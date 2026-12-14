@@ -61,7 +61,7 @@ const secondaryButton =
   'inline-flex shrink-0 items-center justify-center gap-2 rounded-lg border bg-fd-card px-4 py-2 text-sm font-medium transition-colors hover:bg-fd-accent';
 
 /**
- * The main "share your story" call to action, used on the home page and in the field reports.
+ * The main "share your story" call to action, used in the field reports.
  * With `lead`, an internal link is shown first as the primary button and "Share your story"
  * becomes secondary.
  */
