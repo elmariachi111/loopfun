@@ -19,6 +19,29 @@ Budgets come in four units, and the harnesses picked different ones:
 
 What happens **when the budget runs out** matters as much as the cap itself. Codex injects a budget-limit prompt telling the model to stop and report ([Daniel Vaughan](https://codex.danielvaughan.com/2026/05/07/codex-cli-goal-command-persisted-long-horizon-workflows-pause-resume-budget/)); Hermes auto-pauses with "⏸ Goal paused, 20/20 turns used" and waits for you to resume. Both preserve the work done so far, which is the important part.
 
+## Stall: the third exit
+
+A budget catches a loop that can't succeed, but only after it has spent the whole budget. [Mori's December 2026 article](https://x.com/0xjmori/status/2131733742292963674) argues for **three honest exits**, and says the third is the one people forget and the one that saves the most money: <Evidence level="anecdotal" />
+
+| Exit | Fires when | Example |
+| --- | --- | --- |
+| **Success** | The evidence says done | Tests green |
+| **Budget** | You ran out of what you allowed | Turns, tokens, dollars |
+| **Stall** | More rounds stopped helping | The same result twice |
+
+The dishonest exit is the model deciding it's done (see [Judges](/guide/goals/judges#a-loop-is-only-as-strong-as-its-weakest-proof)).
+
+The stall rule is simple: keep a list of what each attempt produced, and **when the agent gets the same result twice, stop and escalate** with the goal, what was tried and what it saw. At that point the loop has stopped learning; the missing piece is something the agent can't see, or the task was framed wrong. "A loop can fix the work. It can't fix the question."
+
+It shows up in the progress signal before it shows up on the bill:
+
+| Signal | Rounds | Reading |
+| --- | --- | --- |
+| Failing tests | 12 → 7 → 4 → 4 → 4 | Stalled: rounds four and five were wasted |
+| Review comments | 9 → 3 → 5 | Diverging: fixes are creating new problems |
+
+The heuristic: **if the distance to the goal didn't shrink in two rounds, stop and change something other than the code**: the context, the tools, the goal. A fourth identical round isn't persistence; it's "a bug with a budget". Research on runtime control makes the same bet with more machinery: the [AgentLoop paper](https://arxiv.org/abs/2609.33315) stops when iterations stop adding evidence (see [Reliability](/guide/shortcomings/reliability#runtime-control)). Built-in goal modes are mostly built around success and budget (Claude Code's evaluator can also [declare a goal impossible](/guide/goals/judges#how-judges-fail)), so a same-result check usually lives in your own hook or in the goal text ("stop and report if the same test fails twice for the same reason").
+
 ## Lifecycle: goals have states
 
 Once goals persist, they need states. Codex's are the most explicit ([SmartScope](https://smartscope.blog/en/blog/codex-goal-ralph-loop/), [Daniel Vaughan](https://codex.danielvaughan.com/2026/05/03/codex-cli-goal-mode-persistent-objectives-token-budgets-agentic-loops/)):

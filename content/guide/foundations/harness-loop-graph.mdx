@@ -1,0 +1,160 @@
+---
+title: Harness, loop and graph
+seoTitle: "Harness vs. loop vs. graph: which layer broke?"
+description: One practitioner's three-layer split (space, time, route) and a diagnostic for which layer to fix before blaming the model.
+icon: Stethoscope
+---
+
+<Callout title="Snapshot, December 2026">
+  This page summarises one article: [Mori (@0xjmori) on X, 12 December 2026](https://x.com/0xjmori/status/2131733742292963674),
+  "Harness, Loop and Graph: How to Build AI Agents That Actually Finish the Job". It's one practitioner's synthesis,
+  built around a made-up running example (an issue numbered #3107) rather than measured results, so treat the framing
+  as **anecdotal**. <Evidence level="anecdotal" /> The posts it quotes appear in it as screenshots; the maintainers
+  worked from a copy of the article's text and haven't opened each quoted post.
+</Callout>
+
+The article opens with a familiar failure. The agent writes "Fixed! All tests pass". The tests were green. An hour later the user writes back: still broken. Nothing in the run is wrong: it ran the tests it was given, in the repo it was given, with the rule for "done" it was given. So people rewrite the prompt, switch the model, and add "IMPORTANT" in capitals.
+
+Its claim: **the model was rarely the part that failed. Everything around it was.** It starts from Andrej Karpathy's post of 26 December 2025 listing what programmers now have to master (agents, subagents, prompts, contexts, memory, modes, permissions, tools, plugins, skills, hooks, MCP) and argues that list is three layers mashed into one sentence.
+
+## Three layers, three questions
+
+| Layer | What it is | The question it answers | Fails like |
+| --- | --- | --- | --- |
+| **Harness** | The space: what the agent can see, touch and change | Can it do the work? | "Couldn't see the logs" |
+| **Loop** | The time: how it keeps trying until it has proof | Did it prove the work? | "Fixed! Should pass now" |
+| **Graph** | The route: which step runs next, and who runs it | What happens next? | Every step is right, the whole thing is slow |
+
+They nest: **the model runs inside a loop, the loop is one node in a graph, and the graph runs inside a harness.** When an agent fails, ask the three questions in that order. **The first "no" is the next fix.**
+
+The article's test for what counts as harness: delete the model from your architecture diagram, and whatever is left on the page is the harness. Put the same model in a chat box and it writes advice; put it in a repo with a terminal, tests, project memory and permissions and it ships fixes. The weights didn't change.
+
+## How it maps to the four layers
+
+This guide's [four layers](/guide/foundations/four-layers) cut along a different axis: all four are loops, ordered by what ends them. Mori's split takes the **harness** out as the space every loop runs in, keeps the graph as the top layer, and expands the loop into a six-rung ladder. Each rung wraps the one below it:
+
+| Rung | Shape | Closest place in this guide |
+| --- | --- | --- |
+| L0 agent loop | model → tool → result → model | [Layer 1](/guide/foundations/four-layers#layer-1--the-inner-tool-loop), the inner tool loop |
+| L1 verify loop | act → check → fix | [Layer 2](/guide/foundations/four-layers#layer-2--the-goal-loop) with a [deterministic judge](/guide/goals/judges) |
+| L2 review loop | builder → separate judge → fix | Layer 2 with [maker/checker](/guide/patterns/maker-checker) |
+| L3 session loop | fresh session, same goal, files carry state | [Ralph](/guide/patterns/ralph) and progress files |
+| L4 triggered loop | an event or a clock starts the run | [Layer 3](/guide/foundations/four-layers#layer-3--the-scheduled-or-ambient-loop), ambient loops |
+| L5 improvement loop | traces → change the harness | No layer of its own here; see [Skills and memory](/guide/versioning/skills-and-memory) |
+
+The rule that comes with the ladder: **climb only when the rung below is solid.** L0 stops when the model stops calling tools, which is a model decision and not a checked state; that's why agents say "fixed" too early. L1 is only as good as its check: weak tests make the loop converge on weak code. L4 should wake on the event, not every five minutes to learn that nothing happened. L5 changes the system, not the work.
+
+## The harness: six jobs
+
+| Job | What the article means |
+| --- | --- |
+| **Contract** | Before acting, turn the request into goal, inputs, output, constraints and `done_when`. **`done_when` is the field that matters**: without it the agent quietly solves an easier version of the task. See [Writing goals](/guide/goals/writing-goals#write-the-check-before-the-code). |
+| **A map, not a manual** | One short root file that says where things live; the agent opens the rest only when the task needs it. "Context is not storage, it's an attention budget." If the map doesn't fit on one screen, it isn't a map. |
+| **Narrow tools** | Every tool is one more way to be wrong. Ten narrow tools beat forty overlapping ones, each with a clear input, a short predictable output, an explicit failure state and a permission level. |
+| **Memory outside the chat** | The context window is RAM; files are disk. Decisions, dead ends and open risks go into a progress file and commits, so a crash, a context reset or a handoff inherits the real state. See [Context and memory](/guide/shortcomings/context-and-memory). |
+| **Walls, not wishes** | "Please don't touch migrations" is a wish. A permission the agent doesn't have is a wall. **Never let one system invent the plan, approve the risk and execute the side effect.** See [Security](/guide/shortcomings/security). |
+| **Traces** | Every run leaves a trail you can read in five minutes: context loaded, tools called, what changed, which tests ran, retries, cost. A failure without a trace is a mystery. See [Reliability](/guide/shortcomings/reliability#observability-is-thin). |
+
+Two harness ideas stand out.
+
+**Write every rule twice:** once as guidance the agent reads ("UI code never queries the database directly" in `AGENTS.md`) and once as a check it can't argue with (a lint rule that fails if `src/ui/**` imports `src/db/**`). The guide explains why; the check holds on the day the model skims the guide. That's the same move as [Guardrails in code](/guide/factories/guardrails-in-code). The article cites OpenAI's [harness engineering](https://openai.com/index/harness-engineering/) team as a product built this way: about 1,500 merged pull requests and no manual coding, per OpenAI's own post, so a vendor claim. See [Who runs them](/guide/factories/who-runs-them).
+
+**Harnesses rot.** Every rule, hook, skill and check was added because some model couldn't do something. Models change and the assumptions don't update themselves, so a rule that saved the old model can slow down the new one. On every model upgrade the article suggests a **decay check**: for each rule, ask what weakness it was added for, remove it on a branch, rerun your test tasks, and delete it if results are the same or better. If they're worse, keep it and write down why. "A harness is a set of bets about the model." It quotes Anthropic's Alex Albert running one standing prompt on each new model: read the whole project and find everything broken, inconsistent, inefficient or no longer needed. See [Model choice](/guide/shortcomings/model-choice) and [Skills and memory](/guide/versioning/skills-and-memory).
+
+## The loop: evidence, not confidence
+
+The article's one-line rule: **"Don't loop on confidence. Loop on evidence."** "The agent says it's done" is not a stop condition; tests passing is. Its loop has seven parts (trigger, goal, state, action, evidence, feedback, exit), the same building blocks as [Anatomy of a loop](/guide/foundations/anatomy) with **feedback** split out as a part of its own.
+
+The detail is spread across the Goals and Shortcomings pages where it fits:
+
+- **Not all evidence is equal:** self-report, independent, observed, deterministic. See [Judges](/guide/goals/judges#a-loop-is-only-as-strong-as-its-weakest-proof).
+- **Feedback, not verdicts:** "red" tells the agent almost nothing; expected versus saw tells it where to look. See [Judges](/guide/goals/judges#feedback-not-verdicts).
+- **Three honest exits:** success, budget and the often forgotten **stall**. See [Budgets](/guide/goals/budgets-and-lifecycle#stall-the-third-exit).
+- **Write the check before the code**, starting with a test that fails today. See [Writing goals](/guide/goals/writing-goals#write-the-check-before-the-code).
+- **Six loop pathologies** you'll see in the traces before you see them in the bill. See [Reliability](/guide/shortcomings/reliability#six-pathologies).
+
+## The graph: only when the work forces you
+
+"A loop is just a graph with one node and an arrow back to itself." The graph doesn't replace loops; it's what you need **once several loops have to hand work to each other**. In the running example one agent fixes the bug, audits whether invite emails share the same helper and updates the docs, all in one context: slow, serial, one opinion, and the same agent grading itself. No amount of loop tuning fixes a problem that sits between steps.
+
+The design advice (five parts, four shapes, join rules, pauses, undo-price gates) is on [Graphs and teams](/guide/patterns/graphs-and-teams#designing-the-graph). The article's own caution: the word is new, the move from one loop to coordinated nodes is real, but **don't reach for it until the work forces you to.**
+
+## Which layer is broken?
+
+Read from the top; your first matching symptom is the next fix, not the one below it.
+
+| Symptom | Layer | Fix |
+| --- | --- | --- |
+| You copy and paste between the chat and the terminal | Harness | A tool |
+| It retries things it already tried | Harness | Memory in files |
+| It touched something you told it not to | Harness | A wall, not a wish |
+| "Done" means nothing until you check it | Loop | The check, written first |
+| Retries burn budget on the same error | Loop | A stall exit |
+| Every step is right, the whole thing is slow | Graph | Split and run in parallel |
+| One failure reruns everything | Graph | Freeze what passed |
+| The same mistake comes back every week | All three | File the lesson in the layer that owns it |
+
+## Every failure should upgrade the system
+
+Most people fix the output. The article argues for fixing **the class of failure** and filing each lesson in the layer that owns it:
+
+| Failure | The lesson becomes |
+| --- | --- |
+| Couldn't see the mail logs | A read-only log tool |
+| Retried last week's dead approach | A line in the progress file's "never" list |
+| Edited a migration | A permission it no longer has |
+| "Fixed" with no reproducing test | A required check in CI |
+| Same error six times in a row | A same-result-twice exit |
+| Two audits overlapped | A split rule in the router |
+| A typo and an auth change got the same review | An undo-price gate |
+
+**There's no "prompt" row.** "Be careful not to duplicate work" in a prompt is a hope; a split rule in the router is structure. Next quarter's model will read your prompt differently, while a test reads the same way forever. The article points to Harrison Chase describing a similar learning loop on every internal agent at LangChain, which LangChain calls a "knowledge factory".
+
+## Build it in four steps
+
+Each step adds one layer and is useful on its own. The article's claim: stop after step 2 and you already run a better agent than most people.
+
+| Step | What you add | Layer |
+| --- | --- | --- |
+| 1 | One agent, a contract and a map | Harness basics |
+| 2 | A failing test first, plus success, budget and stall exits | The loop |
+| 3 | Walls, a state file, traces | Harness hardening |
+| 4 | Split into nodes, gate by the price of undo | The graph |
+
+Step 1 is a few lines at the top of the agent's root file:
+
+```text
+Before any change, write the contract:
+goal, inputs, output, constraints, done_when.
+Read only the docs the map points to for this task.
+Write decisions and dead ends to PROGRESS.md as you go.
+You are not done until every done_when line has evidence
+from a command you ran, not from your own judgment.
+```
+
+Step 2 is the check the agent can't skip: write a test that fails on the current code and watch it fail, fix, run the full suite, report expected versus saw for anything still red, stop and send back the contract and what was tried if the same result comes back twice, and cap it at three attempts. Step 3 moves every "never" out of prose and into a permission or a check. Only step 4 draws the graph: triage, reproduce, fix, verify, review, gate, with one context per node, typed handoffs and frozen outputs.
+
+## Five mistakes
+
+1. **Building the graph first.** A twelve-node diagram before anyone has watched the agent do the job once. Start with a harness and one loop, collect traces, and formalise only what earns it.
+2. **The same model writes and grades.** Self-review shares the original work's blind spots. Tests first, a reviewer in a separate context second, a human for anything you can't undo.
+3. **"Keep trying" as a loop.** That's an open tab on your credit card. Every loop needs a goal, real evidence, a cap and a stall exit.
+4. **The harness as a junk drawer.** More tools mean more wrong choices.
+5. **Blaming the model.** No model makes up for broken APIs, stale docs, vague tool schemas or missing exits.
+
+## How this fits the rest of the guide
+
+- **It agrees with most of it.** Evidence over the model's word ([Anatomy](/guide/foundations/anatomy#from-model--tool-to-goal--evidence)), separate judges ([Maker/checker](/guide/patterns/maker-checker)), state in files ([Context and memory](/guide/shortcomings/context-and-memory)) and deterministic checks over prose ([Guardrails in code](/guide/factories/guardrails-in-code)).
+- **It cuts the layers differently.** The [four layers](/guide/foundations/four-layers) help when people argue about what "loop" means. Harness, loop and graph help when something broke and you need to know where to look. The two don't conflict.
+- **It adds a few ideas this guide hadn't named:** the stall exit, the decay check, join rules, side effects after the pause and gating on the price of undo.
+
+## Caveats
+
+- **Nothing here is measured.** The running example is invented, and the article labels its convergence chart (failing tests falling 12, 7, 4, 1, 0 in one run and stalling at 4 in another) as illustrative.
+- **Its stance on review is contested.** It quotes lauren (@poteto) calling adversarial reviews mostly a waste of tokens better spent on empirical checks and formal verification, while other sources in [Judges](/guide/goals/judges) see a separate model judge as a useful tier. <Evidence level="contested" />
+- **One attribution conflicts with earlier reporting.** The article's screenshots show the "Loop Engineering is dead. Long live Graph Engineering!" reply to Peter Steinberger posted by Santiago (@svpino) on 18 July 2026; secondary reporting cited in [Graphs and teams](/guide/patterns/graphs-and-teams#graph-engineering) credits Hamel Husain. <Evidence level="contested" />
+- **Quoted numbers are the quoted people's.** View counts, OpenAI's pull request count and benchmark tables appear in the article as screenshots of posts; check the originals before quoting them.
+
+## Read the original
+
+- [Harness, Loop and Graph: How to Build AI Agents That Actually Finish the Job](https://x.com/0xjmori/status/2131733742292963674), Mori on X, 12 December 2026

@@ -43,6 +43,7 @@ The list is "big (not exhaustive)". Ordered roughly from cheapest and most deter
 - **It's a judge hierarchy.** [Judges](/guide/goals/judges) covers what decides "done" in a goal loop. Her list says to prefer the mechanical judges (layers 1 to 5) and keep model judgment for what's left.
 - **It addresses a worry from [Why factories fail](/guide/factories/why-factories-fail).** There, models trained to pass tests and reviewers sharing the same blind spot are the problem. Deterministic checks don't share a model's blind spot, though they only catch what someone encoded.
 - **Layer 6 is the loop.** Fast, hermetic, sandboxed feedback is what lets an agent iterate. See [Inside the factory](/guide/factories/anatomy) for where verification sits in the line.
+- **"Write every rule twice" is the short version.** Mori's [harness, loop and graph](/guide/foundations/harness-loop-graph#the-harness-six-jobs) article puts it as: once as guidance the agent reads, once as a check it can't argue with. The same article quotes an earlier post of hers calling adversarial reviews mostly a waste of tokens better spent on empirical checks.
 - **Layer 1 matches a failure mode.** Deleting legacy APIs and dead code so agents "can't copy the wrong pattern" is a codebase-hygiene version of the pitfalls in [Pitfalls](/guide/factories/pitfalls).
 
 ## Try it: a starter repo
