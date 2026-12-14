@@ -47,13 +47,13 @@ The list is "big (not exhaustive)". Ordered roughly from cheapest and most deter
 
 ## Try it: a starter repo
 
-We built the layers into a template you can fork: a small web app where `npm run verify` runs layers 1 to 3 and 5, Claude Code hooks enforce layer 6, and layer 7 has a gate guard, tests for every gate and an eval harness. Layer 4 is planned. [A factory starter repo](/guide/factories/starter-repo) explains what's in it and what it leaves out; the code is on [GitHub](https://github.com/elmariachi111/loopfun-software-factory-template), with a [layer map](https://github.com/elmariachi111/loopfun-software-factory-template#layer-map) that points at the files for each layer.
+The layers are built into an open-source template you can fork, maintained alongside this guide: a small web app where `npm run verify` runs layers 1 to 3 and 5, Claude Code hooks enforce layer 6, and layer 7 has a gate guard, tests for every gate and an eval harness. Layer 4 is planned. [A factory starter repo](/guide/factories/starter-repo) explains what's in it and what it leaves out; the code is on [GitHub](https://github.com/elmariachi111/loopfun-software-factory-template), with a [layer map](https://github.com/elmariachi111/loopfun-software-factory-template#layer-map) that points at the files for each layer.
 
 ## Caveats
 
-- **No evidence of effect size.** The post lists techniques but doesn't measure which help most with agents. Mutation testing, formal methods and deterministic simulation are expensive to adopt; the cost isn't discussed. Our [starter repo's evals](/guide/factories/starter-repo#measuring-it-the-evals) are one small attempt at measuring it: with a small model, five trials per task, the guarded arm passed a little more often and took two to four times as long, and no single task separated the arms. <Evidence level="anecdotal" />
+- **No evidence of effect size.** The post lists techniques but doesn't measure which help most with agents. Mutation testing, formal methods and deterministic simulation are expensive to adopt; the cost isn't discussed. The [starter repo's evals](/guide/factories/starter-repo#measuring-it-the-evals) are one small attempt at measuring it: with a small model, five trials per task, the guarded arm passed a little more often and took two to four times as long, and no single task separated the arms. <Evidence level="anecdotal" />
 - **Cost shifts to you.** "Build it yourself" trades vendor lock-in for engineering time. That's a fair trade for some teams and not for others.
-- **The post is a list, not a method.** It doesn't say in what order to adopt the layers. Starting with types, lints and fast tests is our reading, not hers, and it's the order the [starter repo](/guide/factories/starter-repo) follows.
+- **The post is a list, not a method.** It doesn't say in what order to adopt the layers. Starting with types, lints and fast tests is this guide's reading, not hers, and it's the order the [starter repo](/guide/factories/starter-repo) follows.
 - **Source is a thread-length post on X.** We read the text as shared with us; the AIE talk it came from isn't linked, and we haven't seen it.
 
 ## Read the original

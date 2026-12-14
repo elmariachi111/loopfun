@@ -37,7 +37,7 @@ The work loop itself is a plain [factory loop](/guide/factories/anatomy): intake
 
 ## The setup, from five angles
 
-We don't repeat his build steps. Each angle below says **what problem the layer solves**, links to his section and says what you could use instead.
+This page doesn't repeat his build steps. Each angle below says **what problem the layer solves**, links to his section and says what you could use instead.
 
 ### 1. Containment: assume the agent goes rogue
 
@@ -55,7 +55,7 @@ This is the most transferable part of the write-up. He keeps secrets out of thre
 2. **Out of CI.** He first deployed from CI, which meant CI secrets held SSH keys to production, and an agent could write a workflow that prints them. He moved deploys to a separate tool, triggered by a webhook when CI passes on `main`.
 3. **Out of reach of agent pushes.** `main` is protected and only he merges, so agents can't trigger a deploy on their own.
 
-This is the pattern we already recommend in [Operations: secrets](/guide/hosts/operations#secrets), done by hand. The deploy split is the part people skip: **if your CI can deploy, an agent with push access can probably read the deploy keys**.
+This is the pattern the guide already recommends in [Operations: secrets](/guide/hosts/operations#secrets), done by hand. The deploy split is the part people skip: **if your CI can deploy, an agent with push access can probably read the deploy keys**.
 
 He's candid about the gap that remains: agents "can still slip a poisoned code that gets built into an artifact and deployed, but oh well… The world is far from perfect." See [Security](/guide/shortcomings/security).
 
@@ -79,9 +79,9 @@ Because VMs get recreated, the agent's built-in memory ("good, but it's fragile"
 
 ## The tools he picked
 
-Our assessment of each linked tool, checked against the projects' own pages in December 2026. Licences and statuses change, so check before you adopt.
+An assessment of each linked tool, checked against the projects' own pages in December 2026. Licences and statuses change, so check before you adopt.
 
-| Tool | His use | What it replaces | Our take |
+| Tool | His use | What it replaces | Assessment |
 |---|---|---|---|
 | [Proxmox VE](https://www.proxmox.com/en/products/proxmox-virtual-environment/overview) | Hypervisor on both mini PCs | Cloud VMs, VMware ESXi | The home-lab default. Sound choice |
 | [Pulse](https://github.com/rcourtman/Pulse) | Monitoring both hosts | A Prometheus and Grafana stack | MIT, self-hosted, single binary; a paid Pro tier exists. Lighter than Grafana for a two-node lab |

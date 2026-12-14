@@ -102,18 +102,18 @@ These map onto the [three approaches to "fake always-on"](/guide/hosts): snapsho
 
 ## Pricing on a common metric
 
-Comparing $/vCPU-hour across vendors misleads, because the meters differ: some bill what you **reserve**, some what you **use**, and some bill the session regardless of size. So we priced the same agent everywhere.
+Comparing $/vCPU-hour across vendors misleads, because the meters differ: some bill what you **reserve**, some what you **use**, and some bill the session regardless of size. So this page prices the same agent everywhere.
 
 <Callout title="The reference agent (assumptions, not a benchmark)">
   A standing agent with a 2 vCPU, 4 GB sandbox and a 10 GB workspace. It is **active 60 hours a month** (2 hours a day,
   an 8% duty cycle, spread over many wakes) and asleep the rest. While active it mostly waits on the model, so it
-  averages **0.5 vCPU and 2 GB actually used**. We assume the harness or orchestrator lets the machine sleep as soon as
+  averages **0.5 vCPU and 2 GB actually used**. It assumes the harness or orchestrator lets the machine sleep as soon as
   a turn ends. Compute and storage only; tokens are below.
 </Callout>
 
 **Price per active agent-hour**, and what the same agent would cost if it were busy all month (a [working loop](/guide/hosts#hibernation-saves-on-waiting-not-on-working)):
 
-| | Per active hour | Agent-month at 60 h | Busy all month (730 h) | How we got it |
+| | Per active hour | Agent-month at 60 h | Busy all month (730 h) | How it's calculated |
 |---|---|---|---|---|
 | Cloudflare Agents (DO) | **$0.006** | $0.34 | $4 | 128 MB × wall-clock |
 | DigitalOcean | $0.060 | $3.60 | $44 | 0.5 vCPU used + 4 GB allocated |
