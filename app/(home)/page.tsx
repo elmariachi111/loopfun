@@ -85,6 +85,13 @@ const topics = [
 // Newest first. Add an entry when a page is added or substantially rewritten; keep it to the last few.
 const recentlyUpdated = [
   {
+    date: '2026-12-14',
+    href: `${docsRoute}/factories/languages`,
+    section: 'Software factories',
+    title: 'Languages for nobody',
+    body: 'Languages and Rust toolchains built by or for agents, where each stands, and what a stricter compiler buys a factory.',
+  },
+  {
     date: '2026-12-13',
     href: `${docsRoute}/factories/factory-as-code`,
     section: 'Software factories',
@@ -97,13 +104,6 @@ const recentlyUpdated = [
     section: 'Software factories',
     title: 'Guardrails in code',
     body: 'Push agent judgment into code you own, from types and lints to formal proofs.',
-  },
-  {
-    date: '2026-12-01',
-    href: `${docsRoute}/hosts/fleet-economics`,
-    section: 'Hosting',
-    title: 'Fleets on agent clouds',
-    body: 'Eight hosting products built for agents, and what a fleet of 3 to 100 agents costs on each.',
   },
 ];
 

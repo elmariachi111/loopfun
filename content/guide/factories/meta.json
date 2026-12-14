@@ -12,6 +12,7 @@
     "factory-as-code",
     "pitfalls",
     "why-factories-fail",
-    "guardrails-in-code"
+    "guardrails-in-code",
+    "languages"
   ]
 }
