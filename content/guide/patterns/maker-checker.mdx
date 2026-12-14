@@ -50,6 +50,7 @@ Checker design is not a one-time decision. Every model upgrade is a reason to ch
 - **Check the world, not the story.** Run the app, query the system. Don't just read the maker's summary.
 - **Protect it from the maker.** If the maker can edit the tests, the checker can be defeated. See [Verification](/guide/shortcomings/verification).
 - **Keep the goal fixed on retry.** Send back the failing assertion, not a rewritten objective ([DEV](https://dev.to/reporails/loop-engineering-how-to-stop-your-agent-reward-hacking-its-own-checks-4fpn)).
+- **Test the checker.** A check that never fails proves nothing. The [starter repo](/guide/factories/starter-repo) applies a known violation for each gate and fails if the gate doesn't catch it ([Breaking it](https://github.com/elmariachi111/loopfun-software-factory-template/blob/main/docs/breaking-it.md)).
 
 ## Further reading
 

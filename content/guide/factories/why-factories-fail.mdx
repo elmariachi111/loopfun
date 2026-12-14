@@ -50,7 +50,7 @@ He argues this kind of benchmark is a better test of maintainability than a mode
 ## Open questions
 
 - **Will training learn maintainability?** Benchmarks like SlopCodeBench could become training signals. If a lab reports a high, well-held-out score, this page may date fast. Watch for it, and for contamination.
-- **Do quality checks inside the loop change the rate of decay?** Prompting didn't. Complexity gates, duplication gates and adversarial review loops are untested on this benchmark.
+- **Do quality checks inside the loop change the rate of decay?** Prompting didn't. Complexity gates, duplication gates and adversarial review loops are untested on this benchmark. The [starter repo](/guide/factories/starter-repo#measuring-it-the-evals) has an eval harness that runs the same tasks with and without a set of gates; adding such gates and multi-step tasks to it would be one way to try.
 - **What does StrongDM's data show?** The strongest counter-example, a factory where nobody reads the code, has published very little. A proper report would test this argument directly.
 
 If you run a factory and track complexity or duplication over months, a [field report](/guide/field-reports) would answer more than any of the above. See also [Pitfalls and the debate](/guide/factories/pitfalls#slop-accumulates).
