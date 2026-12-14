@@ -8,8 +8,8 @@ icon: FileCode
 <Callout title="Snapshot, December 2026">
   This page summarises Warp's [Open Factory Spec announcement](https://www.warp.dev/blog/introducing-the-open-factory-spec-an-open-specification-for-software-factories)
   (10 December 2026), the [spec repository](https://github.com/warpdotdev/open-factory-spec) and its normative
-  [`SPEC.md`](https://github.com/warpdotdev/open-factory-spec/blob/main/SPEC.md), which is **`v0.1`**. We didn't read
-  the JSON schemas, so field-level detail comes from the README and `SPEC.md` only. It's three days old as we write this. Field names and layout will change; check the repo before building
+  [`SPEC.md`](https://github.com/warpdotdev/open-factory-spec/blob/main/SPEC.md), which is **`v0.1`**. Field-level detail
+  comes from the README and `SPEC.md`. At `v0.1`, field names and layout will change; check the repo before building
   on any detail here. Warp sells a product that implements the spec, so read the motivation as a vendor's pitch.
 </Callout>
 
@@ -77,11 +77,11 @@ blueprint:
       to: end
 ```
 
-## How it maps to this guide
+## How it maps to loops
 
-Almost every part of the spec has a page here. What's new isn't the parts but **writing all of them down in one place, in one format**.
+Almost every part of the spec is a familiar loop concept. What's new isn't the parts but **writing all of them down in one place, in one format**.
 
-| Spec part | Loop concept | Where the guide covers it |
+| Spec part | Loop concept | More on it |
 | --- | --- | --- |
 | Automations, webhooks | [Ambient and scheduled loops](/guide/patterns/ambient-loops) | [What starts a factory](/guide/factories/triggers) |
 | Stages | One narrow station per job, each a goal loop | [Inside the factory](/guide/factories/anatomy#one-agent-per-station) |
@@ -113,14 +113,14 @@ Almost every part of the spec has a page here. What's new isn't the parts but **
 | | Open Factory Spec | [OpenAI Symphony](/guide/factories/tools#open-source-orchestrators-and-specs) | [GitHub Agentic Workflows](/guide/factories/tools#open-source-orchestrators-and-specs) |
 | --- | --- | --- | --- |
 | **Describes** | The whole factory: workers, workflow, triggers, sandboxes, evaluation | How an orchestrator turns a tracker into a control plane | One workflow per Markdown file |
-| **State lives in** | The runtime (not specified in what we read) | The issue tracker | GitHub Actions runs |
+| **State lives in** | The runtime (not specified) | The issue tracker | GitHub Actions runs |
 | **Runs on** | Warp Factories today; other runtimes invited | An Elixir reference implementation | GitHub Actions |
 | **Evaluation built in** | Yes: scorers and benchmarks | No | No |
 | **Status** | `v0.1`, maintained by Warp | Engineering preview | GA since October 2026 |
 
 ## What it leaves open
 
-- **One vendor, one implementation.** Warp maintains the spec "initially" and says it will open development "to broader ecosystem participation over time". No other company is named as supporting it, and we found no second runtime. A spec with one implementation is a product's config format until someone else implements it. Compare Agent Skills, which only became a shared standard once several harnesses adopted it and it moved to a foundation.
+- **One vendor, one implementation.** Warp maintains the spec "initially" and says it will open development "to broader ecosystem participation over time". No other company is named as supporting it, and there's no second runtime yet. A spec with one implementation is a product's config format until someone else implements it. Compare Agent Skills, which only became a shared standard once several harnesses adopted it and it moved to a foundation.
 - **Portable files, runtime-defined events.** Trigger provider and event names, and filter keys, are "runtime-defined", and `SPEC.md` doesn't list valid harness types. Claude Code and Codex aren't mentioned. So the blueprint, workers and scorers may move between runtimes, but automations will likely need rewriting.
 - **Transitions are semantic.** A rule like "if the scope is unclear" is decided by a model, not by code. That's flexible, but it's exactly the kind of judgment [Guardrails in code](/guide/factories/guardrails-in-code) argues you should push into determinism where you can. Stripe's [blueprints](/guide/factories/anatomy#deterministic-where-possible-agentic-where-needed) (same word, different thing) mix deterministic nodes with agentic ones for this reason.
 - **Scorers are model judges.** Useful, but they share the [failure modes of model judges](/guide/goals/judges#how-judges-fail). A factory that scores itself with the same family of model that did the work can drift without noticing; see [Why factories fail](/guide/factories/why-factories-fail).

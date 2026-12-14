@@ -33,7 +33,7 @@ The short answer: **nobody major sells a true, market-clearing token spot price.
 Two notes on OpenRouter, since it's the closest thing to a ready-made pass-through:
 
 - `:floor` already does the "use the flex tier when it happens to be cheapest" part. What it doesn't know is **whether your request can afford to wait**.
-- Third-party posts report that on **October 28, 2026** OpenRouter changed its default routing to optimize a "Routing Cost" (price plus waiting plus retries) rather than raw price, with requests about 6% more expensive and far fewer 429s ([AIREITER](https://aireiter.com/blog/openrouter-provider-routing-explained)). We couldn't confirm this in OpenRouter's own docs. <Evidence level="anecdotal" /> If true, it's the market moving toward exactly the cost-versus-latency trade-off this page is about.
+- Third-party posts report that on **October 28, 2026** OpenRouter changed its default routing to optimize a "Routing Cost" (price plus waiting plus retries) rather than raw price, with requests about 6% more expensive and far fewer 429s ([AIREITER](https://aireiter.com/blog/openrouter-provider-routing-explained)). OpenRouter's own docs don't describe the change. <Evidence level="anecdotal" /> It would be the market moving toward exactly the cost-versus-latency trade-off this page is about.
 
 ## Why loops are the ideal flex customer
 

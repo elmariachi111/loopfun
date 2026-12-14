@@ -8,7 +8,7 @@ Orientation for coding agents working on this repo. Read this first. Humans shou
 
 The guide's intent:
 - **Explain concepts and trade-offs, don't document commands.** Readers already use agents. Command flags live in the tools' own docs, linked from our pages.
-- **Every claim links to its source**, and shaky claims carry an evidence badge. Honesty about limits ("couldn't be confirmed") beats a confident guess.
+- **Every claim links to its source**, and shaky claims carry an evidence badge. A claim that can't be confirmed is left out, not hedged: pages never narrate what the maintainers couldn't verify or read.
 - **Snapshot, not spec.** The space moves monthly. Pages say when they were researched and that readers should check vendor docs.
 - License: CC BY 4.0 (content). Contributions follow `CONTRIBUTING.md`: no secrets, failures welcome, disclose interests.
 
@@ -73,7 +73,8 @@ Gotchas:
 - Tag claims with `<Evidence />`: vendor docs or papers = primary; reporting = secondary; one person's numbers = anecdotal; sources disagree = contested.
 - Vendor benchmarks are labelled as vendor claims. Funding and prices are "check before quoting".
 - Pages that survey a fast-moving market open or close with a dated "snapshot" callout.
-- Don't invent products, versions or dates. If a research source can't be confirmed, say so on the page or leave it out.
+- Don't invent products, versions or dates. If a research source can't be confirmed, leave the claim out.
+- **No self-doubt, no self-reference.** No "we couldn't confirm", "we haven't seen", "the maintainers worked from a copy", and no "How this fits the rest of the guide" or "this guide's take" sections. Say what a source does or doesn't contain ("the docs don't say whether…"), tag its strength with `<Evidence />`, and link related pages inline. Caveats about a summarised source are fine when they're statements about the source.
 
 ## Research workflow that has worked
 

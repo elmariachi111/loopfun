@@ -9,8 +9,7 @@ icon: Stethoscope
   This page summarises one article: [Mori (@0xjmori) on X, 12 December 2026](https://x.com/0xjmori/status/2131733742292963674),
   "Harness, Loop and Graph: How to Build AI Agents That Actually Finish the Job". It's one practitioner's synthesis,
   built around a made-up running example (an issue numbered #3107) rather than measured results, so treat the framing
-  as **anecdotal**. <Evidence level="anecdotal" /> The posts it quotes appear in it as screenshots; the maintainers
-  worked from a copy of the article's text and haven't opened each quoted post.
+  as **anecdotal**. <Evidence level="anecdotal" />
 </Callout>
 
 The article opens with a familiar failure. The agent writes "Fixed! All tests pass". The tests were green. An hour later the user writes back: still broken. Nothing in the run is wrong: it ran the tests it was given, in the repo it was given, with the rule for "done" it was given. So people rewrite the prompt, switch the model, and add "IMPORTANT" in capitals.
@@ -31,9 +30,9 @@ The article's test for what counts as harness: delete the model from your archit
 
 ## How it maps to the four layers
 
-This guide's [four layers](/guide/foundations/four-layers) cut along a different axis: all four are loops, ordered by what ends them. Mori's split takes the **harness** out as the space every loop runs in, keeps the graph as the top layer, and expands the loop into a six-rung ladder. Each rung wraps the one below it:
+The [four layers](/guide/foundations/four-layers) cut along a different axis: all four are loops, ordered by what ends them. Mori's split takes the **harness** out as the space every loop runs in, keeps the graph as the top layer, and expands the loop into a six-rung ladder. Each rung wraps the one below it:
 
-| Rung | Shape | Closest place in this guide |
+| Rung | Shape | Related page |
 | --- | --- | --- |
 | L0 agent loop | model → tool → result → model | [Layer 1](/guide/foundations/four-layers#layer-1--the-inner-tool-loop), the inner tool loop |
 | L1 verify loop | act → check → fix | [Layer 2](/guide/foundations/four-layers#layer-2--the-goal-loop) with a [deterministic judge](/guide/goals/judges) |
@@ -65,7 +64,7 @@ Two harness ideas stand out.
 
 The article's one-line rule: **"Don't loop on confidence. Loop on evidence."** "The agent says it's done" is not a stop condition; tests passing is. Its loop has seven parts (trigger, goal, state, action, evidence, feedback, exit), the same building blocks as [Anatomy of a loop](/guide/foundations/anatomy) with **feedback** split out as a part of its own.
 
-The detail is spread across the Goals and Shortcomings pages where it fits:
+In detail:
 
 - **Not all evidence is equal:** self-report, independent, observed, deterministic. See [Judges](/guide/goals/judges#a-loop-is-only-as-strong-as-its-weakest-proof).
 - **Feedback, not verdicts:** "red" tells the agent almost nothing; expected versus saw tells it where to look. See [Judges](/guide/goals/judges#feedback-not-verdicts).
@@ -142,17 +141,10 @@ Step 2 is the check the agent can't skip: write a test that fails on the current
 4. **The harness as a junk drawer.** More tools mean more wrong choices.
 5. **Blaming the model.** No model makes up for broken APIs, stale docs, vague tool schemas or missing exits.
 
-## How this fits the rest of the guide
-
-- **It agrees with most of it.** Evidence over the model's word ([Anatomy](/guide/foundations/anatomy#from-model--tool-to-goal--evidence)), separate judges ([Maker/checker](/guide/patterns/maker-checker)), state in files ([Context and memory](/guide/shortcomings/context-and-memory)) and deterministic checks over prose ([Guardrails in code](/guide/factories/guardrails-in-code)).
-- **It cuts the layers differently.** The [four layers](/guide/foundations/four-layers) help when people argue about what "loop" means. Harness, loop and graph help when something broke and you need to know where to look. The two don't conflict.
-- **It adds a few ideas this guide hadn't named:** the stall exit, the decay check, join rules, side effects after the pause and gating on the price of undo.
-
 ## Caveats
 
-- **Nothing here is measured.** The running example is invented, and the article labels its convergence chart (failing tests falling 12, 7, 4, 1, 0 in one run and stalling at 4 in another) as illustrative.
+- **The article measures nothing.** Its running example is invented, and the article labels its convergence chart (failing tests falling 12, 7, 4, 1, 0 in one run and stalling at 4 in another) as illustrative.
 - **Its stance on review is contested.** It quotes lauren (@poteto) calling adversarial reviews mostly a waste of tokens better spent on empirical checks and formal verification, while other sources in [Judges](/guide/goals/judges) see a separate model judge as a useful tier. <Evidence level="contested" />
-- **Quoted numbers are the quoted people's.** View counts, OpenAI's pull request count and benchmark tables appear in the article as screenshots of posts; check the originals before quoting them.
 
 ## Read the original
 

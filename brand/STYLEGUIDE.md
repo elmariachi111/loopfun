@@ -194,6 +194,6 @@ The visual style only works with the matching voice. If you have the repo, read 
 - **Link every claim** to where it came from, and tag shaky ones with `<Evidence />`. Add new sources to `content/guide/sources.mdx`.
 - **No em dashes.** Use a period, colon or parentheses.
 - **Short paragraphs, bold the key phrase,** tables for comparisons.
-- **Honest about limits.** "Couldn't be confirmed" beats a confident guess.
+- **Honest about sources, sure of the page.** Tag weak sources with `<Evidence />`; leave out what can't be confirmed instead of writing "we couldn't confirm". No sections about how a page fits the rest of the guide.
 - **Community voice, not a company's.** No "our repo", "our take" or "we recommend": say "this guide" or "the maintainers", or just state the point. An inclusive "we" for everyone running loops is fine.
 - Every page needs frontmatter `title`, `description` and a Lucide `icon`, and must be listed in its folder's `meta.json`.

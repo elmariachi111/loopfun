@@ -36,7 +36,7 @@ Unikraft comes from unikernel research and sells **density and speed**: instance
 - **Run something:** `unikraft run` deploys an OCI image (for example one you built from a Dockerfile with your harness inside) to a region, with a public `*.unikraft.app` address.
 - **Scale to zero:** pick a policy per instance. `on` puts it in standby when there have been no connections or requests for the cooldown period, and `idle` also does so when connections stay open but go quiet. In **stateful** mode the platform snapshots memory before standby and pages it back in on wake, so the first requests after a wake can be slower. An app can temporarily block scale-down while it's busy, the same idea as Sprites' tasks ([scale to zero](https://unikraft.com/docs/features/scale-to-zero)).
 - **Templates and clones:** snapshot an instance as a template and clone it, skipping boot entirely. Useful for spinning up many identical agents.
-- **Cost:** "active vCPU" pricing, but no public rates on the pages we read. GPUs and nested virtualisation are enterprise-only.
+- **Cost:** "active vCPU" pricing, but no public rates. GPUs and nested virtualisation are enterprise-only.
 
 **Where it shines for loops:** large fleets of event-driven agents, such as one per user or per inbox, that sleep almost all the time. **Watch out for:** no ready-made harness guides yet, and pricing you have to ask for.
 
