@@ -16,7 +16,11 @@ You can also fix any page with its "Improve this page" link, or argue with it vi
 
 ## What's in the guide
 
-Patterns, hints and tools for designing agentic loops: goals that can be checked, the harnesses that run them (Claude Code, Codex, Hermes, Antigravity, OpenClaw), microVM hosts that sleep between tasks, software factories and the coding guardrails behind them, model choice, how to version what self-improving agents change, and the failure modes to plan for. Every claim links to its source. Built with [Fumadocs](https://fumadocs.dev) on Next.js and exported as a static site.
+Patterns, hints and tools for designing agentic loops: goals that can be checked, the harnesses that run them (Claude Code, Codex, Hermes, Antigravity, OpenClaw), microVM hosts that sleep between tasks, software factories and the coding guardrails behind them, model choice, how to version what self-improving agents change, and the failure modes to plan for. Every claim links to its source.
+
+Want to start from code? **[loopfun-software-factory-template](https://github.com/elmariachi111/loopfun-software-factory-template)** turns the guide's lessons into a forkable web app with quality gates an agent can't talk its way past, explained at [loop.fun/guide/factories/starter-repo](https://loop.fun/guide/factories/starter-repo).
+
+Built with [Fumadocs](https://fumadocs.dev) on Next.js and exported as a static site.
 
 ## Development
 
@@ -36,7 +40,7 @@ content/guide/            # all guide pages (MDX) + meta.json sidebar order
   patterns/               # Ralph, maker/checker, metric, ambient, graphs
   environments/           # Claude Code, Codex, Hermes, Google, OpenClaw, SDKs
   hosts/                  # microVM hosts: Firecracker, custom stacks, gVisor/k8s, self-hosted, harnesses, costs, fleet economics, ops
-  factories/              # software factories: triggers, stations, leverage, cases, tools, factories as code, pitfalls
+  factories/              # software factories: triggers, stations, leverage, cases, tools, factories as code, guardrails, starter repo, pitfalls
   versioning/             # versioning agent work: provenance, local history, forges, skills and memory
   shortcomings/           # verification, cost, memory, models, security, humans…
   field-reports/          # community stories + summaries of public ones

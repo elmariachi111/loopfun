@@ -23,6 +23,9 @@ export const gitConfig = {
 
 export const repoUrl = `https://github.com/${gitConfig.user}/${gitConfig.repo}`;
 
+/** The forkable software factory template built from the guide (explained at /guide/factories/starter-repo). */
+export const starterRepoUrl = `https://github.com/${gitConfig.user}/loopfun-software-factory-template`;
+
 /** Where field reports live in the repository. */
 export const fieldReportsDir = 'content/guide/field-reports';
 

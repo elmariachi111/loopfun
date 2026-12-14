@@ -67,6 +67,8 @@ Stripe calls its pipelines **blueprints**: "a sequence of nodes where some nodes
 
 Warp's [Open Factory Spec](/guide/factories/factory-as-code) also calls its workflow a **blueprint**, but goes the other way: its transitions between stages are "semantic rather than mechanistic", decided by an agent ([Warp](https://www.warp.dev/blog/factory-blueprints-a-new-format-for-defining-software-factories-as-code)). Same word, opposite default.
 
+Inside a single repository the same rule applies one level down: the Verify station is cheaper and more trustworthy when the codebase answers most questions with deterministic checks. The [starter repo](/guide/factories/starter-repo) is a template built that way.
+
 The same instinct appears in GitHub's guidance for its Markdown-defined Agentic Workflows: use them for tasks that benefit from flexibility, **not** for core build and release processes that need strict reproducibility ([htek.dev](https://htek.dev/articles/github-agentic-workflows-hands-on-guide)).
 
 ## How a run ends

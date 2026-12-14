@@ -185,7 +185,7 @@ The last two rows are the cost. Ronacher finds it "hard to imagine that humans w
 
 **Reference implementations make great goals.** The most convincing results here all had an oracle: Anthropic replayed production traffic against the Python service, Blood's tools are SHA-checked against ripgrep, fd and jq, and Astral's compiler was compared on 10,000 packages. "Behave exactly like this existing thing" is about the most [checkable goal](/guide/goals/writing-goals) there is, and rewrites are where factories are strongest today.
 
-**Effects are guardrails.** A function that can't compile with `Net` unless it declares `Net` is a [security](/guide/shortcomings/security) boundary you get for free in every agent edit. You can approximate it now with lints that ban I/O in core modules.
+**Effects are guardrails.** A function that can't compile with `Net` unless it declares `Net` is a [security](/guide/shortcomings/security) boundary you get for free in every agent edit. You can approximate it now with lints that ban I/O in core modules, as the [starter repo](/guide/factories/starter-repo) does: its domain module can't import React, call `fetch` or read the clock.
 
 **The risks are the usual factory risks, bigger.** Who reviews a compiler that 6,700 agent commits produced? rustd's fuzzer found miscompiles; Ohm says it may be unsound. SlopCodeBench's point stands: today's verifiers check **behaviour, not design** ([Why factories fail](/guide/factories/why-factories-fail)). A language nobody reads also has no one to report its bugs, and slopforks raise licence questions Ronacher [hasn't seen settled](https://lucumr.pocoo.org/2026/3/5/theseus/).
 

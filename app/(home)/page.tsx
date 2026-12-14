@@ -6,12 +6,13 @@ import {
   Compass,
   Crosshair,
   Factory,
+  GitFork,
   NotebookPen,
   Server,
   TriangleAlert,
 } from 'lucide-react';
 import type { Metadata } from 'next';
-import { docsRoute } from '@/lib/shared';
+import { docsRoute, starterRepoUrl } from '@/lib/shared';
 import { siteJsonLd } from '@/lib/seo';
 import { JsonLd } from '@/components/json-ld';
 
@@ -78,12 +79,20 @@ const topics = [
     href: `${docsRoute}/factories/guardrails-in-code`,
     label: 'Coding guardrails',
   },
+  { href: `${docsRoute}/factories/starter-repo`, label: 'Factory starter repo' },
   { href: `${docsRoute}/versioning`, label: 'Versioning agent work' },
   { href: `${docsRoute}/shortcomings`, label: 'Failure modes' },
 ];
 
 // Newest first. Add an entry when a page is added or substantially rewritten; keep it to the last few.
 const recentlyUpdated = [
+  {
+    date: '2026-12-14',
+    href: `${docsRoute}/factories/starter-repo`,
+    section: 'Software factories',
+    title: 'A factory starter repo',
+    body: 'A forkable web app whose quality gates are code you own: what it does, how to use it, what it leaves out.',
+  },
   {
     date: '2026-12-14',
     href: `${docsRoute}/factories/languages`,
@@ -98,14 +107,55 @@ const recentlyUpdated = [
     title: 'Factories as code',
     body: "Warp's Open Factory Spec: a whole factory as versioned files, how it maps to loops, and what v0.1 leaves open.",
   },
-  {
-    date: '2026-12-08',
-    href: `${docsRoute}/factories/guardrails-in-code`,
-    section: 'Software factories',
-    title: 'Guardrails in code',
-    body: 'Push agent judgment into code you own, from types and lints to formal proofs.',
-  },
 ];
+
+// What the starter repo gives you, in the home page callout. Details on the guide page.
+const starterFeatures = [
+  'One verify command, the same locally and in CI',
+  'Agent hooks that block "done" while checks are red',
+  'A gate guard against weakened tests and lint rules',
+  'Evals that measure whether any of it helps',
+];
+
+function StarterRepo() {
+  return (
+    <section className="mx-auto w-full max-w-6xl px-4 pt-14 sm:px-6">
+      <div className="grid gap-8 rounded-2xl border-2 border-fd-primary/40 bg-fd-card p-6 md:grid-cols-[1fr_auto] md:items-center md:p-8">
+        <div>
+          <p className="mb-2 flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-fd-primary">
+            <GitFork className="size-4" aria-hidden="true" /> starter repo · MIT
+          </p>
+          <h2 className="mb-2 text-2xl font-semibold tracking-tight">A software factory you can fork</h2>
+          <p className="mb-4 max-w-2xl text-fd-muted-foreground">
+            This guide, turned into a template repository: a small web app whose quality gates are code you own, so a
+            coding agent gets fast, deterministic answers from tools and saves its judgment for the rest.
+          </p>
+          <ul className="grid max-w-2xl gap-x-6 gap-y-1 text-sm sm:grid-cols-2">
+            {starterFeatures.map((feature) => (
+              <li key={feature} className="border-l-2 border-fd-primary/40 pl-3">
+                {feature}
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div className="flex flex-wrap gap-3 md:flex-col">
+          <a
+            href={starterRepoUrl}
+            className="inline-flex items-center justify-center gap-2 rounded-lg bg-fd-primary px-5 py-2.5 font-medium text-fd-primary-foreground transition-opacity hover:opacity-90"
+          >
+            <GitFork className="size-4" aria-hidden="true" /> Use the template
+          </a>
+          <Link
+            href={`${docsRoute}/factories/starter-repo`}
+            className="inline-flex items-center justify-center gap-2 rounded-lg border bg-fd-background px-5 py-2.5 font-medium transition-colors hover:bg-fd-accent"
+          >
+            How it works <ArrowRight className="size-4" />
+          </Link>
+        </div>
+      </div>
+    </section>
+  );
+}
 
 function formatDate(iso: string) {
   return new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-GB', {
@@ -349,6 +399,8 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      <StarterRepo />
 
       <section className="mx-auto w-full max-w-6xl px-4 pt-14 sm:px-6">
         <h2 className="mb-2 text-2xl font-semibold tracking-tight">Recently updated</h2>

@@ -12,6 +12,7 @@ Most factory patterns are answers to failures people hit first with single loops
 |---|---|---|
 | People can only supervise three to five sessions at once | The tracker as control plane; agents pull work, humans move cards | [Symphony](/guide/factories/leverage#5-the-tracker-as-the-control-plane) |
 | Agents grade their own homework, or edit the tests | Holdout scenarios the agent can't see; reproductions turned into tests first | StrongDM, Cloudflare |
+| Agents weaken the checks to get green (disable a rule, skip a test) | Gate files the agent can't edit unasked; a CI guard that flags every change to them for a human | [loop.fun starter repo](/guide/factories/starter-repo) |
 | "Fixes" for bugs that don't exist | A reproduce or analyse station before implementation | Cloudflare, Vercel |
 | Runaway retries and surprise bills | Bounded CI rounds; spend caps in tokens, dollars or iterations | Stripe, Port's spend control |
 | Slow, flaky or unsafe environments | Pre-warmed, isolated, disposable sandboxes | Stripe devboxes, Vercel Sandbox, Ona |
