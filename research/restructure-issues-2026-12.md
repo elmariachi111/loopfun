@@ -7,7 +7,7 @@ Drafts, not yet filed. Each one is sized for a single PR unless marked as an epi
 These drafts were filed as GitHub issues #22 to #40, with #41 as the tracking issue. The GitHub numbers differ from the draft numbers below. Each line is ticked when its branch is merged into the integration branch for its phase.
 
 **Phase 0** (integration branch `restructure/phase-0-integration`)
-- [ ] #22 Hygiene: voice slips, dangling link, descriptions (`restructure/22-hygiene`)
+- [x] #22 Hygiene: voice slips, dangling link, descriptions (`restructure/22-hygiene`)
 - [ ] #23 Sources: originals and aggregator audit (`restructure/23-sources`)
 - [ ] #24 Four-part sidebar, names, redirects (`restructure/24-skeleton`)
 - [ ] #25 Canonical-facts registry and page templates (`restructure/25-registry`)
