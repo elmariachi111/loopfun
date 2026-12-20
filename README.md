@@ -35,17 +35,25 @@ npm start        # serve out/ locally
 
 ```
 content/guide/            # all guide pages (MDX) + meta.json sidebar order
-  foundations/            # what a loop is, layers, anatomy, timeline, glossary
+  meta.json               # sidebar groups: Why loop, Repos and code, Running factories, What's still open, Reference
+  # Why loop
+  foundations/            # what a loop is, layers, anatomy, timeline
   goals/                  # goals, judges, budgets, standing goals, open questions
   patterns/               # Ralph, maker/checker, metric, ambient, graphs
   environments/           # Claude Code, Codex, Hermes, Google, OpenClaw, SDKs
-  hosts/                  # microVM hosts: Firecracker, custom stacks, gVisor/k8s, self-hosted, harnesses, costs, fleet economics, ops
-  factories/              # software factories: triggers, stations, leverage, cases, tools, factories as code, guardrails, starter repo, pitfalls
-  versioning/             # versioning agent work: provenance, local history, forges, skills and memory
-  shortcomings/           # verification, cost, memory, models, security, humans…
   field-reports/          # community stories + summaries of public ones
+  # Repos and code
+  versioning/             # versioning agent work: provenance, local history, forges, skills and memory
+  # Running factories
+  factories/              # software factories: triggers, stations, leverage, cases, tools, factories as code, guardrails, starter repo, pitfalls
+  hosts/                  # microVM hosts: Firecracker, custom stacks, gVisor/k8s, self-hosted, harnesses, costs, fleet economics, ops
+  # What's still open
+  shortcomings/           # verification, cost, memory, models, security, humans…
+  remedies/               # speculative service proposals (collapsed)
   idea-board.mdx          # open problems waiting for someone to try them
-  remedies/               # speculative service proposals (collapsed, end of sidebar)
+  # Reference
+  glossary.mdx            # the vocabulary of agentic loops
+  sources.mdx             # every source, grouped
 app/(home)/page.tsx       # landing page
 app/guide/                # guide layout and page renderer
 components/diagrams.tsx   # Cycle, Flow, LoopLayers, Quote, Evidence, Defs
@@ -53,6 +61,7 @@ components/contribute.tsx # "share your story" CTA and per-page links
 components/field-reports.tsx # auto-generated list of field reports
 app/global.css            # silver / graphite theme, lobster red + hermes blue
 lib/shared.ts             # site config, GitHub links, field-report template
+lib/redirects.ts          # old path → new path for moved pages (rendered as static redirect stubs)
 brand/STYLEGUIDE.md       # self-contained style guide (incl. logo SVGs) for content authors
 ```
 

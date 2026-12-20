@@ -17,9 +17,12 @@ import { JsonLd } from '@/components/json-ld';
 import { PageContribute } from '@/components/contribute';
 import { SiteFooter } from '@/components/site-footer';
 import { FieldReports } from '@/components/field-reports';
+import { redirectFor, redirectSlugs } from '@/lib/redirects';
 
 export default async function Page(props: PageProps<'/guide/[[...slug]]'>) {
   const params = await props.params;
+  const movedTo = redirectFor(params.slug);
+  if (movedTo) return <MovedPage to={movedTo} />;
   const page = source.getPage(params.slug);
   if (!page) notFound();
 
@@ -54,12 +57,44 @@ export default async function Page(props: PageProps<'/guide/[[...slug]]'>) {
   );
 }
 
+/** Stub for a page that moved (see lib/redirects.ts): meta refresh plus a plain link. */
+function MovedPage({ to }: { to: string }) {
+  const target = to.startsWith('/guide/') ? source.getPage(to.split('/').slice(2)) : undefined;
+  const title = target?.data.title ?? to;
+
+  return (
+    <DocsPage>
+      {/* React hoists this into <head>. */}
+      <meta httpEquiv="refresh" content={`0; url=${to}`} />
+      <DocsTitle>This page has moved</DocsTitle>
+      <DocsBody>
+        <p>
+          It now lives at <a href={to}>{title}</a>.
+        </p>
+      </DocsBody>
+    </DocsPage>
+  );
+}
+
 export async function generateStaticParams() {
-  return source.generateParams();
+  const pages = source.generateParams();
+  const moved = redirectSlugs();
+  for (const slug of moved) {
+    if (source.getPage(slug)) throw new Error(`Redirect source is still a live page: /guide/${slug.join('/')}`);
+  }
+  return [...pages, ...moved.map((slug) => ({ slug }))];
 }
 
 export async function generateMetadata(props: PageProps<'/guide/[[...slug]]'>): Promise<Metadata> {
   const params = await props.params;
+  const movedTo = redirectFor(params.slug);
+  if (movedTo) {
+    return {
+      title: 'Page moved',
+      alternates: { canonical: movedTo },
+      robots: { index: false, follow: true },
+    };
+  }
   const page = source.getPage(params.slug);
   if (!page) notFound();
 

@@ -2,21 +2,23 @@
   "title": "Guide",
   "pages": [
     "index",
-    "---Understand---",
+    "---Why loop---",
     "foundations",
     "goals",
     "patterns",
-    "---In practice---",
     "environments",
-    "hosts",
-    "factories",
-    "versioning",
-    "shortcomings",
-    "---Contribute---",
     "field-reports",
+    "---Repos and code---",
+    "versioning",
+    "---Running factories---",
+    "factories",
+    "hosts",
+    "---What's still open---",
+    "shortcomings",
+    "remedies",
     "idea-board",
-    "sources",
-    "---Proposals---",
-    "remedies"
+    "---Reference---",
+    "glossary",
+    "sources"
   ]
 }

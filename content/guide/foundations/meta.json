@@ -2,5 +2,5 @@
   "title": "Foundations",
   "icon": "Compass",
   "defaultOpen": true,
-  "pages": ["what-is-a-loop", "four-layers", "harness-loop-graph", "anatomy", "three-loops", "timeline", "glossary"]
+  "pages": ["what-is-a-loop", "four-layers", "harness-loop-graph", "anatomy", "three-loops", "timeline"]
 }
