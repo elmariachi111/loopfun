@@ -18,16 +18,17 @@ The guide's intent:
 content/guide/                 all guide pages (MDX) + meta.json per folder (sidebar order)
   meta.json                    top-level sidebar: sections and "---Group---" separators
   index.mdx                    "Start here": landing cards for every section (numbered ①②…)
-  foundations/ goals/ patterns/          "Understand" group
-  environments/ hosts/ factories/ versioning/ shortcomings/   "In practice" group
-  field-reports/               community stories (template in lib/shared.ts)
-  idea-board.mdx, sources.mdx  open problems; the source library (every source, grouped)
-  remedies/                    speculative proposals, kept last
+  foundations/ goals/ patterns/ environments/ field-reports/   "Why loop" group
+  versioning/                  "Repos and code" group
+  factories/ hosts/            "Running factories" group
+  shortcomings/ remedies/ idea-board.mdx   "What's still open" group
+  glossary.mdx, sources.mdx    "Reference" group: vocabulary; the source library (every source, grouped)
 components/diagrams.tsx        Cycle, Flow, LoopLayers, Quote, Evidence, Defs
 components/mdx.tsx             which components MDX pages can use (registry)
 brand/STYLEGUIDE.md            colors, type, shapes, components, writing rules. Read section 7 at least.
 research/                      working research notes (not published). Put long research dumps here.
 lib/shared.ts                  site config, GitHub links, field-report template
+lib/redirects.ts               moved pages: old path → new path
 app/                           Next.js routes (home, guide renderer, OG images, llms.txt)
 ```
 
@@ -44,7 +45,7 @@ There are no tests. `npm run build` fails on broken MDX or frontmatter, so it is
 
 ## Adding or changing pages
 
-1. **Frontmatter is required:** `title` (keep under ~45 chars, it's the OG card), `description` (one or two sentences, ideally under 125 chars, **never over 160**: search engines cut it there) and `icon`. Optional `seoTitle` replaces only the `<title>` tag, for pages whose sidebar title is too short or playful to be found in search (e.g. "Start here", "Always on, mostly asleep"). Keep it plain and under ~50 chars.
+1. **Frontmatter is required:** `title` (keep under ~45 chars, it's the OG card), `description` (one or two sentences, ideally under 125 chars, **never over 160**: search engines cut it there) and `icon`. Optional `seoTitle` replaces only the `<title>` tag, for pages whose sidebar title is too short or playful to be found in search (e.g. "Start here"). Keep it plain and under ~50 chars.
    SEO plumbing (canonical URLs, sitemap, robots.txt, JSON-LD) is generated from this frontmatter in `lib/seo.ts`, `app/sitemap.ts` and `app/robots.ts`; new pages need nothing extra.
 2. **List the page in its folder's `meta.json`**, or it won't appear in the sidebar. A new section also goes in `content/guide/meta.json`, needs its own `meta.json` with `title` and `icon`, a card on `content/guide/index.mdx` (renumber the cards after it), and a line in the README's structure block.
 3. **Icons must exist in `lucide-react`'s `icons` map**, or they silently render as nothing. Some names exported by the package (e.g. `Fingerprint`, `History`) are *not* in the map. Check every icon:
@@ -53,7 +54,8 @@ There are no tests. `npm run build` fails on broken MDX or frontmatter, so it is
    ```
 4. **Add new sources to `content/guide/sources.mdx`**, in a section for the topic (see the existing "… research" sections near the end).
 5. Link generously to other guide pages (`/guide/goals/judges` etc.); cross-links are a big part of the value.
-6. **Add new or substantially rewritten pages to "Recently updated"** on the home page: the `recentlyUpdated` array in `app/(home)/page.tsx`, newest first. Keep the last three or so and drop the oldest.
+6. **Moving, renaming or merging a page:** add `old path → new path` to `lib/redirects.ts` (the build renders a `noindex` meta-refresh stub there, kept out of the sitemap and llms.txt; it fails if the old path is still a live page), update `meta.json`, and fix inbound links: `grep -rn "/guide/<old-path>" content app lib`. One name per section: the folder `meta.json` title, the index page `title`, the home page and the "Start here" card all use it.
+7. **Add new or substantially rewritten pages to "Recently updated"** on the home page: the `recentlyUpdated` array in `app/(home)/page.tsx`, newest first. Keep the last three or so and drop the oldest.
 
 ## MDX components (from `components/mdx.tsx`)
 
