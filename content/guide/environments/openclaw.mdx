@@ -8,7 +8,7 @@ icon: Shell
 
 ## The architecture in one paragraph
 
-A **gateway** takes input from every channel (chat apps, email, schedules), routes it to an agent, runs the agent and sends the output where it needs to go. The **heartbeat** is a timer, 30 minutes by default, that sends the agent one more input: "read `HEARTBEAT.md` and act if needed." Personality and long-term context live in files ("Soul", Memory), and goals live in a markdown file too ([Bibek Poudel](https://bibek-poudel.medium.com/how-openclaw-works-understanding-ai-agents-through-a-real-architecture-5d59cc7a4764), [heartbeat guide](https://launchmyopenclaw.com/openclaw-heartbeat-guide/), [HEARTBEAT.md explainer](https://openclawconsult.com/lab/openclaw-heartbeat-md)).
+A **gateway** takes input from every channel (chat apps, email, schedules), routes it to an agent, runs the agent and sends the output where it needs to go. The **heartbeat** is a timer, 30 minutes by default, that sends the agent one more input: "read `HEARTBEAT.md` and act if needed." Personality and long-term context live in files ("Soul", Memory), and goals live in a markdown file too ([OpenClaw docs](https://docs.openclaw.ai/gateway/heartbeat), [Bibek Poudel](https://bibek-poudel.medium.com/how-openclaw-works-understanding-ai-agents-through-a-real-architecture-5d59cc7a4764), [heartbeat guide](https://launchmyopenclaw.com/openclaw-heartbeat-guide/), [HEARTBEAT.md explainer](https://openclawconsult.com/lab/openclaw-heartbeat-md)).
 
 <Cycle steps={['Timer fires', 'Read HEARTBEAT.md', 'Check goals', 'Act or HEARTBEAT_OK']} center="every 30 min" />
 

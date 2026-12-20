@@ -12,7 +12,7 @@ Per-token prices keep falling, but loops make far more calls per task. Secondary
 - **Every continuation re-reads everything.** In a goal loop, turn 30 pays for turns 1–29 again (minus cache discounts).
 - **Waiting turns into polling.** A goal loop with no notion of "sleep" re-fires while CI runs. See [the Codex pacing analysis](/guide/goals/budgets-and-lifecycle#pacing-what-a-goal-costs-while-it-waits).
 - **Ambient loops pay to do nothing.** A heartbeat that finds nothing still pays for a model call, unless the harness skips it.
-- **Fan-out is invisible.** One goal can spawn 10+ model calls through sub-agents ([AI Builder Club](https://www.aibuilderclub.com/blog/antigravity-cli-guide)).
+- **Fan-out is invisible.** One goal can spawn 10+ model calls through sub-agents ([AI Builder Club](https://www.aibuilderclub.com/blog/antigravity-cli-guide)). <Evidence level="anecdotal" />
 
 ## The numbers people cite
 

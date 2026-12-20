@@ -12,7 +12,7 @@ Strip away the products and the vocabulary and an agentic loop is this:
 while :; do cat PROMPT.md | claude -p; done
 ```
 
-That's the **Ralph loop**, credited to [Geoffrey Huntley](https://stevekinney.com/writing/the-ralph-loop) in July 2025. It runs an agent, waits for it to finish, and runs it again with the same prompt, forever. Each pass starts with a fresh context window, but the *workspace* (files, git history, test output) still holds the evidence of every earlier attempt. The agent "remembers" by reading what it left behind ([geocod.io](https://www.geocod.io/code-and-coordinates/2026-01-27-ralph-loops), [Sid Bharath](https://sidbharath.com/blog/ralph-wiggum-claude-code/)).
+That's the **Ralph loop**, credited to [Geoffrey Huntley](https://ghuntley.com/ralph/) in July 2025. It runs an agent, waits for it to finish, and runs it again with the same prompt, forever. Each pass starts with a fresh context window, but the *workspace* (files, git history, test output) still holds the evidence of every earlier attempt. The agent "remembers" by reading what it left behind ([geocod.io](https://www.geocod.io/code-and-coordinates/2026-01-27-ralph-loops), [Sid Bharath](https://sidbharath.com/blog/ralph-wiggum-claude-code/)).
 
 It sounds too dumb to work, and for many tasks it isn't dumb at all. That gap between how simple the mechanism looks and how much it gets done is why loops became a topic in 2026.
 
@@ -32,7 +32,7 @@ Anthropic describes Claude Code's core loop as [gather context â†’ take action â
 
 ## Why "just a while loop" is both true and misleading
 
-Critics on [Hacker News](https://news.ycombinator.com/item?id=48643180) and in the tech press ([summarized here](https://futureagi.com/blog/loop-engineering/is-loop-engineering-real/)) are right that the *mechanism* is trivial. They are wrong if they conclude that the *design* is trivial. The `while` is easy. The hard parts are:
+Critics on [Hacker News](https://news.ycombinator.com/item?id=48643180) and in the tech press ([The Register](https://www.theregister.com/ai-and-ml/2026/06/24/loop-engineering-latest-ai-buzzword-still-needs-humans-in-the-loop/5261735), [summary](https://futureagi.com/blog/loop-engineering/is-loop-engineering-real/)) are right that the *mechanism* is trivial. They are wrong if they conclude that the *design* is trivial. The `while` is easy. The hard parts are:
 
 - **The exit condition.** How does the loop know it's done? If the answer is "the model says so", the model will sometimes say so too early, or never.
 - **The budget.** What stops a loop that will never succeed from running all weekend?
@@ -63,7 +63,7 @@ Two neighbouring terms are worth separating:
 
 - A **workflow** is a fixed sequence of steps defined in advance. The path is designed by a human; the model fills in the steps.
 - An **agent** chooses its own path at runtime, usually inside a tool-calling loop.
-- A **loop** in the 2026 sense is what you wrap *around* an agent: a structure that re-invokes it, checks it and decides whether to keep going. [Andrew Ng](https://www.deeplearning.ai/the-batch/issue-359) and [Addy Osmani](https://www.aibuilderclub.com/blog/loop-engineering-addy-osmani) both describe "loop engineering" as designing the system that prompts the agent, rather than prompting it yourself.
+- A **loop** in the 2026 sense is what you wrap *around* an agent: a structure that re-invokes it, checks it and decides whether to keep going. [Andrew Ng](https://www.deeplearning.ai/the-batch/issue-359) and [Addy Osmani](https://addyosmani.com/blog/loop-engineering/) both describe "loop engineering" as designing the system that prompts the agent, rather than prompting it yourself.
 
 <Callout type="idea" title="A useful mental shift">
   The old question was "how do I make the model do another iteration?" The new question is "how do I make an
