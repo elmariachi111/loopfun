@@ -2,6 +2,39 @@
 
 Drafts, not yet filed. Each one is sized for a single PR unless marked as an epic. Background, numbers and the page-by-page plan are in [`restructure-audit-2026-12.md`](./restructure-audit-2026-12.md) (cited below as "audit §n"). Editor prompts are in audit §8.
 
+## Progress
+
+These drafts were filed as GitHub issues #22 to #40, with #41 as the tracking issue. The GitHub numbers differ from the draft numbers below. Each line is ticked when its branch is merged into the integration branch for its phase.
+
+**Phase 0** (integration branch `restructure/phase-0-integration`)
+- [ ] #22 Hygiene: voice slips, dangling link, descriptions (`restructure/22-hygiene`)
+- [ ] #23 Sources: originals and aggregator audit (`restructure/23-sources`)
+- [ ] #24 Four-part sidebar, names, redirects (`restructure/24-skeleton`)
+- [ ] #25 Canonical-facts registry and page templates (`restructure/25-registry`)
+
+**Phase 1**
+- [ ] #26 Why loop: core concepts
+- [ ] #27 Why loop: judges and pattern cards
+- [ ] #28 Why loop: state of the art
+- [ ] #29 Why loop: stories from the trenches
+- [ ] #30 Why loop: What to loop
+- [ ] #31 Repos and code
+- [ ] #32 Running factories: hosting
+- [ ] #33 Running factories: factory pages, security, reliability
+- [ ] #34 Running factories: tokens, plans and cost
+- [ ] #35 Running factories: models and local inference
+- [ ] #36 Running factories: shipping agent changes
+
+**Phase 2 and 3**
+- [ ] #37 What's still open
+- [ ] #38 Start here and home page
+- [ ] #39 Freshness fields
+- [ ] #40 Final pass and word-count report
+
+| Phase | Pages | Words | Note |
+|---|---:|---:|---|
+| Baseline (18 Dec 2026) | 74 | ~73,700 | |
+
 Suggested labels: `hygiene`, `structure`, `merge`, `new-page`, `sources`, `tooling`, `good first issue`.
 
 Order: hygiene (#1, #2, #6, #15) → skeleton (#3, #4) → canonical facts (#5) → merges (#7, #8, #10, #12, #13, #16, #17) → new pages (#9, #11, #14a to #14c) → freshness and home page (#18, #19).
