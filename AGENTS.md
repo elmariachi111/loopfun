@@ -77,6 +77,8 @@ Gotchas:
 - Pages that survey a fast-moving market open or close with a dated "snapshot" callout.
 - Don't invent products, versions or dates. If a research source can't be confirmed, leave the claim out.
 - **No self-doubt, no self-reference.** No "we couldn't confirm", "we haven't seen", "the maintainers worked from a copy", and no "How this fits the rest of the guide" or "this guide's take" sections. Say what a source does or doesn't contain ("the docs don't say whether…"), tag its strength with `<Evidence />`, and link related pages inline. Caveats about a summarised source are fine when they're statements about the source.
+- **One home per fact.** Before adding a figure, quote or story, check `research/canonical-facts.md` and `grep -rn` the content. If it already has a home, link that anchor instead of retelling it. A new fact used on two or more pages gets an entry in the registry; when you move a fact, update its entry.
+- **Single-source cap.** A page built on one source stays under ~800 words, says so in its first paragraph, and is a case file unless the source is primary research. Page templates (explanation, pattern card, comparison, case file, open problem) are in `brand/STYLEGUIDE.md` section 8.
 
 ## Research workflow that has worked
 

@@ -197,3 +197,94 @@ The visual style only works with the matching voice. If you have the repo, read 
 - **Honest about sources, sure of the page.** Tag weak sources with `<Evidence />`; leave out what can't be confirmed instead of writing "we couldn't confirm". No sections about how a page fits the rest of the guide.
 - **Community voice, not a company's.** No "our repo", "our take" or "we recommend": say "this guide" or "the maintainers", or just state the point. An inclusive "we" for everyone running loops is fine.
 - Every page needs frontmatter `title`, `description` and a Lucide `icon`, and must be listed in its folder's `meta.json`.
+- **One home per fact.** A figure, quote or story is told in full on one page and linked everywhere else. Check `research/canonical-facts.md` and `grep -rn` before retelling anything.
+- **Single-source pages stay short.** A page built on one source stays under ~800 words, says so in its first paragraph, and is a case file unless the source is primary research.
+
+---
+
+## 8. Page templates
+
+Every page is one of five types. Pick the type before writing; the skeleton tells readers where to look. Headings below are placeholders: name them for the content, in sentence case. Word counts are for the body, frontmatter excluded.
+
+### Explanation (most pages; about 600 to 1,500 words)
+
+The answer first, then the reasoning.
+
+```mdx
+<Opening paragraph: the answer in two or three sentences, key phrase in bold.>
+
+## <First idea>
+<Short paragraphs, a diagram (Cycle, Flow) or a table where it helps. Inline links to the pages that own related facts.>
+
+## <Second idea>
+...
+
+## <Trade-offs or when it breaks>   (optional)
+
+## Sources
+- <Original first, then any summary>
+```
+
+### Pattern card (Patterns section; about 350 to 600 words)
+
+One reusable loop shape. Same headings on every card so cards can be compared.
+
+```mdx
+<One-sentence definition.>
+
+## When to use it
+## The shape            <Cycle> or <Flow>, plus two or three sentences
+## When it stops        the exit condition, budget and stall rule
+## How it fails         the typical failure and its tell
+## Example              one real use, linked (a case file or a vendor post)
+## Sources
+```
+
+### Comparison or snapshot (State of the art, Choosing a host, Tools and vendors)
+
+A dated survey of a fast-moving market.
+
+```mdx
+<Callout type="info" title="Snapshot: <Month YYYY>">
+Researched in <month>. Products change monthly; check each vendor's docs before relying on a detail.
+</Callout>
+
+<One paragraph: what the comparison is for and how to read it.>
+
+| Product | <Axis 1> | <Axis 2> | ... |      the table is the page
+|---|---|---|---|
+
+<Tabs items={['Product A', 'Product B']}>
+  <Tab value="Product A">What is distinctive, with links. No command walkthroughs.</Tab>
+</Tabs>
+
+## Sources
+```
+
+### Case file (Stories from the trenches; about 300 to 600 words)
+
+One team's or one person's loop, told once and linked from everywhere else. Also the type for any page built on a single source that isn't primary research.
+
+```mdx
+<One paragraph: who, when, and the single source this is based on, with its link.>
+
+## Who
+## The loop             what it was asked to do, and what ended it
+## The setup            harness, host, judge, budget
+## The numbers          each with a source link and an <Evidence /> badge
+## What broke           and what changed afterwards
+## Sources              the original first
+```
+
+### Open problem (What's still open, Proposals)
+
+A question nobody has answered yet. State it; don't hedge around it.
+
+```mdx
+<The problem in one or two sentences.>
+
+## Why it matters       who hits it, and what it costs
+## Known attempts       papers, tools, field reports, each linked and tagged
+## Status               open, partly solved, or contested, with a date
+## Sources
+```
