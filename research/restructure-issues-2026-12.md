@@ -10,7 +10,13 @@ These drafts were filed as GitHub issues #22 to #40, with #41 as the tracking is
 - [x] #22 Hygiene: voice slips, dangling link, descriptions (`restructure/22-hygiene`)
 - [ ] #23 Sources: originals and aggregator audit (`restructure/23-sources`)
 - [x] #24 Four-part sidebar, names, redirects (`restructure/24-skeleton`)
-- [ ] #25 Canonical-facts registry and page templates (`restructure/25-registry`)
+- [x] #25 Canonical-facts registry and page templates (`restructure/25-registry`)
+
+**Follow-ups found in Phase 0** (fix in the run that owns the fact)
+- Stripe Minions volume: pages say "1,300+ PRs per week" (from ByteByteGo's headline); Stripe's own post says "over a thousand merged PRs a week". Owner: #23, or #29 if #23 doesn't cover it.
+- Weekly plan caps: `foundations/timeline.mdx` dates them "late August 2025", but the TechCrunch source it cites is dated 28 July 2025. Owner: #28 (timeline) and #34 (weekly limits).
+- Modal snapshot retention: `hosts/index.mdx` says 30 days, `hosts/fleet-economics.mdx` says 7. Both are right (filesystem 30, memory 7), but neither page says which. Owner: #32 (one caps table).
+- `research/canonical-facts.md` line numbers predate #22's edits and the glossary move; re-grep before relying on a line number.
 
 **Phase 1**
 - [ ] #26 Why loop: core concepts

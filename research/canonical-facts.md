@@ -67,7 +67,7 @@ Conventions: page paths are relative to `content/guide/` unless they start with 
 - **Planned home:** State of the art, Claude Code tab (#28), anchor `#claude-code`. Today `environments/claude-code.mdx:16`.
 - **Source:** primary missing. No page links the Claude Code hooks documentation; `foundations/four-layers.mdx:23` links a third-party mirror of the plugin (`github.com/AI-App/...`), and the audit (section 7.2) notes the official plugin path returned 404 on 18 December 2026.
 - **Evidence:** untagged.
-- **Retold on (14):** mechanism: `environments/claude-code.mdx:3`, `environments/claude-code.mdx:16`, `environments/claude-code.mdx:40`, `environments/claude-code.mdx:42`, `patterns/ralph.mdx:53`, `foundations/timeline.mdx:7`, `foundations/timeline.mdx:15`, `foundations/glossary.mdx:23`, `foundations/four-layers.mdx:23`, `environments/index.mdx:13`. Used as a building block: `goals/judges.mdx:17`, `factories/leverage.mdx:41`, `factories/starter-repo.mdx:36`, `factories/starter-repo.mdx:37`. Listed in `sources.mdx:217`.
+- **Retold on (14):** mechanism: `environments/claude-code.mdx:3`, `environments/claude-code.mdx:16`, `environments/claude-code.mdx:40`, `environments/claude-code.mdx:42`, `patterns/ralph.mdx:53`, `foundations/timeline.mdx:7`, `foundations/timeline.mdx:15`, `glossary.mdx:23`, `foundations/four-layers.mdx:23`, `environments/index.mdx:13`. Used as a building block: `goals/judges.mdx:17`, `factories/leverage.mdx:41`, `factories/starter-repo.mdx:36`, `factories/starter-repo.mdx:37`. Listed in `sources.mdx:217`.
 
 ### hermes-goal
 
@@ -83,7 +83,7 @@ Conventions: page paths are relative to `content/guide/` unless they start with 
 - **Planned home:** Patterns: Ralph (#27), anchor `#origin`. Today `patterns/ralph.mdx:13`.
 - **Source:** primary missing. Pages credit Huntley through Steve Kinney, Sid Bharath and geocod.io. Original: Geoffrey Huntley, *Ralph Wiggum as a "software engineer"*, 14 July 2025, https://ghuntley.com/ralph/ (audit 7.2).
 - **Evidence:** untagged.
-- **Retold on (12):** `patterns/ralph.mdx:13`, `patterns/ralph.mdx:16`, `patterns/ralph.mdx:53`, `index.mdx:16`, `field-reports/public-record.mdx:10`, `foundations/timeline.mdx:11`, `foundations/timeline.mdx:15`, `foundations/what-is-a-loop.mdx:12`, `foundations/what-is-a-loop.mdx:15`, `foundations/glossary.mdx:12`, `foundations/four-layers.mdx:23`, `app/(home)/page.tsx:230`. Listed in `sources.mdx:35`, `sources.mdx:133`.
+- **Retold on (12):** `patterns/ralph.mdx:13`, `patterns/ralph.mdx:16`, `patterns/ralph.mdx:53`, `index.mdx:16`, `field-reports/public-record.mdx:10`, `foundations/timeline.mdx:11`, `foundations/timeline.mdx:15`, `foundations/what-is-a-loop.mdx:12`, `foundations/what-is-a-loop.mdx:15`, `glossary.mdx:12`, `foundations/four-layers.mdx:23`, `app/(home)/page.tsx:230`. Listed in `sources.mdx:35`, `sources.mdx:133`.
 - **Note:** the pages quote the one-liner as `claude -p`; the original uses `claude-code`.
 
 ### graph-engineering
@@ -94,8 +94,8 @@ Conventions: page paths are relative to `content/guide/` unless they start with 
 - **Evidence:** anecdotal (`patterns/graphs-and-teams.mdx:47`, `foundations/harness-loop-graph.mdx:9`).
 - **Retold on (42):**
   - Mori article: `foundations/harness-loop-graph.mdx` (whole page; lines 9, 33, 50, 61, 71, 79, 108, 127, 130, 151), `patterns/graphs-and-teams.mdx:35`, `patterns/graphs-and-teams.mdx:43`, `patterns/graphs-and-teams.mdx:47`, `patterns/graphs-and-teams.mdx:71`, `patterns/graphs-and-teams.mdx:72`, `patterns/graphs-and-teams.mdx:91`, `goals/writing-goals.mdx:61`, `goals/writing-goals.mdx:68`, `goals/writing-goals.mdx:73`, `goals/budgets-and-lifecycle.mdx:24`, `goals/budgets-and-lifecycle.mdx:30`, `goals/judges.mdx:47`, `goals/judges.mdx:89`, `shortcomings/reliability.mdx:32`, `shortcomings/reliability.mdx:38`
-  - Glossary terms: `foundations/glossary.mdx:20` (stall exit), `:21` (`done_when`), `:31` (join rule), `:32` (undo-price gate), `:33` (decay check)
-  - "Graph engineering" term: `patterns/graphs-and-teams.mdx:3`, `patterns/graphs-and-teams.mdx:33`, `patterns/graphs-and-teams.mdx:42`, `shortcomings/the-hype-debate.mdx:35`, `shortcomings/reliability.mdx:68`, `index.mdx:19`, `environments/frameworks.mdx:42`, `foundations/four-layers.mdx:46`, `foundations/four-layers.mdx:70`, `foundations/timeline.mdx:37`, `foundations/glossary.mdx:30`, `app/(home)/page.tsx:266`
+  - Glossary terms: `glossary.mdx:20` (stall exit), `:21` (`done_when`), `:31` (join rule), `:32` (undo-price gate), `:33` (decay check)
+  - "Graph engineering" term: `patterns/graphs-and-teams.mdx:3`, `patterns/graphs-and-teams.mdx:33`, `patterns/graphs-and-teams.mdx:42`, `shortcomings/the-hype-debate.mdx:35`, `shortcomings/reliability.mdx:68`, `index.mdx:19`, `environments/frameworks.mdx:42`, `foundations/four-layers.mdx:46`, `foundations/four-layers.mdx:70`, `foundations/timeline.mdx:37`, `glossary.mdx:30`, `app/(home)/page.tsx:266`
   - Listed in `sources.mdx:112`, `sources.mdx:116`
 - **Note:** `foundations/harness-loop-graph.mdx` is a single-source page of about 2,300 words, nearly three times the single-source cap.
 
@@ -113,7 +113,7 @@ Conventions: page paths are relative to `content/guide/` unless they start with 
 - **Planned home:** Judges and verification (#27), anchor `#holdout-scenarios`. Today `factories/leverage.mdx:17`.
 - **Source:** primary missing. Pages cite Simon Willison's write-up (https://simonwillison.net/2026/Feb/7/software-factory/); StrongDM's own site (https://factory.strongdm.ai/weather-report, audit 7.1) is only in `sources.mdx:195`.
 - **Evidence:** primary (`factories/leverage.mdx:17`), though the link is a secondary write-up.
-- **Retold on (6):** `factories/anatomy.mdx:31`, `factories/leverage.mdx:17`, `factories/pitfalls.mdx:14`, `factories/who-runs-them.mdx:49`, `factories/starter-repo.mdx:42`, `foundations/glossary.mdx:48`.
+- **Retold on (6):** `factories/anatomy.mdx:31`, `factories/leverage.mdx:17`, `factories/pitfalls.mdx:14`, `factories/who-runs-them.mdx:49`, `factories/starter-repo.mdx:42`, `glossary.mdx:48`.
 - **Note:** all six lines also tell the [StrongDM](#strongdm) story. `factories/why-factories-fail.mdx:36` and `:52` use "held out" for benchmarks, a different sense.
 
 ### haiku-judge
@@ -147,7 +147,7 @@ Conventions: page paths are relative to `content/guide/` unless they start with 
 - **Planned home:** Stories: case files (#29), Stripe case file, anchor `#stripe`. Today `factories/who-runs-them.mdx:30`.
 - **Source:** primary missing. Every page cites ByteByteGo (https://blog.bytebytego.com/p/how-stripes-minions-ship-1300-prs). Original: Alistair Gray, *Minions: Stripe's one-shot, end-to-end coding agents*, 9 February 2026, https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents (audit 7.2).
 - **Evidence:** secondary (`factories/who-runs-them.mdx:17`).
-- **Retold on (15):** two CI rounds: `factories/who-runs-them.mdx:31`, `factories/anatomy.mdx:66`, `factories/leverage.mdx:39`, `factories/factory-as-code.mdx:127`, `factories/pitfalls.mdx:17`, `factories/starter-repo.mdx:37`. Minions otherwise: `factories/who-runs-them.mdx:9`, `factories/who-runs-them.mdx:17`, `factories/who-runs-them.mdx:30`, `factories/triggers.mdx:16`, `factories/anatomy.mdx:34`, `factories/leverage.mdx:29`, `factories/factory-as-code.mdx:125`, `factories/pitfalls.mdx:18`, `foundations/glossary.mdx:50`. Listed in `sources.mdx:193`.
+- **Retold on (15):** two CI rounds: `factories/who-runs-them.mdx:31`, `factories/anatomy.mdx:66`, `factories/leverage.mdx:39`, `factories/factory-as-code.mdx:127`, `factories/pitfalls.mdx:17`, `factories/starter-repo.mdx:37`. Minions otherwise: `factories/who-runs-them.mdx:9`, `factories/who-runs-them.mdx:17`, `factories/who-runs-them.mdx:30`, `factories/triggers.mdx:16`, `factories/anatomy.mdx:34`, `factories/leverage.mdx:29`, `factories/factory-as-code.mdx:125`, `factories/pitfalls.mdx:18`, `glossary.mdx:50`. Listed in `sources.mdx:193`.
 - **Note:** the guide says "1,300+ PRs per week" (from ByteByteGo's headline); the original, per the audit, says "over a thousand merged PRs a week". Use the original's number.
 
 ### ping-pong
@@ -173,7 +173,7 @@ Conventions: page paths are relative to `content/guide/` unless they start with 
 - **Planned home:** Stories: case files (#29), anchor `#strongdm`. Today `factories/who-runs-them.mdx:48`.
 - **Source:** primary missing. Pages cite Simon Willison (https://simonwillison.net/2026/Feb/7/software-factory/). StrongDM's own site, https://factory.strongdm.ai/weather-report (audit 7.1), appears only in `sources.mdx:195`.
 - **Evidence:** primary (`factories/who-runs-them.mdx:23`), though the link is a secondary write-up.
-- **Retold on (17):** `factories/who-runs-them.mdx:11`, `factories/who-runs-them.mdx:23`, `factories/who-runs-them.mdx:48`, `factories/who-runs-them.mdx:49`, `factories/anatomy.mdx:31`, `factories/leverage.mdx:17`, `factories/leverage.mdx:18`, `factories/leverage.mdx:63`, `factories/index.mdx:30`, `factories/index.mdx:79`, `factories/pitfalls.mdx:14`, `factories/pitfalls.mdx:20`, `factories/pitfalls.mdx:57`, `factories/pitfalls.mdx:81`, `factories/why-factories-fail.mdx:54`, `foundations/glossary.mdx:48`, `app/(home)/page.tsx:236`. Listed in `sources.mdx:191`, `sources.mdx:195`.
+- **Retold on (17):** `factories/who-runs-them.mdx:11`, `factories/who-runs-them.mdx:23`, `factories/who-runs-them.mdx:48`, `factories/who-runs-them.mdx:49`, `factories/anatomy.mdx:31`, `factories/leverage.mdx:17`, `factories/leverage.mdx:18`, `factories/leverage.mdx:63`, `factories/index.mdx:30`, `factories/index.mdx:79`, `factories/pitfalls.mdx:14`, `factories/pitfalls.mdx:20`, `factories/pitfalls.mdx:57`, `factories/pitfalls.mdx:81`, `factories/why-factories-fail.mdx:54`, `glossary.mdx:48`, `app/(home)/page.tsx:236`. Listed in `sources.mdx:191`, `sources.mdx:195`.
 - **Note:** overlaps with [holdout scenarios](#holdout-scenarios); the holdout mechanism goes to Judges, the company story to the case file.
 
 ### autoresearch
