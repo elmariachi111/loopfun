@@ -8,14 +8,18 @@ These drafts were filed as GitHub issues #22 to #40, with #41 as the tracking is
 
 **Phase 0** (integration branch `restructure/phase-0-integration`)
 - [x] #22 Hygiene: voice slips, dangling link, descriptions (`restructure/22-hygiene`)
-- [ ] #23 Sources: originals and aggregator audit (`restructure/23-sources`)
+- [x] #23 Sources: originals and aggregator audit (`restructure/23-sources`)
 - [x] #24 Four-part sidebar, names, redirects (`restructure/24-skeleton`)
 - [x] #25 Canonical-facts registry and page templates (`restructure/25-registry`)
 
 **Follow-ups found in Phase 0** (fix in the run that owns the fact)
-- Stripe Minions volume: pages say "1,300+ PRs per week" (from ByteByteGo's headline); Stripe's own post says "over a thousand merged PRs a week". Owner: #23, or #29 if #23 doesn't cover it.
 - Weekly plan caps: `foundations/timeline.mdx` dates them "late August 2025", but the TechCrunch source it cites is dated 28 July 2025. Owner: #28 (timeline) and #34 (weekly limits).
 - Modal snapshot retention: `hosts/index.mdx` says 30 days, `hosts/fleet-economics.mdx` says 7. Both are right (filesystem 30, memory 7), but neither page says which. Owner: #32 (one caps table).
+- Security quote: `shortcomings/security.mdx` (~line 21) quotes "WILL be able to escape containers", but the quote isn't in the FutureAGI page or the HN threads cited. Find a source or remove it. Owner: #33.
+- OpenClaw heartbeat: OpenClaw's docs now describe the heartbeat and `HEARTBEAT.md` as retired in favour of ordinary automations (still 30 minutes by default, `HEARTBEAT_OK` still stripped). Pages describe it in the present tense. Owner: #27 (standing goals and ambient loops) and #28 (OpenClaw tab).
+- `shortcomings/humans.mdx` (~line 21): the "2 a.m. incident" image isn't in either cited source. Owner: #37.
+- Unverified after #23: morphllm.com was blocked, so the Codex "core features" claim (`environments/codex.mdx`, timeline) and the agent-observability page are unchecked. Also unopened: the developersdigest GLM and software-factories pages, the futureagi gateways page, agentconn's loop-engineering page and the remaining MindStudio further-reading pages. Owners: whichever run merges those pages.
+- Resolved in Phase 0: Stripe's "1,300+ PRs per week" is Stripe's own figure (part 2, 19 Feb 2026) and is now cited there. The Ralph plugin's Stop hook blocks with a JSON block decision and exit 0 (checked in `anthropics/claude-plugins-official`); the glossary now names both ways.
 - `research/canonical-facts.md` line numbers predate #22's edits and the glossary move; re-grep before relying on a line number.
 
 **Phase 1**
@@ -40,6 +44,7 @@ These drafts were filed as GitHub issues #22 to #40, with #41 as the tracking is
 | Phase | Pages | Words | Note |
 |---|---:|---:|---|
 | Baseline (18 Dec 2026) | 74 | ~73,700 | |
+| After Phase 0 (20 Dec 2026) | 74 | 73,796 | Hygiene and sources; no merges yet. The glossary moved to Reference. |
 
 Suggested labels: `hygiene`, `structure`, `merge`, `new-page`, `sources`, `tooling`, `good first issue`.
 

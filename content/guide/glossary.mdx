@@ -20,7 +20,7 @@ icon: BookA
     ['Stall exit', 'The third way out of a loop, after success and budget: stop and escalate when the same result comes back twice.'],
     ['done_when', 'The field in a task contract that says what evidence ends the work. Without it, agents tend to solve an easier version of the task.'],
     ['Continuation', 'One extra turn the goal loop injects because the goal is not yet met.'],
-    ['Stop hook', 'A Claude Code hook that runs when the agent tries to finish. Returning exit code 2 blocks the stop.'],
+    ['Stop hook', 'A Claude Code hook that runs when the agent tries to finish. Exit code 2 or a block decision blocks the stop.'],
     ['Scheduled loop', 'A loop triggered by time: /loop, routines, cron, /schedule.'],
     ['Heartbeat', 'OpenClaw\'s timer (30 min by default) that wakes the agent to read HEARTBEAT.md and act if needed.'],
     ['Standing goal', 'A goal that never "completes": keep CI green, watch my inbox. Needs triggers and silence criteria, not a stop condition.'],
