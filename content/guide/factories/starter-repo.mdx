@@ -28,9 +28,9 @@ Plug it into whatever starts your agents: a labelled issue, a [scheduled loop](/
 
 ## Why it's a good starting point
 
-Each design choice in the template is a lesson from elsewhere in this guide, turned into a file:
+Each design choice in the template turns a lesson into a file:
 
-| Lesson in the guide | What the template does |
+| Lesson | What the template does |
 |---|---|
 | Prefer deterministic judges over model judges ([Judges](/guide/goals/judges#a-hierarchy-of-judges)) | One command, `verify`, runs types, lint, boundaries, dead-code checks, tests, build and browser tests. Agents read its JSON report, not a model's opinion |
 | Judge the world, not the transcript ([Judges](/guide/goals/judges#transcript-vs-world)) | A Claude Code **Stop hook** re-runs the fast checks before the agent may finish, whatever the agent says it did |

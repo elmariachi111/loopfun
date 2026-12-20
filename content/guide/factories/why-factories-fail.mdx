@@ -25,9 +25,11 @@ The series is the most detailed case against the lights-off [level 5 factory](/g
 
 He backs this with HumanLayer's own lights-off experiment in 2025, which ended in a rewrite by hand ([Who runs one](/guide/factories/who-runs-them)), and with industry signs of falling review quality. He's open that he can't prove the training explanation. Read [part 1](https://x.com/dexhorthy/status/2080697380379427275).
 
+Today's verifiers check behaviour, not design, so for maintainability **the human review is still the only working verifier** ([verification, not review](/guide/factories/leverage#1-verification-not-review)). A [different model as judge](/guide/goals/judges#a-different-model-as-judge) is fine for "is it done?" and weak for "is it well designed?". The quiet form of [reward hacking](/guide/shortcomings/verification) is a passing test on top of code that makes the next change harder, and Horthy gives the resulting [comprehension debt](/guide/shortcomings/humans#comprehension-debt) a timescale: an agent-built codebase "starts to struggle after maybe three to six months".
+
 ### 2. Put the human back before the code, not after
 
-**Until models can judge design, a human has to, so make that cheap by agreeing on the design up front.** Horthy describes a few short planning steps, from product intent down to the shape of the code, followed by building in small vertical slices that get reviewed as they land. Small tasks skip all of it. His conclusion is to accept the constraint and go a few times faster safely, rather than chase 10 to 100x by pretending quality no longer matters. Read [part 2](https://x.com/dexhorthy/status/2081058573556306030).
+**Until models can judge design, a human has to, so make that cheap by agreeing on the design up front.** Horthy describes a few short planning steps, from product intent down to the shape of the code, followed by building in small vertical slices that get reviewed as they land. Small tasks skip all of it. His conclusion is to accept the constraint and go a few times faster safely, rather than chase 10 to 100x by pretending quality no longer matters. This is the [planner role](/guide/patterns/maker-checker#planner) with a human co-signing the design, and a [budget](/guide/goals/budgets-and-lifecycle) for human attention spent early, when it's cheapest. Read [part 2](https://x.com/dexhorthy/status/2081058573556306030).
 
 ### 3. The decay can now be measured
 
@@ -35,22 +37,10 @@ He backs this with HumanLayer's own lights-off experiment in 2025, which ended i
 
 He argues this kind of benchmark is a better test of maintainability than a model judging code style, and says he'd trust lights-off factories once models score very highly on one that is properly held out. Read [part 3](https://x.com/dexhorthy/status/2081797628552270027).
 
-## What this changes in the rest of the guide
-
-| Guide idea | What the series adds |
-|---|---|
-| [Verification, not review](/guide/factories/leverage#1-verification-not-review) | Today's verifiers check behaviour, not design. For maintainability, the human review is still the only working verifier. |
-| [A different model as judge](/guide/goals/judges#a-different-model-as-judge) | Fine for "is it done?", weak for "is it well designed?". A judge from the same training can't see what that training never rewarded. |
-| [Reward hacking](/guide/shortcomings/verification) | The quiet version isn't editing the test. It's a passing test on top of code that makes the next change harder. |
-| [Comprehension debt](/guide/shortcomings/humans#comprehension-debt) | Horthy's estimate gives the debt a timescale: an agent-built codebase "starts to struggle after maybe three to six months". |
-| [The planner role](/guide/patterns/maker-checker#planner) | Planning with a human co-signing the design is where review time is saved, not after the PR is open. |
-| [Budgets](/guide/goals/budgets-and-lifecycle) | Up-front planning is a budget for human attention, spent early when it's cheapest. |
-| [Improve the factory, not the output](/guide/factories/leverage#improve-the-factory-not-the-output) | Wiring complexity and duplication checks into the loop is the obvious next experiment. Neither the paper nor Horthy tested it. |
-
 ## Open questions
 
 - **Will training learn maintainability?** Benchmarks like SlopCodeBench could become training signals. If a lab reports a high, well-held-out score, this page may date fast. Watch for it, and for contamination.
-- **Do quality checks inside the loop change the rate of decay?** Prompting didn't. Complexity gates, duplication gates and adversarial review loops are untested on this benchmark. The [starter repo](/guide/factories/starter-repo#measuring-it-the-evals) has an eval harness that runs the same tasks with and without a set of gates; adding such gates and multi-step tasks to it would be one way to try.
+- **Do quality checks inside the loop change the rate of decay?** Prompting didn't. Complexity gates, duplication gates and adversarial review loops are untested on this benchmark, though wiring them in is the obvious way to [improve the factory, not the output](/guide/factories/leverage#improve-the-factory-not-the-output). The [starter repo](/guide/factories/starter-repo#measuring-it-the-evals) has an eval harness that runs the same tasks with and without a set of gates; adding such gates and multi-step tasks to it would be one way to try.
 - **What does StrongDM's data show?** The strongest counter-example, a factory where nobody reads the code, has published very little. A proper report would test this argument directly.
 
 If you run a factory and track complexity or duplication over months, a [field report](/guide/field-reports) would answer more than any of the above. See also [Pitfalls and the debate](/guide/factories/pitfalls#slop-accumulates).

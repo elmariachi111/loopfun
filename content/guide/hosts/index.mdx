@@ -53,6 +53,18 @@ You don't need to understand the virtualisation underneath, but it predicts a lo
 </Accordion>
 </Accordions>
 
+## Three ways to fake always-on
+
+Agent hosts make an agent look always on while billing mostly for work. They do it in one of three ways:
+
+| Approach | Examples | Trade-off |
+|---|---|---|
+| **Snapshot the machine**: suspend the whole microVM, resume on the next request | Fly.io Sprites, E2B and the hosts above | Runs any harness unchanged; storage is billed while asleep |
+| **Hibernate the actor**: an addressable object with its own storage and alarms | Cloudflare Agents on Durable Objects | Cheapest idle, but the agent is rewritten for the platform |
+| **Split the brain from the hands**: session log and harness outside, a disposable sandbox | Claude Managed Agents, AWS Bedrock AgentCore | Less to operate; sessions have caps, so the goal lives outside them |
+
+[Fleets on agent clouds](/guide/hosts/fleet-economics) compares the products and prices behind each.
+
 ## What actually differs between hosts
 
 Every host on this list claims to be fast and secure. These are the differences that change how a loop behaves:

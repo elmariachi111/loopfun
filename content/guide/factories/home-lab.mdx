@@ -6,7 +6,7 @@ icon: HouseWifi
 ---
 
 <Callout type="info" title="Snapshot: December 2026">
-This page reads one write-up: Dmitry Kudryavtsev's [Self-hosted software development factory](https://kudmitry.com/articles/self-hosted-software-development-factory/) (29 November 2026). It is **one person's home setup**, described honestly but with no throughput, cost or success numbers. <Evidence level="anecdotal" /> We summarise the ideas and judge the tools. For the how-to, read the original.
+This page reads one write-up: Dmitry Kudryavtsev's [Self-hosted software development factory](https://kudmitry.com/articles/self-hosted-software-development-factory/) (29 November 2026). It is **one person's home setup**, described honestly but with no throughput, cost or success numbers. <Evidence level="anecdotal" /> For the how-to, read the original.
 </Callout>
 
 Most factories in this guide belong to companies with platform teams ([Who runs one](/guide/factories/who-runs-them)). Kudryavtsev built one for himself, **on two mini PCs at home**. He was running several agent VMs on his MacBook, which was getting warm and losing battery, and he wanted an always-on box he could reach over VPN and hand work to from his phone.
@@ -37,7 +37,7 @@ The work loop itself is a plain [factory loop](/guide/factories/anatomy): intake
 
 ## The setup, from five angles
 
-This page doesn't repeat his build steps. Each angle below says **what problem the layer solves**, links to his section and says what you could use instead.
+Each angle says **what problem the layer solves**, links to his section for the build steps and names what you could use instead.
 
 ### 1. Containment: assume the agent goes rogue
 
@@ -55,7 +55,7 @@ This is the most transferable part of the write-up. He keeps secrets out of thre
 2. **Out of CI.** He first deployed from CI, which meant CI secrets held SSH keys to production, and an agent could write a workflow that prints them. He moved deploys to a separate tool, triggered by a webhook when CI passes on `main`.
 3. **Out of reach of agent pushes.** `main` is protected and only he merges, so agents can't trigger a deploy on their own.
 
-This is the pattern the guide already recommends in [Operations: secrets](/guide/hosts/operations#secrets), done by hand. The deploy split is the part people skip: **if your CI can deploy, an agent with push access can probably read the deploy keys**.
+It is the [secrets pattern](/guide/hosts/operations#secrets) done by hand. The deploy split is the part people skip: **if your CI can deploy, an agent with push access can probably read the deploy keys**.
 
 He's candid about the gap that remains: agents "can still slip a poisoned code that gets built into an artifact and deployed, but oh well… The world is far from perfect." See [Security](/guide/shortcomings/security).
 
