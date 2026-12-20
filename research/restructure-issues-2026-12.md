@@ -9,7 +9,7 @@ These drafts were filed as GitHub issues #22 to #40, with #41 as the tracking is
 **Phase 0** (integration branch `restructure/phase-0-integration`)
 - [x] #22 Hygiene: voice slips, dangling link, descriptions (`restructure/22-hygiene`)
 - [ ] #23 Sources: originals and aggregator audit (`restructure/23-sources`)
-- [ ] #24 Four-part sidebar, names, redirects (`restructure/24-skeleton`)
+- [x] #24 Four-part sidebar, names, redirects (`restructure/24-skeleton`)
 - [ ] #25 Canonical-facts registry and page templates (`restructure/25-registry`)
 
 **Phase 1**
