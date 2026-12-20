@@ -14,10 +14,10 @@ At [Layer 4](/guide/foundations/four-layers#layer-4--meta-loops-and-graphs), loo
 
 <Accordions>
 <Accordion title="Sub-agents (fan-out / fan-in)">
-A lead agent spawns workers and collects results. Codex spawns parallel sub-agents with a configurable thread cap; Antigravity runs async background sub-agents and hands control back to you immediately ([Antigravity I/O deep dive](https://antigravity.google/blog/google-io-2026-feature-deep-dive/), [Morph comparison](https://www.morphllm.com/comparisons/codex-vs-claude-code)).
+A lead agent spawns workers and collects results. Codex spawns parallel sub-agents with a configurable thread cap; Antigravity runs async background sub-agents and hands control back to you immediately ([Codex docs](https://developers.openai.com/codex/subagents), [Antigravity I/O deep dive](https://antigravity.google/blog/google-io-2026-feature-deep-dive/)).
 </Accordion>
 <Accordion title="Agent teams with a shared task list">
-Claude Code's agent teams share a task list and message each other ([Morph](https://www.morphllm.com/comparisons/codex-vs-claude-code), [docs](https://code.claude.com/docs/en/agents)). Anthropic's C compiler project used parallel agents and a synchronization approach across nearly 2,000 sessions ([Anthropic](https://www.anthropic.com/engineering/building-c-compiler)).
+Claude Code's agent teams share a task list and message each other ([docs](https://code.claude.com/docs/en/agent-teams)). Anthropic's C compiler project used parallel agents and a synchronization approach across nearly 2,000 sessions ([Anthropic](https://www.anthropic.com/engineering/building-c-compiler)).
 </Accordion>
 <Accordion title="Kanban of goals">
 Hermes points users to **kanban** for many independent tasks with dependencies or handoffs; a single card can carry its own `--goal` and keep iterating ([docs](https://hermes-agent.nousresearch.com/docs/user-guide/features/goals)). Each card is a goal loop and the board is the orchestrator.

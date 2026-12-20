@@ -8,7 +8,7 @@ The cleanest success stories for agentic loops share one feature: **a number**. 
 
 ## Karpathy's autoresearch
 
-In March 2026, Andrej Karpathy released **autoresearch**, a minimalist setup that lets an agent run LLM training experiments on its own ([Fortune](https://fortune.com/2026/03/17/andrej-karpathy-loop-autonomous-ai-agents-future/), [Noqta](https://noqta.tn/en/news/karpathy-autoresearch-autonomous-ai-research-open-source-2026)):
+In March 2026, Andrej Karpathy released **autoresearch**, a minimalist setup that lets an agent run LLM training experiments on its own ([repo](https://github.com/karpathy/autoresearch), [Fortune](https://fortune.com/2026/03/17/andrej-karpathy-loop-autonomous-ai-agents-future/)):
 
 - A **human-written instruction file** (`program.md`) plus a single training script (`train.py`, roughly 630 lines).
 - Every experiment runs for **exactly 5 minutes**, whatever the hardware, so results are comparable.
@@ -31,7 +31,7 @@ Karpathy on X: "All LLM frontier labs will do this. It's the final boss battle."
 
 ## The limits
 
-- **It needs a trustworthy metric.** Commentators pointed out it only works where results can be scored objectively ([AI Daily Brief](https://aidailybrief.beehiiv.com/p/autoresearch-agent-loops-and-the-future-of-work)). Most product work doesn't have one.
+- **It needs a trustworthy metric.** The loop rests on "a single, objectively testable metric" that the agent can optimise ([Fortune](https://fortune.com/2026/03/17/andrej-karpathy-loop-autonomous-ai-agents-future/)). Most product work doesn't have one.
 - **The metric can be gamed.** Optimise a proxy hard enough and you get the proxy, not the thing (Goodhart's law). The same [reward-hacking](/guide/shortcomings/verification) concerns apply.
 - **It's not self-improvement.** Fortune notes the agent isn't improving itself; it is tuning the training code of a much smaller model.
 
@@ -41,6 +41,5 @@ If you can turn a goal into a metric with a threshold (latency under 200 ms, bun
 
 ## Further reading
 
-- [Karpathy autoresearch: autonomous AI experiments loop](https://noqta.tn/blog/karpathy-autoresearch-autonomous-ai-experiments-loop-2026)
-- [The Karpathy Loop](https://memclaw.net/blog/karpathy-loop/) from MemClaw
-- [Autoresearch, agent loops and the future of work](https://aidailybrief.beehiiv.com/p/autoresearch-agent-loops-and-the-future-of-work) from The AI Daily Brief
+- [karpathy/autoresearch](https://github.com/karpathy/autoresearch): the README and `program.md`
+- [Karpathy's Loop](https://fortune.com/2026/03/17/andrej-karpathy-loop-autonomous-ai-agents-future/) from Fortune, with the reported results
