@@ -36,15 +36,16 @@ Conventions: page paths are relative to `content/guide/` unless they start with 
 | [Quiet token (`NO_REPLY`, formerly `HEARTBEAT_OK`)](#heartbeat-ok) | `/guide/patterns/ambient-loops#heartbeat` (built, #27) | primary | 2 |
 | [HumanLayer lights-off rewrite](#humanlayer-rewrite) | Stories: case files (#29) | anecdotal | 9 |
 | [Stripe Minions and two CI rounds](#stripe-minions) | Stories: case files (#29) | secondary | 14 |
-| [264-hour, $47,000 ping-pong](#ping-pong) | Stories: case files (#29) | anecdotal | 7 |
+| [264-hour, $47,000 ping-pong](#ping-pong) | Stories: case files (#29) | anecdotal | 6 |
 | [Vercel AI SDK factory](#vercel-factory) | Stories: case files (#29) | primary | 15 |
 | [StrongDM dark factory](#strongdm) | Stories: case files (#29) | primary (via a write-up) | 17 |
 | [Karpathy autoresearch](#autoresearch) | Stories: case files (#29) | secondary | 14 |
-| [relux.works Codex token burn](#relux-token-burn) | Tokens, plans and cost (#34) | anecdotal | 8 |
-| [Weekly plan limits](#weekly-limits) | Tokens, plans and cost (#34) | contested | 6 |
-| [22× cost of a three-agent harness](#harness-22x) | Tokens, plans and cost (#34) | secondary | 3 |
+| [relux.works Codex token burn](#relux-token-burn) | Tokens, plans and cost (#34, built) | anecdotal | 1 |
+| [Weekly plan limits](#weekly-limits) | Tokens, plans and cost (#34, built) | secondary and primary | 1 |
+| [Cost of a three-agent harness](#harness-22x) | Tokens, plans and cost (#34, built) | primary | 2 |
+| [Batch, flex and off-peak prices](#token-tiers) | Tokens, plans and cost (#34, built) | primary | 0 |
 | [17% sandbox-escape defence rate](#sandbox-escape-17) | Security of unattended loops (#33) | secondary | 1 |
-| [AgentLoop paper, arXiv 2609.33315](#agentloop) | Research agenda (#37) | primary | 5 |
+| [AgentLoop paper, arXiv 2609.33315](#agentloop) | Research agenda (#37) | primary | 4 |
 | [Blake Crosley 15 to 20% orient overhead](#crosley-overhead) | `versioning/skills-and-memory` (done, #31) | anecdotal | 1 |
 
 ---
@@ -66,7 +67,7 @@ Conventions: page paths are relative to `content/guide/` unless they start with 
 - **Source:** https://www.anthropic.com/research/harness-design-long-running-apps (announcement: https://x.com/AnthropicAI/status/2036481033621623056). Summaries also cited: victorinollc.com, a gist, Ruh AI.
 - **Evidence:** primary (`field-reports/public-record.mdx:37`).
 - **Retold on (4):** `patterns/maker-checker.mdx` (evaluator dropped as overhead, plus a link), `goals/judges.mdx` (why a separate evaluator), `goals/open-questions.mdx`, `field-reports/public-record.mdx`. Links to the home: `foundations/anatomy.mdx`, `goals/index.mdx`, `factories/why-factories-fail.mdx`, `factories/models.mdx`, `shortcomings/the-hype-debate.mdx`. Listed in `sources.mdx`.
-- **See also:** the [22× cost figure](#harness-22x), which comes from a summary of this post.
+- **See also:** the [cost of a run](#harness-22x), from the same post.
 
 ### core-model
 
@@ -188,7 +189,7 @@ Conventions: page paths are relative to `content/guide/` unless they start with 
 - **Planned home:** Stories: case files (#29), anchor `#ping-pong`. Today `field-reports/public-record.mdx:90`.
 - **Source:** primary missing. All pages cite an aggregator post, https://baeseokjae.github.io/posts/ai-agent-api-cost-horror-story-2026/; the original report isn't linked.
 - **Evidence:** anecdotal.
-- **Retold on (7):** `field-reports/public-record.mdx:90`, `field-reports/public-record.mdx:92`, `field-reports/index.mdx:17`, `shortcomings/cost.mdx:28`, `patterns/graphs-and-teams.mdx` (one sentence, no figures), `remedies/loop-reporting.mdx:59`, `shortcomings/reliability.mdx:26`.
+- **Retold on (7):** `field-reports/public-record.mdx:90`, `field-reports/public-record.mdx:92`, `field-reports/index.mdx:17`, `patterns/graphs-and-teams.mdx` (one sentence, no figures), `remedies/loop-reporting.mdx:59`, `shortcomings/reliability.mdx:26`.
 
 ### vercel-factory
 
@@ -257,32 +258,39 @@ Conventions: page paths are relative to `content/guide/` unless they start with 
 - **Home:** `hosts/fleet-economics.mdx`, anchor `#one-model-the-duty-cycle` (built in #32). Calculation: `research/agent-clouds-fleet-model.py`.
 - **Source:** vendor pricing pages, linked in the page's meter table.
 - **Evidence:** arithmetic on primary rates; the usage profile is an assumption.
-- **Retold on:** none. Token costs for the same agent go to #34 (`research/handover-32-to-34-token-costs.md`).
+- **Retold on:** none. Token costs are estimated separately at `factories/tokens-and-cost.mdx#monthly-estimate`.
 
 ### relux-token-burn
 
-- **Fact:** relux.works' analysis of 3,808 Codex sessions: goal mode re-fired about 0.03 s after each turn, 173 continuations in 48 minutes each re-reading 120k to 470k tokens, and 52 goal sessions used about half of all input tokens.
-- **Planned home:** Tokens, plans and cost (#34), anchor `#codex-goal-burn`. Today `shortcomings/cost.mdx:26`.
+- **Fact:** relux.works' analysis of 3,808 Codex sessions (July to September 2026): goal mode re-fired about 0.03 s after each turn while an orchestrator waited for its child agents; 173 continuations in 48 minutes, 120k to 470k tokens re-read per model call, 149 million input tokens in total; 52 goal sessions used half of all input tokens. The 48-minute run used a third-party model whose malformed tool calls disabled longer waits.
+- **Home:** `factories/tokens-and-cost.mdx`, anchor `#codex-goal-burn` (built in #34).
 - **Source:** https://relux.works/en/blog/codex-goal-token-burn/
-- **Evidence:** anecdotal (`shortcomings/cost.mdx:26`, `field-reports/public-record.mdx:87`).
-- **Retold on (8):** `shortcomings/cost.mdx:26`, `shortcomings/cost.mdx:27`, `goals/budgets-and-lifecycle.mdx:58`, `environments/index.mdx` (`#codex`, one sentence until #34 lands), `field-reports/public-record.mdx:83`, `field-reports/public-record.mdx:85`, `field-reports/public-record.mdx:87`. Listed in `sources.mdx:125`.
+- **Evidence:** anecdotal.
+- **Retold on (1):** `field-reports/public-record.mdx` (accordion; #29). `goals/budgets-and-lifecycle.mdx`, `environments/index.mdx` (`#codex`) and `remedies/loop-reporting.mdx` link the anchor.
 
 ### weekly-limits
 
-- **Fact:** Anthropic added weekly usage limits for Claude Code in 2025 to curb continuous 24/7 background use; in late October 2026 Max 20x became Ultra and verified Ultra accounts lost the five-hour window, while weekly limits stayed. Codex users report burning a weekly limit in a day.
-- **Planned home:** Tokens, plans and cost (#34), anchor `#plan-limits`. Today `shortcomings/cost.mdx:37`.
-- **Source:** https://techcrunch.com/2025/07/28/anthropic-unveils-new-rate-limits-to-curb-claude-code-power-users/ (reporting; Anthropic's own announcement isn't linked). Ultra: vanja.io, Developer's Digest.
-- **Evidence:** secondary for the 2025 dates; contested on whether the Ultra change covers interactive Claude Code sessions (`environments/index.mdx#timeline`).
-- **Retold on (4):** `shortcomings/cost.mdx:37`, `shortcomings/cost.mdx:39`, `environments/index.mdx` (`#claude-code`, `#timeline`). Listed in `sources.mdx:168`.
-- **Note:** the caps were announced on 28 July 2025 and took effect on 28 August 2025 (both dates are in the TechCrunch piece).
+- **Fact:** Anthropic announced weekly limits on 28 July 2025, effective 28 August, to curb continuous 24/7 background use. December 2026: Claude Pro and Max have a five-hour and a weekly limit; Ultra (formerly Max 20x) has only the weekly one once the account is verified, Claude Code included. ChatGPT Plus has both, ChatGPT Pro only the weekly one. Also here: what each vendor's terms say about unattended use of a plan login.
+- **Home:** `factories/tokens-and-cost.mdx`, anchor `#plan-limits` (built in #34).
+- **Source:** https://techcrunch.com/2025/07/28/anthropic-unveils-new-rate-limits-to-curb-claude-code-power-users/ (2025 dates); https://support.claude.com/en/articles/17728952-what-is-the-ultra-plan and https://support.claude.com/en/articles/11145838-use-claude-code-with-your-pro-max-or-ultra-plan (current rules); https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan (ChatGPT).
+- **Evidence:** secondary for the 2025 dates, primary for the current rules. The older dispute about interactive Claude Code sessions on Ultra is settled by Anthropic's help pages.
+- **Retold on (1):** `environments/index.mdx` (`#timeline`, as dated events).
 
 ### harness-22x
 
-- **Fact:** A full run of Anthropic's three-agent harness took about 6 hours and $200, roughly 22× a solo agent.
-- **Planned home:** Tokens, plans and cost (#34), anchor `#multi-agent-cost`. Today `shortcomings/cost.mdx:30`.
-- **Source:** primary missing. All three pages cite a Ruh AI summary (https://www.ruh.ai/blogs/...); check the [Anthropic post](#harness-design) for the figure before keeping it.
-- **Evidence:** secondary.
-- **Retold on (2):** `shortcomings/cost.mdx:30`, `field-reports/public-record.mdx:36`.
+- **Fact:** Same prompt, two setups: a single agent took 20 minutes and $9, Anthropic's three-agent harness 6 hours and $200, "over 20x more expensive". A later, simpler harness on a different app: just under 4 hours and $124.70.
+- **Home:** `factories/tokens-and-cost.mdx`, anchor `#multi-agent-cost` (built in #34).
+- **Source:** https://www.anthropic.com/research/harness-design-long-running-apps
+- **Evidence:** primary.
+- **Retold on (2):** `field-reports/public-record.mdx` (#29), still citing the Ruh AI summary.
+
+### token-tiers
+
+- **Fact:** Batch, completion-window, flex, off-peak and priority prices by vendor, checked 25 December 2026. OpenAI is winding down flex.
+- **Home:** `factories/tokens-and-cost.mdx`, anchor `#cheaper-tiers` (built in #34). The worked monthly estimate is at `#monthly-estimate`.
+- **Source:** vendor docs, linked in the table.
+- **Evidence:** primary.
+- **Retold on:** none. `remedies/off-peak-tokens.mdx` links the table.
 
 ### sandbox-escape-17
 
@@ -300,7 +308,7 @@ Conventions: page paths are relative to `content/guide/` unless they start with 
 - **Planned home:** Research agenda (#37), anchor `#agentloop`. Today `goals/open-questions.mdx:28`.
 - **Source:** https://arxiv.org/abs/2609.33315
 - **Evidence:** primary (`goals/open-questions.mdx:28`).
-- **Retold on (5):** `goals/open-questions.mdx:28`, `remedies/loop-reporting.mdx:57`, `shortcomings/reliability.mdx:47`, `shortcomings/cost.mdx:63`, `idea-board.mdx:38`. Listed in `sources.mdx:63`.
+- **Retold on (4):** `goals/open-questions.mdx:28`, `remedies/loop-reporting.mdx:57`, `shortcomings/reliability.mdx:47`, `idea-board.mdx:38`. Listed in `sources.mdx:63`.
 
 ### crosley-overhead
 

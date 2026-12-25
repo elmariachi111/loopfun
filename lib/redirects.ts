@@ -23,6 +23,7 @@ export const redirects: Record<string, string> = {
   '/guide/factories/guardrails-in-code': '/guide/versioning/guardrails-in-code',
   '/guide/factories/languages': '/guide/versioning/languages',
   '/guide/factories/starter-repo': '/guide/versioning/starter-repo',
+  '/guide/shortcomings/cost': '/guide/factories/tokens-and-cost',
   '/guide/shortcomings/context-and-memory': '/guide/versioning/skills-and-memory',
   '/guide/versioning/landscape': '/guide/versioning',
   '/guide/versioning/provenance': '/guide/versioning/local-history',

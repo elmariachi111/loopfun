@@ -11,6 +11,7 @@
     "tools",
     "models",
     "factory-as-code",
+    "tokens-and-cost",
     "pitfalls",
     "why-factories-fail"
   ]

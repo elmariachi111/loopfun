@@ -43,7 +43,7 @@ The rest of the field grew out of that line:
 - **No way to verify.** Without tests or type checks, the agent marks things complete that don't work ([Sid Bharath](https://sidbharath.com/blog/ralph-wiggum-claude-code/)).
 - **It builds things twice.** A search misses existing code and the agent writes it again. Huntley's fix is a line in the prompt: search first, don't assume it isn't implemented.
 - **You wake up to a broken build.** Then decide whether to reset the repo and restart, or write a rescue prompt.
-- **It burns the quota.** A stuck loop repeats the same error until something outside stops it. See [Cost](/guide/shortcomings/cost).
+- **It burns the quota.** A stuck loop repeats the same error until something outside stops it. See [Tokens, plans and cost](/guide/factories/tokens-and-cost).
 
 ## Example
 
