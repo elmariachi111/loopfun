@@ -64,7 +64,7 @@ Asking a person before every risky action works, and it ends the autonomy. The p
 3. **Keep secrets out of reach.** Give a run only the credentials its task needs, and let a proxy add them [outside the machine](/guide/hosts/operations#secrets).
 4. **Give each agent its own identity,** scoped and revocable, instead of a person's token.
 5. **Enforce rules outside the model.** The agent must not be able to edit its permission settings, hooks, CI workflows or [the checks that judge it](/guide/versioning/guardrails-in-code).
-6. **Gate what can't be undone:** deploys, payments, deletions, public posts. If nobody answers, the answer is no.
+6. **Gate what can't be undone:** [deploys](/guide/factories/shipping), payments, deletions, public posts. If nobody answers, the answer is no.
 7. **Review standing instructions and memory like code.** That covers `AGENTS.md`, skills, goal files and memory stores. Record where each entry came from, and be able to delete it.
 8. **Cap spend.** "Denial of wallet" attacks steer an agent into long, costly tool chains; [hard caps](/guide/factories/tokens-and-cost#controls-that-work) limit the bill.
 

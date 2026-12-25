@@ -99,6 +99,13 @@ const heroLinks = [
 const recentlyUpdated = [
   {
     date: '2026-12-25',
+    href: `${docsRoute}/factories/shipping`,
+    section: 'Software factories',
+    title: 'Shipping agent changes',
+    body: 'Why CI should not hold deploy keys, review sized to the risk, staged releases and fast undo.',
+  },
+  {
+    date: '2026-12-25',
     href: `${docsRoute}/what-to-loop`,
     section: 'Why loop',
     title: 'What to loop',
@@ -110,13 +117,6 @@ const recentlyUpdated = [
     section: 'Software factories',
     title: 'Security of unattended loops',
     body: 'How often prompt injection works, what the 17% sandbox-escape figure measures, and a checklist that limits the damage.',
-  },
-  {
-    date: '2026-12-25',
-    href: `${docsRoute}/field-reports`,
-    section: 'Why loop',
-    title: 'Stories from the trenches',
-    body: 'Eight case files from original sources, sorted by what works, what breaks and what it costs.',
   },
 ];
 
