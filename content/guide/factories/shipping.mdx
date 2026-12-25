@@ -46,7 +46,7 @@ None of this stops bad code in an approved merge. The rest of this page is about
 
 Three rules keep the tiers honest:
 
-- **The change sets the tier, not the author.** A classifier reads the diff. Changes to CI workflow files always need a person.
+- **The change sets the tier, not the author.** A classifier reads the diff, and changes to CI workflow files always need a person. Only authors on the repo's trusted list get the lighter tiers; everyone else needs a second person.
 - **An agent's approval never counts as a person's.** Whoever directed the agent counts as one reviewer.
 - **An approval covers one commit.** A new push from the agent needs a new approval.
 

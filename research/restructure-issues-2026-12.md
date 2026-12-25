@@ -17,6 +17,9 @@ These drafts were filed as GitHub issues #22 to #40, with #41 as the tracking is
 - `remedies/off-peak-tokens.mdx`: the "ideal flex customer" argument needs a rethink, because OpenAI is winding flex down. Owner: #37.
 - `factories/pitfalls.mdx`: the Thoughtworks blip on heavy up-front specs has left the current radar, Ona is named without its new owner (OpenAI), and the "honest summary" overlaps `/guide/what-to-loop#task-types`. Owner: #37.
 - `/guide/what-to-loop` is linked from Start here in a sentence; consider a card when the cards are renumbered. Owner: #38.
+- `shortcomings/humans.mdx` could link `/guide/factories/shipping#gates` under "What helps". Owner: #37.
+- `/guide/factories/shipping#rollback` says Anthropic has no circuit breaker that tightens approvals when reverts climb. That dates from October 2026, so recheck it. Owner: #39.
+- Over budget and worth a trim: `factories/tokens-and-cost`, `factories/models`, `factories/shipping`, the case files. Owner: #40.
 - The field-report issue form works only once it's on `main`. After the merge, test the "Share your story" button and check that "Disagree? Discuss" still opens a blank issue. Owner: whoever merges wave 2.
 - The Claude Code with Ollama example on `/guide/factories/models#local-inference` is assembled from the docs and hasn't been run. Owner: #40.
 - `shortcomings/humans.mdx` (~line 21): the "2 a.m. incident" image isn't in either cited source. Owner: #37.
@@ -47,7 +50,7 @@ These drafts were filed as GitHub issues #22 to #40, with #41 as the tracking is
 - [x] #33 Running factories: factory pages, security, reliability (`15db73f`)
 - [x] #34 Running factories: tokens, plans and cost (`ad32bc7`)
 - [x] #35 Running factories: models and local inference (`be4074d`)
-- [ ] #36 Running factories: shipping agent changes
+- [x] #36 Running factories: shipping agent changes (`7ed3c9c`)
 
 **Phase 2 and 3**
 - [ ] #37 What's still open
@@ -61,6 +64,7 @@ These drafts were filed as GitHub issues #22 to #40, with #41 as the tracking is
 | After Phase 0 (20 Dec 2026) | 74 | 73,796 | Hygiene and sources; no merges yet. The glossary moved to Reference. |
 | After Phase 1, wave 1 (25 Dec 2026) | 57 | 58,958 | #26, #28, #31, #32 merged. |
 | After Phase 1, wave 2 (25 Dec 2026) | 58 | 57,294 | #27, #29, #34, #35 merged. Two new pages and eight case files. |
+| After Phase 1, wave 3 (25 Dec 2026) | 58 | 57,682 | #30, #33, #36 merged. Phase 1 is complete. |
 
 Suggested labels: `hygiene`, `structure`, `merge`, `new-page`, `sources`, `tooling`, `good first issue`.
 
