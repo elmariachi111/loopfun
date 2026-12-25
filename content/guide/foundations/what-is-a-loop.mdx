@@ -50,7 +50,7 @@ Anthropic's [Harness design for long-running apps](https://www.anthropic.com/res
 
 Before each chunk, generator and evaluator agreed on a **sprint contract**: what "done" means, settled before any code was written. That is a goal with acceptance criteria, negotiated inside the loop.
 
-The post's wider lesson is that every harness component "encodes an assumption about what the model can't do on its own". With a stronger model, the author dropped the sprints and moved the evaluator to a single pass at the end. [Maker/checker](/guide/patterns/maker-checker) generalises the pattern, and [Cost](/guide/shortcomings/cost) has what it costs.
+The post's wider lesson is that every harness component "encodes an assumption about what the model can't do on its own". With a stronger model, the author dropped the sprints and moved the evaluator to a single pass at the end. [Maker/checker](/guide/patterns/maker-checker) generalises the pattern, and [Tokens, plans and cost](/guide/factories/tokens-and-cost#multi-agent-cost) has what it cost.
 
 ## Four layers of loops [#four-layers]
 

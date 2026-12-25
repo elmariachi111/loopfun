@@ -46,7 +46,7 @@ Some goals spend most of their time **waiting**: for CI, a deploy, a long build 
 
 - **Claude Code** skips the evaluation while a sub-agent or background command is still running, and starts a new turn when the result arrives. If that takes 30 minutes it checks in, then backs off ([docs](https://code.claude.com/docs/en/goal)). <Evidence level="primary" />
 - **Hermes** holds the next continuation while its sub-agents work, but not for ordinary background processes. For those, `/goal wait <pid>` parks the loop until the process exits ([docs](https://hermes-agent.nousresearch.com/docs/user-guide/features/goals)). <Evidence level="primary" />
-- **Codex** starts the next turn almost at once, according to one analysis of session logs, and offers its sleep tool to only some models by default. Setting `sleep_tool` to `always_on` in the config enables it for all of them ([relux.works](https://relux.works/en/blog/codex-goal-token-burn/)). <Evidence level="anecdotal" /> [Cost](/guide/shortcomings/cost#the-numbers-people-cite) has what one waiting goal burned that way.
+- **Codex** starts the next turn almost at once, according to one analysis of session logs, and offers its sleep tool to only some models by default. Setting `sleep_tool` to `always_on` in the config enables it for all of them ([relux.works](https://relux.works/en/blog/codex-goal-token-burn/)). <Evidence level="anecdotal" /> One waiting goal [burned millions of tokens](/guide/factories/tokens-and-cost#codex-goal-burn) that way.
 
 If your harness can't wait, end the goal and let an event or a schedule start the next one ([Ambient loops](/guide/patterns/ambient-loops)).
 

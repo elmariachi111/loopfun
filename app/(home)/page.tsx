@@ -99,6 +99,13 @@ const heroLinks = [
 const recentlyUpdated = [
   {
     date: '2026-12-25',
+    href: `${docsRoute}/factories/tokens-and-cost`,
+    section: 'Software factories',
+    title: 'Tokens, plans and cost',
+    body: 'What a loop burns and why, plans or API keys, who sells cheaper tokens, and a monthly estimate you can redo.',
+  },
+  {
+    date: '2026-12-25',
     href: `${docsRoute}/foundations/what-is-a-loop`,
     section: 'Foundations',
     title: 'What is an agentic loop?',
@@ -110,13 +117,6 @@ const recentlyUpdated = [
     section: 'Why loop',
     title: 'State of the art',
     body: 'Six ways to run a goal loop in one dated comparison, plus the adoption study and a single timeline.',
-  },
-  {
-    date: '2026-12-25',
-    href: `${docsRoute}/hosts`,
-    section: 'Hosting',
-    title: 'Hosting',
-    body: 'One table of what survives sleep, how long hosts keep it and when they cut a loop off, plus which host fits which loop.',
   },
 ];
 
