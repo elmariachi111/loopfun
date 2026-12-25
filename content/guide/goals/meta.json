@@ -1,5 +1,5 @@
 {
-  "title": "Goals",
+  "title": "Goals that end",
   "icon": "Crosshair",
-  "pages": ["index", "writing-goals", "judges", "budgets-and-lifecycle", "standing-goals", "open-questions"]
+  "pages": ["index", "judges", "budgets-and-lifecycle", "standing-goals", "open-questions"]
 }

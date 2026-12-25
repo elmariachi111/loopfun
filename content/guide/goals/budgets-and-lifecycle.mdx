@@ -4,76 +4,68 @@ description: Every goal needs a way to end without success, a set of states it m
 icon: Hourglass
 ---
 
+Meeting the goal is only one way a loop can end. **Every goal also needs a budget, a rule for giving up when progress stalls, a way to wait without spending, and a place to live between sessions.** In the [plan, act, check, decide cycle](/guide/foundations/what-is-a-loop#cycle), these are the parts of Decide that aren't "met".
+
 ## Budgets: the second exit
 
-A completion condition is the happy exit. A **budget** is the exit for everything else: the goal is impossible, the judge is broken, the agent is thrashing. Every loop guide published in 2026 repeats the same rule: *a machine-checkable exit condition, plus a hard cap* ([heyuan110](https://www.heyuan110.com/posts/ai/2026-07-03-agentic-loops/), [MindStudio](https://www.mindstudio.ai/blog/agentic-loop-design-goals-verification-criteria)).
-
-Budgets come in four units, and the harnesses picked different ones:
+A **budget** ends the loop when the goal is impossible, the judge is broken or the agent is thrashing. The common rule is *a machine-checkable exit condition, plus a hard cap* ([heyuan110](https://www.heyuan110.com/posts/ai/2026-07-03-agentic-loops/), [MindStudio](https://www.mindstudio.ai/blog/agentic-loop-design-goals-verification-criteria)). Caps come in four units:
 
 | Unit | Example | Good at | Bad at |
 |---|---|---|---|
-| **Turns** | Hermes `goals.max_turns: 20`, Ralph `--max-iterations` | Simple and predictable | One turn can cost 5k or 500k tokens |
-| **Tokens** | Codex goal token budget | Closer to real cost | Codex leaves it unset by default; reports disagree on syntax <Evidence level="contested" /> |
-| **Money** | Hermes gateway spending limits (v0.23) | What finance actually cares about | Needs pricing awareness in the harness |
-| **Time** | Karpathy's autoresearch gives every experiment exactly 5 minutes ([repo](https://github.com/karpathy/autoresearch)) | Natural for metric loops; makes runs comparable | Wastes slack or cuts work short |
+| **Turns** | Hermes `goals.max_turns`, Ralph `--max-iterations`, "or stop after 20 turns" in a Claude Code condition | Simple and predictable | One turn can cost 5k or 500k tokens |
+| **Tokens** | Codex `goals.max_goal_token_budget`; goals have no configured limit unless you set it ([config reference](https://developers.openai.com/codex/config-reference)) <Evidence level="primary" /> | Closer to real cost | Says nothing about price or time |
+| **Money** | [Hermes gateway spending limits](/guide/environments/hermes#cost-controls) | What finance actually cares about | Needs pricing awareness in the harness |
+| **Time** | [Autoresearch](/guide/patterns/metric-loops) gives every experiment 5 minutes | Natural for metric loops; makes runs comparable | Wastes slack or cuts work short |
 
-What happens **when the budget runs out** matters as much as the cap itself. Codex injects a budget-limit prompt telling the model to stop and report ([Daniel Vaughan](https://codex.danielvaughan.com/2026/05/07/codex-cli-goal-command-persisted-long-horizon-workflows-pause-resume-budget/)); Hermes auto-pauses with "⏸ Goal paused, 20/20 turns used" and waits for you to resume. Both preserve the work done so far, which is the important part.
+**What happens when the budget runs out** matters as much as the cap. Codex injects a prompt telling the model to summarise progress and remaining work instead of starting something new. That makes it a soft stop: one expensive turn can overshoot the cap ([Daniel Vaughan](https://codex.danielvaughan.com/2026/05/07/codex-cli-goal-command-persisted-long-horizon-workflows-pause-resume-budget/)). Hermes pauses the goal and waits for you to resume. Both keep the work done so far. <Evidence level="secondary" />
 
 ## Stall: the third exit
 
-A budget catches a loop that can't succeed, but only after it has spent the whole budget. [Mori's December 2026 article](https://x.com/0xjmori/status/2131733742292963674) argues for **three honest exits**, and says the third is the one people forget and the one that saves the most money: <Evidence level="anecdotal" />
+A budget catches a loop that can't succeed, but only after spending all of it. A **stall exit** fires earlier, when more passes have stopped helping. [One practitioner](/guide/foundations/harness-loop-graph) argues it is the exit people forget and the one that saves the most money. <Evidence level="anecdotal" />
 
-| Exit | Fires when | Example |
-| --- | --- | --- |
-| **Success** | The evidence says done | Tests green |
-| **Budget** | You ran out of what you allowed | Turns, tokens, dollars |
-| **Stall** | More rounds stopped helping | The same result twice |
+- **Same result twice: stop and escalate.** Hand over the goal, what was tried and what came back. Either the agent can't see something it needs, or the task was framed wrong.
+- **No closer after two passes: change something other than the code.** That means the context, the tools or the goal. Failing tests going 12 → 7 → 4 → 4 → 4 are stalled. Review comments going 9 → 3 → 5 are diverging: fixes are creating new problems.
 
-The dishonest exit is the model deciding it's done (see [Judges](/guide/goals/judges#a-loop-is-only-as-strong-as-its-weakest-proof)).
+Built-in goal modes are mostly built around success and budget, though a model judge can also [declare a goal impossible](/guide/goals/judges#how-judges-fail). So a same-result check usually lives in your own hook, or in the goal text: "stop and report if the same test fails twice for the same reason". The worked example in [Stop Hand-Holding Your Coding Agent](https://arxiv.org/pdf/2607.00038) ends with "no-progress after two barren rounds". Research on [runtime control](/guide/shortcomings/reliability#runtime-control) automates the same bet.
 
-The stall rule is simple: keep a list of what each attempt produced, and **when the agent gets the same result twice, stop and escalate** with the goal, what was tried and what it saw. At that point the loop has stopped learning; the missing piece is something the agent can't see, or the task was framed wrong. "A loop can fix the work. It can't fix the question."
-
-It shows up in the progress signal before it shows up on the bill:
-
-| Signal | Rounds | Reading |
-| --- | --- | --- |
-| Failing tests | 12 → 7 → 4 → 4 → 4 | Stalled: rounds four and five were wasted |
-| Review comments | 9 → 3 → 5 | Diverging: fixes are creating new problems |
-
-The heuristic: **if the distance to the goal didn't shrink in two rounds, stop and change something other than the code**: the context, the tools, the goal. A fourth identical round isn't persistence; it's "a bug with a budget". Research on runtime control makes the same bet with more machinery: the [AgentLoop paper](https://arxiv.org/abs/2609.33315) stops when iterations stop adding evidence (see [Reliability](/guide/shortcomings/reliability#runtime-control)). Built-in goal modes are mostly built around success and budget (Claude Code's evaluator can also [declare a goal impossible](/guide/goals/judges#how-judges-fail)), so a same-result check usually lives in your own hook or in the goal text ("stop and report if the same test fails twice for the same reason").
+<Callout title="Name how it ended">
+  A stalled or exhausted loop hasn't succeeded. The same paper asks loops to report one of five endings: **success**, a clean **no-op**, **blocked**, **stalled** or **exhausted**.
+</Callout>
 
 ## Lifecycle: goals have states
 
-Once goals persist, they need states. Codex's are the most explicit ([SmartScope](https://smartscope.blog/en/blog/codex-goal-ralph-loop/), [Daniel Vaughan](https://codex.danielvaughan.com/2026/05/03/codex-cli-goal-mode-persistent-objectives-token-budgets-agentic-loops/)):
+Once goals persist, they need states. Codex's are the most explicit ([Daniel Vaughan](https://codex.danielvaughan.com/2026/05/07/codex-cli-goal-command-persisted-long-horizon-workflows-pause-resume-budget/)): <Evidence level="secondary" />
 
-<Flow steps={['pursuing', 'paused', 'achieved / unmet / budget-limited']} caption="Codex goal states. Pause keeps the full audit context; resume picks up where it left off." />
+<Flow steps={['pursuing', 'paused', 'achieved / unmet / budget-limited']} caption="Codex goal states. Unmet means blocked by something outside the loop. Pause keeps the full context; resume picks up where it left off." />
 
-- `/goal` sets or replaces, `/goal` alone shows status, `/goal pause` and `/goal resume` suspend it, and `/goal clear` drops it (Codex). Claude Code has `/goal <condition>`, `/goal` for status and `/goal clear` ([docs](https://code.claude.com/docs/en/goal)).
-- **Changing a goal mid-flight** is an underexplored area. Today you mostly clear and re-set, which loses the judge's accumulated sense of progress.
+**Changing a goal mid-run** is handled differently everywhere. In Codex, `/goal edit` revises the objective ([docs](https://developers.openai.com/codex/cli/slash-commands)). In Hermes, `/goal add` appends acceptance criteria without resetting the loop ([docs](https://hermes-agent.nousresearch.com/docs/user-guide/features/goals)). In Claude Code, a new goal replaces the old one ([docs](https://code.claude.com/docs/en/goal)). <Evidence level="primary" />
 
 ## Pacing: what a goal costs while it waits
 
-A special case that has caused real pain: goals that are **waiting** for something, like CI, a deploy or a long build.
+Some goals spend most of their time **waiting**: for CI, a deploy, a long build or another agent. A loop needs a notion of **"not done, but nothing to do right now"**, or it turns waiting into spending. The harnesses differ here:
 
-An analysis of Codex sessions by [relux.works](https://relux.works/en/blog/codex-goal-token-burn/) claims goal mode restarts the model about 0.03 s after each turn. When the agent is waiting, that turns into a hot poll loop: one example fired **173 continuations in 48 minutes**, each re-reading 120k–470k tokens of context, until the provider returned 429. <Evidence level="anecdotal" /> The same post claims Claude Code pauses between continuations instead, and points to a Codex `sleep_tool` setting as the workaround.
+- **Claude Code** skips the evaluation while a sub-agent or background command is still running, and starts a new turn when the result arrives. If that takes 30 minutes it checks in, then backs off ([docs](https://code.claude.com/docs/en/goal)). <Evidence level="primary" />
+- **Hermes** holds the next continuation while its sub-agents work, but not for ordinary background processes. For those, `/goal wait <pid>` parks the loop until the process exits ([docs](https://hermes-agent.nousresearch.com/docs/user-guide/features/goals)). <Evidence level="primary" />
+- **Codex** starts the next turn almost at once, according to one analysis of session logs, and offers its sleep tool to only some models by default. Setting `sleep_tool` to `always_on` in the config enables it for all of them ([relux.works](https://relux.works/en/blog/codex-goal-token-burn/)). <Evidence level="anecdotal" /> [Cost](/guide/shortcomings/cost#the-numbers-people-cite) has what one waiting goal burned that way.
 
-The lesson applies generally: a goal loop needs a notion of **"not done, but nothing to do right now"**, meaning a sleep, a backoff or a wake-on-event, or it turns waiting into spending.
+If your harness can't wait, end the goal and let an event or a schedule start the next one ([Ambient loops](/guide/patterns/ambient-loops)).
 
 ## Persistence: where does the goal live?
 
 | Harness | Where the goal lives | Survives |
 |---|---|---|
 | Ralph (DIY) | `PROMPT.md` plus progress files and git | Everything, because it's just files |
-| Codex | The thread | Crash and reboot, but it only runs while a session is open ([Daniel Vaughan](https://codex.danielvaughan.com/2026/05/07/codex-cli-goal-command-persisted-long-horizon-workflows-pause-resume-budget/)) |
-| Claude Code | The session | The session; for longer horizons use background sessions or routines |
-| Hermes | Session store plus config; kanban cards can carry `--goal` | Sessions, per secondary sources <Evidence level="secondary" /> |
-| OpenClaw | `HEARTBEAT.md` and `memory/goals.md` | Everything, but as unstructured text |
+| Codex | The thread | Compaction, crashes and reboots ([Daniel Vaughan](https://codex.danielvaughan.com/2026/05/07/codex-cli-goal-command-persisted-long-horizon-workflows-pause-resume-budget/)) <Evidence level="secondary" /> |
+| Claude Code | The session | Closing it: a resumed session restores an active goal, with turn count and timer reset ([docs](https://code.claude.com/docs/en/goal)) <Evidence level="primary" /> |
+| Hermes | The session store | Closing it: `/resume` restores the goal as you left it ([docs](https://hermes-agent.nousresearch.com/docs/user-guide/features/goals)) <Evidence level="primary" /> |
+
+**Surviving isn't the same as running.** A stored goal makes no progress until its session is open again, so work that has to continue while your laptop sleeps needs [a host](/guide/hosts) or a scheduled routine.
 
 No two tools share a goal format. A goal set in Codex means nothing to Claude Code, and vice versa. See [Open questions](/guide/goals/open-questions).
 
-## Further reading
+## Sources
 
-- [/goal: The Six-Hour Codex Run That Survived a Five-Hour Pause](https://tectontide.com/en/blog/codex-goal-six-hour-run/)
-- [Codex v0.128.0: /goal keeps working until it's done, even across sessions](https://dev.to/evan-dong/codex-v01280-goal-keeps-working-until-its-done-even-across-sessions-5d85)
-- [Token limits: Codex /goal and Claude Code](https://cool-solution.com/en/blog/token-limits-codex-claude-code-2026)
-- [AI Agent Token Budget Enforcement](https://waxell.ai/blog/ai-agent-token-budget-enforcement)
+- Vendor docs: [Claude Code](https://code.claude.com/docs/en/goal), [Hermes Agent](https://hermes-agent.nousresearch.com/docs/user-guide/features/goals), Codex [slash commands](https://developers.openai.com/codex/cli/slash-commands) and [config reference](https://developers.openai.com/codex/config-reference)
+- [Codex CLI /goal: persisted long-horizon workflows](https://codex.danielvaughan.com/2026/05/07/codex-cli-goal-command-persisted-long-horizon-workflows-pause-resume-budget/), Daniel Vaughan
+- [Stop Hand-Holding Your Coding Agent](https://arxiv.org/pdf/2607.00038) (arXiv)
+- Further reading: [the six-hour Codex run that survived a five-hour pause](https://tectontide.com/en/blog/codex-goal-six-hour-run/), [AI agent token budget enforcement](https://waxell.ai/blog/ai-agent-token-budget-enforcement)

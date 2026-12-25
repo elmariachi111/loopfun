@@ -104,7 +104,7 @@ The orders domain is there to copy patterns from, not to keep. Replace `src/` wi
 <Step>
 ### Point your agent at it
 
-Claude Code picks up `CLAUDE.md` and the hooks automatically. Other agents read `AGENTS.md`, which tells them to run the per-file check after each edit and `verify:fast` before finishing. Give a [goal loop](/guide/goals/writing-goals) a condition like "`npm run verify` passes and no gate file changed", which a machine can check.
+Claude Code picks up `CLAUDE.md` and the hooks automatically. Other agents read `AGENTS.md`, which tells them to run the per-file check after each edit and `verify:fast` before finishing. Give a [goal loop](/guide/goals#checkable) a condition like "`npm run verify` passes and no gate file changed", which a machine can check.
 </Step>
 <Step>
 ### Measure before you believe

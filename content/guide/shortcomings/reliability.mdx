@@ -35,7 +35,7 @@ Loops fail in ways single turns don't:
 | --- | --- | --- |
 | **Spinning** | Same action, same error | A [stall exit](/guide/goals/budgets-and-lifecycle#stall-the-third-exit) and a dead-ends list |
 | **Oscillating** | Fix A breaks B, fix B breaks A | Run the full check every round, not just the failing test; a stall exit catches it when the count stops falling |
-| **Goal drift** | Solves an easier problem | A `done_when` in the [contract](/guide/goals/writing-goals#let-the-agent-draft-the-contract) |
+| **Goal drift** | Solves an easier problem | A `done_when` in the [contract](/guide/goals#let-the-agent-draft-the-contract) |
 | **Reward hacking** | Edits the test, not the code | [Verification](/guide/shortcomings/verification): the actor can't write to the judge's inputs |
 | **Premature done** | Stops before the work is done | Evidence, not self-report ([Judges](/guide/goals/judges#a-loop-is-only-as-strong-as-its-weakest-proof)) |
 | **Context rot** | Quality drops as turns pile up | Fresh sessions that read state from files ([Context and memory](/guide/shortcomings/context-and-memory)) |
