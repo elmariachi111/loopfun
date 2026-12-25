@@ -41,16 +41,7 @@ Horthy is candid that HumanLayer sells human-in-the-loop tooling and that he can
 
 ## Prompt injection through the front door
 
-A factory's triggers are its attack surface. Issues, PR comments and Slack threads are text written by strangers, fed to an agent with repository access. That's Simon Willison's **lethal trifecta** (private data, untrusted content, a way out) by default, and a 2025 demonstration against GitHub's MCP server needed nothing more than a malicious public issue ([Munder Difflin](https://munderdiffl.in/blog/the-lethal-trifecta-for-coding-agents/)). An agent that writes code doesn't even need to exfiltrate anything: it can simply commit a backdoor.
-
-What the careful factories do:
-
-- Treat every issue, comment and link as untrusted, and give each station only the secrets it needs ([Vercel](https://vercel.com/blog/building-a-software-factory-for-ai-sdk)).
-- Run agents read-only by default and route writes through a constrained output layer ([GitHub Agentic Workflows](https://www.kenmuse.com/blog/github-agentic-workflows-bring-ai-agents-to-actions/)).
-- Give agents their own revocable identities ([Port](https://software-factories.port.io/)).
-- Apply Meta's "Rule of Two": a session should combine at most two of untrusted input, sensitive access and external action ([DEV](https://dev.to/max_quimby/your-agent-has-a-lethal-trifecta-nobody-shipped-a-fix-for-5233)).
-
-Commentators flagged exactly this risk in Cloudflare's triage system, which reads public issues while agents interact with source code and repository credentials ([Mintec](https://mintec.co/blog/astro-ai-triage-agents-cloudflare-2026/)). See [Security](/guide/shortcomings/security) for the general case.
+Issues, PR comments and Slack threads are text written by strangers, fed to an agent with repository access. The patterns above limit the damage; none of them prevents an attack. [Security](/guide/factories/security#prompt-injection) covers how often injections work and the [checklist](/guide/factories/security#checklist) of what to lock down.
 
 ## Cost at factory scale
 

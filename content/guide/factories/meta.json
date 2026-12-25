@@ -3,13 +3,13 @@
   "icon": "Factory",
   "pages": [
     "index",
-    "triggers",
     "anatomy",
     "leverage",
     "tools",
     "models",
-    "factory-as-code",
     "tokens-and-cost",
+    "security",
+    "reliability",
     "pitfalls",
     "why-factories-fail"
   ]

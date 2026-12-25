@@ -49,7 +49,7 @@ Task goals end; standing goals pile up. Six months in, an agent may still be che
 ## How it fails
 
 - **It pays to do nothing.** A check every 30 minutes is 48 model calls a day. Do the check in plain code and call the model only when something changed, skip runs with an empty checklist, and use a smaller, faster model for routine runs, as [Anthropic suggests](https://claude.com/resources/articles/getting-started-with-loops).
-- **It keeps obeying a planted instruction.** Ambient loops read untrusted input and carry memory from run to run. In one study a single email was enough to [plant a false memory](/guide/versioning/skills-and-memory#governing). Treat standing instructions and memory as code: review changes to them. See [Security](/guide/shortcomings/security).
+- **It keeps obeying a planted instruction.** Ambient loops read untrusted input and carry memory from run to run. A single email can [plant a false memory](/guide/factories/security#memory-injection). Treat standing instructions and memory as code: review changes to them.
 - **It acts twice.** The next run may not know what the last one already did. Record each action before the run ends.
 
 ## Example

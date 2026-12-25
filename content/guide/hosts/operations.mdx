@@ -37,7 +37,7 @@ Assume open connections die in the pause. Google's Agent Substrate docs say it p
 
 ## Observability
 
-Loops [fail quietly](/guide/shortcomings/reliability), and sleeping loops fail even more quietly: an agent that never wakes up looks exactly like an agent with nothing to do. Track, per agent:
+Loops [fail quietly](/guide/factories/reliability), and sleeping loops fail even more quietly: an agent that never wakes up looks exactly like an agent with nothing to do. Track, per agent:
 
 - **Wakes per day, and why** (webhook, schedule, manual). A sudden drop usually means a broken trigger, not a quiet week.
 - **Busy time per wake.** A creeping increase is an early sign of a goal going stale or a context growing without bound.
@@ -50,7 +50,7 @@ Sleeping machines are cheap enough to forget about. A fleet of abandoned agents 
 
 ## Further reading
 
-- [Security](/guide/shortcomings/security) and [A control plane for loop side effects](/guide/remedies/control-plane) on this site
+- [Security](/guide/factories/security) and [A control plane for loop side effects](/guide/remedies/control-plane) on this site
 - [Fly.io: keeping Sprites running](https://docs.fly.io/sprites/keeping-sprites-running)
 - [Blaxel: sandbox best practices](https://docs.blaxel.ai/Sandboxes/best-practices)
 - [Amazon Bedrock AgentCore pricing: hidden costs that bill while your agent idles](https://builder.aws.com/content/3KC60kJzFVDfHVxJ5CNecLZVPmA/amazon-bedrock-agentcore-pricing-hidden-costs-that-bill-while-your-agent-idles)

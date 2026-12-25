@@ -46,10 +46,10 @@ content/guide/            # all guide pages (MDX) + meta.json sidebar order
   # Repos and code
   versioning/             # versioning and guardrails: history, provenance, memory and skills, forges, guardrails, starter repo, languages
   # Running factories
-  factories/              # software factories: triggers, stations, leverage, tools, tokens and cost, models and local inference, factories as code, pitfalls
+  factories/              # software factories: triggers and stations, leverage, tools, models and local inference, tokens and cost, security, reliability, pitfalls
   hosts/                  # hosting: choosing a host, fleet economics, harnesses, operations
   # What's still open
-  shortcomings/           # verification, models, security, humans…
+  shortcomings/           # problem map, human bottleneck, hype debate
   remedies/               # speculative service proposals (collapsed)
   idea-board.mdx          # open problems waiting for someone to try them
   # Reference

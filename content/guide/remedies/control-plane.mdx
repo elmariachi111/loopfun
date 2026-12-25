@@ -62,7 +62,7 @@ A proxy that every model call **and** every tool call goes through, speaking an 
 Before executing a side-effecting tool call, the proxy derives an **intent key** (goal + tool + normalized target). If that intent already succeeded in this goal, it returns the recorded result instead of acting again. The loop sees "already done", not an error. This is the single most valuable feature for loops that talk to people.
 </Accordion>
 <Accordion title="Loop-aware retries and circuit breakers">
-Retry transient failures within an iteration. Across iterations, count identical failures: after N, trip a breaker and hand the loop a **structured stop** ("escalate: CRM rejects writes with 403 since iteration 12") instead of letting it thrash. See [stuck loops](/guide/shortcomings/reliability#stuck-loops).
+Retry transient failures within an iteration. Across iterations, count identical failures: after N, trip a breaker and hand the loop a **structured stop** ("escalate: CRM rejects writes with 403 since iteration 12") instead of letting it thrash. See [stuck loops](/guide/factories/reliability#stuck-loops).
 </Accordion>
 <Accordion title="One budget across models and tools">
 Dollar budgets per goal that count model tokens, SMS segments, call minutes and paid API lookups together. A goal that's cheap in tokens but expensive in phone calls is still expensive.
@@ -99,7 +99,7 @@ Hold selected intents (outbound calls, payments, messages to new recipients) for
 
 ## Risks and open questions
 
-- **One egress is one target.** Concentrating every credential a loop uses in one service is a security trade-off, not a free win. It needs the same scrutiny as any [secrets store](/guide/shortcomings/security).
+- **One egress is one target.** Concentrating every credential a loop uses in one service is a security trade-off, not a free win. It needs the same scrutiny as any [secrets store](/guide/factories/security).
 - **Latency.** Gateways add milliseconds per call; vendor benchmarks claim anywhere from 1 to 40 ms <Evidence level="contested" />. Negligible for loops, but it adds up for chatty inner tool loops.
 - **The harnesses may absorb it.** Hermes can cap the cost of a [delegation call](/guide/environments#hermes) and Codex has per-goal token budgets. If harness vendors add idempotency and wake-on-event, the standalone case shrinks to cross-harness and multi-tool users.
 - **Crowded market, thin moat.** Routing and auth are commodities. If loop semantics aren't clearly valuable, this is just another gateway.

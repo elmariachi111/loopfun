@@ -56,10 +56,10 @@ The common direction: **consolidation is the self-improvement step** (Letta's re
 
 ## Governing self-modification [#governing]
 
-Memory that persists is also error and attack surface that persists. Two papers from 2026 put numbers on it:
+Memory that persists is also error and attack surface that persists. Two risks have been measured:
 
 - **Skill misevolution.** When an agent finishes an unsafe task, the unsafe step can end up inside an otherwise useful skill and repeat the harm later. All 21 agent and method combinations tested wrote unsafe skills, and 15 carried the harm into a fresh session. Checking each skill **when it's written and again when it's retrieved** cut that harm from 21.3% to 4.0% ([arXiv 2608.12851](https://arxiv.org/abs/2608.12851)). <Evidence level="primary" />
-- **Memory injection.** A single email planted a hidden false memory that affected later behaviour in 71% of test cases on the Claude Code SDK and 87.5% on OpenClaw ([arXiv 2607.05189](https://arxiv.org/abs/2607.05189)). <Evidence level="primary" />
+- **Memory injection.** A single email can plant a hidden false memory that changes later behaviour ([how often it works](/guide/factories/security#memory-injection)).
 
 So a loop that edits its own skills needs the same discipline as one that edits production code:
 
