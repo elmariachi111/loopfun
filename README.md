@@ -40,6 +40,7 @@ content/guide/            # all guide pages (MDX) + meta.json sidebar order
   foundations/            # what a loop is, layers, anatomy
   goals/                  # goals, judges, budgets, standing goals, open questions
   patterns/               # Ralph, maker/checker, metric, ambient, graphs
+  what-to-loop.mdx        # nine task types: evidence and typical failure for each
   environments/           # State of the art: tool comparison, adoption study, timeline (one page)
   field-reports/          # Stories from the trenches: case files + community reports
   # Repos and code
