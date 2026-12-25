@@ -60,7 +60,7 @@ const sections = [
     href: `${docsRoute}/factories`,
     icon: Factory,
     title: 'Software factories',
-    body: 'Loops as infrastructure: triggers, stations, leverage, who runs them, and why they fail.',
+    body: 'Loops as infrastructure: triggers, stations, leverage, tools, and why they fail.',
   },
   {
     href: `${docsRoute}/shortcomings`,
@@ -71,8 +71,8 @@ const sections = [
   {
     href: `${docsRoute}/field-reports`,
     icon: NotebookPen,
-    title: 'Field reports',
-    body: 'Stories from people running loops: what worked, what broke, what it cost.',
+    title: 'Stories from the trenches',
+    body: 'Real loops, told once each: what worked, what broke, what it cost.',
   },
 ];
 
@@ -99,6 +99,13 @@ const heroLinks = [
 const recentlyUpdated = [
   {
     date: '2026-12-25',
+    href: `${docsRoute}/field-reports`,
+    section: 'Why loop',
+    title: 'Stories from the trenches',
+    body: 'Eight case files from original sources, sorted by what works, what breaks and what it costs.',
+  },
+  {
+    date: '2026-12-25',
     href: `${docsRoute}/foundations/what-is-a-loop`,
     section: 'Foundations',
     title: 'What is an agentic loop?',
@@ -110,13 +117,6 @@ const recentlyUpdated = [
     section: 'Why loop',
     title: 'State of the art',
     body: 'Six ways to run a goal loop in one dated comparison, plus the adoption study and a single timeline.',
-  },
-  {
-    date: '2026-12-25',
-    href: `${docsRoute}/hosts`,
-    section: 'Hosting',
-    title: 'Hosting',
-    body: 'One table of what survives sleep, how long hosts keep it and when they cut a loop off, plus which host fits which loop.',
   },
 ];
 

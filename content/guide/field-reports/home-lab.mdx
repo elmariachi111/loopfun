@@ -1,0 +1,58 @@
+---
+title: A factory in the home lab
+seoTitle: A self-hosted software factory, case study
+description: One developer's self-hosted factory on two mini PCs. Where the secrets live, why CI can't deploy, and what is still unsolved.
+icon: HouseWifi
+caseFile: true
+---
+
+Dmitry Kudryavtsev built a software factory at home, on two mini PCs, for one developer. This page rests on a single write-up, [Self-hosted software development factory](https://kudmitry.com/articles/self-hosted-software-development-factory/) (29 November 2026); read it for the build steps. It describes a working prototype and gives no figures for throughput, cost or success. <Evidence level="anecdotal" />
+
+## Who
+
+A developer whose MacBook ran hot from the agent VMs on it, and who wanted an always-on machine that takes work from a phone. The rules: host every service at home, no subscriptions, nothing set up by hand, no third-party agent control panels. The result was "99% vibe-coded".
+
+## The loop
+
+<Flow
+  steps={['Issue + label', 'Webhook', 'Agent session', 'Pull request', 'CI checks', 'Human merges', 'Separate deploy']}
+  repeat="PR comments, failed checks and scheduled jobs start new sessions"
+/>
+
+**The issue tracker is the control plane.** A label on a Forgejo issue says whether to research, plan or implement. A small listener on each VM opens a Claude Code session for the issue, and resumes it by the issue's ID after a crash. A person ends the loop by merging.
+
+**Scheduled jobs ask, they don't act.** Jobs are Markdown files in the repo, an idea taken from [GitHub Agentic Workflows](https://github.com/github/gh-aw). They can read outside input, such as Sentry errors, so they run as a separate user without forge access. They request an issue or a pull request, and the listener checks the request, applies a cap and carries it out.
+
+## The setup
+
+### Containment [#containment]
+
+One VM per project on Proxmox, with agents and supporting services in separate network segments. The CI runner executes code from package registries, so it sits alone in a third. "The worst a compromised VM/Agent can do is list all other VMs in its own VLAN", and perhaps open the web app under development. VMs are built from code and disposable, so lessons learned go into `AGENTS.md` and `docs/` in the repo.
+
+### Secrets [#secrets]
+
+**No key ever reaches an agent's VM.** API keys sit in a credential proxy in the services segment, which adds them to outgoing requests. An agent that goes around the proxy gets a failed request. [Secrets on sleeping hosts](/guide/hosts/operations#secrets) covers the same pattern with hosted tools.
+
+### Deploys [#deploys]
+
+**CI can't deploy.** At first it could, which put production SSH keys among the CI secrets. An agent able to write a workflow could have printed them, even with `main` protected. Deploys moved to a separate tool, Semaphore UI, which holds the keys and runs one script when CI passes on `main`. Agents can't push to `main`, so they can't start a deploy.
+
+## The numbers
+
+Two refurbished or reused office mini PCs, the main one with an Intel i5 and 32 GB of RAM. The write-up doesn't say how many runs succeed, how much review the pull requests need or what the model costs.
+
+## What broke
+
+- **Deploys from CI** were dropped for the reason above.
+- **Recurring tasks as issues** "felt hacky" and became job files.
+- **Inbound webhooks from Sentry** would have meant exposing the network, so a job polls instead.
+- **The credential proxy is a dead end.** The standalone [agent-vault](https://github.com/Infisical/agent-vault) is "no longer the recommended way", per its own README. Replacing it is planned.
+- **Poisoned code in an approved merge** still gets built and deployed: "The world is far from perfect."
+
+## Is it for you?
+
+It suits someone who wants code, issues, CI logs and deploy keys off other people's servers and doesn't mind being the operator. It doesn't keep code private: **the agents are Claude Code, so prompts and code still go to a model provider** ([Self-hosted](/guide/hosts/self-hosted) has the local options). The two custom tools that hold it together, a provisioning script and the webhook listener, are not linked from the post.
+
+## Sources
+
+- [Self-hosted software development factory](https://kudmitry.com/articles/self-hosted-software-development-factory/), Dmitry Kudryavtsev (CC BY-NC 4.0), and the earlier [How I vibe-code](https://kudmitry.com/articles/how-i-vibe-code/) on the local workflow

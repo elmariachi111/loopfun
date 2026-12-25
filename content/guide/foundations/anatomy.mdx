@@ -70,7 +70,7 @@ Once you design loops this way, the goal stops being a prompt and becomes an obj
 
 ## A worked example: Anthropic's long-running harness
 
-Anthropic's [Effective harnesses for long-running agents](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents) (November 2025) shows the blocks working together. The problem: long tasks span many context windows, and "each new session begins with no memory of what came before." Two things went wrong without structure. The agent tried to build everything at once and ran out of context halfway, or a later session saw some progress and declared the job done. <Evidence level="primary" />
+Anthropic's [Effective harnesses for long-running agents](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents) (November 2025) shows the blocks working together on a task that spans many context windows, where "each new session begins with no memory of what came before." The [case file](/guide/field-reports/anthropic-harnesses) tells what went wrong without the structure. <Evidence level="primary" />
 
 | Building block | How the harness implements it |
 |---|---|
@@ -82,7 +82,7 @@ Anthropic's [Effective harnesses for long-running agents](https://www.anthropic.
 
 The "two agents" are the same model, tools and system prompt with a different first prompt. **The structure matters, not the number of agents.**
 
-The follow-up adds a planner and a separate evaluator: see [Anthropic's planner, generator and evaluator](/guide/foundations/what-is-a-loop#harness-design).
+The follow-up adds a planner and a separate evaluator, with [costs and results](/guide/field-reports/anthropic-harnesses#the-numbers).
 
 ## Sources
 

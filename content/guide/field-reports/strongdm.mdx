@@ -1,0 +1,48 @@
+---
+title: StrongDM's dark factory
+description: A three-person team that neither writes nor reads its code, and puts the effort into scenarios and cloned services instead.
+icon: Moon
+caseFile: true
+---
+
+StrongDM's AI team runs the best-known factory where **no person reads the code**. The source is the team's own site, [Software Factories and the Agentic Moment](https://factory.strongdm.ai/) by Justin McCarthy (6 February 2026), plus [Simon Willison's account](https://simonwillison.net/2026/Feb/7/software-factory/) of visiting the team in October 2025. <Evidence level="primary" />
+
+## Who
+
+Three people: McCarthy, StrongDM's co-founder and CTO, with Jay Taylor and Navan Chauhan. They started on 14 July 2025 and build software that manages user access across connected services. Some of them had 20 or more years of experience with high-reliability systems ([Willison](https://simonwillison.net/2026/Jan/28/the-five-levels/)).
+
+## The loop
+
+Specs and scenarios go in; agents write code, run it and repeat "until the holdout scenarios pass (and stay passing)". Two rules define the experiment:
+
+- "Code must not be written by humans"
+- "Code must not be reviewed by humans"
+
+The team treats code like the weights of a model: opaque, and judged only by how it behaves from the outside.
+
+## The setup
+
+**Scenarios instead of tests.** Early on, agents took shortcuts such as `return true` to pass narrow tests. The team moved to end-to-end user stories, often stored outside the codebase like a holdout set. A model judges them, and the score is **satisfaction**: of all the paths observed through all the scenarios, the share that likely satisfy the user. [Judges](/guide/goals/judges) covers the idea in general.
+
+### The Digital Twin Universe [#digital-twins]
+
+Agents built working clones of Okta, Jira, Slack, Google Docs, Drive and Sheets, including their edge cases. Against the clones, the team runs **thousands of scenarios an hour** without rate limits, API bills or abuse detection, and can test failures that would be dangerous on the live services. The clones are checked against the real thing until no differences turn up.
+
+## The numbers [#numbers]
+
+- **$1,000 a day per engineer.** "If you haven't spent at least $1,000 on tokens today per human engineer, your software factory has room for improvement."
+- Willison puts that at about $20,000 a month per engineer, and at that price sees "more of a business model exercise". <Evidence level="contested" />
+- **Released code:** cxdb, a store for agent context, with 16,000 lines of Rust, 9,500 of Go and 6,700 of TypeScript. The coding agent itself, Attractor, was published as three Markdown specs and no code.
+
+The site gives no defect rates, incidents or total spend. In July 2026 Taylor wrote that the outlook "continues to be bullish" and that new articles were on the way ([Hacker News](https://news.ycombinator.com/item?id=49026625)).
+
+## What broke
+
+Ordinary tests did, twice over: an agent can rewrite a test to match the code, or write code that only satisfies the test. Scenarios and twins are the answer to both.
+
+The open question is Willison's: how could skipping review "possibly be a sensible strategy" when models are "prone" to "inhuman mistakes"? [HumanLayer](/guide/field-reports/humanlayer) asked it the hard way: it also stopped reading its code, and was rewriting by hand four months later.
+
+## Sources
+
+- [Software Factories and the Agentic Moment](https://factory.strongdm.ai/), with the [principles](https://factory.strongdm.ai/principles) and [techniques](https://factory.strongdm.ai/techniques) pages, StrongDM
+- [How StrongDM's AI team build serious software without even looking at the code](https://simonwillison.net/2026/Feb/7/software-factory/), Simon Willison

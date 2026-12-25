@@ -56,7 +56,7 @@ These are the loop failures that keep recurring. Each one can be computed from a
 | **Context re-read tax** | Input tokens per iteration rising while output and progress stay flat; falling cache-hit rate | The dominant [cost](/guide/shortcomings/cost) of long loops |
 | **Diminishing returns** | No change in diff, metric, tests or task list for M iterations | The [AgentLoop](https://arxiv.org/abs/2609.33315) stopping signal |
 | **Judge overhead** | Share of spend going to evaluation rather than work | A strong judge can quietly double the bill |
-| **Ping-pong** | Two agents alternately answering each other with no external change | The 264-hour livelock |
+| **Ping-pong** | Two agents alternately answering each other with no external change | The [$47,000 ping-pong](/guide/field-reports/ping-pong) |
 | **Idle standing goals** | Heartbeats or routines that end in "nothing to do" for weeks | [Standing goals go stale](/guide/goals/standing-goals#standing-goals-go-stale) |
 | **Fan-out** | Sub-agent calls per iteration trending up | Hidden multiplier on cost |
 | **Tier mismatch** | Deferrable steps billed at standard rates | Money left on the table; see [off-peak tokens](/guide/remedies/off-peak-tokens) |

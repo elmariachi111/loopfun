@@ -1,0 +1,49 @@
+---
+title: Karpathy's autoresearch
+description: An agent edits one training script, runs five-minute experiments and keeps what helps. About 700 runs in two days.
+icon: FlaskConical
+caseFile: true
+---
+
+In March 2026 Andrej Karpathy published [autoresearch](https://github.com/karpathy/autoresearch), a small repo that lets a coding agent run language-model training experiments on its own. The setup below comes from the repo itself; the run totals come from [Fortune's report](https://fortune.com/2026/03/17/andrej-karpathy-loop-autonomous-ai-agents-future/) on Karpathy's posts.
+
+## Who
+
+Karpathy, a founding member of OpenAI and later head of AI at Tesla, working independently on nanochat, a minimal codebase for training small models.
+
+## The loop
+
+The agent edits one file, `train.py`, commits, trains for exactly **five minutes**, and reads one number: validation bits per byte, where lower is better. If the number improved, the commit stays. If not, `git reset`. Every attempt, including crashes, goes into a results table.
+
+**Nothing inside the loop ends it.** The instructions say "LOOP FOREVER" and "NEVER STOP": it runs until a person interrupts it. The budget sits on each experiment, not on the run.
+
+## The setup
+
+- **Harness:** any coding agent, with permissions switched off, on a single GPU. The README expects about 12 experiments an hour, or roughly 100 overnight.
+- **Judge:** the metric. The evaluation code sits in a second file, `prepare.py`, that the agent is told not to touch.
+- **Steering:** the person edits `program.md`, the instructions, and never the Python.
+- **Tie-breaker:** simpler wins. The instructions call a tiny gain that adds 20 lines of hacky code "probably not worth it", and the same gain from deleting code "definitely keep".
+
+## The numbers
+
+| Run | Result | Source |
+|---|---|---|
+| Karpathy, two days | About 700 experiments, 20 of them useful | [Fortune](https://fortune.com/2026/03/17/andrej-karpathy-loop-autonomous-ai-agents-future/) <Evidence level="secondary" /> |
+| The 20 changes applied to a larger model | 11% faster training. The nanochat leaderboard lists 2.02 hours before and 1.80 after | [nanochat](https://github.com/karpathy/nanochat) <Evidence level="primary" /> |
+| Tobi Lütke of Shopify, one night on internal data | 37 experiments, 19% gain | [Fortune](https://fortune.com/2026/03/17/andrej-karpathy-loop-autonomous-ai-agents-future/) <Evidence level="anecdotal" /> |
+
+At 20 useful changes in 700 attempts, **about 97% of the work was thrown away**. The loop pays off because each failure costs five minutes and leaves nothing behind in the code.
+
+## Where it stops working
+
+- **It needs a number you trust.** Karpathy's own condition is a metric that is "reasonably efficient to evaluate". Most product work has none.
+- **Results don't travel.** A fixed time budget finds the best model for your hardware, so runs on different machines can't be compared, as the README says.
+- **The novelty is disputed.** Critics told Fortune's reporter that it resembles AutoML, an older family of automated tuning methods. Karpathy answered that an agent writing arbitrary code and learning from earlier experiments is far stronger. <Evidence level="contested" />
+
+[Metric loops](/guide/patterns/metric-loops) describes the pattern and when to use it.
+
+## Sources
+
+- [karpathy/autoresearch](https://github.com/karpathy/autoresearch): the README and `program.md`
+- [karpathy/nanochat](https://github.com/karpathy/nanochat): the "time to GPT-2" leaderboard
+- [The Karpathy Loop](https://fortune.com/2026/03/17/andrej-karpathy-loop-autonomous-ai-agents-future/), Fortune, 17 March 2026

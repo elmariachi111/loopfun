@@ -1,0 +1,53 @@
+---
+title: Vercel's AI SDK factory
+description: Narrow agents work through a busy open-source issue queue, and a person approves every merge. The best-documented factory so far.
+icon: Workflow
+caseFile: true
+---
+
+Vercel built a factory to keep up with issues and pull requests on its open-source AI SDK. The source is Vercel's own write-up, [Building a software factory for AI SDK](https://vercel.com/blog/building-a-software-factory-for-ai-sdk) by Lars Grammel and Eric Dodds (12 August 2026), about four weeks after launch. <Evidence level="primary" /> Vercel sells several of the products the factory runs on, and the post ends with a template to deploy.
+
+## Who
+
+The maintainers of a library with more than 20 million npm downloads a week. The repo was getting over 100 new issues a month and by late June had passed 1,000 open issues and almost 800 pull requests.
+
+## The loop
+
+A GitHub webhook puts each new issue in a queue, and workers start an agent for each step:
+
+<Flow
+  steps={['Classify', 'Analyse or reproduce', 'Implement', 'Agent review', 'Human merge', 'Backport']}
+  caption="One agent per task. Only the merge needs a person."
+/>
+
+A run ends in one of four ways: success, flawed, blocked or manual. Only success ships; the others become [work on the factory itself](/guide/factories/anatomy#how-a-run-ends).
+
+**One real request.** On 24 July a user asked for blocked domains in web search. The analysis agent wrote a probe that failed, which proved the feature was missing, then a spec. Another agent implemented it and ran a live test. A reviewing agent scored the risk, and Grammel read the evidence and merged. Two backports followed; one had a conflict, which the agent fixed in 17 minutes.
+
+## The setup
+
+- **One agent per task**, each with its own prompt, context and evals. A single agent with many skills would have meant "a higher maintenance and troubleshooting burden".
+- **Classification came first**, then reproduction. Security was added with the second agent, the first one to run code based on strangers' input.
+- **Isolation:** every agent runs in its own sandbox with only the secrets that task needs, behind a layer that limits network access. All issues, comments and links count as untrusted.
+- **Local before cloud:** the first agents ran from a command line until they were reliable.
+- **Judge:** agents gather an evidence chain, and "nothing is merged without approval from a human".
+
+## The numbers [#numbers]
+
+| Measure | After about four weeks |
+|---|---|
+| Merged pull requests written by the factory | 25 to 35% a week; over half on the v6 backport branch |
+| Closed issues that the factory closed | over 75% in July |
+| Open issues | down from 1,022 to 844 |
+| Open bugs | down roughly 25% |
+
+Vercel reports all of these about itself. The share of flawed or blocked runs, the cost per run and the time spent reviewing aren't in the post. Vercel later said that a second factory, for its v0 product, merges [over half of v0's pull requests](https://vercel.com/blog/introducing-vercel-board). <Evidence level="primary" />
+
+## What broke
+
+The post names kinds of failure rather than incidents. A **flawed** run gets a better prompt or a new eval case. A **blocked** one was missing a credential or a service. A **manual** one hit a boundary drawn on purpose, which raises the question of whether to move it. The team's conclusion: improving the factory becomes the job.
+
+## Sources
+
+- [Building a software factory for AI SDK](https://vercel.com/blog/building-a-software-factory-for-ai-sdk), Vercel
+- [Introducing Vercel Board](https://vercel.com/blog/introducing-vercel-board), Vercel

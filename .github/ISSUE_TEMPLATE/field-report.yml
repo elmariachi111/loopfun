@@ -1,0 +1,64 @@
+name: Share a field report
+description: Tell the story of a loop you ran. Failures are as welcome as wins.
+title: "Field report: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Write it the way you'd tell a colleague. Rough is fine, and only the first three questions are required.
+
+        **This issue is public.** Leave out API keys, customer data, internal hostnames and proprietary code. Reports are published on [loop.fun](https://loop.fun/guide/field-reports) under CC BY 4.0, with credit to the name you give below. The short [ground rules](https://github.com/elmariachi111/loopfun/blob/main/CONTRIBUTING.md) apply.
+  - type: textarea
+    id: loop
+    attributes:
+      label: What did you set up?
+      description: What was the goal, what starts the loop, what does it do each round, and what ends it?
+    validations:
+      required: true
+  - type: input
+    id: harness
+    attributes:
+      label: Which tools?
+      description: Harness, models and where it runs.
+      placeholder: "Claude Code / Codex / Hermes / Antigravity / OpenClaw / custom, on a laptop or a cloud host"
+    validations:
+      required: true
+  - type: textarea
+    id: happened
+    attributes:
+      label: What happened?
+      description: What worked, what broke, and what you changed afterwards.
+    validations:
+      required: true
+  - type: textarea
+    id: learned
+    attributes:
+      label: What did you learn?
+      description: What would you tell someone about to build the same loop?
+  - type: textarea
+    id: numbers
+    attributes:
+      label: Numbers
+      description: Optional, and rough is fine. Runtime, iterations, cost, how often it worked.
+  - type: textarea
+    id: links
+    attributes:
+      label: Links
+      description: A write-up, a repo, a prompt or a log that others can read.
+  - type: input
+    id: credit
+    attributes:
+      label: Name or handle to credit
+      description: Leave empty to use your GitHub handle.
+  - type: input
+    id: interests
+    attributes:
+      label: Interests to disclose
+      description: Do you work for, sell or invest in a tool you mention?
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: Before you submit
+      options:
+        - label: This is my own story, it contains no secrets or customer data, and it may be published under CC BY 4.0.
+          required: true

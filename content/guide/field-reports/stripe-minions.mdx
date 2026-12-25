@@ -1,0 +1,48 @@
+---
+title: Stripe's Minions
+description: Unattended agents behind more than 1,300 merged pull requests a week. Isolated machines, fixed steps and at most two CI runs.
+icon: CreditCard
+caseFile: true
+---
+
+Minions are Stripe's in-house coding agents: a Slack message goes in, a pull request that passes CI comes out, and nobody intervenes in between. The source is Stripe's own two-part write-up by Alistair Gray, [part 1](https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents) (9 February 2026) and [part 2](https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents-part-2) (19 February 2026). <Evidence level="primary" />
+
+## Who
+
+Stripe's Leverage team, which builds internal tools, for a codebase of hundreds of millions of lines with a mostly Ruby backend. The code moves more than $1 trillion in payments a year, and **every Minion pull request is still reviewed by a person**.
+
+## The loop
+
+An engineer tags the bot in a Slack thread, and the thread becomes the task. Runs also start from internal tools: a flaky test opens a ticket with a button that starts a Minion. The run ends when the branch passes CI or the CI budget is used up.
+
+### Blueprints [#blueprints]
+
+A **blueprint** is a workflow written in code whose steps are either plain code or an agent. "Implement task" and "Fix CI failures" get an agent. "Run configured linters" and "Push changes" never call a model. Stripe's reasoning: every small decision made in code saves tokens and is one less thing for the agent to get wrong.
+
+### At most two CI rounds [#ci-rounds]
+
+Selected lint rules run locally first, in under five seconds. After the push, CI runs and known autofixes are applied. If tests still fail, the agent gets one more try. After the second CI run **the branch goes back to the engineer, passing or not**. The post cites cost, time and "diminishing marginal returns" from letting a model run against CI indefinitely.
+
+## The setup [#devboxes]
+
+- **Machine:** the same cloud "devbox" Stripe's engineers use, taken from a pre-warmed pool and ready in 10 seconds. It has no access to production, real user data or the open internet, so agents run with full permissions and no confirmation prompts.
+- **Harness:** a fork of Block's open-source agent goose, tuned for running with nobody watching.
+- **Context:** rule files scoped to subdirectories, shared with Cursor and Claude Code, plus a small default subset of nearly 500 internal tools.
+- **Judge:** linters, a selection from more than three million tests, then human review.
+
+## The numbers
+
+- **Over 1,000 merged pull requests a week** in the first post and over 1,300 in the second, ten days later, with no human-written code in them. <Evidence level="primary" />
+- [Port's index](https://software-factories.port.io/companies/stripe) lists about 7,000 in one week of August 2026, roughly 30% of the total at Stripe. <Evidence level="secondary" />
+
+Both count merged pull requests, not value. The posts don't give a success rate, the cost per run or the review time.
+
+## What broke
+
+The posts describe limits more than failures. A run that isn't entirely right is handed over as "an excellent starting point" for an engineer. The investment that made it work came first: devboxes, fast lint checks and the test suite were **built for people, long before coding agents existed**.
+
+## Sources
+
+- [Minions, part 1](https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents) and [part 2](https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents-part-2), Stripe
+- [Inside Stripe's software factory](https://software-factories.port.io/companies/stripe), Port
+- Summaries: [ByteByteGo](https://blog.bytebytego.com/p/how-stripes-minions-ship-1300-prs), [Lenny's Newsletter](https://www.lennysnewsletter.com/p/how-stripe-built-minionsai-coding)
