@@ -30,15 +30,15 @@ The article's test for what counts as harness: delete the model from your archit
 
 ## How it maps to the four layers
 
-The [four layers](/guide/foundations/four-layers) cut along a different axis: all four are loops, ordered by what ends them. Mori's split takes the **harness** out as the space every loop runs in, keeps the graph as the top layer, and expands the loop into a six-rung ladder. Each rung wraps the one below it:
+The [four layers](/guide/foundations/what-is-a-loop#four-layers) cut along a different axis: all four are loops, ordered by what ends them. Mori's split takes the **harness** out as the space every loop runs in, keeps the graph as the top layer, and expands the loop into a six-rung ladder. Each rung wraps the one below it:
 
 | Rung | Shape | Related page |
 | --- | --- | --- |
-| L0 agent loop | model → tool → result → model | [Layer 1](/guide/foundations/four-layers#layer-1--the-inner-tool-loop), the inner tool loop |
-| L1 verify loop | act → check → fix | [Layer 2](/guide/foundations/four-layers#layer-2--the-goal-loop) with a [deterministic judge](/guide/goals/judges) |
+| L0 agent loop | model → tool → result → model | [Layer 1](/guide/foundations/what-is-a-loop#four-layers), the inner tool loop |
+| L1 verify loop | act → check → fix | [Layer 2](/guide/foundations/what-is-a-loop#four-layers) with a [deterministic judge](/guide/goals/judges) |
 | L2 review loop | builder → separate judge → fix | Layer 2 with [maker/checker](/guide/patterns/maker-checker) |
 | L3 session loop | fresh session, same goal, files carry state | [Ralph](/guide/patterns/ralph) and progress files |
-| L4 triggered loop | an event or a clock starts the run | [Layer 3](/guide/foundations/four-layers#layer-3--the-scheduled-or-ambient-loop), ambient loops |
+| L4 triggered loop | an event or a clock starts the run | [Layer 3](/guide/foundations/what-is-a-loop#four-layers), ambient loops |
 | L5 improvement loop | traces → change the harness | No layer of its own here; see [Skills and memory](/guide/versioning/skills-and-memory) |
 
 The rule that comes with the ladder: **climb only when the rung below is solid.** L0 stops when the model stops calling tools, which is a model decision and not a checked state; that's why agents say "fixed" too early. L1 is only as good as its check: weak tests make the loop converge on weak code. L4 should wake on the event, not every five minutes to learn that nothing happened. L5 changes the system, not the work.
@@ -47,18 +47,18 @@ The rule that comes with the ladder: **climb only when the rung below is solid.*
 
 | Job | What the article means |
 | --- | --- |
-| **Contract** | Before acting, turn the request into goal, inputs, output, constraints and `done_when`. **`done_when` is the field that matters**: without it the agent quietly solves an easier version of the task. See [Writing goals](/guide/goals/writing-goals#write-the-check-before-the-code). |
+| **Contract** | Before acting, turn the request into goal, inputs, output, constraints and `done_when`. **`done_when` is the field that matters**: without it the agent quietly solves an easier version of the task. See [Goals that end](/guide/goals#write-the-check-before-the-code). |
 | **A map, not a manual** | One short root file that says where things live; the agent opens the rest only when the task needs it. "Context is not storage, it's an attention budget." If the map doesn't fit on one screen, it isn't a map. |
 | **Narrow tools** | Every tool is one more way to be wrong. Ten narrow tools beat forty overlapping ones, each with a clear input, a short predictable output, an explicit failure state and a permission level. |
-| **Memory outside the chat** | The context window is RAM; files are disk. Decisions, dead ends and open risks go into a progress file and commits, so a crash, a context reset or a handoff inherits the real state. See [Context and memory](/guide/shortcomings/context-and-memory). |
+| **Memory outside the chat** | The context window is RAM; files are disk. Decisions, dead ends and open risks go into a progress file and commits, so a crash, a context reset or a handoff inherits the real state. See [Context, memory and skills](/guide/versioning/skills-and-memory). |
 | **Walls, not wishes** | "Please don't touch migrations" is a wish. A permission the agent doesn't have is a wall. **Never let one system invent the plan, approve the risk and execute the side effect.** See [Security](/guide/shortcomings/security). |
 | **Traces** | Every run leaves a trail you can read in five minutes: context loaded, tools called, what changed, which tests ran, retries, cost. A failure without a trace is a mystery. See [Reliability](/guide/shortcomings/reliability#observability-is-thin). |
 
 Two harness ideas stand out.
 
-**Write every rule twice:** once as guidance the agent reads ("UI code never queries the database directly" in `AGENTS.md`) and once as a check it can't argue with (a lint rule that fails if `src/ui/**` imports `src/db/**`). The guide explains why; the check holds on the day the model skims the guide. That's the same move as [Guardrails in code](/guide/factories/guardrails-in-code). The article cites OpenAI's [harness engineering](https://openai.com/index/harness-engineering/) team as a product built this way: about 1,500 merged pull requests and no manual coding, per OpenAI's own post, so a vendor claim. See [Who runs them](/guide/factories/who-runs-them).
+**Write every rule twice:** once as guidance the agent reads ("UI code never queries the database directly" in `AGENTS.md`) and once as a check it can't argue with (a lint rule that fails if `src/ui/**` imports `src/db/**`). The guide explains why; the check holds on the day the model skims the guide. That's the same move as [Guardrails in code](/guide/versioning/guardrails-in-code). The article cites OpenAI's [harness engineering](https://openai.com/index/harness-engineering/) team as a product built this way: about 1,500 merged pull requests and no manual coding, per OpenAI's own post, so a vendor claim. See [Who runs them](/guide/factories/who-runs-them).
 
-**Harnesses rot.** Every rule, hook, skill and check was added because some model couldn't do something. Models change and the assumptions don't update themselves, so a rule that saved the old model can slow down the new one. On every model upgrade the article suggests a **decay check**: for each rule, ask what weakness it was added for, remove it on a branch, rerun your test tasks, and delete it if results are the same or better. If they're worse, keep it and write down why. "A harness is a set of bets about the model." It quotes Anthropic's Alex Albert running one standing prompt on each new model: read the whole project and find everything broken, inconsistent, inefficient or no longer needed. See [Model choice](/guide/shortcomings/model-choice) and [Skills and memory](/guide/versioning/skills-and-memory).
+**Harnesses rot.** Every rule, hook, skill and check was added because some model couldn't do something. Models change and the assumptions don't update themselves, so a rule that saved the old model can slow down the new one. On every model upgrade the article suggests a **decay check**: for each rule, ask what weakness it was added for, remove it on a branch, rerun your test tasks, and delete it if results are the same or better. If they're worse, keep it and write down why. "A harness is a set of bets about the model." It quotes Anthropic's Alex Albert running one standing prompt on each new model: read the whole project and find everything broken, inconsistent, inefficient or no longer needed. See [Model choice](/guide/shortcomings/model-choice) and [Context, memory and skills](/guide/versioning/skills-and-memory).
 
 ## The loop: evidence, not confidence
 
@@ -69,7 +69,7 @@ In detail:
 - **Not all evidence is equal:** self-report, independent, observed, deterministic. See [Judges](/guide/goals/judges#a-loop-is-only-as-strong-as-its-weakest-proof).
 - **Feedback, not verdicts:** "red" tells the agent almost nothing; expected versus saw tells it where to look. See [Judges](/guide/goals/judges#feedback-not-verdicts).
 - **Three honest exits:** success, budget and the often forgotten **stall**. See [Budgets](/guide/goals/budgets-and-lifecycle#stall-the-third-exit).
-- **Write the check before the code**, starting with a test that fails today. See [Writing goals](/guide/goals/writing-goals#write-the-check-before-the-code).
+- **Write the check before the code**, starting with a test that fails today. See [Goals that end](/guide/goals#write-the-check-before-the-code).
 - **Six loop pathologies** you'll see in the traces before you see them in the bill. See [Reliability](/guide/shortcomings/reliability#six-pathologies).
 
 ## The graph: only when the work forces you

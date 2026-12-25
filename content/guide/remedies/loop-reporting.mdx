@@ -14,7 +14,7 @@ When an overnight loop finishes, an operator wants answers to questions like the
 - Which of my standing goals haven't done anything useful in a month?
 - Of the twelve goals that reported "done" last night, which three should I look at first?
 
-Today's observability tools can show the raw material, but none of them answer these directly, because their unit of analysis is the **trace** or the **session**, not the goal. And most loops aren't instrumented at all: the [adoption study](https://arxiv.org/abs/2608.21884) found loop state living outside version control and claims of benefit resting "almost entirely on anecdotes". <Evidence level="primary" />
+Today's observability tools can show the raw material, but none of them answer these directly, because their unit of analysis is the **trace** or the **session**, not the goal. And most loops aren't instrumented at all: the [adoption study](/guide/environments#adoption-study) found no committed loop state and no systematic evidence of benefit.
 
 ## What already exists
 
@@ -52,7 +52,7 @@ These are the loop failures that keep recurring. Each one can be computed from a
 | Detector | Signal | Why it matters |
 |---|---|---|
 | **Repetition** | Identical tool + normalized arguments, divided by total tool calls. One guide suggests investigating above 0.3 and treating 0.5 as a near-certain loop ([OptScale](https://optscale.ai/blog/runaway-agents-loops-drift-recursion)). <Evidence level="anecdotal" /> | [Thrashing](/guide/shortcomings/reliability#stuck-loops) |
-| **Poll spin** | Continuations while the external state they wait on hasn't changed | The [173-continuation](/guide/goals/budgets-and-lifecycle#pacing-what-a-goal-costs-while-it-waits) CI wait |
+| **Poll spin** | Continuations while the external state they wait on hasn't changed | The [173-continuation](/guide/shortcomings/cost#the-numbers-people-cite) wait |
 | **Context re-read tax** | Input tokens per iteration rising while output and progress stay flat; falling cache-hit rate | The dominant [cost](/guide/shortcomings/cost) of long loops |
 | **Diminishing returns** | No change in diff, metric, tests or task list for M iterations | The [AgentLoop](https://arxiv.org/abs/2609.33315) stopping signal |
 | **Judge overhead** | Share of spend going to evaluation rather than work | A strong judge can quietly double the bill |

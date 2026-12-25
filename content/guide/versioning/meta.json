@@ -1,16 +1,17 @@
 {
-  "title": "Versioning agent work",
+  "title": "Versioning and guardrails",
   "icon": "GitBranch",
   "pages": [
     "index",
+    "---History and memory---",
     "why-git-breaks",
-    "---The layers---",
-    "provenance",
     "local-history",
-    "forges",
     "skills-and-memory",
-    "---Choosing---",
-    "landscape",
-    "goal-loops"
+    "forges",
+    "goal-loops",
+    "---The codebase itself---",
+    "guardrails-in-code",
+    "starter-repo",
+    "languages"
   ]
 }

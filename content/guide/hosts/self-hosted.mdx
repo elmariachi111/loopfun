@@ -13,7 +13,7 @@ You don't need a cloud account to give an agent its own microVM. The same isolat
 | [**Docker Sandboxes**](#docker-sandboxes) | Your Mac, Windows or Linux machine (optional experimental cloud) | Stop and restart keep the disk | Letting a coding agent run unsupervised on your own machine |
 | [**E2B runtime**](#e2b-self-hosted) | One Linux box with KVM, or your cloud via Terraform | Yes: Firecracker snapshots with pause and resume | The E2B API, but on your hardware |
 | [**Microsandbox**](#microsandbox-and-opensandbox) | Linux or macOS | Not a focus | Lightweight local isolation for tool calls |
-| [**OpenSandbox, Kata, Agent Sandbox**](#microsandbox-and-opensandbox) | Your Kubernetes cluster | Via the cluster (see [Kubernetes](/guide/hosts/gvisor-and-kubernetes)) | Platform teams |
+| [**OpenSandbox, Kata, Agent Sandbox**](#microsandbox-and-opensandbox) | Your Kubernetes cluster | Via the cluster (see [Kubernetes](/guide/hosts#kubernetes)) | Platform teams |
 
 ## Docker Sandboxes
 
@@ -39,7 +39,7 @@ Because it's the same engine, the E2B SDKs, templates (including the `claude` an
 
 - **Microsandbox** runs microVMs through libkrun, under Apache-2.0. It claims start times under 100 ms (self-reported) and suits fast, throwaway isolation for an agent's tool calls more than resident agents ([Beam comparison](https://www.beam.cloud/blog/how-to-self-host-code-sandbox)). <Evidence level="secondary" />
 - **OpenSandbox**, released by Alibaba in March 2026 under Apache-2.0, is a self-hosted sandbox platform that can use gVisor, Kata Containers or Firecracker underneath ([Northflank](https://northflank.com/blog/opensandbox-alternatives)). <Evidence level="secondary" />
-- **Kata Containers** run each pod in a lightweight VM, and can use Firecracker or Cloud Hypervisor underneath. On Kubernetes, pair them with [Agent Sandbox](/guide/hosts/gvisor-and-kubernetes#agent-sandbox-one-isolated-pod-per-agent) to get one isolated, stateful pod per agent.
+- **Kata Containers** run each pod in a lightweight VM, and can use Firecracker or Cloud Hypervisor underneath. On Kubernetes, pair them with [Agent Sandbox](/guide/hosts#kubernetes) to get one isolated, stateful pod per agent.
 
 ## When self-hosting makes sense
 
@@ -48,10 +48,10 @@ Because it's the same engine, the E2B SDKs, templates (including the `claude` an
 Code, credentials or customer data that may not leave your network. Self-hosting is often the only option here, and microVM isolation keeps a misbehaving agent from reaching the rest of the host.
 </Accordion>
 <Accordion title="You have one agent and a spare machine">
-An always-on Mac mini, a home server or a small VPS running one harness in a Docker Sandbox or a plain VM is hard to beat for a single personal agent. Hibernation saves little when there's only one machine (see [Costs](/guide/hosts/costs)).
+An always-on Mac mini, a home server or a small VPS running one harness in a Docker Sandbox or a plain VM is hard to beat for a single personal agent. Hibernation saves little when there's only one machine (see [Fleet economics](/guide/hosts/fleet-economics#one-model-the-duty-cycle)).
 </Accordion>
 <Accordion title="You're running hundreds of agents on your own iron">
-Then you want the scheduling that hosted platforms sell: sleep, wake, snapshot storage, routing. The E2B runtime or [Agent Substrate on Kubernetes](/guide/hosts/gvisor-and-kubernetes#agent-substrate-many-agents-few-pods) give you that. Expect to own it like any other piece of infrastructure.
+Then you want the scheduling that hosted platforms sell: sleep, wake, snapshot storage, routing. The E2B runtime or [Agent Substrate on Kubernetes](/guide/hosts#kubernetes) give you that. Expect to own it like any other piece of infrastructure.
 </Accordion>
 </Accordions>
 

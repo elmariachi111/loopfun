@@ -89,7 +89,7 @@ Almost every part of the spec is a familiar loop concept. What's new isn't the p
 | Foreman | A coordinator agent routing work, like Gas Town's Mayor or Factory's coordinator Droid | [Tools and vendors](/guide/factories/tools) |
 | Gates | The human checkpoint | [Judges](/guide/goals/judges#a-human-checkpoint) |
 | Runners | Disposable, pre-warmed environments | [Where the leverage is](/guide/factories/leverage#2-environments-that-are-ready-before-the-agent-is), [Hosts](/guide/hosts) |
-| Skills | Versioned agent know-how | [Skills, memory and state](/guide/versioning/skills-and-memory) |
+| Skills | Versioned agent know-how | [Context, memory and skills](/guide/versioning/skills-and-memory) |
 | Scorers | A different model as judge | [Judges](/guide/goals/judges#a-different-model-as-judge) |
 | Benchmarks | Evals for the factory itself, so a model or prompt change is tested before it ships | [Improve the factory, not the output](/guide/factories/leverage#improve-the-factory-not-the-output) |
 
@@ -101,7 +101,7 @@ Almost every part of the spec is a familiar loop concept. What's new isn't the p
 
 ## Why it matters for loop engineers
 
-- **The factory becomes reviewable.** A change to a stage prompt or a gate is a diff someone can read, which is the same move [Versioning agent work](/guide/versioning) argues for with skills and memory.
+- **The factory becomes reviewable.** A change to a stage prompt or a gate is a diff someone can read, which is the same move [Context, memory and skills](/guide/versioning/skills-and-memory#governing) argues for.
 - **Evaluation is part of the format.** Most specs describe how work runs. This one also describes how runs are **graded** (scorers) and how configurations are **compared** (benchmarks pinned to commits). That's the "fix the factory, not the output" loop given a file layout.
 - **Portability is the stated goal.** The README says teams and tool authors can build "their own compatible runtimes, editor integrations, CI checks, and shared factory templates without locking into a single provider". Warp calls its own Warp Factories "one implementation of this specification". <Evidence level="primary" />
 - **Secrets and egress are declared, not embedded.** `factory.yaml` lists secret names only; values "MUST never appear in Factory files". A `networkPolicy` of `{}` denies all non-platform egress. Those are two legs of the [lethal trifecta](/guide/factories/pitfalls#prompt-injection-through-the-front-door) made visible in review.
@@ -122,7 +122,7 @@ Almost every part of the spec is a familiar loop concept. What's new isn't the p
 
 - **One vendor, one implementation.** Warp maintains the spec "initially" and says it will open development "to broader ecosystem participation over time". No other company is named as supporting it, and there's no second runtime yet. A spec with one implementation is a product's config format until someone else implements it. Compare Agent Skills, which only became a shared standard once several harnesses adopted it and it moved to a foundation.
 - **Portable files, runtime-defined events.** Trigger provider and event names, and filter keys, are "runtime-defined", and `SPEC.md` doesn't list valid harness types. Claude Code and Codex aren't mentioned. So the blueprint, workers and scorers may move between runtimes, but automations will likely need rewriting.
-- **Transitions are semantic.** A rule like "if the scope is unclear" is decided by a model, not by code. That's flexible, but it's exactly the kind of judgment [Guardrails in code](/guide/factories/guardrails-in-code) argues you should push into determinism where you can. Stripe's [blueprints](/guide/factories/anatomy#deterministic-where-possible-agentic-where-needed) (same word, different thing) mix deterministic nodes with agentic ones for this reason.
+- **Transitions are semantic.** A rule like "if the scope is unclear" is decided by a model, not by code. That's flexible, but it's exactly the kind of judgment [Guardrails in code](/guide/versioning/guardrails-in-code) argues you should push into determinism where you can. Stripe's [blueprints](/guide/factories/anatomy#deterministic-where-possible-agentic-where-needed) (same word, different thing) mix deterministic nodes with agentic ones for this reason.
 - **Scorers are model judges.** Useful, but they share the [failure modes of model judges](/guide/goals/judges#how-judges-fail). A factory that scores itself with the same family of model that did the work can drift without noticing; see [Why factories fail](/guide/factories/why-factories-fail).
 - **No budgets, stop conditions or retries.** `SPEC.md` v0.1 has no spend caps, iteration limits or retry rules, so those stay in the runtime. Stripe's "at most two rounds of CI" is exactly the kind of rule you'd want in a reviewable file. Without them, a definition says what the factory does but not [when it should stop](/guide/goals/budgets-and-lifecycle).
 - **It's a snapshot of today's factories.** Foreman, stages and gates describe the level 3 and 4 factories on [the five-level ladder](/guide/factories#shapiros-five-levels). Whether that shape survives is part of the [debate](/guide/factories/pitfalls#is-factory-the-wrong-word).

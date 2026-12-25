@@ -4,7 +4,7 @@ description: When one loop isn't enough, the patterns are planners, sub-agents, 
 icon: Network
 ---
 
-At [Layer 4](/guide/foundations/four-layers#layer-4--meta-loops-and-graphs), loops orchestrate other loops. The motivation is usually one of three:
+At [Layer 4](/guide/foundations/what-is-a-loop#four-layers), loops orchestrate other loops. The motivation is usually one of three:
 
 1. **Context isolation.** A sub-agent explores a codebase or runs a noisy tool and returns a summary, so the main agent's context stays clean. Google's [subagents in Gemini CLI](https://developers.googleblog.com/en/subagents-have-arrived-in-gemini-cli/) were introduced with exactly this argument: specialized instructions and tools, isolated contexts, no accumulation of intermediate results.
 2. **Parallelism.** Several agents work at once on independent parts.
@@ -68,7 +68,7 @@ Every agent system you'll read about is built from four shapes. A single bug fix
 ### Rules that make a graph help
 
 - **The early-start test.** Most arrows in a workflow diagram are habits, the order someone happened to think of the steps. For each arrow ask: what breaks if B starts before A finishes? If the answer is "nothing", delete the arrow and run them in parallel. An audit of other callers can start before the fix lands; the pull request can't.
-- **Edges are contracts.** Weak graphs pass free text and the next node guesses what the last one meant. Strong graphs pass a typed object and check it in code: a fix node that receives a [contract](/guide/goals/writing-goals#let-the-agent-draft-the-contract) with no `done_when` fails before a token is spent. **Code for plumbing, model for judgment.**
+- **Edges are contracts.** Weak graphs pass free text and the next node guesses what the last one meant. Strong graphs pass a typed object and check it in code: a fix node that receives a [contract](/guide/goals#let-the-agent-draft-the-contract) with no `done_when` fails before a token is spent. **Code for plumbing, model for judgment.**
 - **Every fan-out needs a join rule.** Three branches go out, two come back, one times out. Decide in advance what happens:
 
   | Join | Meaning | Use it for |

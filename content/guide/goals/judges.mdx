@@ -14,7 +14,7 @@ The arXiv paper [Stop Hand-Holding Your Coding Agent](https://arxiv.org/pdf/2607
 <Step>
 ### Deterministic checks
 
-Exit codes, test results, type checks, a metric crossing a threshold, a file existing. These are cheap, reproducible and hard to argue with (but not impossible to game; see below). The [starter repo](/guide/factories/starter-repo) puts as many questions as it can into this tier and wires it into the agent's Stop hook.
+Exit codes, test results, type checks, a metric crossing a threshold, a file existing. These are cheap, reproducible and hard to argue with (but not impossible to game; see below). The [starter repo](/guide/versioning/starter-repo) puts as many questions as it can into this tier and wires it into the agent's Stop hook.
 </Step>
 <Step>
 ### Behavioural checks against the real system
@@ -60,7 +60,7 @@ The same idea, ranked by evidence rather than by judge, from [Mori's December 20
 A subtle but important distinction: what does the judge *look at*?
 
 - **Transcript judges** read the conversation: what the agent said it did and what tools returned. Claude Code's evaluator works this way. It's cheap and general, but it judges the *story*, and an agent that misreports can mislead it.
-- **World judges** inspect the actual state: run the tests themselves, query the deployed service, diff the repo. More reliable, but they need to know *how* to check, which pushes you back toward [checkable goals](/guide/goals/writing-goals).
+- **World judges** inspect the actual state: run the tests themselves, query the deployed service, diff the repo. More reliable, but they need to know *how* to check, which pushes you back toward [checkable goals](/guide/goals#checkable).
 
 As one [goal-design guide](https://www.mindstudio.ai/blog/agentic-loop-design-goals-verification-criteria) puts it, the question isn't "did the agent say it completed the task" but "does the system state reflect completion".
 

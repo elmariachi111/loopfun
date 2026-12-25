@@ -11,7 +11,11 @@ Working notes for a new page under `content/guide/hosts/`: how to run a **fleet*
 
 ## Status
 
-Published as `content/guide/hosts/fleet-economics.mdx`. The cost model is `research/agent-clouds-fleet-model.py` (rerun it when rates change).
+Published as `content/guide/hosts/fleet-economics.mdx` (merged with the old costs page in #32). The cost model is `research/agent-clouds-fleet-model.py` (rerun it when rates change).
+
+## Update, 25 December 2026
+
+Rates were re-read for issue #32 and the model script updated: Sprites now run on Fly.io's own plans (Hero is no longer sold), Cloudflare rounds Durable Object duration up to the next million GB-s, and MyClaw runs several harnesses. The rest of the table below is unchanged. Vendor detail and corrections: `hosting-vendor-detail-2026-12.md`.
 
 ## Rates used (read 2026-12-01, vendor pages unless noted)
 
