@@ -16,7 +16,7 @@ Conventions: page paths are relative to `content/guide/` unless they start with 
 | Fact | Planned home (issue) | Evidence as tagged | Sites |
 |---|---|---|---:|
 | [Adoption study, arXiv 2608.21884](#adoption-study) | `environments/index.mdx#adoption-study` | primary | 9 |
-| [Anthropic harness design post](#harness-design) | `/guide/foundations/what-is-a-loop#harness-design` (built, #26) | primary | 11 |
+| [Anthropic's long-running harnesses](#harness-design) | `/guide/field-reports/anthropic-harnesses` (built, #29) | primary | - |
 | [Core model and other cuts](#core-model) | `/guide/foundations/what-is-a-loop` (built, #26) | primary; the harness/loop/graph cut anecdotal | - |
 | [Loopability table](#loopable) | `/guide/goals#loopable` (built, #26) | primary for the criterion | - |
 | [Stall exit](#stall-exit) | `/guide/goals/budgets-and-lifecycle#stall-the-third-exit` (built, #26) | anecdotal | - |
@@ -34,12 +34,14 @@ Conventions: page paths are relative to `content/guide/` unless they start with 
 | [Haiku as the default judge](#haiku-judge) | `/guide/goals/judges#who-judges` (built, #27) | primary | 2 |
 | [Test access and reward hacking](#test-access) | `/guide/goals/judges#holdout-scenarios` (built, #27) | primary | - |
 | [Quiet token (`NO_REPLY`, formerly `HEARTBEAT_OK`)](#heartbeat-ok) | `/guide/patterns/ambient-loops#heartbeat` (built, #27) | primary | 2 |
-| [HumanLayer lights-off rewrite](#humanlayer-rewrite) | Stories: case files (#29) | anecdotal | 9 |
-| [Stripe Minions and two CI rounds](#stripe-minions) | Stories: case files (#29) | secondary | 14 |
-| [264-hour, $47,000 ping-pong](#ping-pong) | Stories: case files (#29) | anecdotal | 6 |
-| [Vercel AI SDK factory](#vercel-factory) | Stories: case files (#29) | primary | 15 |
-| [StrongDM dark factory](#strongdm) | Stories: case files (#29) | primary (via a write-up) | 17 |
-| [Karpathy autoresearch](#autoresearch) | Stories: case files (#29) | secondary | 14 |
+| [HumanLayer lights-off rewrite](#humanlayer-rewrite) | `/guide/field-reports/humanlayer` (built, #29) | anecdotal | - |
+| [Stripe Minions and two CI rounds](#stripe-minions) | `/guide/field-reports/stripe-minions` (built, #29) | primary | - |
+| [264-hour, $47,000 ping-pong](#ping-pong) | `/guide/field-reports/ping-pong` (built, #29) | anecdotal | - |
+| [Vercel AI SDK factory](#vercel-factory) | `/guide/field-reports/vercel-ai-sdk` (built, #29) | primary | - |
+| [StrongDM dark factory](#strongdm) | `/guide/field-reports/strongdm` (built, #29) | primary | - |
+| [Karpathy autoresearch](#autoresearch) | `/guide/field-reports/autoresearch` (built, #29) | primary for the setup | - |
+| [Home-lab factory](#home-lab) | `/guide/field-reports/home-lab` (built, #29) | anecdotal | - |
+| [Other published factories](#published-factories) | `/guide/field-reports#published-factories` (built, #29) | per row | - |
 | [relux.works Codex token burn](#relux-token-burn) | Tokens, plans and cost (#34, built) | anecdotal | 1 |
 | [Weekly plan limits](#weekly-limits) | Tokens, plans and cost (#34, built) | secondary and primary | 1 |
 | [Cost of a three-agent harness](#harness-22x) | Tokens, plans and cost (#34, built) | primary | 2 |
@@ -62,12 +64,11 @@ Conventions: page paths are relative to `content/guide/` unless they start with 
 
 ### harness-design
 
-- **Fact:** Anthropic's *Harness design for long-running apps* (March 2026): planner, generator and a separate evaluator that tests the running app; multi-hour full-stack builds; the GAN analogy.
-- **Home:** `/guide/foundations/what-is-a-loop#harness-design` (built in #26). The sprint contract is told there too.
-- **Source:** https://www.anthropic.com/research/harness-design-long-running-apps (announcement: https://x.com/AnthropicAI/status/2036481033621623056). Summaries also cited: victorinollc.com, a gist, Ruh AI.
-- **Evidence:** primary (`field-reports/public-record.mdx:37`).
-- **Retold on (4):** `patterns/maker-checker.mdx` (evaluator dropped as overhead, plus a link), `goals/judges.mdx` (why a separate evaluator), `goals/open-questions.mdx`, `field-reports/public-record.mdx`. Links to the home: `foundations/anatomy.mdx`, `goals/index.mdx`, `factories/why-factories-fail.mdx`, `factories/models.mdx`, `shortcomings/the-hype-debate.mdx`. Listed in `sources.mdx`.
-- **See also:** the [cost of a run](#harness-22x), from the same post.
+- **Fact:** Anthropic's two long-running harnesses. November 2025: initializer plus one feature per session, over 200 features marked failing. March 2026: planner, generator, evaluator and sprint contracts; $200 and 6 h against $9 and 20 min solo ("over 20x more expensive"); $124.70 for the simplified harness on Opus 4.6.
+- **Home:** `field-reports/anthropic-harnesses.mdx`, anchors `#the-loop`, `#the-numbers`, `#what-broke` (built, #29). `/guide/foundations/what-is-a-loop#harness-design` keeps a two-sentence version for the concept and `/guide/foundations/anatomy` keeps the building-block table.
+- **Source:** https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents and https://www.anthropic.com/research/harness-design-long-running-apps
+- **Evidence:** primary.
+- **Still retold on:** `goals/judges.mdx` (why a separate evaluator), `factories/tokens-and-cost.mdx` (the cost table), `goals/open-questions.mdx` (one sentence, #37). `patterns/maker-checker.mdx` and `factories/models.mdx` link the case file.
 
 ### core-model
 
@@ -115,7 +116,7 @@ Conventions: page paths are relative to `content/guide/` unless they start with 
 - **Home:** `/guide/patterns/ralph#origin` (built in #27).
 - **Source:** Geoffrey Huntley, *Ralph Wiggum as a "software engineer"*, https://ghuntley.com/ralph/
 - **Evidence:** primary.
-- **Retold on (6):** `foundations/what-is-a-loop.mdx` (the one-liner and a link), `environments/index.mdx` (`#timeline`, one line), `index.mdx` (one clause), `field-reports/public-record.mdx`, `glossary.mdx`, `app/(home)/page.tsx`. Listed in `sources.mdx`.
+- **Retold on (6):** `foundations/what-is-a-loop.mdx` (the one-liner and a link), `environments/index.mdx` (`#timeline`, one line), `index.mdx` (one clause), `glossary.mdx`, `app/(home)/page.tsx`. Listed in `sources.mdx`.
 
 ### graph-engineering
 
@@ -139,7 +140,7 @@ Conventions: page paths are relative to `content/guide/` unless they start with 
 - **Home:** `/guide/goals/judges#holdout-scenarios` (built in #27), with the trade-off (see [test access](#test-access)).
 - **Source:** https://factory.strongdm.ai/ (Justin McCarthy, 6 February 2026). Write-up: https://simonwillison.net/2026/Feb/7/software-factory/
 - **Evidence:** primary.
-- **Retold on (2):** `factories/who-runs-them.mdx` (one clause in the StrongDM story, #29), `glossary.mdx`. Linked from `factories/leverage.mdx`, `factories/anatomy.mdx`, `factories/pitfalls.mdx`.
+- **Retold on (2):** `field-reports/strongdm.mdx`, `glossary.mdx`. Linked from `factories/leverage.mdx`, `factories/anatomy.mdx`, `factories/pitfalls.mdx`.
 - **Note:** all of these also touch the [StrongDM](#strongdm) story. `factories/why-factories-fail.mdx` uses "held out" for benchmarks, a different sense.
 
 ### test-access
@@ -167,55 +168,70 @@ Conventions: page paths are relative to `content/guide/` unless they start with 
 
 ### humanlayer-rewrite
 
-- **Fact:** HumanLayer went "full lights-off" in July 2025 (30,000 to 40,000 lines nobody read) and rewrote it by hand in November 2025 after repeated unfixable bugs.
-- **Planned home:** Stories: case files (#29), HumanLayer case file, anchor `#humanlayer`. Today `factories/who-runs-them.mdx:51`.
-- **Source:** https://aaif.io/blog/dex-still-thinks-long-running-coding-agents-stink (audit 7.1). Dex Horthy's series: https://x.com/dexhorthy/status/2080697380379427275 and parts 2 and 3.
-- **Evidence:** anecdotal (`factories/who-runs-them.mdx:25`).
-- **Retold on (9):** `factories/who-runs-them.mdx:11`, `factories/who-runs-them.mdx:25`, `factories/who-runs-them.mdx:51`, `factories/who-runs-them.mdx:52`, `factories/pitfalls.mdx:38`, `factories/pitfalls.mdx:40`, `factories/pitfalls.mdx:82`, `factories/why-factories-fail.mdx:10`, `factories/why-factories-fail.mdx:26`. Listed in `sources.mdx:200`.
-- **Related, not counted:** Horthy's wider argument (lights-off factories decay) is summarised on `factories/why-factories-fail.mdx` (whole page) and cited at `factories/leverage.mdx:13`, `goals/judges.mdx:29`, `shortcomings/humans.mdx:21`, `factories/index.mdx:87`, `versioning/starter-repo.mdx` (what it leaves out), `versioning/languages.mdx` (last line). That argument's home is The debate (#37).
+- **Fact:** HumanLayer went "full lights-off" in July 2025 (30,000 to 40,000 lines nobody read) and rewrote by hand in November 2025 after about three bugs no agent could fix. Factory acquired the company in November 2026.
+- **Home:** `field-reports/humanlayer.mdx` (built, #29).
+- **Source:** https://github.com/humanlayer/advanced-context-engineering-for-coding-agents/blob/main/wsff.md (Horthy's essay, the same text as the X series) and https://aaif.io/blog/dex-still-thinks-long-running-coding-agents-stink
+- **Evidence:** anecdotal.
+- **Links to the home:** `factories/pitfalls.mdx`, `factories/why-factories-fail.mdx`, `field-reports/strongdm.mdx`.
+- **Related, not counted:** Horthy's wider argument (lights-off factories decay) is summarised on `factories/why-factories-fail.mdx` (whole page) and cited on `factories/leverage.mdx`, `factories/pitfalls.mdx`, `goals/judges.mdx`, `shortcomings/humans.mdx`, `versioning/starter-repo.mdx` and `versioning/languages.mdx`. That argument's home is The debate (#37).
 
 ### stripe-minions
 
-- **Fact:** Stripe's Minions turn a Slack message into a CI-passing PR; blueprints mix deterministic and agentic steps; at most two CI rounds before the branch goes back to a human; runs on devboxes.
-- **Planned home:** Stories: case files (#29), Stripe case file, anchor `#stripe`. Today `factories/who-runs-them.mdx:30`.
-- **Source:** primary missing. Every page cites ByteByteGo (https://blog.bytebytego.com/p/how-stripes-minions-ship-1300-prs). Original: Alistair Gray, *Minions: Stripe's one-shot, end-to-end coding agents*, 9 February 2026, https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents (audit 7.2).
-- **Evidence:** secondary (`factories/who-runs-them.mdx:17`).
-- **Retold on (14):** two CI rounds: `factories/who-runs-them.mdx:31`, `factories/anatomy.mdx:66`, `factories/leverage.mdx:39`, `factories/factory-as-code.mdx:127`, `factories/pitfalls.mdx:17`. Minions otherwise: `factories/who-runs-them.mdx:9`, `factories/who-runs-them.mdx:17`, `factories/who-runs-them.mdx:30`, `factories/triggers.mdx:16`, `factories/anatomy.mdx:34`, `factories/leverage.mdx:29`, `factories/factory-as-code.mdx:125`, `factories/pitfalls.mdx:18`, `glossary.mdx:50`. Listed in `sources.mdx:193`.
-- **Note:** the guide says "1,300+ PRs per week" (from ByteByteGo's headline); the original, per the audit, says "over a thousand merged PRs a week". Use the original's number.
+- **Fact:** Stripe's Minions turn a Slack message into a CI-passing PR; blueprints mix deterministic and agentic steps; at most two CI rounds before the branch goes back to a human; devboxes ready in 10 seconds. Over 1,000 merged PRs a week (9 February 2026), over 1,300 (19 February 2026).
+- **Home:** `field-reports/stripe-minions.mdx`, anchors `#blueprints`, `#ci-rounds`, `#devboxes` (built, #29).
+- **Source:** https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents and part 2, https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents-part-2
+- **Evidence:** primary. Port's later figure (about 7,000 in one week, August 2026) is secondary.
+- **Links to the home:** `factories/triggers.mdx`, `factories/anatomy.mdx`, `factories/leverage.mdx`, `factories/factory-as-code.mdx`, `factories/pitfalls.mdx`, `factories/tools.mdx`. The glossary defines "Blueprint" in one line.
 
 ### ping-pong
 
-- **Fact:** Two of four LangChain agents sent requests to each other for 264 hours, about $47,000, stopped only when someone saw the billing dashboard. The issue seed lists "264-hour ping-pong" and "$47,000 bill" separately; they are the same story.
-- **Planned home:** Stories: case files (#29), anchor `#ping-pong`. Today `field-reports/public-record.mdx:90`.
-- **Source:** primary missing. All pages cite an aggregator post, https://baeseokjae.github.io/posts/ai-agent-api-cost-horror-story-2026/; the original report isn't linked.
+- **Fact:** Two of four LangChain-style agents answered each other for 11 days (264 hours is the same figure multiplied out); $47,000. The published weekly costs ($127, $891, $6,240, $18,400) add up to $25,658. "264-hour ping-pong" and "$47,000 bill" are the same story, and it dates from 2025, not 2026.
+- **Home:** `field-reports/ping-pong.mdx` (built, #29).
+- **Source:** Teja Kusireddy on Towards AI (member-only): https://pub.towardsai.net/we-spent-47-000-running-ai-agents-in-production-heres-what-nobody-tells-you-about-a2a-and-mcp-5f845848de33. Summaries: Tech Startups and ZenML, both linked on the page. The article promotes GetOnStack, the author's platform. Don't cite https://baeseokjae.github.io/posts/ai-agent-api-cost-horror-story-2026/ for the 264 hours: it doesn't contain them.
 - **Evidence:** anecdotal.
-- **Retold on (7):** `field-reports/public-record.mdx:90`, `field-reports/public-record.mdx:92`, `field-reports/index.mdx:17`, `patterns/graphs-and-teams.mdx` (one sentence, no figures), `remedies/loop-reporting.mdx:59`, `shortcomings/reliability.mdx:26`.
+- **Still retold on:** none.
+- **Links to the home:** `shortcomings/reliability.mdx`, `remedies/loop-reporting.mdx`.
 
 ### vercel-factory
 
-- **Fact:** Vercel's AI SDK factory: GitHub webhooks into an issue queue, every issue classified first, sandboxed runs with only the secrets they need, a human approves every merge. Four weeks in: 25 to 35% of merged PRs, 70 to 80% of issues closed, open issues from 1,022 to 844.
-- **Planned home:** Stories: case files (#29), anchor `#vercel`. Today `factories/who-runs-them.mdx:39`.
+- **Fact:** Vercel's AI SDK factory: GitHub webhooks into an issue queue, one agent per task, sandboxed runs with only the secrets they need, a human approves every merge. Four weeks in: 25 to 35% of merged PRs, over 75% of the issues closed in July, open issues from 1,022 to 844.
+- **Home:** `field-reports/vercel-ai-sdk.mdx`, anchor `#numbers` (built, #29). The four outcomes of a run stay on `factories/anatomy.mdx#how-a-run-ends`.
 - **Source:** https://vercel.com/blog/building-a-software-factory-for-ai-sdk
-- **Evidence:** primary (`factories/who-runs-them.mdx:20`, `factories/anatomy.mdx:46`, `factories/triggers.mdx:39`).
-- **Retold on (15):** `factories/who-runs-them.mdx:10`, `factories/who-runs-them.mdx:20`, `factories/who-runs-them.mdx:39`, `factories/who-runs-them.mdx:40`, `factories/triggers.mdx:13`, `factories/triggers.mdx:39`, `factories/triggers.mdx:47`, `factories/anatomy.mdx:19`, `factories/anatomy.mdx:34`, `factories/anatomy.mdx:46`, `factories/anatomy.mdx:76`, `factories/leverage.mdx:19`, `factories/leverage.mdx:21`, `factories/pitfalls.mdx:48`, `factories/tools.mdx:15`. Listed in `sources.mdx:191`.
-- **Note:** "Vercel Sandbox" (a host product, `hosts/index.mdx`, `factories/pitfalls.mdx:18`) is a different fact.
+- **Evidence:** primary.
+- **Links to the home:** `factories/triggers.mdx`, `factories/anatomy.mdx`, `factories/leverage.mdx`, `factories/tools.mdx`.
+- **Note:** "Vercel Sandbox" (a host product, `hosts/index.mdx`, `factories/pitfalls.mdx`) is a different fact.
 
 ### strongdm
 
-- **Fact:** StrongDM's three-person AI team runs a dark factory: "Code must not be reviewed by humans", holdout scenarios, a satisfaction score, a Digital Twin Universe of third-party services, and "$1,000 on tokens today per human engineer".
-- **Planned home:** Stories: case files (#29), anchor `#strongdm`. Today `factories/who-runs-them.mdx:48`.
-- **Source:** primary missing. Pages cite Simon Willison (https://simonwillison.net/2026/Feb/7/software-factory/). StrongDM's own site, https://factory.strongdm.ai/weather-report (audit 7.1), appears only in `sources.mdx:195`.
-- **Evidence:** primary (`factories/who-runs-them.mdx:23`), though the link is a secondary write-up.
-- **Retold on (17):** `factories/who-runs-them.mdx:11`, `factories/who-runs-them.mdx:23`, `factories/who-runs-them.mdx:48`, `factories/who-runs-them.mdx:49`, `factories/anatomy.mdx:31`, `factories/leverage.mdx:17`, `factories/leverage.mdx:18`, `factories/leverage.mdx:63`, `factories/index.mdx:30`, `factories/index.mdx:79`, `factories/pitfalls.mdx:14`, `factories/pitfalls.mdx:20`, `factories/pitfalls.mdx:57`, `factories/pitfalls.mdx:81`, `factories/why-factories-fail.mdx:54`, `glossary.mdx:48`, `app/(home)/page.tsx:236`. Listed in `sources.mdx:191`, `sources.mdx:195`.
-- **Note:** overlaps with [holdout scenarios](#holdout-scenarios); the holdout mechanism goes to Judges, the company story to the case file.
+- **Fact:** StrongDM's three-person AI team runs a dark factory: "Code must not be reviewed by humans", scenarios kept outside the codebase, a satisfaction score, a Digital Twin Universe of third-party services, and "$1,000 on tokens today per human engineer".
+- **Home:** `field-reports/strongdm.mdx`, anchors `#digital-twins`, `#numbers` (built, #29).
+- **Source:** https://factory.strongdm.ai/ (6 February 2026), with Simon Willison's visit: https://simonwillison.net/2026/Feb/7/software-factory/
+- **Evidence:** primary.
+- **Links to the home:** `factories/index.mdx`, `factories/anatomy.mdx`, `factories/leverage.mdx`, `factories/pitfalls.mdx`. The glossary defines "Holdout scenario" in one line.
+- **Note:** overlaps with [holdout scenarios](#holdout-scenarios); the mechanism belongs to Judges, the company story to the case file.
 
 ### autoresearch
 
-- **Fact:** Karpathy's autoresearch (March 2026): an agent edits `train.py`, runs 5-minute experiments and keeps or discards each; about 700 experiments in two days. Tobi Lütke's overnight run (37 experiments) is a companion story.
-- **Planned home:** Stories: case files (#29), anchor `#autoresearch`. Today `field-reports/public-record.mdx`; `patterns/metric-loops.mdx` keeps a short example.
-- **Source:** primary missing. Pages cite Fortune, Noqta and The AI Daily Brief. Original: https://github.com/karpathy/autoresearch (audit 7.2).
-- **Evidence:** primary for the setup, secondary for the results.
-- **Retold on (9):** `patterns/metric-loops.mdx` (the short example), `goals/budgets-and-lifecycle.mdx` (one table cell, linked), `shortcomings/the-hype-debate.mdx:23`, `field-reports/public-record.mdx:46`, `field-reports/public-record.mdx:51`, `field-reports/public-record.mdx:54`, `field-reports/index.mdx:17`, `foundations/timeline.mdx:25`, `app/(home)/page.tsx:242`.
+- **Fact:** Karpathy's autoresearch (March 2026): an agent edits `train.py`, runs 5-minute experiments and keeps or discards each; about 700 experiments in two days, 20 kept; 11% faster training (2.02 to 1.80 hours on the nanochat leaderboard). Tobi Lütke's overnight run (37 experiments, 19%) is a companion story.
+- **Home:** `field-reports/autoresearch.mdx` (built, #29).
+- **Source:** https://github.com/karpathy/autoresearch and https://github.com/karpathy/nanochat. The 700 and Lütke's figures: Fortune, https://fortune.com/2026/03/17/andrej-karpathy-loop-autonomous-ai-agents-future/
+- **Evidence:** primary for the setup and the 11%; secondary for the 700; anecdotal for Lütke.
+- **Still retold on:** `patterns/metric-loops.mdx`, `patterns/index.mdx` (#27).
+- **Links to the home:** `goals/budgets-and-lifecycle.mdx`, `shortcomings/the-hype-debate.mdx`. `environments/index.mdx` has a one-line timeline entry.
+
+### home-lab
+
+- **Fact:** Dmitry Kudryavtsev's self-hosted factory on two mini PCs: a VM per project, keys only in a credential proxy, deploys moved out of CI, scheduled jobs that request outputs instead of acting.
+- **Home:** `field-reports/home-lab.mdx`, anchors `#containment`, `#secrets`, `#deploys` (built, #29). #36 builds on `#deploys` and `#secrets`; #33 takes over the security passage.
+- **Source:** https://kudmitry.com/articles/self-hosted-software-development-factory/
+- **Evidence:** anecdotal.
+
+### published-factories
+
+- **Fact:** Ramp (75% of merged PRs), Spotify Honk (1,000 merged PRs in ten days), Cloudflare for Astro (open issues from over 200 to about 30), OpenAI's harness team (about 1M lines, 1,500 PRs), PostHog (about 70% of PRs).
+- **Home:** `field-reports/index.mdx`, anchor `#published-factories` (built, #29). Smaller cases, including Anthropic's C compiler, are at `#smaller-cases`.
+- **Source:** linked per row on the page.
+- **Evidence:** per row.
 
 ## Running factories
 
@@ -250,7 +266,7 @@ Conventions: page paths are relative to `content/guide/` unless they start with 
 - **Home:** `factories/models.mdx`, anchor `#self-hosting` (built in #35).
 - **Source:** vendor docs and READMEs, linked in the table.
 - **Evidence:** primary.
-- **Retold on (0):** `hosts/index.mdx`, `hosts/fleet-economics.mdx`, `versioning/index.mdx` and `factories/home-lab.mdx` link the anchor.
+- **Retold on (0):** `hosts/index.mdx`, `hosts/fleet-economics.mdx`, `versioning/index.mdx` and `field-reports/home-lab.mdx` link the anchor.
 
 ### duty-cycle-model
 
@@ -266,7 +282,7 @@ Conventions: page paths are relative to `content/guide/` unless they start with 
 - **Home:** `factories/tokens-and-cost.mdx`, anchor `#codex-goal-burn` (built in #34).
 - **Source:** https://relux.works/en/blog/codex-goal-token-burn/
 - **Evidence:** anecdotal.
-- **Retold on (1):** `field-reports/public-record.mdx` (accordion; #29). `goals/budgets-and-lifecycle.mdx`, `environments/index.mdx` (`#codex`) and `remedies/loop-reporting.mdx` link the anchor.
+- **Retold on:** none. `field-reports/index.mdx`, `goals/budgets-and-lifecycle.mdx`, `environments/index.mdx` (`#codex`) and `remedies/loop-reporting.mdx` link the anchor.
 
 ### weekly-limits
 
@@ -282,7 +298,7 @@ Conventions: page paths are relative to `content/guide/` unless they start with 
 - **Home:** `factories/tokens-and-cost.mdx`, anchor `#multi-agent-cost` (built in #34).
 - **Source:** https://www.anthropic.com/research/harness-design-long-running-apps
 - **Evidence:** primary.
-- **Retold on (2):** `field-reports/public-record.mdx` (#29), still citing the Ruh AI summary.
+- **Retold on (1):** `field-reports/anthropic-harnesses.mdx`, which tells the whole story.
 
 ### token-tiers
 

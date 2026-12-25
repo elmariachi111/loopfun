@@ -1,17 +1,60 @@
 ---
-title: Field reports
-description: Stories from people who run agentic loops. What they tried, what worked, what broke, and what it cost.
+title: Stories from the trenches
+seoTitle: Agent loop case studies and field reports
+description: Real loops, told once each. What teams set up, what it cost, what broke, and how to add your own.
 icon: NotebookPen
 ---
 
-Nobody has agentic loops figured out yet. We're all learning by running them.
+Nobody has agentic loops figured out yet, so the useful evidence is what happened to people who ran them. Each case file below tells **one story, with the original source linked first**: who ran it, what ended the loop, the numbers and what went wrong. The badges show how solid the numbers are.
 
 <FieldReportCTA />
 
-## Reports
+## What works
+
+<Cards>
+  <Card title="Stripe's Minions" href="/guide/field-reports/stripe-minions" description="Slack message in, reviewed pull request out, more than 1,300 times a week. At most two CI runs per task." />
+  <Card title="Vercel's AI SDK factory" href="/guide/field-reports/vercel-ai-sdk" description="Narrow agents clear an open-source issue queue, and a person approves every merge." />
+  <Card title="Karpathy's autoresearch" href="/guide/field-reports/autoresearch" description="About 700 five-minute experiments in two days, judged by a single number." />
+  <Card title="A factory in the home lab" href="/guide/field-reports/home-lab" description="One developer, two mini PCs, no keys on any agent's machine. A prototype without numbers." />
+</Cards>
+
+## What breaks
+
+<Cards>
+  <Card title="HumanLayer turns the lights off" href="/guide/field-reports/humanlayer" description="Four months without reading the code, then a rewrite by hand." />
+  <Card title="The $47,000 ping-pong" href="/guide/field-reports/ping-pong" description="Two agents asked each other for clarification for 11 days." />
+</Cards>
+
+## What it costs
+
+<Cards>
+  <Card title="Anthropic's long-running harnesses" href="/guide/field-reports/anthropic-harnesses" description="$9 for an app that didn't work, $200 for one that did, and which parts of the harness became unnecessary." />
+  <Card title="StrongDM's dark factory" href="/guide/field-reports/strongdm" description="No person reads the code. The price is a rule of thumb of $1,000 in tokens per engineer per day." />
+</Cards>
+
+The original one-line loop has its own page under [Patterns: Ralph](/guide/patterns/ralph), and the goal loop that used up a token quota while waiting is under [Tokens, plans and cost](/guide/factories/tokens-and-cost#codex-goal-burn).
+
+## Reports from the community
 
 <FieldReports />
 
-## From the public record
+## Other published factories [#published-factories]
 
-There is also a collection of [loops people have already written about publicly](/guide/field-reports/public-record): Ralph, Anthropic's long-running harnesses, Karpathy's autoresearch, a $47,000 ping-pong and more.
+Companies that publish their numbers are mostly large engineering organisations that already owned the environments and CI a factory needs. Maintainers of busy open-source projects come next, then small senior teams testing how far autonomy goes. [Port](https://software-factories.port.io/companies) keeps an index.
+
+| Factory | Started by | Reported output | Who reads the code |
+|---|---|---|---|
+| **Ramp Inspect** | Engineers' requests | [75% of merged PRs](https://linear.app/customers/ramp) <Evidence level="secondary" /> | Engineers |
+| **Spotify Honk** | Fleet-wide migrations, Slack | [1,000 merged PRs in ten days](https://www.infoq.com/presentations/spotify-ai-codebase-migration-agent/), which first took three months <Evidence level="primary" /> | Engineers. Review is "becoming the new bottleneck" |
+| **Cloudflare, for Astro** | A `triage needed` label | [Open issues from over 200 to about 30](https://www.infoq.com/news/2026/08/cloudflare-astro-ai-agents/) <Evidence level="secondary" /> | The reporter tests a preview, then people merge |
+| **OpenAI harness team** | Engineers | [About 1M lines and 1,500 PRs in five months](https://openai.com/index/harness-engineering/), none hand-written <Evidence level="primary" /> | People steer and test. QA became the bottleneck |
+| **PostHog** | Mixed | [About 70% of PRs](https://newsletter.posthog.com/p/software-factories) <Evidence level="primary" /> | People skim at least 80% of those |
+
+**These figures measure adoption, not value.** They are self-reported, and a dependency bump counts as much as a feature. None of the linked posts gives the cost per merged change or the defect rate next to human work, which are the numbers that would settle [the debate](/guide/factories/pitfalls).
+
+## Smaller cases [#smaller-cases]
+
+- **A C compiler from 16 agents.** Nearly 2,000 Claude Code sessions over two weeks and just under $20,000 produced 100,000 lines of Rust that can build Linux. All 16 agents got stuck on the same bug until GCC served as a reference to split the work ([Anthropic](https://www.anthropic.com/engineering/building-c-compiler)). <Evidence level="primary" />
+- **Two apps in a weekend with Ralph.** An engineer at Geocodio built them on the side, and says the company doesn't use the method for production features ([Geocodio](https://www.geocod.io/code-and-coordinates/2026-01-27-ralph-loops)). <Evidence level="anecdotal" />
+- **A Codex goal that survived a pause.** 6 h 44 min on the clock, a five-hour break and about 41 minutes of computing, then done ([Tecton & Tide](https://tectontide.com/en/blog/codex-goal-six-hour-run/)). <Evidence level="anecdotal" />
+- **An hour alone with a typing app.** Andrew Ng's coding agent worked on it for around an hour and checked the result in a browser several times ([The Batch](https://www.deeplearning.ai/the-batch/issue-359)). <Evidence level="anecdotal" />

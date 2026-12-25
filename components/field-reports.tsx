@@ -2,22 +2,22 @@ import Link from 'next/link';
 import { source } from '@/lib/source';
 import { newFieldReportUrl } from '@/lib/shared';
 
-/** Pages in the field-reports folder that are not reports themselves. */
-const notReports = new Set(['public-record']);
-
-/** Lists every community field report, or an invitation to write the first one. */
+/**
+ * Lists every community field report, or an invitation to write the first one. The maintainers'
+ * case files share the folder and are left out by their `caseFile` frontmatter flag.
+ */
 export function FieldReports() {
   const reports = source
     .getPages()
-    .filter((page) => page.slugs.length === 2 && page.slugs[0] === 'field-reports' && !notReports.has(page.slugs[1]))
+    .filter((page) => page.slugs.length === 2 && page.slugs[0] === 'field-reports' && !page.data.caseFile)
     .sort((a, b) => a.data.title.localeCompare(b.data.title));
 
   if (reports.length === 0) {
     return (
       <div className="not-prose rounded-xl border border-dashed p-6 text-center">
-        <p className="font-medium">No reports yet.</p>
+        <p className="font-medium">No community reports yet.</p>
         <p className="mt-1 text-sm text-fd-muted-foreground">
-          Yours could be the first.{' '}
+          The stories above come from public write-ups. Yours could be the first told here.{' '}
           <a href={newFieldReportUrl} target="_blank" rel="noreferrer" className="text-fd-primary underline underline-offset-2">
             Share your story
           </a>

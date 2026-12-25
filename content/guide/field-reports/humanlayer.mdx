@@ -1,0 +1,42 @@
+---
+title: HumanLayer turns the lights off
+description: A startup stopped reading its agents' code in July 2025. By November it was rewriting the codebase by hand.
+icon: LightbulbOff
+caseFile: true
+---
+
+In July 2025 HumanLayer, a startup building tools for coding agents, stopped reading the code its agents wrote. Four months later it started over. This account rests on what co-founder Dex Horthy has said about it: the essay [Why Software Factories Fail](https://github.com/humanlayer/advanced-context-engineering-for-coding-agents/blob/main/wsff.md) (July 2026) and an [interview with the Agentic AI Foundation](https://aaif.io/blog/dex-still-thinks-long-running-coding-agents-stink) (September 2026). <Evidence level="anecdotal" />
+
+## Who
+
+A Y Combinator startup from the Fall 2024 batch, working on its own product. **Interests to know about:** HumanLayer sold tools for keeping people involved in agent work, and Horthy opens the essay by saying so. In November 2026 [Factory](https://factory.ai/news/humanlayer), which sells a software factory platform, acquired the company.
+
+## The loop
+
+"Full lights-off", as Horthy calls it: people read the specs and the tickets, background agents did the small and medium work, and nobody read the resulting code. Questionable code was left in on purpose, to see whether the agents could recover from it.
+
+## The numbers
+
+- **30,000 to 40,000 lines** in three or four months, including an "insanely complicated state machine" with four Unix processes talking to each other ([AAIF](https://aaif.io/blog/dex-still-thinks-long-running-coding-agents-stink)).
+- **About three** incidents that no agent could solve, between July and November. The first cost Horthy most of two weeks of reading.
+- **Two weeks** of a co-founder's time to lay down the patterns again by hand, in a plain editor.
+
+Cost, defect counts and output per week aren't given.
+
+## What broke
+
+Sooner or later a bug turned up that the agents couldn't fix, even with careful research and repeated attempts to reproduce it. Someone then had to open a codebase nobody had read for months, while the site was down and users were waiting.
+
+The first time, Horthy judged the risk "worth the velocity". Around the third time, **the team decided that a rewrite from scratch would be easier than understanding what they had**. The interview describes the old codebase as archived.
+
+## What changed afterwards
+
+Code review came back, and the team moved the effort to before the code exists. Larger changes go through a product review, an architecture step and a design of types and call stacks, then get built in small vertical slices. Small fixes still go straight to an agent.
+
+Horthy's explanation, that models are trained in a way that never penalises bad design, is a separate and [contested argument](/guide/factories/why-factories-fail). The story doesn't depend on it. For the opposite result from a team that also reads no code, compare [StrongDM](/guide/field-reports/strongdm).
+
+## Sources
+
+- [Why Software Factories Fail](https://github.com/humanlayer/advanced-context-engineering-for-coding-agents/blob/main/wsff.md), Dex Horthy, also published [on X](https://x.com/dexhorthy/status/2080697380379427275)
+- [Dex still thinks long-running coding agents stink](https://aaif.io/blog/dex-still-thinks-long-running-coding-agents-stink), Agentic AI Foundation, 10 September 2026
+- [HumanLayer is joining Factory](https://factory.ai/news/humanlayer), Factory

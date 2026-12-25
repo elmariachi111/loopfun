@@ -60,7 +60,7 @@ const sections = [
     href: `${docsRoute}/factories`,
     icon: Factory,
     title: 'Software factories',
-    body: 'Loops as infrastructure: triggers, stations, leverage, who runs them, and why they fail.',
+    body: 'Loops as infrastructure: triggers, stations, leverage, tools, and why they fail.',
   },
   {
     href: `${docsRoute}/shortcomings`,
@@ -71,8 +71,8 @@ const sections = [
   {
     href: `${docsRoute}/field-reports`,
     icon: NotebookPen,
-    title: 'Field reports',
-    body: 'Stories from people running loops: what worked, what broke, what it cost.',
+    title: 'Stories from the trenches',
+    body: 'Real loops, told once each: what worked, what broke, what it cost.',
   },
 ];
 
@@ -99,17 +99,17 @@ const heroLinks = [
 const recentlyUpdated = [
   {
     date: '2026-12-25',
+    href: `${docsRoute}/field-reports`,
+    section: 'Why loop',
+    title: 'Stories from the trenches',
+    body: 'Eight case files from original sources, sorted by what works, what breaks and what it costs.',
+  },
+  {
+    date: '2026-12-25',
     href: `${docsRoute}/factories/tokens-and-cost`,
     section: 'Software factories',
     title: 'Tokens, plans and cost',
     body: 'What a loop burns and why, plans or API keys, who sells cheaper tokens, and a monthly estimate you can redo.',
-  },
-  {
-    date: '2026-12-25',
-    href: `${docsRoute}/factories/models`,
-    section: 'Software factories',
-    title: 'Models and local inference',
-    body: 'Which model each loop step needs, what Ollama, LM Studio, vLLM and SGLang cover for Claude Code, and how to pick a local one.',
   },
   {
     date: '2026-12-25',

@@ -16,7 +16,7 @@ The context window is not a hard drive. Models get worse at using what's in it *
 | **State on disk** | Every iteration starts empty, reads its plan and progress from files, does one step and writes back | Tokens spent re-reading state on every pass, and it's only as good as the files |
 | **Sub-agents** | Delegate noisy work to an agent that returns only a summary | More model calls, and the summary is another lossy boundary |
 
-**Compaction alone isn't enough** for work that spans many sessions. Anthropic found that agents also need to work in small increments and leave explicit artefacts, such as a progress file and clean commits, for the next session ([Anthropic](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents)). <Evidence level="primary" />
+**Compaction alone isn't enough** for work that spans many sessions. Anthropic found that agents also need to work in small increments and leave explicit artefacts, such as a progress file and clean commits, for the next session ([case file](/guide/field-reports/anthropic-harnesses)). <Evidence level="primary" />
 
 ### State on disk [#state-on-disk]
 

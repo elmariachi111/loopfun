@@ -1,5 +1,16 @@
 {
-  "title": "Field reports",
+  "title": "Stories from the trenches",
   "icon": "NotebookPen",
-  "pages": ["index", "public-record", "..."]
+  "pages": [
+    "index",
+    "stripe-minions",
+    "vercel-ai-sdk",
+    "autoresearch",
+    "home-lab",
+    "humanlayer",
+    "ping-pong",
+    "anthropic-harnesses",
+    "strongdm",
+    "..."
+  ]
 }

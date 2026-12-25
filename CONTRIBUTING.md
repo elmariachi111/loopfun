@@ -13,7 +13,8 @@ We collect stories from people running agentic loops so we can learn from each o
 
 ## Ways to contribute
 
-- **Share a field report:** use the "Share your story" button on [loop.fun/guide/field-reports](https://loop.fun/guide/field-reports). It opens GitHub with a short template, and reports land in `content/guide/field-reports/`.
+- **Share a field report:** use the "Share your story" button on [loop.fun/guide/field-reports](https://loop.fun/guide/field-reports). It opens a [short form on GitHub](https://github.com/elmariachi111/loopfun/issues/new?template=field-report.yml): what you set up, what happened, what it cost. The maintainers may ask a question in the issue, then turn good reports into a page with your name on it.
+- **Write the page yourself:** open a pull request that adds a file to `content/guide/field-reports/`, with `title`, `description`, `icon`, `author` and `harness` in the frontmatter. The case file template in [brand/STYLEGUIDE.md](brand/STYLEGUIDE.md) (section 8) is a good outline. Leave out `caseFile: true`: it marks stories the maintainers retell from public sources.
 - **Fix or extend a page:** use "Improve this page" at the bottom of any page.
 - **Argue with something:** use "Disagree? Discuss" to open an issue.
 

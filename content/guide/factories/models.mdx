@@ -35,7 +35,7 @@ Open-weight models fit the high-volume steps. OpenRouter's [June 2026 survey](ht
 
 ## Re-test when the model changes [#model-upgrades]
 
-A harness built around one model's weaknesses can be overbuilt for the next: Anthropic [dropped its per-sprint evaluator](/guide/foundations/what-is-a-loop#harness-design) after moving to a stronger model.
+A harness built around one model's weaknesses can be overbuilt for the next: Anthropic [dropped its per-sprint evaluator](/guide/field-reports/anthropic-harnesses) after moving to a stronger model.
 
 **Fallbacks are model changes too.** On most interfaces, Claude Fable 5.2 hands requests blocked by its cyber classifier to Opus 4.8. In a prompt-injection benchmark, where the fallback ran without the injection probes used in Anthropic's products, attackers with 15 tries succeeded on 5.17% of attempts served by the fallback and 2.05% of those Fable answered itself ([system card](https://www.anthropic.com/document/claude-fable-5-2-mythos-5-2-system-card), section 5.2). <Evidence level="primary" />
 
@@ -108,7 +108,7 @@ This is a separate choice: a local agent can call a hosted model. The microVM is
 ### When it makes sense [#when-to-self-host]
 
 - **The data has to stay put.** Pair a local sandbox with a local model. Self-hosting only the agent still sends its prompts to a provider.
-- **You have one agent and a spare machine.** An always-on box is hard to beat, because hibernation [saves little](/guide/hosts/fleet-economics#one-model-the-duty-cycle) on a single agent. [One developer's home lab](/guide/factories/home-lab) shows the full version.
+- **You have one agent and a spare machine.** An always-on box is hard to beat, because hibernation [saves little](/guide/hosts/fleet-economics#one-model-the-duty-cycle) on a single agent. [One developer's home lab](/guide/field-reports/home-lab) shows the full version.
 - **You run hundreds of agents on your own hardware.** Then you need the scheduling that hosts sell: see [Kubernetes](/guide/hosts#kubernetes).
 
 ## Sources

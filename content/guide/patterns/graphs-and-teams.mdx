@@ -72,7 +72,7 @@ The outer loop needs its own goal and budget; nodes that each stay within limits
 
 ## How it fails
 
-- **Ping-pong.** Two agents answer each other with nothing new happening. It's behind [a widely retold runaway bill](/guide/field-reports/public-record). Detect exchanges that change no state.
+- **Ping-pong.** Two agents answer each other with nothing new happening. It's behind [the $47,000 ping-pong](/guide/field-reports/ping-pong). Detect exchanges that change no state.
 - **Handoffs that fail silently.** In one Hermes deployment, scheduled agents couldn't write to another agent's memory, and the job still finished without an error ([arXiv 2606.04896](https://arxiv.org/pdf/2606.04896)). <Evidence level="primary" /> Have the receiver confirm.
 - **Shared state.** Worktrees keep agents' files apart, but no standard says who owns the goal or the plan.
 - **Agreement mistaken for proof.** Agents with the same model and the same context tend to agree with each other ([WiLine](https://wec.wiline.com/docs/news/loop-engineering-graph-engineering-what-survives/)). Count independent evidence, not votes.

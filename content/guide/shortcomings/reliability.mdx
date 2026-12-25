@@ -23,7 +23,7 @@ In a single agent turn, an early mistake leads to one wrong answer. In a loop, i
 Loops fail in ways single turns don't:
 
 - **Thrashing.** The same error, the same fix attempt, for hours. Every 2026 loop guide warns that without verification gates a stuck loop can thrash all night and run up the bill ([heyuan110](https://www.heyuan110.com/posts/ai/2026-07-03-agentic-loops/)).
-- **Livelock.** Two agents waiting on or responding to each other forever, like the 264-hour ping-pong ([story](https://baeseokjae.github.io/posts/ai-agent-api-cost-horror-story-2026/)). <Evidence level="anecdotal" />
+- **Livelock.** Two agents waiting on or responding to each other forever, like the [$47,000 ping-pong](/guide/field-reports/ping-pong).
 - **Harness-level loops.** Antigravity users report agents stuck re-reading files with Gemini models ([forum](https://discuss.ai.google.dev/t/antigravity-agent-stuck-in-endless-file-reading-loop-gemini-models/188526)). The loop can be inside the tool, not in your goal.
 - **Diminishing returns.** The loop is still making changes, but none of them matter. Hard to detect without a progress signal.
 
