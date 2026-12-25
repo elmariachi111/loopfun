@@ -31,11 +31,11 @@ One VM per project on Proxmox, with agents and supporting services in separate n
 
 ### Secrets [#secrets]
 
-**No key ever reaches an agent's VM.** API keys sit in a credential proxy in the services segment, which adds them to outgoing requests. An agent that goes around the proxy gets a failed request. [Secrets on sleeping hosts](/guide/hosts/operations#secrets) covers the same pattern with hosted tools.
+**No key ever reaches an agent's VM.** A credential proxy in the services segment adds API keys to outgoing requests ([hosted versions](/guide/hosts/operations#secrets)). Requests that go around it fail.
 
 ### Deploys [#deploys]
 
-**CI can't deploy.** At first it could, which put production SSH keys among the CI secrets. An agent able to write a workflow could have printed them, even with `main` protected. Deploys moved to a separate tool, Semaphore UI, which holds the keys and runs one script when CI passes on `main`. Agents can't push to `main`, so they can't start a deploy.
+**CI can't deploy.** At first it could, which put production SSH keys within reach of any agent that could write a workflow. Now a separate tool, Semaphore UI, holds the keys and runs one script when CI passes on `main`, where agents can't push. [Shipping agent changes](/guide/factories/shipping#credentials) covers the reasoning and other ways to split the two.
 
 ## The numbers
 
@@ -43,7 +43,7 @@ Two refurbished or reused office mini PCs, the main one with an Intel i5 and 32 
 
 ## What broke
 
-- **Deploys from CI** were dropped for the reason above.
+- **Deploys from CI** exposed the production keys and were [moved out](#deploys).
 - **Recurring tasks as issues** "felt hacky" and became job files.
 - **Inbound webhooks from Sentry** would have meant exposing the network, so a job polls instead.
 - **The credential proxy is a dead end.** The standalone [agent-vault](https://github.com/Infisical/agent-vault) is "no longer the recommended way", per its own README. Replacing it is planned.

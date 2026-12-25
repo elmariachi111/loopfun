@@ -225,7 +225,8 @@ Conventions: page paths are relative to `content/guide/` unless they start with 
 ### home-lab
 
 - **Fact:** Dmitry Kudryavtsev's self-hosted factory on two mini PCs: a VM per project, keys only in a credential proxy, deploys moved out of CI, scheduled jobs that request outputs instead of acting.
-- **Home:** `field-reports/home-lab.mdx`, anchors `#containment`, `#secrets`, `#deploys` (built, #29). #36 builds on `#deploys` and `#secrets`; #33 takes over the security passage.
+- **Home:** `field-reports/home-lab.mdx`, anchors `#containment`, `#secrets`, `#deploys` (built, #29). The general case for splitting agent, CI and deploy credentials is on `/guide/factories/shipping#credentials` (built, #36).
+- **Retold on (1):** `factories/shipping.mdx` (`#credentials`), one sentence and a link. `factories/security.mdx` links the page.
 - **Source:** https://kudmitry.com/articles/self-hosted-software-development-factory/
 - **Evidence:** anecdotal.
 
