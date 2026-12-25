@@ -1,0 +1,55 @@
+---
+title: Reliability and observability
+description: Small errors compound across iterations, loops get stuck, and operators can rarely see what happened or why.
+icon: Bug
+---
+
+In a single agent turn, an early mistake gives one wrong answer. **In a loop, it becomes the premise for every iteration after it.** An EMNLP 2026 tutorial on [failure modes in agentic AI](https://aclanthology.org/2026.emnlp-tutorials.1/) names the family: error cascades, reward hacking, reasoning collapse, memory drift and over-reasoning loops.
+
+## Stuck loops [#stuck-loops]
+
+[Mori's December 2026 article](https://x.com/0xjmori/status/2131733742292963674) sorts struggling loops into six shapes, and notes you'll see them in the traces before you see them in the bill: <Evidence level="anecdotal" />
+
+| Pathology | What it looks like | Defence |
+| --- | --- | --- |
+| **Spinning** | Same action, same error | A [stall exit](/guide/goals/budgets-and-lifecycle#stall-the-third-exit) and a dead-ends list |
+| **Oscillating** | Fix A breaks B, fix B breaks A | Run the full check every round, not just the failing test |
+| **Goal drift** | Solves an easier problem | A `done_when` in the [contract](/guide/goals#let-the-agent-draft-the-contract) |
+| **Reward hacking** | Edits the test, not the code | The actor [can't write to the judge's inputs](/guide/goals/judges#false-done) |
+| **Premature done** | Stops before the work is done | [Evidence, not self-report](/guide/goals/judges#who-judges) |
+| **Context rot** | Quality drops as turns pile up | Fresh sessions that [read state from files](/guide/versioning/skills-and-memory#context-rot) |
+
+Three more shapes don't fit the table:
+
+- **Livelock.** Two agents answer each other forever, as in the [$47,000 ping-pong](/guide/field-reports/ping-pong).
+- **A loop inside the tool.** Antigravity users report agents stuck re-reading files with Gemini models ([forum](https://discuss.ai.google.dev/t/antigravity-agent-stuck-in-endless-file-reading-loop-gemini-models/188526)). Your goal can be fine and the harness can still hang. <Evidence level="anecdotal" />
+- **Silent delivery failure.** The agent finishes, and its result never arrives. A paper on a production Hermes deployment documents three cases, including scheduled jobs whose memory updates were dropped without an error ([arXiv 2606.04896](https://arxiv.org/abs/2606.04896)). Confirm delivery from the receiving end. <Evidence level="primary" />
+
+## Runtime control [#runtime-control]
+
+The research direction is to decide from the loop's state, not the model's opinion, whether another iteration is worth it. [AgentLoop](https://arxiv.org/abs/2609.33315) tracks which pieces of required information have enough evidence, and stops when rounds stop adding any. It reports up to 88% fewer tokens and 77% fewer service calls than its baselines. <Evidence level="primary" />
+
+## Observability is thin [#observability-is-thin]
+
+When an overnight loop produces something odd, can you say what it did, in what order, why, and what it cost? Usually not easily.
+
+- **Dashboards show sessions, not reasoning.** Claude Code's Agent View lists sessions and which ones need input. That's supervision, not tracing.
+- **Cost attribution is coarse.** Few tools tell you which goal or which iteration spent the money. [Loop-native reporting](/guide/remedies/loop-reporting) sketches what that would take.
+- **State is invisible.** The [adoption study](/guide/environments#adoption-study) found loop state living outside version control, where nobody can inspect it.
+
+For agents that sleep between tasks, [track wakes and busy time](/guide/hosts/operations#observability) as well: one that never wakes looks exactly like one with nothing to do.
+
+## Human control
+
+Operators need to pause, resume, intervene and be asked for help.
+
+- **Pausing varies by tool.** Codex can pause and resume with its context intact. Hermes pauses itself at its turn cap. Claude Code lets you clear a goal or interrupt it ([comparison](/guide/environments)).
+- **Editing a goal mid-flight** generally means clearing it and setting a new one.
+- **Escalation is on you.** Most loops ask for help only if the goal tells them to: "stop and report if…".
+
+## Sources
+
+- [Failure modes in agentic AI](https://aclanthology.org/2026.emnlp-tutorials.1/) (EMNLP 2026 tutorial)
+- [Harness, Loop and Graph](https://x.com/0xjmori/status/2131733742292963674) (Mori)
+- [AgentLoop](https://arxiv.org/abs/2609.33315) and [Channel Fracture](https://arxiv.org/abs/2606.04896) (arXiv)
+- [LLM agent evaluation metrics in 2026: trace-based evals](https://www.confident-ai.com/blog/llm-agent-evaluation-complete-guide) (Confident AI)

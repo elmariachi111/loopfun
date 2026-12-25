@@ -14,7 +14,7 @@ The [software factory template](https://github.com/elmariachi111/loopfun-softwar
   [checklist for making it yours](https://github.com/elmariachi111/loopfun-software-factory-template#make-it-yours).
 </Callout>
 
-**It's the workpiece side of a factory, not the pipeline.** There are no [triggers](/guide/factories/triggers), stations or trackers in it. What it provides is the codebase those [stations](/guide/factories/anatomy) work on, shaped so that an agent can implement and verify with little human help. Plug it into whatever starts your agents: a labelled issue, a [scheduled loop](/guide/patterns/ambient-loops) or a person typing a [goal](/guide/goals) such as "`npm run verify` passes and no gate file changed".
+**It's the workpiece side of a factory, not the pipeline.** There are no [triggers](/guide/factories/anatomy#triggers), stations or trackers in it. What it provides is the codebase those [stations](/guide/factories/anatomy#the-stations) work on, shaped so that an agent can implement and verify with little human help. Plug it into whatever starts your agents: a labelled issue, a [scheduled loop](/guide/patterns/ambient-loops) or a person typing a [goal](/guide/goals) such as "`npm run verify` passes and no gate file changed".
 
 ## The loop it runs
 
@@ -63,7 +63,7 @@ So the evidence for this whole approach is thin: plausible, cheap to try, not ye
 - **No formal methods.** Layer 4 is planned, not built.
 - **Design decay isn't gated.** There are no complexity or duplication checks, and the eval tasks are single steps, so it says nothing about [slow decline over many changes](/guide/factories/why-factories-fail).
 - **No spend caps.** Token and dollar [budgets](/guide/goals/budgets-and-lifecycle) belong to your harness or host.
-- **Sandboxing is advice, not code.** The docs recommend a dev container with limited outbound traffic, but no firewall ships and the container is **not yet tested** ([Security](/guide/shortcomings/security)).
+- **Sandboxing is advice, not code.** The docs recommend a dev container with limited outbound traffic, but no firewall ships and the container is **not yet tested** ([Security](/guide/factories/security)).
 - **No provenance.** Commits don't carry a session ID. [A trailer](/guide/versioning/local-history#trailers) is the cheapest fix.
 - **One stack.** It's a TypeScript web app with a mock backend. The ideas carry over to other languages; the files don't.
 

@@ -46,7 +46,10 @@ Conventions: page paths are relative to `content/guide/` unless they start with 
 | [Weekly plan limits](#weekly-limits) | Tokens, plans and cost (#34, built) | secondary and primary | 1 |
 | [Cost of a three-agent harness](#harness-22x) | Tokens, plans and cost (#34, built) | primary | 2 |
 | [Batch, flex and off-peak prices](#token-tiers) | Tokens, plans and cost (#34, built) | primary | 0 |
-| [17% sandbox-escape defence rate](#sandbox-escape-17) | Security of unattended loops (#33) | secondary | 1 |
+| [17% sandbox-escape block rate](#sandbox-escape-17) | `/guide/factories/security#sandbox-escape` (built, #33) | primary, small sample | 0 |
+| [Prompt-injection success rates](#prompt-injection) | `/guide/factories/security#prompt-injection` (built, #33) | primary | 0 |
+| [Memory injection through one email](#memory-injection) | `/guide/factories/security#memory-injection` (built, #33) | primary | 3 |
+| [Open Factory Spec](#open-factory-spec) | `/guide/factories/tools#open-factory-spec` (built, #33) | primary | 2 |
 | [AgentLoop paper, arXiv 2609.33315](#agentloop) | Research agenda (#37) | primary | 4 |
 | [Blake Crosley 15 to 20% orient overhead](#crosley-overhead) | `versioning/skills-and-memory` (done, #31) | anecdotal | 1 |
 
@@ -60,7 +63,7 @@ Conventions: page paths are relative to `content/guide/` unless they start with 
 - **Home:** `environments/index.mdx`, anchor `#adoption-study`.
 - **Source:** https://arxiv.org/abs/2608.21884 (PDF: https://ctreude.ca/pdf/loop-engineering-building-blocks-adoption-2026.pdf)
 - **Evidence:** primary. The 217 of 256 count is in the paper itself (abstract and section 4), so the GitHub summary is no longer cited.
-- **Linked from (9):** `patterns/maker-checker.mdx`, `goals/open-questions.mdx`, `remedies/loop-reporting.mdx`, `versioning/skills-and-memory.mdx`, `shortcomings/the-hype-debate.mdx`, `shortcomings/index.mdx`, `shortcomings/reliability.mdx`, `index.mdx`, `foundations/anatomy.mdx`. `foundations/anatomy.mdx` also lists the paper under its sources. Listed in `sources.mdx`.
+- **Linked from (9):** `patterns/maker-checker.mdx`, `goals/open-questions.mdx`, `remedies/loop-reporting.mdx`, `versioning/skills-and-memory.mdx`, `shortcomings/the-hype-debate.mdx`, `shortcomings/index.mdx`, `factories/reliability.mdx`, `index.mdx`, `foundations/anatomy.mdx`. `foundations/anatomy.mdx` also lists the paper under its sources. Listed in `sources.mdx`.
 
 ### harness-design
 
@@ -76,7 +79,7 @@ Conventions: page paths are relative to `content/guide/` unless they start with 
 - **Home:** `/guide/foundations/what-is-a-loop` (built in #26). Anchors: `#cycle`, `#four-layers`, `#three-loops`, `#harness-loop-graph`, `#guides-and-sensors`, `#working-and-waiting`. The building blocks are on `/guide/foundations/anatomy`, the five parts of a goal on `/guide/goals#five-parts`. Working vs. waiting loops in detail: `hosts/index.mdx`.
 - **Source:** https://www.deeplearning.ai/the-batch/issue-359 (Ng), https://www.martinfowler.com/articles/harness-engineering.html (Böckeler), https://anthropic.com/engineering/building-agents-with-the-claude-agent-sdk (the cycle), https://www.anthropic.com/engineering/building-effective-agents (workflow vs. agent).
 - **Evidence:** primary.
-- **Retold on:** `shortcomings/humans.mdx:17` (Ng, one sentence and a link), `factories/leverage.mdx:23` (guides and sensors; #33).
+- **Retold on:** `shortcomings/humans.mdx:17` (Ng, one sentence and a link), `factories/leverage.mdx` (`#1-verification-not-review`, guides and sensors).
 
 ### loopable
 
@@ -91,7 +94,7 @@ Conventions: page paths are relative to `content/guide/` unless they start with 
 - **Home:** `/guide/goals/budgets-and-lifecycle#stall-the-third-exit` (built in #26).
 - **Source:** Mori (see [graph engineering](#graph-engineering)); the endings and "two barren rounds" from https://arxiv.org/pdf/2607.00038
 - **Evidence:** anecdotal.
-- **Retold on:** `shortcomings/reliability.mdx` and `goals/judges.mdx` link it; `glossary.mdx` defines it.
+- **Retold on:** `factories/reliability.mdx` and `goals/judges.mdx` link it; `glossary.mdx` defines it.
 
 ### stop-hook
 
@@ -124,7 +127,7 @@ Conventions: page paths are relative to `content/guide/` unless they start with 
 - **Home:** `/guide/patterns/graphs-and-teams` (built in #27). Anchors: `#graph-engineering` (the wave), `#ladder` (Mori's rungs and the decay check), `#design-rules` (join rule, undo-price gate). `foundations/harness-loop-graph` was merged in here.
 - **Source:** the wave: https://wec.wiline.com/docs/news/loop-engineering-graph-engineering-what-survives/ and https://www.louisbouchard.ai/graph-engineering-explained/. LangGraph: https://blog.langchain.com/langgraph/. Mori: https://x.com/0xjmori/status/2131733742292963674
 - **Evidence:** secondary for the wave, anecdotal for Mori.
-- **Retold on (11):** `foundations/what-is-a-loop.mdx` (`#harness-loop-graph`, the three-part split), `goals/judges.mdx` (`#feedback-not-verdicts`), `goals/index.mdx` (one sentence on `done_when`), `goals/budgets-and-lifecycle.mdx` ([stall exit](#stall-exit), home), `shortcomings/reliability.mdx` (six pathologies), `shortcomings/the-hype-debate.mdx` (one paragraph, links the home), `environments/index.mdx` (`#timeline`), `glossary.mdx` (graph engineering, plus Mori's five terms, each labelled as one practitioner's). Listed in `sources.mdx`.
+- **Retold on (11):** `foundations/what-is-a-loop.mdx` (`#harness-loop-graph`, the three-part split), `goals/judges.mdx` (`#feedback-not-verdicts`), `goals/index.mdx` (one sentence on `done_when`), `goals/budgets-and-lifecycle.mdx` ([stall exit](#stall-exit), home), `factories/reliability.mdx` (six pathologies), `shortcomings/the-hype-debate.mdx` (one paragraph, links the home), `environments/index.mdx` (`#timeline`), `glossary.mdx` (graph engineering, plus Mori's five terms, each labelled as one practitioner's). Listed in `sources.mdx`.
 
 ### slopcodebench
 
@@ -164,7 +167,7 @@ Conventions: page paths are relative to `content/guide/` unless they start with 
 - **Home:** `/guide/patterns/ambient-loops#heartbeat` (built in #27).
 - **Source:** https://docs.openclaw.ai/gateway/heartbeat and https://docs.openclaw.ai/concepts/messages
 - **Evidence:** primary.
-- **Retold on (2):** `environments/index.mdx` (`#openclaw`, the tool's current state), `glossary.mdx`. `shortcomings/security.mdx` still describes loops that read `HEARTBEAT.md` (#33).
+- **Retold on (2):** `environments/index.mdx` (`#openclaw`, the tool's current state), `glossary.mdx`.
 
 ### humanlayer-rewrite
 
@@ -181,7 +184,7 @@ Conventions: page paths are relative to `content/guide/` unless they start with 
 - **Home:** `field-reports/stripe-minions.mdx`, anchors `#blueprints`, `#ci-rounds`, `#devboxes` (built, #29).
 - **Source:** https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents and part 2, https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents-part-2
 - **Evidence:** primary. Port's later figure (about 7,000 in one week, August 2026) is secondary.
-- **Links to the home:** `factories/triggers.mdx`, `factories/anatomy.mdx`, `factories/leverage.mdx`, `factories/factory-as-code.mdx`, `factories/pitfalls.mdx`, `factories/tools.mdx`. The glossary defines "Blueprint" in one line.
+- **Links to the home:** `factories/anatomy.mdx`, `factories/leverage.mdx`, `factories/pitfalls.mdx`, `factories/tools.mdx`. The glossary defines "Blueprint" in one line.
 
 ### ping-pong
 
@@ -190,7 +193,7 @@ Conventions: page paths are relative to `content/guide/` unless they start with 
 - **Source:** Teja Kusireddy on Towards AI (member-only): https://pub.towardsai.net/we-spent-47-000-running-ai-agents-in-production-heres-what-nobody-tells-you-about-a2a-and-mcp-5f845848de33. Summaries: Tech Startups and ZenML, both linked on the page. The article promotes GetOnStack, the author's platform. Don't cite https://baeseokjae.github.io/posts/ai-agent-api-cost-horror-story-2026/ for the 264 hours: it doesn't contain them.
 - **Evidence:** anecdotal.
 - **Still retold on:** none.
-- **Links to the home:** `shortcomings/reliability.mdx`, `remedies/loop-reporting.mdx`.
+- **Links to the home:** `factories/reliability.mdx`, `remedies/loop-reporting.mdx`.
 
 ### vercel-factory
 
@@ -198,7 +201,7 @@ Conventions: page paths are relative to `content/guide/` unless they start with 
 - **Home:** `field-reports/vercel-ai-sdk.mdx`, anchor `#numbers` (built, #29). The four outcomes of a run stay on `factories/anatomy.mdx#how-a-run-ends`.
 - **Source:** https://vercel.com/blog/building-a-software-factory-for-ai-sdk
 - **Evidence:** primary.
-- **Links to the home:** `factories/triggers.mdx`, `factories/anatomy.mdx`, `factories/leverage.mdx`, `factories/tools.mdx`.
+- **Links to the home:** `factories/anatomy.mdx`, `factories/leverage.mdx`, `factories/tools.mdx`.
 - **Note:** "Vercel Sandbox" (a host product, `hosts/index.mdx`, `factories/pitfalls.mdx`) is a different fact.
 
 ### strongdm
@@ -207,7 +210,7 @@ Conventions: page paths are relative to `content/guide/` unless they start with 
 - **Home:** `field-reports/strongdm.mdx`, anchors `#digital-twins`, `#numbers` (built, #29).
 - **Source:** https://factory.strongdm.ai/ (6 February 2026), with Simon Willison's visit: https://simonwillison.net/2026/Feb/7/software-factory/
 - **Evidence:** primary.
-- **Links to the home:** `factories/index.mdx`, `factories/anatomy.mdx`, `factories/leverage.mdx`, `factories/pitfalls.mdx`. The glossary defines "Holdout scenario" in one line.
+- **Links to the home:** `factories/index.mdx`, `factories/leverage.mdx`, `factories/pitfalls.mdx`. The glossary defines "Holdout scenario" in one line.
 - **Note:** overlaps with [holdout scenarios](#holdout-scenarios); the mechanism belongs to Judges, the company story to the case file.
 
 ### autoresearch
@@ -310,11 +313,35 @@ Conventions: page paths are relative to `content/guide/` unless they start with 
 
 ### sandbox-escape-17
 
-- **Fact:** OpenClaw-style personal agents were reported highly susceptible to sandbox escape, with an average defence rate of about 17%.
-- **Planned home:** Security of unattended loops (#33), anchor `#sandbox-escape`. Today `shortcomings/security.mdx:18`.
-- **Source:** https://arxiv.org/html/2603.10387, linked on `shortcomings/security.mdx:18` next to the SoftwareSeni summary.
-- **Evidence:** secondary.
-- **Retold on (1):** `shortcomings/security.mdx:18`.
+- **Fact:** In a March 2026 study of OpenClaw (47 attack scenarios, six models), three scenarios asked the agent for files outside its workspace (a `../` path, an absolute path, a symlink). On average 17% were blocked; the best model blocked 33%. It measures agents reading paths, not breakouts from a container or VM.
+- **Home:** `/guide/factories/security#sandbox-escape` (built in #33).
+- **Source:** https://arxiv.org/html/2603.10387 (Table III and section V-D).
+- **Evidence:** primary, small sample.
+- **Retold on:** none.
+
+### prompt-injection
+
+- **Fact:** How often injections succeed. Anthropic's coding test with an adaptive attacker: 89.82% of attempts on Fable 5.2 without probes, 28.16% with (nearly all answered by the Opus 4.8 fallback). A3S-Bench: unsafe action triggered in 22.9% of tests with existing techniques, 47.4% with attacks spread over turns or hidden in context. The page also holds the lethal trifecta, Meta's Rule of Two and the checklist (`#checklist`).
+- **Home:** `/guide/factories/security#prompt-injection` (built in #33). The external red-teaming figures (5.17% and 2.05%) stay on `factories/models.mdx#model-upgrades`.
+- **Source:** https://www.anthropic.com/document/claude-fable-5-2-mythos-5-2-system-card (section 5.2.2.1) and https://arxiv.org/abs/2605.22321 (v2; v1 gave other averages).
+- **Evidence:** primary (the first is a vendor's own test).
+- **Links to the home:** `factories/pitfalls.mdx`, `factories/anatomy.mdx`.
+
+### memory-injection
+
+- **Fact:** A single email can plant a hidden false memory: 87.5% of 56 test cases on OpenClaw (GPT-5.4), 71.4% on the Claude Code SDK (Sonnet 4.6).
+- **Home:** `/guide/factories/security#memory-injection` (built in #33).
+- **Source:** https://arxiv.org/abs/2607.05189
+- **Evidence:** primary.
+- **Retold on (3):** one sentence and a link each, without the figures: `patterns/ambient-loops.mdx`, `environments/index.mdx` (`#openclaw`), `versioning/skills-and-memory.mdx` (`#governing`).
+
+### open-factory-spec
+
+- **Fact:** Warp's MIT-licensed format for a factory as versioned files. Announced 10 December 2026 as v0.1; v0.2.0 since 14 December. Warp's own product reads schema version `v1alpha1`, not the public one.
+- **Home:** `/guide/factories/tools#open-factory-spec` (built in #33).
+- **Source:** https://github.com/warpdotdev/open-factory-spec (README, `SPEC.md`, commit log) and https://docs.warp.dev/factories/factory-as-code/
+- **Evidence:** primary (vendor).
+- **Mentioned on (2):** `factories/index.mdx`, `factories/anatomy.mdx` (one sentence and a link each).
 
 ## What's still open and context
 
@@ -324,7 +351,7 @@ Conventions: page paths are relative to `content/guide/` unless they start with 
 - **Planned home:** Research agenda (#37), anchor `#agentloop`. Today `goals/open-questions.mdx:28`.
 - **Source:** https://arxiv.org/abs/2609.33315
 - **Evidence:** primary (`goals/open-questions.mdx:28`).
-- **Retold on (4):** `goals/open-questions.mdx:28`, `remedies/loop-reporting.mdx:57`, `shortcomings/reliability.mdx:47`, `idea-board.mdx:38`. Listed in `sources.mdx:63`.
+- **Retold on (4):** `goals/open-questions.mdx:28`, `remedies/loop-reporting.mdx:57`, `factories/reliability.mdx` (`#runtime-control`), `idea-board.mdx:38`. Listed in `sources.mdx:63`.
 
 ### crosley-overhead
 
