@@ -5,7 +5,6 @@
     "index",
     "fleet-economics",
     "harnesses",
-    "operations",
-    "self-hosted"
+    "operations"
   ]
 }

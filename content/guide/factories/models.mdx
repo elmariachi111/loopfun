@@ -1,0 +1,118 @@
+---
+title: Models and local inference
+seoTitle: "Choosing and self-hosting models for AI agents"
+description: "Which model each loop step needs, what changes when you serve it yourself, and how to run the agent on your own machine."
+icon: Cpu
+---
+
+<Callout type="info" title="Snapshot: December 2026">
+  Compatibility details were checked against each project's docs on 25 December 2026. They change monthly, so open the
+  linked page before relying on one.
+</Callout>
+
+**Give each step of a loop the smallest model that does it reliably, and judge models by finished tasks, not by token price.** Some of those models can run on your own hardware: the common local servers now speak the API that Claude Code expects. Whether that works depends on tool calling, memory at long context and prompt caching.
+
+## Match the model to the step [#routing]
+
+| Loop step | What it needs |
+|---|---|
+| Planning, expanding a spec, recovering from a hard failure | The strongest reasoning model |
+| Doing the task | A strong coding model |
+| Independent review | A strong model with **fresh context** |
+| Judging whether the goal is met | A small model, or none |
+| "Did anything change?", routine monitoring | A script first, then a small, fast model |
+
+If the question is "did the tests pass?", read the exit code. Anthropic gives the same advice on [routing](https://claude.com/resources/articles/getting-started-with-loops): smaller, faster models for routines, the most capable one for judgement calls. Defaults differ, though. Claude Code's `/goal` judge runs on [the small, fast model](https://code.claude.com/docs/en/goal), while [Hermes' judge](/guide/environments#hermes) [uses your main model](https://hermes-agent.nousresearch.com/docs/user-guide/features/goals) until you route it elsewhere.
+
+Open-weight models fit the high-volume steps. OpenRouter's [June 2026 survey](https://openrouter.ai/blog/insights/the-open-weight-models-that-matter-june-2026/) picked a flash-tier model (DeepSeek V4 Flash) for cheap agentic coding and a larger one (GLM 5.2) for planning and long runs. <Evidence level="secondary" />
+
+## Cheap per token isn't cheap per task [#cost-per-task]
+
+- **Retries.** A cheap model that needs 30 attempts can cost more than an expensive one that needs 3.
+- **Token appetite.** The same survey calls GLM 5.2 "token hungry" and MiniMax M3 verbose: "cheap tokens do not mean cheap runs".
+- **False "done".** A weak model that declares victory early hands the work to a human reviewer, the most expensive part of the loop.
+- **Caching.** Loops re-send long prefixes, so the cache-hit price can matter more than the list price ([Cost](/guide/shortcomings/cost)).
+
+## Re-test when the model changes [#model-upgrades]
+
+A harness built around one model's weaknesses can be overbuilt for the next: Anthropic [dropped its per-sprint evaluator](/guide/foundations/what-is-a-loop#harness-design) after moving to a stronger model.
+
+**Fallbacks are model changes too.** On most interfaces, Claude Fable 5.2 hands requests blocked by its cyber classifier to Opus 4.8. In a prompt-injection benchmark, where the fallback ran without the injection probes used in Anthropic's products, attackers with 15 tries succeeded on 5.17% of attempts served by the fallback and 2.05% of those Fable answered itself ([system card](https://www.anthropic.com/document/claude-fable-5-2-mythos-5-2-system-card), section 5.2). <Evidence level="primary" />
+
+## Serving the model yourself [#local-inference]
+
+Reasons to do it: code stays on your network, costs are fixed, and no vendor upgrade changes a working loop. Claude Code needs an Anthropic-style `/v1/messages` endpoint, and four local servers document one. **None behaves exactly like Anthropic's.** <Evidence level="primary" />
+
+| Server | Beyond basic messages | What's partial |
+|---|---|---|
+| **Ollama** ([docs](https://docs.ollama.com/api/anthropic-compatibility)) | Streaming, tools, images, thinking | No `tool_choice`, `metadata` or token-counting endpoint; token counts are approximate |
+| **LM Studio** ([docs](https://lmstudio.ai/docs/developer/anthropic-compat)) | Streaming, tools | `/v1/messages` is the only Anthropic endpoint listed; the docs don't list unsupported fields |
+| **vLLM** ([docs](https://docs.vllm.ai/en/latest/serving/integrations/claude_code/)) | Tools, token counting | Rejects Anthropic's server-side tools, so Claude Code's web search fails; model names can't contain `/` |
+| **SGLang** ([docs](https://docs.sglang.io/docs/basic_usage/anthropic_api)) | Streaming, tools, thinking, token counting | Accepts a thinking budget but doesn't enforce it |
+
+Codex uses OpenAI's Responses API instead, which [Ollama](https://docs.ollama.com/integrations/codex) (without stored conversation state), [LM Studio](https://lmstudio.ai/docs/integrations/codex) and [vLLM](https://docs.vllm.ai/en/latest/serving/integrations/codex/) document.
+
+<Callout type="warn" title="It works, but it isn't supported">
+  Anthropic [doesn't support](https://code.claude.com/docs/en/llm-gateway) routing Claude Code to non-Claude models. Each
+  release adds features, and a server that lags behind breaks them.
+</Callout>
+
+For Claude Code, the switch is a few environment variables. The third is easy to miss:
+
+```sh
+export ANTHROPIC_BASE_URL=http://localhost:11434   # Ollama's default port
+export ANTHROPIC_AUTH_TOKEN=ollama                 # any value; required but ignored
+export ANTHROPIC_DEFAULT_HAIKU_MODEL=qwen3.6:35b   # also runs the /goal judge
+claude --model qwen3.6:35b
+```
+
+The `/goal` judge and some background tasks [follow the Haiku setting](https://code.claude.com/docs/en/goal), so point it at a model your server has. If worker and judge are then the same model, lean harder on [checks that aren't a model](/guide/goals/judges).
+
+### Will this model do? [#local-checklist]
+
+Sebastian Raschka's [guide to local coding agents](https://magazine.sebastianraschka.com/p/using-local-coding-agents) (June 2026) suggests these checks. The numbers are from his own machines. <Evidence level="anecdotal" />
+
+1. **Memory at the context you'll use.** Qwen3.6 35B-A3B, a mixture-of-experts model, needed up to about 30 GB at 50,000 tokens. Much smaller models exist, but in his experience they "make pretty bad local coding agents".
+2. **Speed, both ways.** He finds anything above 20 to 30 generated tokens a second reasonable, and measured about 40 on a recent Mac Mini and 30 on a DGX Spark. Prompt reading counts as well: one Claude Code run took in about 578,000 tokens to write 4,500.
+3. **Tool calling.** The small Gemma 4 E2B scored 0 out of 5 on his tool tasks, mostly by picking the wrong tool. The server matters too: vLLM and SGLang need the [parser that matches the model](https://docs.vllm.ai/en/latest/features/tool_calling/), or calls come back as plain text and nothing runs.
+4. **An audit of the harness.** A local model doesn't make the harness private. Qwen Code, Codex, Claude Code and Cline all send telemetry unless you turn it off.
+5. **Your own harder tasks.** Keep a small set from real work and rerun it for every model and harness pair.
+
+**Set the context length yourself.** Ollama picks it from GPU memory: [4,000 tokens below 24 GiB](https://docs.ollama.com/context-length), 32,000 up to 48 GiB. Its docs ask for at least 64,000 for agents. <Evidence level="primary" />
+
+### Several agents on one server [#concurrency]
+
+A fan-out of sub-agents becomes parallel requests, each needing its own memory for context (the KV cache).
+
+- **Check the parallel limit.** Ollama handles [one request at a time](https://docs.ollama.com/faq) per model by default on most backends, and memory for context grows with each parallel slot you add. LM Studio [defaults to four](https://lmstudio.ai/docs/app/advanced/parallel-requests).
+- **vLLM and SGLang are built for concurrency.** Both batch requests and reuse the KV cache for shared prompt prefixes. When memory runs out, vLLM [pauses requests and recomputes them later](https://docs.vllm.ai/en/latest/configuration/optimization/), and SGLang [retracts them](https://docs.sglang.io/docs/advanced_features/hyperparameter_tuning). Frequent warnings in the log mean fewer agents, shorter contexts or more GPU memory.
+- **Keep prefixes identical.** Reuse stops [at the first token that differs](https://docs.vllm.ai/en/latest/features/automatic_prefix_caching/), so put stable instructions first and only append. Claude Code opens its system prompt with [a block that varies by conversation](https://code.claude.com/docs/en/llm-gateway-protocol#system-prompt-attribution-block), and by request before v2.1.181. SGLang and LM Studio tell you to set `CLAUDE_CODE_ATTRIBUTION_HEADER=0`; vLLM after 0.17.1 handles it.
+
+**Rented GPUs only pay off when they're busy.** In one consultancy's 100-ticket test, a self-hosted model came out slightly cheaper per solved ticket than a hosted API, but only counting the hours the GPUs were working ([First Given](https://firstgiven.com/blog/deepseek-v4-vs-kimi-k2-6-vs-glm-5-1-open-weight-coding)). <Evidence level="anecdotal" />
+
+## Running the agent on your own machine [#self-hosting]
+
+This is a separate choice: a local agent can call a hosted model. The microVM isolation that [hosted platforms](/guide/hosts) sell also runs on a laptop, a home server or your own cluster. **What you give up is the control plane** that decides when to sleep, when to wake and where a webhook goes. And when your machine sleeps, so does the agent.
+
+| | Runs on | Good for | Watch out for |
+|---|---|---|---|
+| **Docker Sandboxes** ([docs](https://docs.docker.com/sandboxes/)) | Mac, Windows or Linux | Unsupervised coding agents on your own machine; free, commercial use included | A local sandbox [stops after its last session ends](https://docs.docker.com/sandboxes/lifecycle/) unless you keep it in the background |
+| **E2B Embed** ([docs](https://github.com/e2b-dev/runtime/tree/main/embed)) | One Linux machine with KVM | The E2B API with pause and resume | One node only |
+| **Microsandbox** ([repo](https://github.com/superradcompany/microsandbox)) | Linux, macOS or Windows | Fast, throwaway isolation inside your own code | Beta, with breaking changes expected |
+| **OpenSandbox** ([repo](https://github.com/opensandbox-group/OpenSandbox)) | Docker or Kubernetes | Platform teams | Plain containers unless you turn on gVisor, Kata or Firecracker |
+
+**Docker Sandboxes** gives each agent [its own kernel and its own Docker engine](https://docs.docker.com/sandboxes/security/isolation/), and a proxy on the host [injects API keys](/guide/hosts/operations#secrets) so they never enter the VM. By default the agent edits your working tree; clone mode gives it a private copy. An experimental option [serves a local model on the host](https://docs.docker.com/sandboxes-cli/configuration/models/) to an agent inside the sandbox. The cloud version has [different limits](/guide/hosts#retention-and-caps).
+
+**E2B Embed** packs E2B's whole open-source runtime (Apache-2.0) onto a single node, and moving SDK code over is a configuration change. It sends E2B a daily usage report, which you can turn off. For more than one node, E2B sells enterprise customers a deployment that it [manages in their cloud account](https://docs.e2b.dev/byoc). <Evidence level="primary" />
+
+### When it makes sense [#when-to-self-host]
+
+- **The data has to stay put.** Pair a local sandbox with a local model. Self-hosting only the agent still sends its prompts to a provider.
+- **You have one agent and a spare machine.** An always-on box is hard to beat, because hibernation [saves little](/guide/hosts/fleet-economics#one-model-the-duty-cycle) on a single agent. [One developer's home lab](/guide/factories/home-lab) shows the full version.
+- **You run hundreds of agents on your own hardware.** Then you need the scheduling that hosts sell: see [Kubernetes](/guide/hosts#kubernetes).
+
+## Sources
+
+- [Using local coding agents](https://magazine.sebastianraschka.com/p/using-local-coding-agents) (Sebastian Raschka) and his [test scripts](https://github.com/rasbt/local-coding-agent-evals)
+- Claude Code setup guides: [Ollama](https://docs.ollama.com/integrations/claude-code), [LM Studio](https://lmstudio.ai/docs/integrations/claude-code)
+- [The open-weight models that matter: June 2026](https://openrouter.ai/blog/insights/the-open-weight-models-that-matter-june-2026/) (OpenRouter, which sells access to them)

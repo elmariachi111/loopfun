@@ -45,7 +45,7 @@ Each angle says **what problem the layer solves**, links to his section for the 
 
 **Why it's worth doing:** a compromised agent can't scan the network for management ports. In his words, "the worst a compromised VM/Agent can do is list all other VMs in its own VLAN".
 
-**The general idea** is the same one hosted sandboxes sell: a disposable machine with limited network reach ([Hosts](/guide/hosts), [Local and self-hosted](/guide/hosts/self-hosted)). VLANs are the home-lab version of an egress policy. If you don't want to run network gear, Docker Sandboxes or a microVM runtime give you most of the containment with far less setup.
+**The general idea** is the same one hosted sandboxes sell: a disposable machine with limited network reach ([Hosts](/guide/hosts), [Running the agent on your own machine](/guide/factories/models#self-hosting)). VLANs are the home-lab version of an egress policy. If you don't want to run network gear, Docker Sandboxes or a microVM runtime give you most of the containment with far less setup.
 
 ### 2. Secrets: three places agents can't reach
 
@@ -120,7 +120,7 @@ He also still does most of his work locally on the Mac. The factory is for heavy
 So it fits these privacy goals:
 
 - **Good fit:** you don't want your repos, issues, CI logs and deploy keys on a SaaS forge, or a vendor control plane deciding what your agents can do.
-- **Not enough on its own:** your code must not leave the building. Then you'd also need local models, with the quality trade-offs in [Model choice](/guide/shortcomings/model-choice).
+- **Not enough on its own:** your code must not leave the building. Then you'd also need [local models](/guide/factories/models#local-inference), with their quality trade-offs.
 - **Not the point:** compliance or team access controls. It's a single-user setup with one human reviewer.
 
 ## What to take from it

@@ -100,7 +100,7 @@ Expected versus saw turns a red light into a direction. The fence restates the s
 
 ## Cheap judges are a cost lever
 
-Judges run after *every* turn, so their cost matters. Hermes reports the judge call is small, around 200 output tokens per turn, and documents routing it to a cheap model such as Gemini Flash ([docs](https://hermes-agent.nousresearch.com/docs/user-guide/features/goals)). Claude Code defaults to Haiku. And the cheapest judge is no model at all: if the goal is "tests pass", check the exit code **before** asking any model anything. See [Model choice](/guide/shortcomings/model-choice).
+Judges run after *every* turn, so their cost matters. Hermes reports the judge call is small, around 200 output tokens per turn, and documents routing it to a cheap model such as Gemini Flash ([docs](https://hermes-agent.nousresearch.com/docs/user-guide/features/goals)). Claude Code defaults to Haiku. And the cheapest judge is no model at all: if the goal is "tests pass", check the exit code **before** asking any model anything. See [Models and local inference](/guide/factories/models#routing).
 
 ## Further reading
 
