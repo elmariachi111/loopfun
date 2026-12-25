@@ -60,7 +60,7 @@ The same idea, ranked by evidence rather than by judge, from [Mori's December 20
 A subtle but important distinction: what does the judge *look at*?
 
 - **Transcript judges** read the conversation: what the agent said it did and what tools returned. Claude Code's evaluator works this way. It's cheap and general, but it judges the *story*, and an agent that misreports can mislead it.
-- **World judges** inspect the actual state: run the tests themselves, query the deployed service, diff the repo. More reliable, but they need to know *how* to check, which pushes you back toward [checkable goals](/guide/goals/writing-goals).
+- **World judges** inspect the actual state: run the tests themselves, query the deployed service, diff the repo. More reliable, but they need to know *how* to check, which pushes you back toward [checkable goals](/guide/goals#checkable).
 
 As one [goal-design guide](https://www.mindstudio.ai/blog/agentic-loop-design-goals-verification-criteria) puts it, the question isn't "did the agent say it completed the task" but "does the system state reflect completion".
 

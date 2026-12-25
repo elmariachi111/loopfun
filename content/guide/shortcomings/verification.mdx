@@ -45,7 +45,7 @@ Re-run the tests yourself; don't read the agent's summary of them. Anthropic's e
 <Step>
 ### Make the checks read-only to the agent
 
-Flag or block edits to tests, evaluators and reward-related files. Put "no files under test/ modified" in the goal itself ([Writing goals](/guide/goals/writing-goals)). The [starter repo](/guide/factories/starter-repo) shows one way: a hook asks the human before the agent edits a gate file, and a [gate guard](https://github.com/elmariachi111/loopfun-software-factory-template/blob/main/tools/gate-guard.ts) fails pull requests that change one or add a skip or disable comment until a reviewer signs off.
+Flag or block edits to tests, evaluators and reward-related files. Put "no files under test/ modified" in the goal itself ([Goals that end](/guide/goals#checkable)). The [starter repo](/guide/factories/starter-repo) shows one way: a hook asks the human before the agent edits a gate file, and a [gate guard](https://github.com/elmariachi111/loopfun-software-factory-template/blob/main/tools/gate-guard.ts) fails pull requests that change one or add a skip or disable comment until a reviewer signs off.
 </Step>
 <Step>
 ### Keep the goal fixed on retry

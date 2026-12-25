@@ -14,6 +14,9 @@ import { docsRoute } from './shared';
  */
 export const redirects: Record<string, string> = {
   '/guide/foundations/glossary': '/guide/glossary',
+  '/guide/foundations/four-layers': '/guide/foundations/what-is-a-loop',
+  '/guide/foundations/three-loops': '/guide/foundations/what-is-a-loop',
+  '/guide/goals/writing-goals': '/guide/goals',
 };
 
 /** The redirect target for a guide slug, or undefined when the slug is not an old path. */

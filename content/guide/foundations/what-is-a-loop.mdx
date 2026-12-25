@@ -1,78 +1,103 @@
 ---
 title: What is an agentic loop?
-description: The smallest possible definition, why it's deceptively simple, and the four concepts it has to be kept apart from.
+description: "One model for the whole guide: plan, act, check, decide, wrapped by a goal and a harness. Plus the four layers people mean by \"loop\"."
 icon: Repeat
 ---
 
-## The smallest possible loop
+An agentic loop is a program that keeps an agent working toward an outcome: it **plans, acts, checks what happened and decides whether to go again**. Two things wrap that cycle. The **goal** says what the loop is for and when it may stop. The **harness** is everything around the model that lets it run: tools, permissions, sandbox, state.
 
-Strip away the products and the vocabulary and an agentic loop is this:
+## The smallest loop
 
 ```bash
-while :; do cat PROMPT.md | claude -p; done
+while :; do cat PROMPT.md | claude-code ; done
 ```
 
-That's the **Ralph loop**, credited to [Geoffrey Huntley](https://ghuntley.com/ralph/) in July 2025. It runs an agent, waits for it to finish, and runs it again with the same prompt, forever. Each pass starts with a fresh context window, but the *workspace* (files, git history, test output) still holds the evidence of every earlier attempt. The agent "remembers" by reading what it left behind ([geocod.io](https://www.geocod.io/code-and-coordinates/2026-01-27-ralph-loops), [Sid Bharath](https://sidbharath.com/blog/ralph-wiggum-claude-code/)).
+That is the **Ralph loop**, published by [Geoffrey Huntley](https://ghuntley.com/ralph/) in July 2025. It feeds an agent the same prompt forever. Each pass starts with a fresh context window, but the workspace (files, git history, test output) still holds what earlier passes left behind. [The Ralph loop](/guide/patterns/ralph) covers when it works.
 
-It sounds too dumb to work, and for many tasks it isn't dumb at all. That gap between how simple the mechanism looks and how much it gets done is why loops became a topic in 2026.
+Nothing in that line knows when the work is done or what it may cost. Supplying those answers is most of loop design.
 
-## The general shape
+## The cycle: plan, act, check, decide [#cycle]
 
-Every agentic loop, from the bash one-liner to a multi-agent research system, has the same skeleton:
+<Cycle steps={['Plan', 'Act', 'Check', 'Decide']} center="goal" highlight={3} caption="One pass of the loop. The harness runs it; the goal is what Check and Decide measure against." />
 
-<Cycle steps={['Observe', 'Decide', 'Act', 'Check']} center="repeat?" caption="The core cycle. The interesting design choices are all in 'Check' and in the 'repeat?' decision." />
+1. **Plan.** Read the goal, the files and the state left by earlier passes, then choose the next step.
+2. **Act.** Run a command, edit a file, call an API, start a sub-agent.
+3. **Check.** Collect evidence of what happened: a test result, a metric, the page in a browser.
+4. **Decide.** Compare the evidence with the goal. Go again, stop, or hand over to a person.
 
-1. **Observe.** Gather context: files, tool output, the task, the state left by previous iterations.
-2. **Decide.** The model chooses what to do next.
-3. **Act.** Execute it: run a command, edit a file, call an API, spawn a sub-agent.
-4. **Check.** Look at what happened. Did it work? Are we done?
-5. **Repeat or stop.** Something decides whether another iteration is needed.
+Vendors describe the same shape in their own words. Anthropic's version for Claude Code is [gather context → take action → verify work → repeat](https://anthropic.com/engineering/building-agents-with-the-claude-agent-sdk). OpenAI's [Unrolling the Codex agent loop](https://openai.com/index/unrolling-the-codex-agent-loop/) shows how one pass builds and caches its context. <Evidence level="primary" />
 
-Anthropic describes Claude Code's core loop as [gather context → take action → verify work → repeat](https://anthropic.com/engineering/building-agents-with-the-claude-agent-sdk). OpenAI's [Unrolling the Codex agent loop](https://openai.com/index/unrolling-the-codex-agent-loop/) walks through the same cycle inside Codex, focusing on how context is built and cached on each pass. Oracle's [explainer](https://blogs.oracle.com/developers/what-is-the-ai-agent-loop-the-core-architecture-behind-autonomous-ai-systems) puts it plainly: the core architecture is stable, and the work now is in context management, coordinating many loops and auditing decisions.
+Critics are right that the `while` is trivial ([the hype debate](/guide/shortcomings/the-hype-debate)). The design work is in Check and Decide, and in the two wrappers.
 
-## Why "just a while loop" is both true and misleading
+## The two wrappers: goal and harness
 
-Critics on [Hacker News](https://news.ycombinator.com/item?id=48643180) and in the tech press ([The Register](https://www.theregister.com/ai-and-ml/2026/06/24/loop-engineering-latest-ai-buzzword-still-needs-humans-in-the-loop/5261735), [summary](https://futureagi.com/blog/loop-engineering/is-loop-engineering-real/)) are right that the *mechanism* is trivial. They are wrong if they conclude that the *design* is trivial. The `while` is easy. The hard parts are:
+| Term | What it is | Question it answers |
+|---|---|---|
+| **Loop** | The cycle itself | How does work proceed? |
+| **Goal** | The persistent objective, with acceptance criteria, that outlives a single turn | When may it stop? See [Goals that end](/guide/goals) |
+| **Harness** | Everything except the model: tools, permissions, sandbox, hooks, budgets, scheduling | What can the agent see and touch? |
+| **State** | What survives between passes, such as a progress file or commits | Where was I? See [State is not memory](/guide/shortcomings/context-and-memory#state-is-not-memory) |
 
-- **The exit condition.** How does the loop know it's done? If the answer is "the model says so", the model will sometimes say so too early, or never.
-- **The budget.** What stops a loop that will never succeed from running all weekend?
-- **The state.** What survives between iterations, so iteration 40 doesn't repeat iteration 12's mistake?
-- **The trigger.** What starts the loop: a person, a timer, a webhook, another loop?
-- **The blast radius.** What is the agent allowed to touch while nobody is watching?
+[Anatomy of a loop](/guide/foundations/anatomy) breaks these into building blocks.
 
-As one widely shared [X post](https://x.com/PawelHuryn/status/2069315068664197315) put it: "the loop is the easy part. The work is the context and the stop condition: the check that ends it, the budget that caps it."
+### Example: Anthropic's planner, generator and evaluator [#harness-design]
 
-## Four concepts to keep apart
+Anthropic's [Harness design for long-running apps](https://www.anthropic.com/research/harness-design-long-running-apps) (March 2026) shows how much of a loop lives in the wrappers. It built full-stack apps over multi-hour runs with three roles: <Evidence level="primary" />
 
-Much confusion in discussions about loops comes from four distinct ideas being used interchangeably. This guide keeps them apart:
+- A **planner** expands a prompt of one to four sentences into a product spec. Without it, the generator under-scoped the app.
+- A **generator** builds it, originally one feature at a time.
+- An **evaluator** clicks through the running app with Playwright and fails the work if any criterion falls below its threshold. The agents tended to praise their own output, and tuning a separate sceptical evaluator proved easier than making the generator self-critical.
 
-<Defs
-  items={[
-    ['Agentic loop', 'The execution mechanism: observe, decide, act, check, repeat. It says how work proceeds, not what the work is for.'],
-    ['Goal', 'The persistent objective, ideally with acceptance criteria, that survives individual turns and decides when the loop may stop. See the Goals section.'],
-    ['Harness', 'The runtime around the model that makes the loop useful and safe: tools, permissions, sandbox, budgets, hooks, scheduling, compaction.'],
-    ['State and memory', 'What survives an iteration, a context reset or a crash. State is what is happening now (iteration count, subgoals done). Memory is what should be kept for later (failed approaches, preferences).'],
-  ]}
-/>
+Before each chunk, generator and evaluator agreed on a **sprint contract**: what "done" means, settled before any code was written. That is a goal with acceptance criteria, negotiated inside the loop.
 
-The split between state and memory comes from a useful framing in a parallel analysis of the topic, and lines up with how [Anthropic's long-running harness](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents) separates a progress file (state) from git history and feature lists (durable artifacts).
+The post's wider lesson is that every harness component "encodes an assumption about what the model can't do on its own". With a stronger model, the author dropped the sprints and moved the evaluator to a single pass at the end. [Maker/checker](/guide/patterns/maker-checker) generalises the pattern, and [Cost](/guide/shortcomings/cost) has what it costs.
 
-## Loop vs. workflow vs. agent
+## Four layers of loops [#four-layers]
 
-Two neighbouring terms are worth separating:
+"I run my agents in loops" can mean four nested things. Each runs the same cycle; they differ in what starts the next pass and what ends it.
 
-- A **workflow** is a fixed sequence of steps defined in advance. The path is designed by a human; the model fills in the steps.
-- An **agent** chooses its own path at runtime, usually inside a tool-calling loop.
-- A **loop** in the 2026 sense is what you wrap *around* an agent: a structure that re-invokes it, checks it and decides whether to keep going. [Andrew Ng](https://www.deeplearning.ai/the-batch/issue-359) and [Addy Osmani](https://addyosmani.com/blog/loop-engineering/) both describe "loop engineering" as designing the system that prompts the agent, rather than prompting it yourself.
+<LoopLayers />
 
-<Callout type="idea" title="A useful mental shift">
-  The old question was "how do I make the model do another iteration?" The new question is "how do I make an
-  autonomous process do the *right* iterations, keep its progress, know when it has succeeded, and stop when continuing
-  isn't worth it?"
-</Callout>
+| Layer | What ends it | The hard problem |
+|---|---|---|
+| **1. Inner tool loop** | The model answers instead of calling another tool | Context assembly, caching, tool design |
+| **2. Goal loop** | A completion check, a budget or a person | A goal that can be checked and can't be gamed |
+| **3. Scheduled and ambient loops** | Usually nothing: it is a standing process | Knowing when to stay silent, the cost of idle wake-ups, stale goals |
+| **4. Meta-loops and graphs** | The orchestrator's own goal, one level up | Coordination, handoffs, shared state |
 
-## Where to go next
+**Most arguments about loops are two people on different layers.** "Agents are just a while loop with an LLM" is about layer 1. "I let it run overnight until the tests passed" is layer 2. Even cost complaints differ: a goal loop re-reading its context on every pass (layer 2) needs a different fix from a timer that wakes 48 times a day to find nothing (layer 3).
 
-- [The four layers](/guide/foundations/four-layers): the inner loop, goal loop, scheduled loop and meta-loop, and why mixing them up causes arguments.
-- [Anatomy of a loop](/guide/foundations/anatomy): the building blocks every well-designed loop has.
-- [The Ralph loop](/guide/patterns/ralph): a closer look at the one-liner that started it.
+For how each tool implements them, see [Environments](/guide/environments). Layer 3 has its own pattern in [Ambient loops](/guide/patterns/ambient-loops), and layer 4 in [Graphs and teams](/guide/patterns/graphs-and-teams).
+
+## Loop, workflow or agent?
+
+Anthropic's [Building effective agents](https://www.anthropic.com/engineering/building-effective-agents) separates two of these: **workflows** orchestrate models "through predefined code paths", while **agents** direct their own process. A **loop**, in the 2026 sense, goes around an agent and decides whether to run it again. Addy Osmani defines [loop engineering](https://addyosmani.com/blog/loop-engineering/) as "replacing yourself as the person who prompts the agent".
+
+## Other ways to slice it
+
+These cuts don't compete with the four layers. Each answers a different question.
+
+### Ng's three loops: who sets the pace? [#three-loops]
+
+Andrew Ng's [June 2026 letter](https://www.deeplearning.ai/the-batch/issue-359) puts the machine loop inside two human ones. The **agentic coding loop** builds and tests a version every few minutes. The **developer feedback loop** steers it over tens of minutes to hours. The **external feedback loop** (friends, alpha testers, A/B tests) takes hours to weeks. A faster inner loop makes the outer ones the bottleneck, which is the [review problem](/guide/shortcomings/humans). Whatever you can turn into an automated check moves from the developer's loop into the agent's; whatever depends on context only a person has stays outside.
+
+### Harness, loop and graph: which part broke? [#harness-loop-graph]
+
+A practitioner's split for debugging: the **harness** is what the agent can see and touch, the **loop** is how it proves the work, and the **graph** is what runs next. Ask in that order, and the first "no" is the next fix. <Evidence level="anecdotal" /> See [Harness, loop and graph](/guide/foundations/harness-loop-graph) for the diagnostic and [Graphs and teams](/guide/patterns/graphs-and-teams#graph-engineering) for the graph.
+
+### Guides and sensors: steer before or correct after? [#guides-and-sensors]
+
+Birgitta Böckeler's [Harness engineering for coding agent users](https://www.martinfowler.com/articles/harness-engineering.html) sorts harness parts by timing. **Guides** (conventions, skills, how-tos) steer the agent before it acts. **Sensors** (tests, linters, review agents) observe afterwards and help it correct itself. With sensors only, the agent keeps repeating the same mistakes; with guides only, nobody finds out whether the rules worked. Either kind can be **computational** (deterministic, cheap enough for every change) or **inferential** (a model's judgment: slower, dearer, less reliable).
+
+### Working and waiting loops: what are you paying for? [#working-and-waiting]
+
+A **working loop** (a goal run, a migration) is busy the whole time. A **waiting loop** (a scheduled check, "keep CI green") mostly sleeps. The difference decides where to run it: a machine that hibernates makes waiting cheap and does nothing for work. See [Hosts](/guide/hosts).
+
+## Sources
+
+- [Ralph Wiggum as a "software engineer"](https://ghuntley.com/ralph/), Geoffrey Huntley
+- [Harness design for long-running apps](https://www.anthropic.com/research/harness-design-long-running-apps) and [Building effective agents](https://www.anthropic.com/engineering/building-effective-agents), Anthropic
+- [Unrolling the Codex agent loop](https://openai.com/index/unrolling-the-codex-agent-loop/), OpenAI
+- [The Batch, issue 359](https://www.deeplearning.ai/the-batch/issue-359), Andrew Ng
+- [Harness engineering for coding agent users](https://www.martinfowler.com/articles/harness-engineering.html), Birgitta Böckeler
+- [Loop Engineering](https://addyosmani.com/blog/loop-engineering/), Addy Osmani

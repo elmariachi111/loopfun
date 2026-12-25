@@ -30,12 +30,12 @@ const sections = [
     href: `${docsRoute}/foundations/what-is-a-loop`,
     icon: Compass,
     title: 'Foundations',
-    body: 'The vocabulary for designing a loop: the four layers, the building blocks and how the practice got here.',
+    body: 'What a loop is: one cycle, a goal and a harness around it, the building blocks and how the practice got here.',
   },
   {
     href: `${docsRoute}/goals`,
     icon: Crosshair,
-    title: 'Goals',
+    title: 'Goals that end',
     body: 'Write goals a machine can check, pick who judges them, and set budgets and lifecycles before the loop starts.',
   },
   {
@@ -98,6 +98,13 @@ const heroLinks = [
 // Newest first. Add an entry when a page is added or substantially rewritten; keep it to the last few.
 const recentlyUpdated = [
   {
+    date: '2026-12-25',
+    href: `${docsRoute}/foundations/what-is-a-loop`,
+    section: 'Foundations',
+    title: 'What is an agentic loop?',
+    body: 'One model for the whole guide: plan, act, check, decide, wrapped by a goal and a harness.',
+  },
+  {
     date: '2026-12-14',
     href: `${docsRoute}/foundations/harness-loop-graph`,
     section: 'Foundations',
@@ -110,13 +117,6 @@ const recentlyUpdated = [
     section: 'Software factories',
     title: 'A factory starter repo',
     body: 'A forkable web app whose quality gates are code you own: what it does, how to use it, what it leaves out.',
-  },
-  {
-    date: '2026-12-14',
-    href: `${docsRoute}/factories/languages`,
-    section: 'Software factories',
-    title: 'Languages for nobody',
-    body: 'Languages and Rust toolchains built by or for agents, where each stands, and what a stricter compiler buys a factory.',
   },
 ];
 

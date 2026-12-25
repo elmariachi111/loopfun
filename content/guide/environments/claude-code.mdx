@@ -24,7 +24,7 @@ Claude Code is where many loop patterns were first tried, partly because its tea
 
 <Cycle steps={['Claude works', 'Tries to stop', 'Evaluator checks', 'Not met: continue']} highlight={2} center="/goal" />
 
-The evaluator is the interesting design choice. Because it's a **different, smaller model**, it's cheap to run every turn and doesn't share the worker's optimism about its own work. But it reads the **transcript**, not the world, so it judges what the agent *reported*. That makes [checkable goals](/guide/goals/writing-goals) that point at concrete commands (whose output appears in the transcript) much more reliable than vague ones.
+The evaluator is the interesting design choice. Because it's a **different, smaller model**, it's cheap to run every turn and doesn't share the worker's optimism about its own work. But it reads the **transcript**, not the world, so it judges what the agent *reported*. That makes [checkable goals](/guide/goals#checkable) that point at concrete commands (whose output appears in the transcript) much more reliable than vague ones.
 
 Guides warn about two failure modes: goals the evaluator can't check, so the loop can't stop ([XDA](https://www.xda-developers.com/finally-understood-claude-code-goal-command/)), and goals that depend on systems outside the run, which can become impossible through no fault of the code ([MindStudio](https://www.mindstudio.ai/blog/claude-code-goal-command-autonomous-agents)).
 

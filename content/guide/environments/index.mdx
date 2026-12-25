@@ -19,7 +19,7 @@ By late 2026, every major agent environment has a built-in goal loop and some fo
 
 ## What everyone converged on
 
-Across all of them, a goal turns into the same five parts: a **natural-language condition**, a **judge** (ideally a different, cheaper model), a **budget** (turns or tokens), a **lifecycle** (active, paused, achieved, unmet, budget-limited), and **durable state** (files, git, thread store). See [What is a goal?](/guide/goals).
+Across all of them, a goal turns into the same five parts: a **natural-language condition**, a **judge** (ideally a different, cheaper model), a **budget** (turns or tokens), a **lifecycle** (active, paused, achieved, unmet, budget-limited), and **durable state** (files, git, thread store). See [The five parts of a goal](/guide/goals#five-parts).
 
 There is a shift in investment too: vendors are building **infrastructure around the model**, not just improving models. OpenAI's direction is hosted shells, skills, compaction and persistent state ([Shell, skills and compaction](https://developers.openai.com/blog/skills-shell-tips), [The next evolution of the Agents SDK](https://openai.com/index/the-next-evolution-of-the-agents-sdk/)). Anthropic separates session log, harness and sandbox ([Managed Agents](https://anthropic.com/engineering/managed-agents)). Google provisions a whole remote Linux environment per agent ([Managed Agents in the Gemini API](https://blog.google/innovation-and-ai/technology/developers-tools/managed-agents-gemini-api/)).
 
