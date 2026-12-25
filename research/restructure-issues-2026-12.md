@@ -4,7 +4,7 @@ Drafts, not yet filed. Each one is sized for a single PR unless marked as an epi
 
 ## Progress
 
-These drafts were filed as GitHub issues #22 to #40, with #41 as the tracking issue. The GitHub numbers differ from the draft numbers below. Each line is ticked when its branch is merged into the integration branch for its phase.
+These drafts were filed as GitHub issues #22 to #40, with #41 as the tracking issue. The GitHub numbers differ from the draft numbers below. Each line is ticked when its branch is merged into the integration branch for its phase. Phase 1 uses `stadolf-claude/ecstatic-cori-127ywh`.
 
 **Phase 0** (integration branch `restructure/phase-0-integration`)
 - [x] #22 Hygiene: voice slips, dangling link, descriptions (`restructure/22-hygiene`)
@@ -12,24 +12,36 @@ These drafts were filed as GitHub issues #22 to #40, with #41 as the tracking is
 - [x] #24 Four-part sidebar, names, redirects (`restructure/24-skeleton`)
 - [x] #25 Canonical-facts registry and page templates (`restructure/25-registry`)
 
-**Follow-ups found in Phase 0** (fix in the run that owns the fact)
-- Weekly plan caps: `foundations/timeline.mdx` dates them "late August 2025", but the TechCrunch source it cites is dated 28 July 2025. Owner: #28 (timeline) and #34 (weekly limits).
-- Modal snapshot retention: `hosts/index.mdx` says 30 days, `hosts/fleet-economics.mdx` says 7. Both are right (filesystem 30, memory 7), but neither page says which. Owner: #32 (one caps table).
+**Open follow-ups** (fix in the run that owns the fact)
 - Security quote: `shortcomings/security.mdx` (~line 21) quotes "WILL be able to escape containers", but the quote isn't in the FutureAGI page or the HN threads cited. Find a source or remove it. Owner: #33.
-- OpenClaw heartbeat: OpenClaw's docs now describe the heartbeat and `HEARTBEAT.md` as retired in favour of ordinary automations (still 30 minutes by default, `HEARTBEAT_OK` still stripped). Pages describe it in the present tense. Owner: #27 (standing goals and ambient loops) and #28 (OpenClaw tab).
+- arXiv 2607.05189 is a memory-injection attack through a single email, not a `HEARTBEAT.md` attack. Check how `shortcomings/security.mdx` describes it. Owner: #33.
+- OpenClaw heartbeat: retired as a mechanism, `NO_REPLY` replaces `HEARTBEAT_OK`, and a new install's "Proactive check" is off by default (sources in `/guide/environments#openclaw`). `goals/standing-goals`, `patterns/ambient-loops` and the glossary still describe the old behaviour. Owner: #27.
+- "Use a separate judge" isn't universal: Codex and Antigravity let the working model decide. Owner: #27.
+- `patterns/ralph.mdx` quotes the one-liner as `claude -p`; Huntley's original is `claude-code`. Owner: #27.
+- Anthropic's own harness post gives the cost: $200 and 6 h against $9 and 20 min, "over 20x more expensive". Cite it instead of the Ruh AI summary's 22×. Owner: #34.
+- Token-cost material cut from hosting is in `research/handover-32-to-34-token-costs.md`; repoint the token sentence on `hosts/fleet-economics.mdx`. State of the art keeps one relux and one weekly-limit sentence until #34 lands. Owner: #34.
+- `hosts/self-hosted.mdx` says Docker cloud sandboxes expire after an hour; the limit is a removable default. Owner: #35.
+- waxell.ai also reports the $47,000 LangChain loop (four agents, 11 days); compare it with the aggregator source. Owner: #29.
 - `shortcomings/humans.mdx` (~line 21): the "2 a.m. incident" image isn't in either cited source. Owner: #37.
-- Unverified after #23: morphllm.com was blocked, so the Codex "core features" claim (`environments/codex.mdx`, timeline) and the agent-observability page are unchecked. Also unopened: the developersdigest GLM and software-factories pages, the futureagi gateways page, agentconn's loop-engineering page and the remaining MindStudio further-reading pages. Owners: whichever run merges those pages.
-- Resolved in Phase 0: Stripe's "1,300+ PRs per week" is Stripe's own figure (part 2, 19 Feb 2026) and is now cited there. The Ralph plugin's Stop hook blocks with a JSON block decision and exit 0 (checked in `anthropics/claude-plugins-official`); the glossary now names both ways.
-- `research/canonical-facts.md` line numbers predate #22's edits and the glossary move; re-grep before relying on a line number.
+- Licences and statuses in the `versioning/index.mdx` tool tables date from November 2026. Owner: #39.
+- Unopened sources: the developersdigest GLM and software-factories pages, the futureagi gateways page, agentconn's loop-engineering page, the morphllm agent-observability page (blocked) and the remaining MindStudio further-reading pages. Owners: whichever run merges those pages.
+
+**Resolved**
+- Phase 0: Stripe's "1,300+ PRs per week" is Stripe's own figure (part 2, 19 Feb 2026) and is cited there. The Ralph plugin's Stop hook blocks with a JSON block decision and exit 0; the glossary names both ways.
+- #28: weekly plan caps were announced on 28 July 2025 and took effect on 28 August. The timeline gives both dates.
+- #28: the Codex "core features" claim now rests on OpenAI's own feature-flag docs instead of morphllm.com.
+- #28: OpenClaw's tab describes the heartbeat as retired. Hermes' default turn cap is 250, not 20, and the "gateway spending limits" claim is gone because its source doesn't contain it.
+- #32: the caps table separates Modal's filesystem snapshots (30 days, configurable) from its memory snapshots (7 days).
+- `research/canonical-facts.md`: rows for built pages use anchors instead of line numbers. Re-grep before relying on any remaining line number.
 
 **Phase 1**
-- [ ] #26 Why loop: core concepts
+- [x] #26 Why loop: core concepts (`f976e1b`)
 - [ ] #27 Why loop: judges and pattern cards
-- [ ] #28 Why loop: state of the art
+- [x] #28 Why loop: state of the art (`94252ec`)
 - [ ] #29 Why loop: stories from the trenches
 - [ ] #30 Why loop: What to loop
-- [ ] #31 Repos and code
-- [ ] #32 Running factories: hosting
+- [x] #31 Repos and code (`241c5a7`)
+- [x] #32 Running factories: hosting (`c84909b`)
 - [ ] #33 Running factories: factory pages, security, reliability
 - [ ] #34 Running factories: tokens, plans and cost
 - [ ] #35 Running factories: models and local inference
@@ -45,6 +57,7 @@ These drafts were filed as GitHub issues #22 to #40, with #41 as the tracking is
 |---|---:|---:|---|
 | Baseline (18 Dec 2026) | 74 | ~73,700 | |
 | After Phase 0 (20 Dec 2026) | 74 | 73,796 | Hygiene and sources; no merges yet. The glossary moved to Reference. |
+| After Phase 1, wave 1 (25 Dec 2026) | 57 | 59,298 | #26, #28, #31, #32 merged. |
 
 Suggested labels: `hygiene`, `structure`, `merge`, `new-page`, `sources`, `tooling`, `good first issue`.
 

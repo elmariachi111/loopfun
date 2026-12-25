@@ -27,6 +27,13 @@ export const redirects: Record<string, string> = {
   '/guide/hosts/custom-stacks': '/guide/hosts',
   '/guide/hosts/gvisor-and-kubernetes': '/guide/hosts',
   '/guide/hosts/costs': '/guide/hosts/fleet-economics',
+  '/guide/foundations/timeline': '/guide/environments#timeline',
+  '/guide/environments/claude-code': '/guide/environments#claude-code',
+  '/guide/environments/codex': '/guide/environments#codex',
+  '/guide/environments/hermes': '/guide/environments#hermes',
+  '/guide/environments/google': '/guide/environments#google',
+  '/guide/environments/openclaw': '/guide/environments#openclaw',
+  '/guide/environments/frameworks': '/guide/environments#sdks',
 };
 
 /** The redirect target for a guide slug, or undefined when the slug is not an old path. */

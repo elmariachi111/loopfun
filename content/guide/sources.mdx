@@ -32,7 +32,7 @@ Missing something good? Use "Improve this page" at the bottom.
 - [Building a C compiler](https://www.anthropic.com/engineering/building-c-compiler)
 - [Engineering blog index](https://www.anthropic.com/engineering)
 - [Announcement of the harness design post on X](https://x.com/AnthropicAI/status/2036481033621623056)
-- Claude Code docs: [goals](https://code.claude.com/docs/en/goal), [running agents in parallel](https://code.claude.com/docs/en/agents)
+- Claude Code docs: [goals](https://code.claude.com/docs/en/goal), [hooks reference](https://code.claude.com/docs/en/hooks), [running agents in parallel](https://code.claude.com/docs/en/agents), [changelog](https://code.claude.com/docs/en/changelog)
 - Ralph plugin: [ralph-loop in claude-plugins-official](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/ralph-loop), [original ralph-wiggum commit (Nov 2025)](https://github.com/anthropics/claude-code/commit/68f90e05dd919b626c43351624fd0dc10c70b341), [DeepWiki](https://deepwiki.com/anthropics/claude-code/5.5-ralph-wiggum-plugin)
 - Claude Code docs: [scheduled tasks and /loop](https://code.claude.com/docs/en/scheduled-tasks), [routines](https://code.claude.com/docs/en/routines), [agent teams](https://code.claude.com/docs/en/agent-teams)
 - [What is the Ultra plan?](https://support.claude.com/en/articles/17728952-what-is-the-ultra-plan) (help centre, October 2026)
@@ -43,14 +43,15 @@ Missing something good? Use "Improve this page" at the bottom.
 - [Shell, skills and compaction](https://developers.openai.com/blog/skills-shell-tips)
 - [The next evolution of the Agents SDK](https://openai.com/index/the-next-evolution-of-the-agents-sdk/)
 - GitHub: [openai/codex issue #14593 (token burn)](https://github.com/openai/codex/issues/14593)
-- Codex docs: [changelog](https://developers.openai.com/codex/changelog), [subagents](https://developers.openai.com/codex/subagents), [follow a goal](https://developers.openai.com/codex/use-cases/follow-goals), [slash commands](https://developers.openai.com/codex/cli/slash-commands), [config reference](https://developers.openai.com/codex/config-reference)
+- Codex docs: [long-running work and `/goal`](https://learn.chatgpt.com/docs/long-running-work), [config basics and feature flags](https://learn.chatgpt.com/docs/config-file/config-basic), [config reference](https://learn.chatgpt.com/docs/config-file/config-reference), [changelog](https://learn.chatgpt.com/docs/changelog), [subagents](https://learn.chatgpt.com/docs/agent-configuration/subagents)
 
 **Google**
 - [Introducing Managed Agents in the Gemini API](https://blog.google/innovation-and-ai/technology/developers-tools/managed-agents-gemini-api/) and [quickstart](https://ai.google.dev/gemini-api/docs/managed-agents-quickstart)
 - [Antigravity Teamwork](https://blog.google/innovation-and-ai/technology/developers-tools/antigravity-teamwork-multi-agent/)
 - [I/O 2026 developer highlights](https://blog.google/innovation-and-ai/technology/developers-tools/google-io-2026-developer-highlights/)
 - [Antigravity I/O feature deep dive](https://antigravity.google/blog/google-io-2026-feature-deep-dive/)
-- [Antigravity CLI reference](https://antigravity.google/docs/cli/reference/)
+- Antigravity docs: [goal command](https://antigravity.google/docs/commands/goal/), [swarm](https://antigravity.google/docs/swarm/), [CLI reference](https://antigravity.google/docs/cli/reference/), [migrate from Jules](https://antigravity.google/docs/migration/jules/)
+- [Transitioning Gemini CLI to Antigravity CLI](https://developers.googleblog.com/an-important-update-transitioning-gemini-cli-to-antigravity-cli/) (19 May 2026)
 - [Subagents have arrived in Gemini CLI](https://developers.googleblog.com/en/subagents-have-arrived-in-gemini-cli/)
 - [Antigravity slash commands Codelab](https://codelabs.developers.google.com/codelabs/devsite/codelabs/mastering-slash-commands-antigravity)
 - [Jules turndown notice](https://jules.google/docs/changelog/) (29 October 2026)
@@ -59,8 +60,8 @@ Missing something good? Use "Improve this page" at the bottom.
 **Nous Research (Hermes)**
 - [Persistent Goals](https://hermes-agent.nousresearch.com/docs/user-guide/features/goals) and [source on GitHub](https://github.com/nousresearch/hermes-agent/blob/main/website/docs/user-guide/features/goals.md)
 - [Configuration](https://hermes-agent.nousresearch.com/docs/user-guide/configuration), [learning path](https://hermes-agent.nousresearch.com/docs/getting-started/learning-path)
+- [Kanban](https://hermes-agent.nousresearch.com/docs/user-guide/features/kanban), [delegation](https://hermes-agent.nousresearch.com/docs/user-guide/features/delegation), [MCP tool costs and spend limits](https://hermes-agent.nousresearch.com/docs/user-guide/features/mcp)
 - [Nous Research](https://nousresearch.com/)
-- Community fork docs: [hermes-agent-plus goals](https://meapri.github.io/hermes-agent-plus/docs/user-guide/features/goals/)
 
 ## Research papers
 
@@ -131,11 +132,11 @@ Missing something good? Use "Improve this page" at the bottom.
 
 **Codex:** [Daniel Vaughan: goal mode](https://codex.danielvaughan.com/2026/05/03/codex-cli-goal-mode-persistent-objectives-token-budgets-agentic-loops/) · [pause/resume/budgets](https://codex.danielvaughan.com/2026/05/07/codex-cli-goal-command-persisted-long-horizon-workflows-pause-resume-budget/) · [v0.128 release](https://codex.danielvaughan.com/2026/04/30/codex-cli-v0128-goal-workflows-keymap-self-update/) · [SmartScope](https://smartscope.blog/en/blog/codex-goal-ralph-loop/) · [JD Hodges review](https://www.jdhodges.com/blog/codex-goal-feature-review/) · [Codex Insider](https://codexinsider.com/guides/codex-goals/) · [SmartScope: practical /goal guide](https://smartscope.blog/en/generative-ai/chatgpt/codex-goal-practical-guide/) · [Tectontide: a six-hour run](https://tectontide.com/en/blog/codex-goal-six-hour-run/) · [DEV: /goal across sessions](https://dev.to/evan-dong/codex-v01280-goal-keeps-working-until-its-done-even-across-sessions-5d85) · [relux: token burn](https://relux.works/en/blog/codex-goal-token-burn/) · [Codex changelog April 2026](https://www.developersdigest.tech/blog/codex-changelog-april-2026) · [Codex vs Claude Code (Nov 2026)](https://www.morphllm.com/comparisons/codex-vs-claude-code)
 
-**Hermes:** [YanXbt: personal AI OS](https://yanxbt.substack.com/p/hermes-agent-as-a-personal-ai-operating) · [Hermes Bible](https://www.hermesbible.com/flows/hermes-as-personal-ai-operating-system) · [Layer3 Labs](https://www.layer3labs.io/guides/hermes-agent-explained) · [release tracker](https://petronellatech.com/blog/hermes-agent-ai-guide-2026/) · [MarkTechPost launch](https://www.marktechpost.com/2026/02/26/nous-research-releases-hermes-agent-to-fix-ai-forgetfulness-with-multi-level-memory-and-dedicated-remote-terminal-access-support/)
+**Hermes:** [YanXbt: personal AI OS](https://yanxbt.substack.com/p/hermes-agent-as-a-personal-ai-operating) · [Hermes Bible](https://www.hermesbible.com/flows/hermes-as-personal-ai-operating-system) · [Layer3 Labs](https://www.layer3labs.io/guides/hermes-agent-explained) · [MarkTechPost launch](https://www.marktechpost.com/2026/02/26/nous-research-releases-hermes-agent-to-fix-ai-forgetfulness-with-multi-level-memory-and-dedicated-remote-terminal-access-support/)
 
 **Antigravity:** [neurals: /goal](https://neurals.ca/tech/gemini/antigravity/goal-mode/) · [DataCamp tutorial](https://www.datacamp.com/tutorial/antigravity-cli) · [AI Builder Club guide](https://www.aibuilderclub.com/blog/antigravity-cli-guide) · [Medium: autonomous goal execution](https://alfredobs97.medium.com/from-babysitting-ai-to-trusting-it-how-fully-autonomous-goal-execution-in-antigravity-cli-works-9db6d6b0e39e) · [Jules shutdown guide](https://www.explainx.ai/blog/google-jules-shutdown-december-31-antigravity-export-guide-2026)
 
-**OpenClaw:** [OpenClaw docs: heartbeat migration](https://docs.openclaw.ai/gateway/heartbeat) · [How OpenClaw works](https://bibek-poudel.medium.com/how-openclaw-works-understanding-ai-agents-through-a-real-architecture-5d59cc7a4764) · [Heartbeat guide](https://launchmyopenclaw.com/openclaw-heartbeat-guide/) · [HEARTBEAT.md](https://openclawconsult.com/lab/openclaw-heartbeat-md) · [Heartbeat scheduling](https://sfailabs.com/guides/openclaw-heartbeat-scheduling) · [Make it proactive](https://agentfactory.panaversity.org/docs/Building-OpenClaw-Apps/meet-your-personal-ai-employee/make-it-proactive)
+**OpenClaw:** [OpenClaw docs: heartbeat migration](https://docs.openclaw.ai/gateway/heartbeat) · [automation](https://docs.openclaw.ai/automation) · [standing orders](https://docs.openclaw.ai/automation/standing-orders) · [How OpenClaw works](https://bibek-poudel.medium.com/how-openclaw-works-understanding-ai-agents-through-a-real-architecture-5d59cc7a4764) · [Heartbeat guide](https://launchmyopenclaw.com/openclaw-heartbeat-guide/) · [HEARTBEAT.md](https://openclawconsult.com/lab/openclaw-heartbeat-md) · [Heartbeat scheduling](https://sfailabs.com/guides/openclaw-heartbeat-scheduling) · [Make it proactive](https://agentfactory.panaversity.org/docs/Building-OpenClaw-Apps/meet-your-personal-ai-employee/make-it-proactive)
 
 **Ralph:** [Geoffrey Huntley: Ralph Wiggum as a "software engineer"](https://ghuntley.com/ralph/) (14 July 2025, the original) · [geocod.io](https://www.geocod.io/code-and-coordinates/2026-01-27-ralph-loops) · [Sid Bharath](https://sidbharath.com/blog/ralph-wiggum-claude-code/) · [Kingy AI](https://kingy.ai/news/what-is-a-ralph-loop-how-a-bash-one-liner-became-an-ai-coding-pattern/) · [open-ralph-wiggum](https://github.com/Th0rgal/open-ralph-wiggum) · [ralph-claude-code](https://github.com/frankbria/ralph-claude-code)
 

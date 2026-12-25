@@ -14,7 +14,7 @@ A **budget** ends the loop when the goal is impossible, the judge is broken or t
 |---|---|---|---|
 | **Turns** | Hermes `goals.max_turns`, Ralph `--max-iterations`, "or stop after 20 turns" in a Claude Code condition | Simple and predictable | One turn can cost 5k or 500k tokens |
 | **Tokens** | Codex `goals.max_goal_token_budget`; goals have no configured limit unless you set it ([config reference](https://developers.openai.com/codex/config-reference)) <Evidence level="primary" /> | Closer to real cost | Says nothing about price or time |
-| **Money** | [Hermes gateway spending limits](/guide/environments/hermes#cost-controls) | What finance actually cares about | Needs pricing awareness in the harness |
+| **Money** | A cost ceiling per [Hermes delegation call](/guide/environments#hermes) | What finance actually cares about | Needs pricing awareness in the harness |
 | **Time** | [Autoresearch](/guide/patterns/metric-loops) gives every experiment 5 minutes | Natural for metric loops; makes runs comparable | Wastes slack or cuts work short |
 
 **What happens when the budget runs out** matters as much as the cap. Codex injects a prompt telling the model to summarise progress and remaining work instead of starting something new. That makes it a soft stop: one expensive turn can overshoot the cap ([Daniel Vaughan](https://codex.danielvaughan.com/2026/05/07/codex-cli-goal-command-persisted-long-horizon-workflows-pause-resume-budget/)). Hermes pauses the goal and waits for you to resume. Both keep the work done so far. <Evidence level="secondary" />

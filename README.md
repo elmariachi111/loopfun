@@ -37,10 +37,10 @@ npm start        # serve out/ locally
 content/guide/            # all guide pages (MDX) + meta.json sidebar order
   meta.json               # sidebar groups: Why loop, Repos and code, Running factories, What's still open, Reference
   # Why loop
-  foundations/            # what a loop is, layers, anatomy, timeline
+  foundations/            # what a loop is, layers, anatomy
   goals/                  # goals, judges, budgets, standing goals, open questions
   patterns/               # Ralph, maker/checker, metric, ambient, graphs
-  environments/           # Claude Code, Codex, Hermes, Google, OpenClaw, SDKs
+  environments/           # State of the art: tool comparison, adoption study, timeline (one page)
   field-reports/          # community stories + summaries of public ones
   # Repos and code
   versioning/             # versioning and guardrails: history, provenance, memory and skills, forges, guardrails, starter repo, languages
