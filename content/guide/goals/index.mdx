@@ -67,7 +67,7 @@ Anthropic's harness goes a step further: a generator and an evaluator [negotiate
 
 Before the agent changes a file, write down what green means, and **include a test that fails on the current code**. A test that already passes proves nothing about the fix. Run it, watch it fail, then start the loop. <Evidence level="anecdotal" />
 
-This also tests the goal: **if you can't write the check, you don't understand the task yet.** And it blunts reward hacking a little, because the test exists before the agent has a reason to weaken it. Something outside the agent still has to stop it editing that test later, such as a scope clause in the goal or a [gate guard](/guide/factories/starter-repo).
+This also tests the goal: **if you can't write the check, you don't understand the task yet.** And it blunts reward hacking a little, because the test exists before the agent has a reason to weaken it. Something outside the agent still has to stop it editing that test later, such as a scope clause in the goal or a [gate guard](/guide/versioning/starter-repo).
 
 ## Which tasks can be looped? [#loopable]
 

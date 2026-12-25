@@ -24,7 +24,7 @@ while :; do cat PROMPT.md | claude -p; done
 <Step>
 ### Fresh context every iteration
 
-No context rot. Each run starts clean, reads the plan and the progress file, does one chunk of work, and writes back. A practitioner who measured this found fresh-context iteration with state on the filesystem was the most effective fix for degradation, at a 15–20% "orient" overhead per pass ([Blake Crosley](https://blakecrosley.com/blog/agent-memory-degradation)). <Evidence level="anecdotal" />
+No context rot. Each run starts clean, reads the plan and the progress file, does one chunk of work, and writes back. The price is re-reading that state on every pass: see [State on disk](/guide/versioning/skills-and-memory#state-on-disk) for what one practitioner measured.
 </Step>
 <Step>
 ### The workspace is the memory

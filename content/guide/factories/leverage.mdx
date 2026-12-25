@@ -20,7 +20,7 @@ What that looks like in practice:
 - **Let the reporter verify.** Cloudflare publishes a preview release and waits for the person who filed the issue to confirm before opening a PR.
 - **An evidence chain for the human.** At Vercel the human merger reviews the evidence chain the agents produced, not just the diff ([Vercel](https://vercel.com/blog/building-a-software-factory-for-ai-sdk)).
 
-Thoughtworks frames the same idea as **feedforward controls** (specs, skills, guidelines given before the agent acts) and **feedback sensors** (tests, mutation testing, linters that check after). Its November 2026 radar has "feedback sensors for coding agents" at Trial ([Thoughtworks](https://www.thoughtworks.com/radar/techniques)). Birgitta Böckeler's harness-engineering model uses the same guides-and-sensors split ([Harness engineering for coding agent users](https://www.martinfowler.com/articles/harness-engineering.html)). This is [maker/checker](/guide/patterns/maker-checker) applied at the scale of a whole pipeline. For a worked example of both in one repo, `AGENTS.md` as the feedforward and `verify` as the sensors, see the [starter repo](/guide/factories/starter-repo).
+Thoughtworks frames the same idea as **feedforward controls** (specs, skills, guidelines given before the agent acts) and **feedback sensors** (tests, mutation testing, linters that check after). Its November 2026 radar has "feedback sensors for coding agents" at Trial ([Thoughtworks](https://www.thoughtworks.com/radar/techniques)). Birgitta Böckeler's harness-engineering model uses the same guides-and-sensors split ([Harness engineering for coding agent users](https://www.martinfowler.com/articles/harness-engineering.html)). This is [maker/checker](/guide/patterns/maker-checker) applied at the scale of a whole pipeline. For a worked example of both in one repo, `AGENTS.md` as the feedforward and `verify` as the sensors, see the [starter repo](/guide/versioning/starter-repo).
 
 ## 2. Environments that are ready before the agent is
 
@@ -38,7 +38,7 @@ Agents are put only where judgment is needed. Everything else is plain code.
 
 - Stripe's **blueprints** mix deterministic nodes (lint, push) with agentic nodes (fix CI), and cap the agent at **two CI rounds** before handing back to a human ([Stripe](https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents-part-2)).
 - Port lists **spend control** (caps in dollars, tokens or iterations) and a **guardrail layer** that enforces rules "as code an agent can't get past, rather than asking in a prompt" ([Port](https://software-factories.port.io/)).
-- The [loop.fun starter repo](/guide/factories/starter-repo) applies the same split inside one repository: a single `verify` command decides most questions, every failing step prints a fix hint, and the agent's Stop hook retries once before handing back.
+- The [loop.fun starter repo](/guide/versioning/starter-repo) applies the same split inside one repository: a single `verify` command decides most questions, every failing step prints a fix hint, and the agent's Stop hook retries once before handing back.
 
 Bounded retries are the factory version of a [budget](/guide/goals/budgets-and-lifecycle). At a thousand runs a week, an unbounded retry loop isn't an annoyance, it's the bill.
 

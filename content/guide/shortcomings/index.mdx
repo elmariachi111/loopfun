@@ -21,7 +21,7 @@ Two caveats keep this honest:
 | **Verification** | Self-reported success isn't success. Agents declare victory early or game the check. | [Verification](/guide/shortcomings/verification) |
 | **Termination** | The loop doesn't know when it's genuinely finished, or that it has stopped making progress. | [Verification](/guide/shortcomings/verification), [Reliability](/guide/shortcomings/reliability) |
 | **Cost** | Context is re-read on every turn, poll loops spin, idle wake-ups add up, and quotas run out. | [Cost](/guide/shortcomings/cost) |
-| **Context and memory** | Long runs collect noise; compaction is lossy; handoffs between sessions are conventions, not standards. | [Context and memory](/guide/shortcomings/context-and-memory) |
+| **Context and memory** | Long runs collect noise; compaction is lossy; handoffs between sessions are conventions, not standards. | [Context, memory and skills](/guide/versioning/skills-and-memory) |
 | **Model choice** | Different steps need different capability and cost; cheap per token isn't cheap per task. | [Model choice](/guide/shortcomings/model-choice) |
 | **Security** | Unattended runs, plus tools, plus untrusted input, plus persistent memory, give prompt injection room to act. | [Security](/guide/shortcomings/security) |
 | **Humans** | Review capacity, comprehension debt, fatigue, and the effort of writing specs. | [The human bottleneck](/guide/shortcomings/humans) |

@@ -26,12 +26,12 @@ Conventions: page paths are relative to `content/guide/` unless they start with 
 | [Host retention and runtime caps](#host-retention) | Choosing a host (#32) | primary | 12 |
 | [Ralph origin story](#ralph-origin) | Patterns: Ralph (#27) | untagged | 10 |
 | [Mori article and graph engineering](#graph-engineering) | Patterns: graphs and teams (#27) | anecdotal | 36 |
-| [SlopCodeBench](#slopcodebench) | Judges and verification (#27) | primary | 9 |
-| [Holdout scenarios](#holdout-scenarios) | Judges and verification (#27) | primary | 6 |
+| [SlopCodeBench](#slopcodebench) | Judges and verification (#27) | primary | 7 |
+| [Holdout scenarios](#holdout-scenarios) | Judges and verification (#27) | primary | 5 |
 | [Haiku as the default judge](#haiku-judge) | Judges and verification (#27) | untagged | 5 |
 | [`HEARTBEAT_OK`](#heartbeat-ok) | Standing goals and ambient loops (#27) | untagged | 5 |
 | [HumanLayer lights-off rewrite](#humanlayer-rewrite) | Stories: case files (#29) | anecdotal | 9 |
-| [Stripe Minions and two CI rounds](#stripe-minions) | Stories: case files (#29) | secondary | 15 |
+| [Stripe Minions and two CI rounds](#stripe-minions) | Stories: case files (#29) | secondary | 14 |
 | [264-hour, $47,000 ping-pong](#ping-pong) | Stories: case files (#29) | anecdotal | 7 |
 | [Vercel AI SDK factory](#vercel-factory) | Stories: case files (#29) | primary | 15 |
 | [StrongDM dark factory](#strongdm) | Stories: case files (#29) | primary (via a write-up) | 17 |
@@ -41,7 +41,7 @@ Conventions: page paths are relative to `content/guide/` unless they start with 
 | [22× cost of a three-agent harness](#harness-22x) | Tokens, plans and cost (#34) | secondary | 3 |
 | [17% sandbox-escape defence rate](#sandbox-escape-17) | Security of unattended loops (#33) | secondary | 2 |
 | [AgentLoop paper, arXiv 2609.33315](#agentloop) | Research agenda (#37) | primary | 5 |
-| [Blake Crosley 15 to 20% orient overhead](#crosley-overhead) | Context, memory and skills (#31) | anecdotal | 3 |
+| [Blake Crosley 15 to 20% orient overhead](#crosley-overhead) | `versioning/skills-and-memory` (done, #31) | anecdotal | 1 |
 
 ---
 
@@ -53,7 +53,7 @@ Conventions: page paths are relative to `content/guide/` unless they start with 
 - **Planned home:** State of the art (#28), anchor `#adoption-study`. Today `foundations/timeline.mdx:39` and `shortcomings/index.mdx:14` carry the fullest versions.
 - **Source:** https://arxiv.org/abs/2608.21884 (PDF: https://ctreude.ca/pdf/loop-engineering-building-blocks-adoption-2026.pdf)
 - **Evidence:** primary (`remedies/loop-reporting.mdx:17`). The "217 of 256 flagged" count comes from a GitHub summary (https://github.com/TianCai19/llmNote/pull/45) and is tagged secondary.
-- **Retold on (10):** `patterns/maker-checker.mdx:7`, `goals/open-questions.mdx:31`, `remedies/loop-reporting.mdx:17`, `shortcomings/context-and-memory.mdx:62`, `shortcomings/the-hype-debate.mdx:16`, `shortcomings/index.mdx:14`, `shortcomings/reliability.mdx:56`, `index.mdx:58`, `foundations/timeline.mdx:39`, `foundations/anatomy.mdx` (building blocks and maker/checker only). Listed in `sources.mdx:22`, `sources.mdx:62`.
+- **Retold on (10):** `patterns/maker-checker.mdx:7`, `goals/open-questions.mdx:31`, `remedies/loop-reporting.mdx:17`, `versioning/skills-and-memory.mdx`, `shortcomings/the-hype-debate.mdx:16`, `shortcomings/index.mdx:14`, `shortcomings/reliability.mdx:56`, `index.mdx:58`, `foundations/timeline.mdx:39`, `foundations/anatomy.mdx` (building blocks and maker/checker only). Listed in `sources.mdx:22`, `sources.mdx:62`.
 
 ### harness-design
 
@@ -93,7 +93,7 @@ Conventions: page paths are relative to `content/guide/` unless they start with 
 - **Planned home:** State of the art, Claude Code tab (#28), anchor `#claude-code`. Today `environments/claude-code.mdx:16`.
 - **Source:** primary missing. No page links the Claude Code hooks documentation; the former `foundations/four-layers.mdx:23` linked a third-party mirror of the plugin (`github.com/AI-App/...`), and the audit (section 7.2) notes the official plugin path returned 404 on 18 December 2026.
 - **Evidence:** untagged.
-- **Retold on (13):** mechanism: `environments/claude-code.mdx:3`, `environments/claude-code.mdx:16`, `environments/claude-code.mdx:40`, `environments/claude-code.mdx:42`, `patterns/ralph.mdx:53`, `foundations/timeline.mdx:7`, `foundations/timeline.mdx:15`, `glossary.mdx:23`, `environments/index.mdx:13`. Used as a building block: `goals/judges.mdx:17`, `factories/leverage.mdx:41`, `factories/starter-repo.mdx:36`, `factories/starter-repo.mdx:37`. Listed in `sources.mdx:217`.
+- **Retold on (13):** mechanism: `environments/claude-code.mdx:3`, `environments/claude-code.mdx:16`, `environments/claude-code.mdx:40`, `environments/claude-code.mdx:42`, `patterns/ralph.mdx:53`, `foundations/timeline.mdx:7`, `foundations/timeline.mdx:15`, `glossary.mdx:23`, `environments/index.mdx:13`. Used as a building block: `goals/judges.mdx:17`, `factories/leverage.mdx:41`, `versioning/starter-repo.mdx` (design choices). Listed in `sources.mdx:217`.
 
 ### hermes-goal
 
@@ -131,7 +131,7 @@ Conventions: page paths are relative to `content/guide/` unless they start with 
 - **Planned home:** Judges and verification (#27), anchor `#slopcodebench`. Fullest today: `factories/why-factories-fail.mdx:34`.
 - **Source:** https://arxiv.org/abs/2603.24755 (runner: https://github.com/SprocketLab/slop-code-bench)
 - **Evidence:** primary (`factories/pitfalls.mdx:38`, `factories/why-factories-fail.mdx:34`).
-- **Retold on (9):** `shortcomings/verification.mdx:26`, `factories/languages.mdx:148`, `factories/languages.mdx:188`, `factories/leverage.mdx:71`, `factories/index.mdx:87`, `factories/pitfalls.mdx:38`, `factories/why-factories-fail.mdx:34`, `factories/why-factories-fail.mdx:52`, `factories/why-factories-fail.mdx:67`. Listed in `sources.mdx:195`.
+- **Retold on (7):** `shortcomings/verification.mdx:26`, `factories/leverage.mdx:71`, `factories/index.mdx:87`, `factories/pitfalls.mdx:38`, `factories/why-factories-fail.mdx:34`, `factories/why-factories-fail.mdx:52`, `factories/why-factories-fail.mdx:67`. Listed in `sources.mdx:195`.
 
 ### holdout-scenarios
 
@@ -139,7 +139,7 @@ Conventions: page paths are relative to `content/guide/` unless they start with 
 - **Planned home:** Judges and verification (#27), anchor `#holdout-scenarios`. Today `factories/leverage.mdx:17`.
 - **Source:** primary missing. Pages cite Simon Willison's write-up (https://simonwillison.net/2026/Feb/7/software-factory/); StrongDM's own site (https://factory.strongdm.ai/weather-report, audit 7.1) is only in `sources.mdx:195`.
 - **Evidence:** primary (`factories/leverage.mdx:17`), though the link is a secondary write-up.
-- **Retold on (6):** `factories/anatomy.mdx:31`, `factories/leverage.mdx:17`, `factories/pitfalls.mdx:14`, `factories/who-runs-them.mdx:49`, `factories/starter-repo.mdx:42`, `glossary.mdx:48`.
+- **Retold on (5):** `factories/anatomy.mdx:31`, `factories/leverage.mdx:17`, `factories/pitfalls.mdx:14`, `factories/who-runs-them.mdx:49`, `glossary.mdx:48`.
 - **Note:** all six lines also tell the [StrongDM](#strongdm) story. `factories/why-factories-fail.mdx:36` and `:52` use "held out" for benchmarks, a different sense.
 
 ### haiku-judge
@@ -165,7 +165,7 @@ Conventions: page paths are relative to `content/guide/` unless they start with 
 - **Source:** https://aaif.io/blog/dex-still-thinks-long-running-coding-agents-stink (audit 7.1). Dex Horthy's series: https://x.com/dexhorthy/status/2080697380379427275 and parts 2 and 3.
 - **Evidence:** anecdotal (`factories/who-runs-them.mdx:25`).
 - **Retold on (9):** `factories/who-runs-them.mdx:11`, `factories/who-runs-them.mdx:25`, `factories/who-runs-them.mdx:51`, `factories/who-runs-them.mdx:52`, `factories/pitfalls.mdx:38`, `factories/pitfalls.mdx:40`, `factories/pitfalls.mdx:82`, `factories/why-factories-fail.mdx:10`, `factories/why-factories-fail.mdx:26`. Listed in `sources.mdx:200`.
-- **Related, not counted:** Horthy's wider argument (lights-off factories decay) is summarised on `factories/why-factories-fail.mdx` (whole page) and cited at `factories/leverage.mdx:13`, `goals/judges.mdx:29`, `shortcomings/humans.mdx:21`, `factories/languages.mdx:148`, `factories/index.mdx:87`, `factories/starter-repo.mdx:121`, `shortcomings/verification.mdx:26`. That argument's home is The debate (#37).
+- **Related, not counted:** Horthy's wider argument (lights-off factories decay) is summarised on `factories/why-factories-fail.mdx` (whole page) and cited at `factories/leverage.mdx:13`, `goals/judges.mdx:29`, `shortcomings/humans.mdx:21`, `factories/index.mdx:87`, `versioning/starter-repo.mdx` (what it leaves out), `versioning/languages.mdx` (last line), `shortcomings/verification.mdx:26`. That argument's home is The debate (#37).
 
 ### stripe-minions
 
@@ -173,7 +173,7 @@ Conventions: page paths are relative to `content/guide/` unless they start with 
 - **Planned home:** Stories: case files (#29), Stripe case file, anchor `#stripe`. Today `factories/who-runs-them.mdx:30`.
 - **Source:** primary missing. Every page cites ByteByteGo (https://blog.bytebytego.com/p/how-stripes-minions-ship-1300-prs). Original: Alistair Gray, *Minions: Stripe's one-shot, end-to-end coding agents*, 9 February 2026, https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents (audit 7.2).
 - **Evidence:** secondary (`factories/who-runs-them.mdx:17`).
-- **Retold on (15):** two CI rounds: `factories/who-runs-them.mdx:31`, `factories/anatomy.mdx:66`, `factories/leverage.mdx:39`, `factories/factory-as-code.mdx:127`, `factories/pitfalls.mdx:17`, `factories/starter-repo.mdx:37`. Minions otherwise: `factories/who-runs-them.mdx:9`, `factories/who-runs-them.mdx:17`, `factories/who-runs-them.mdx:30`, `factories/triggers.mdx:16`, `factories/anatomy.mdx:34`, `factories/leverage.mdx:29`, `factories/factory-as-code.mdx:125`, `factories/pitfalls.mdx:18`, `glossary.mdx:50`. Listed in `sources.mdx:193`.
+- **Retold on (14):** two CI rounds: `factories/who-runs-them.mdx:31`, `factories/anatomy.mdx:66`, `factories/leverage.mdx:39`, `factories/factory-as-code.mdx:127`, `factories/pitfalls.mdx:17`. Minions otherwise: `factories/who-runs-them.mdx:9`, `factories/who-runs-them.mdx:17`, `factories/who-runs-them.mdx:30`, `factories/triggers.mdx:16`, `factories/anatomy.mdx:34`, `factories/leverage.mdx:29`, `factories/factory-as-code.mdx:125`, `factories/pitfalls.mdx:18`, `glossary.mdx:50`. Listed in `sources.mdx:193`.
 - **Note:** the guide says "1,300+ PRs per week" (from ByteByteGo's headline); the original, per the audit, says "over a thousand merged PRs a week". Use the original's number.
 
 ### ping-pong
@@ -219,11 +219,11 @@ Conventions: page paths are relative to `content/guide/` unless they start with 
 - **Source:** https://anthropic.com/engineering/managed-agents, pricing https://platform.claude.com/docs/en/about-claude/pricing, memory https://platform.claude.com/docs/en/managed-agents/memory. DigitalOcean: https://www.digitalocean.com/blog/why-we-built-managed-agents. Google: the Gemini API launch post linked in `sources.mdx:45`.
 - **Evidence:** primary (`hosts/fleet-economics.mdx:83`).
 - **Retold on (25):**
-  - Anthropic: `hosts/fleet-economics.mdx:25`, `:82`, `:83`, `:85`, `:101`, `:122`, `:141`, `:173`, `:184`, `shortcomings/context-and-memory.mdx:61`, `hosts/costs.mdx:73`, `versioning/provenance.mdx:85`, `versioning/landscape.mdx:37`, `versioning/skills-and-memory.mdx:20`, `:44`, `:50`, `environments/google.mdx:27`, `environments/frameworks.mdx:32`, `environments/index.mdx:24`, `foundations/anatomy.mdx:45`
+  - Anthropic: `hosts/fleet-economics.mdx:25`, `:82`, `:83`, `:85`, `:101`, `:122`, `:141`, `:173`, `:184`, `versioning/skills-and-memory.mdx` (session log, one clause), `hosts/costs.mdx:73`, `versioning/index.mdx` (self-hosted row), `versioning/skills-and-memory.mdx` (memory versions, repo skills), `environments/google.mdx:27`, `environments/frameworks.mdx:32`, `environments/index.mdx:24`, `foundations/anatomy.mdx:45`
   - Google (Gemini API): `environments/google.mdx:3`, `environments/google.mdx:25`, `environments/frameworks.mdx:33`, `environments/index.mdx:16`, `foundations/timeline.mdx:29`
   - DigitalOcean appears only on the home page (`hosts/fleet-economics.mdx:50`, `:193`).
   - Listed in `sources.mdx:30`, `:45`, `:162`, `:213`
-- **Note:** the $0.08 session-hour figure appears on `hosts/costs.mdx:73` and `hosts/fleet-economics.mdx:85` and `:122`, consistently. The skills and memory details belong to Context, memory and skills (#31) and can stay there with a link to the pricing home.
+- **Note:** the $0.08 session-hour figure appears on `hosts/costs.mdx:73` and `hosts/fleet-economics.mdx:85` and `:122`, consistently. The skills and memory versioning details live on `versioning/skills-and-memory.mdx`, which links the pricing home.
 
 ### host-retention
 
@@ -280,7 +280,7 @@ Conventions: page paths are relative to `content/guide/` unless they start with 
 ### crosley-overhead
 
 - **Fact:** One practitioner found re-reading state from the filesystem the most effective fix for memory degradation, at a 15 to 20% "orient" overhead per pass.
-- **Planned home:** Context, memory and skills (#31), anchor `#state-on-disk`. Today `shortcomings/context-and-memory.mdx:23`. Decided after the grep: both tellings are about memory degradation, and the Ralph page can link it.
+- **Home:** `versioning/skills-and-memory.mdx`, anchor `#state-on-disk` (built in #31). It also carries the crossover: one session is more efficient under 60 minutes, fresh contexts win beyond 90.
 - **Source:** https://blakecrosley.com/blog/agent-memory-degradation
 - **Evidence:** anecdotal.
-- **Retold on (3):** `shortcomings/context-and-memory.mdx:9`, `shortcomings/context-and-memory.mdx:23`, `patterns/ralph.mdx:27`.
+- **Retold on (1):** the home only. `patterns/ralph.mdx` links the anchor.

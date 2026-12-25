@@ -1,0 +1,40 @@
+---
+title: Guardrails in code
+description: Push agent judgment into code you own. Seven layers, from types and lints to formal proofs, ordered from cheap to expensive.
+icon: ShieldCheck
+---
+
+**Every question a tool can answer is one an agent doesn't have to judge.** This page summarises one source, a [post by lauren (@poteto)](https://x.com/poteto/status/2130046873268334977) from 7 December 2026, drawn from an AI Engineer talk. It's one practitioner's opinion and gives no numbers on outcomes or token use. <Evidence level="anecdotal" />
+
+The post starts as a complaint about vocabulary. "Software factory" has been **"so semantically diffused"** that it has become **"a meaningless weasel word"**, better replaced by concrete techniques.
+
+## The core argument
+
+Most of these techniques **push agent judgment into determinism**. The post claims four benefits:
+
+- **More predictable results.** A type error or failing property test gives the same verdict every time. A reviewing model may not.
+- **Better token efficiency**, because "your codebase governs itself" instead of an agent re-deciding the same questions.
+- **No vendor lock-in.** The guardrails are code you own, in your repo.
+- **A craft for engineers.** You can learn the techniques and implement them yourself, or ask an agent to research and explain them.
+
+Only a "tiny sliver" of things need agent judgment (rules, skills). Those **need evals**, so you can confirm they improve outcomes rather than assume it. The closing line: **"the best 'factories' are the ones you build and design yourself with your own code."**
+
+## The seven layers [#the-seven-layers]
+
+The list is "big (not exhaustive)". Ordered roughly from cheapest and most deterministic to most judgment-dependent.
+
+| Layer | What it does | Techniques listed |
+| --- | --- | --- |
+| 1. Codebase shape | Makes the right thing the easy thing | Type systems, making illegal states unrepresentable, refinement types; refactoring, deep modules, clear boundaries; codemods that edit the syntax tree instead of find-and-replace; deleting dead code and legacy APIs so agents can't copy the wrong pattern |
+| 2. Static analysis | Catches problems before anything runs | Type checking, custom lint rules, formatters; architecture and import-boundary checks, dependency rules; dead code and unused-export detection |
+| 3. Testing | Checks behaviour on examples | Integration and end-to-end tests (fewer unit tests); snapshot, expect and golden tests; property-based testing, fuzzing; model-based, differential (two implementations compared) and contract tests; mutation testing, which checks whether your tests would catch a bug |
+| 4. Formal methods | Proves behaviour on all inputs | Model checking with TLA+; proof assistants like Lean or Coq; SMT solvers like Z3, design by contract |
+| 5. Runtime | Checks what actually happens in production | Runtime verification, assertions, invariants; deterministic simulation testing (FoundationDB and Antithesis are named), record and replay; observability and tracing, feature flags, canary releases |
+| 6. The feedback loop | Makes all of the above usable by agents | CI gates, hermetic and reproducible builds, sandboxed environments; fast test loops, evals |
+| 7. Agent judgment | Only what no tool above can decide | Rules, skills, prompts and code review |
+
+## What the post leaves open
+
+- **Which layers pay off.** The post doesn't measure any of them. Mutation testing, formal methods and deterministic simulation are expensive to adopt, and it doesn't discuss the cost. The starter repo's [first eval run](/guide/versioning/starter-repo#measuring-it-the-evals) is one small attempt: more passes with the guardrails, much longer runs, and no single task that separated the two.
+- **Who pays.** "Build it yourself" trades vendor lock-in for engineering time. That's a fair trade for some teams and not for others.
+- **Where to start.** The list has no order of adoption. The [starter repo](/guide/versioning/starter-repo) begins with types, lints and fast tests, and shows layers 1 to 3 and 5 to 7 as working code.

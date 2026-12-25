@@ -60,7 +60,7 @@ const sections = [
     href: `${docsRoute}/factories`,
     icon: Factory,
     title: 'Software factories',
-    body: 'Loops as infrastructure: triggers, stations, leverage, who runs them, why they fail, and the coding guardrails that let a codebase govern itself.',
+    body: 'Loops as infrastructure: triggers, stations, leverage, who runs them, and why they fail.',
   },
   {
     href: `${docsRoute}/shortcomings`,
@@ -86,12 +86,12 @@ const heroLinks = [
   },
   { href: `${docsRoute}/hosts`, icon: Server, title: 'MicroVM hosts', body: 'Machines that sleep between tasks' },
   {
-    href: `${docsRoute}/factories/guardrails-in-code`,
+    href: `${docsRoute}/versioning/guardrails-in-code`,
     icon: ShieldCheck,
     title: 'Guardrails',
     body: "Rules in code an agent can't talk past",
   },
-  { href: `${docsRoute}/versioning`, icon: GitBranch, title: 'Versioning', body: 'When git stops capturing agent work' },
+  { href: `${docsRoute}/versioning`, icon: GitBranch, title: 'Versioning and guardrails', body: 'When git stops capturing agent work' },
   { href: `${docsRoute}/shortcomings/model-choice`, icon: Cpu, title: 'Models', body: 'Which model for which step' },
 ];
 
@@ -105,18 +105,18 @@ const recentlyUpdated = [
     body: 'One model for the whole guide: plan, act, check, decide, wrapped by a goal and a harness.',
   },
   {
-    date: '2026-12-14',
-    href: `${docsRoute}/foundations/harness-loop-graph`,
-    section: 'Foundations',
-    title: 'Harness, loop and graph',
-    body: 'Space, time and route: a three-layer split for finding which layer broke before you blame the model.',
+    date: '2026-12-25',
+    href: `${docsRoute}/versioning/skills-and-memory`,
+    section: 'Versioning and guardrails',
+    title: 'Context, memory and skills',
+    body: 'Why long runs forget, what keeping state on disk costs, and how to review what an agent teaches itself.',
   },
   {
-    date: '2026-12-14',
-    href: `${docsRoute}/factories/starter-repo`,
-    section: 'Software factories',
-    title: 'A factory starter repo',
-    body: 'A forkable web app whose quality gates are code you own: what it does, how to use it, what it leaves out.',
+    date: '2026-12-25',
+    href: `${docsRoute}/versioning/local-history`,
+    section: 'Versioning and guardrails',
+    title: 'Local history and provenance',
+    body: 'Undo for anything an agent does, one workspace per attempt, and the session behind each commit.',
   },
 ];
 
@@ -158,7 +158,7 @@ function StarterRepo() {
             <GitHubMark className="size-5" /> Use the template
           </a>
           <Link
-            href={`${docsRoute}/factories/starter-repo`}
+            href={`${docsRoute}/versioning/starter-repo`}
             className="inline-flex items-center justify-center gap-1.5 rounded-md border border-fd-background/40 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-fd-background/10"
           >
             How it works <ArrowRight className="size-3.5" />
@@ -201,7 +201,7 @@ const concepts = [
   },
   {
     term: 'State',
-    href: `${docsRoute}/shortcomings/context-and-memory`,
+    href: `${docsRoute}/versioning/skills-and-memory`,
     body: 'What survives between iterations: files, git and logs, not the context window.',
   },
   {
@@ -216,7 +216,7 @@ const concepts = [
   },
   {
     term: 'Guardrail',
-    href: `${docsRoute}/factories/guardrails-in-code`,
+    href: `${docsRoute}/versioning/guardrails-in-code`,
     body: "A rule enforced in code, like a type, lint or test, that the agent can't talk its way past.",
   },
 ];
