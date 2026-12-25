@@ -4,66 +4,52 @@ description: Feed the same prompt to an agent forever, with progress kept in fil
 icon: RefreshCw
 ---
 
-<Quote by="A common description of the technique" where="Sid Bharath" href="https://sidbharath.com/blog/ralph-wiggum-claude-code/">
-  The dumbest smart way to run coding agents.
-</Quote>
+The same prompt goes to a coding agent again and again. Every pass starts with an empty context window, and the files carry the progress.
 
-## The idea
+## When to use it
 
-Named after Ralph Wiggum, the Simpsons character known for cheerful, oblivious persistence, the technique was described by **Geoffrey Huntley** in July 2025 ([Ralph Wiggum as a "software engineer"](https://ghuntley.com/ralph/)). In its purest form:
+- **New projects with a written spec.** Geoffrey Huntley, who named the technique, says there is "no way in heck" he would use it in an existing codebase, and expects it to get a new one about 90% done ([Huntley](https://ghuntley.com/ralph/)).
+- **A long list of small, similar items**, each with its own test.
+- **Work too long for one context window.** A single session [may be more efficient](/guide/versioning/skills-and-memory#state-on-disk) for shorter jobs.
+
+## The shape
+
+<Cycle steps={['Read plan', 'Do one item', 'Run tests', 'Write notes', 'Exit']} center="same prompt" />
+
+**One item per loop** is Huntley's central rule. The agent reads the spec and the plan, picks the most important item, does it, tests it, updates the plan and exits. Anything that rejects bad code (types, tests, linters) acts as back pressure, and it has to be fast because it runs on every pass.
+
+## Where it came from [#origin]
+
+Huntley published it on 14 July 2025 as [Ralph Wiggum as a "software engineer"](https://ghuntley.com/ralph/), named after the Simpsons character. "In its purest form, Ralph is a Bash loop": <Evidence level="primary" />
 
 ```bash
-while :; do cat PROMPT.md | claude -p; done
+while :; do cat PROMPT.md | claude-code ; done
 ```
 
-`PROMPT.md` describes the whole job, for example "implement the spec in `SPEC.md`, one item at a time; update `PROGRESS.md`; commit when tests pass." The agent runs headless, does some work, exits, and is immediately started again with the **same prompt and a fresh context window**.
+The rest of the field grew out of that line:
 
-## Why it works better than it should
+1. **Hardened scripts** added exit detection, rate limits and circuit breakers ([ralph-claude-code](https://github.com/frankbria/ralph-claude-code)) or support for several agents ([open-ralph-wiggum](https://github.com/Th0rgal/open-ralph-wiggum)).
+2. **Anthropic's plugin** (November 2025) moved the loop inside a session: a [Stop hook](/guide/environments#claude-code) catches the attempt to finish and feeds the same prompt back ([plugin](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/ralph-loop)).
+3. **`/goal`** made it a harness feature. Simon Willison called Codex's "their own version of the Ralph loop" ([blog](https://simonwillison.net/2026/Apr/30/codex-goals/)).
 
-<Steps>
-<Step>
-### Fresh context every iteration
+**The later versions changed one thing that matters.** The plugin and most `/goal` modes continue in the same session, so the context grows. Only the shell loop starts fresh each time, and it pays for that by re-reading its state on every pass.
 
-No context rot. Each run starts clean, reads the plan and the progress file, does one chunk of work, and writes back. The price is re-reading that state on every pass: see [State on disk](/guide/versioning/skills-and-memory#state-on-disk) for what one practitioner measured.
-</Step>
-<Step>
-### The workspace is the memory
+## When it stops
 
-Each iteration re-enters a workspace that already contains evidence of the previous attempts: commits, test output, notes ([Steve Kinney](https://stevekinney.com/writing/the-ralph-loop)). "[The files are the memory](https://agenticthinking.ai/blog/the-files-are-the-memory/)."
-</Step>
-<Step>
-### Mistakes are cheap to retry
+**It doesn't, unless you make it.** Add an iteration cap first. The plugin's `--max-iterations` is unlimited by default, and its `--completion-promise`, a phrase the agent prints when finished, is only [the agent's own word](/guide/goals/judges#who-judges). A better exit is a check on the plan file: stop when every item is marked as passing.
 
-A bad iteration is one iteration. The next one starts fresh and can see that the tests are red.
-</Step>
-</Steps>
+## How it fails
 
-## Where it breaks
+- **No way to verify.** Without tests or type checks, the agent marks things complete that don't work ([Sid Bharath](https://sidbharath.com/blog/ralph-wiggum-claude-code/)).
+- **It builds things twice.** A search misses existing code and the agent writes it again. Huntley's fix is a line in the prompt: search first, don't assume it isn't implemented.
+- **You wake up to a broken build.** Then decide whether to reset the repo and restart, or write a rescue prompt.
+- **It burns the quota.** A stuck loop repeats the same error until something outside stops it. See [Cost](/guide/shortcomings/cost).
 
-- **It only works if the agent can verify its own work.** Without tests, type checks or another signal, Ralph happily loops on broken code ([Sid Bharath](https://sidbharath.com/blog/ralph-wiggum-claude-code/)).
-- **It never stops on its own.** The naive loop burns API credits and produces inconsistent results ([Kingy AI](https://kingy.ai/news/what-is-a-ralph-loop-how-a-bash-one-liner-became-an-ai-coding-pattern/)).
-- **It can thrash.** A stuck loop can hammer the same error for hours.
+## Example
 
-## From hack to feature
+Mathias Hansen of Geocodio built two apps in a weekend by turning a spec into a list of stories, each marked `"passes": false` until its acceptance criteria held. His post says these are side projects and prototypes, not how the company ships production features ([Geocodio](https://www.geocod.io/code-and-coordinates/2026-01-27-ralph-loops)). <Evidence level="anecdotal" />
 
-The evolution of Ralph mirrors the evolution of the whole field:
+## Sources
 
-1. **The bash loop.** No exit, no budget. Ctrl+C is the judge.
-2. **Hardened scripts.** Community versions such as [frankbria/ralph-claude-code](https://github.com/frankbria/ralph-claude-code) add exit detection, rate limiting and circuit breakers. [open-ralph-wiggum](https://github.com/Th0rgal/open-ralph-wiggum) runs Claude Code, Codex, Copilot or OpenCode in the same loop.
-3. **The official plugin.** Anthropic's ralph-wiggum / ralph-loop plugin moves the loop *inside* a Claude Code session: a [**Stop hook**](/guide/environments#claude-code) catches the agent's attempt to finish, returns a `block` decision, and re-injects the prompt. `--max-iterations` caps it and `--completion-promise` defines a string that ends it ([plugin](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/ralph-loop), [original commit, Nov 2025](https://github.com/anthropics/claude-code/commit/68f90e05dd919b626c43351624fd0dc10c70b341)).
-4. **`/goal`.** The loop becomes a harness primitive with an evaluator, a budget and states. Simon Willison called Codex's version "their own version of the Ralph loop" ([blog](https://simonwillison.net/2026/Apr/30/codex-goals/)), and [Hermes](/guide/environments#hermes) describes its own in almost the same words.
-
-<Callout type="info" title="Ralph vs. /goal: one real difference">
-  Classic Ralph uses **fresh context** on every iteration. Built-in `/goal` modes continue **in the same session**, so the
-  context grows (with compaction) unless the harness resets it. That affects both quality (context rot) and cost (context
-  re-read on every turn). See [Cost](/guide/shortcomings/cost).
-</Callout>
-
-## Further reading
-
-- [Ralph Wiggum as a "software engineer"](https://ghuntley.com/ralph/) by Geoffrey Huntley (the original post)
+- [Ralph Wiggum as a "software engineer"](https://ghuntley.com/ralph/) by Geoffrey Huntley (the original)
 - [Entering the Mind of Ralph Wiggum](https://stevekinney.com/writing/the-ralph-loop) by Steve Kinney
-- [Ship Features in Your Sleep with Ralph Loops](https://www.geocod.io/code-and-coordinates/2026-01-27-ralph-loops) from geocod.io
-- [What Is a "Ralph Loop"? How a Bash One-Liner Became an AI Coding Pattern](https://kingy.ai/news/what-is-a-ralph-loop-how-a-bash-one-liner-became-an-ai-coding-pattern/)
-- [What is Codex /goal? How it replaces "keep going" prompts](https://smartscope.blog/en/blog/codex-goal-ralph-loop/)
-- [No plugins needed: I built a fully automated coding loop in OpenCode](https://levelup.gitconnected.com/no-plugins-needed-i-built-a-fully-automated-coding-loop-in-opencode-9a7955b5d3f8)

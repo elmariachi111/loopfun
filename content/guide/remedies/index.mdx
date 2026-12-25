@@ -24,7 +24,7 @@ The [shortcomings](/guide/shortcomings) section maps what goes wrong with loops.
 |---|---|---|
 | Every loop rebuilds credentials, retries, rate limits, budgets and state storage for each external tool it touches. A re-run iteration can repeat a side effect (a second email, a second call). | [Reliability](/guide/shortcomings/reliability), [Security](/guide/shortcomings/security) | [A control plane for loop side effects](/guide/remedies/control-plane) |
 | Loops pay interactive prices for work that could wait hours, and polling while waiting costs more still. | [Cost](/guide/shortcomings/cost), [Pacing](/guide/goals/budgets-and-lifecycle#pacing-what-a-goal-costs-while-it-waits) | [Off-peak tokens and arbitrage](/guide/remedies/off-peak-tokens) |
-| Nobody can say what a goal cost, whether it was really achieved, or which iterations were wasted. Loop state lives where nobody can inspect it. | [Reliability and observability](/guide/shortcomings/reliability#observability-is-thin), [Verification](/guide/shortcomings/verification) | [Loop-native reporting](/guide/remedies/loop-reporting) |
+| Nobody can say what a goal cost, whether it was really achieved, or which iterations were wasted. Loop state lives where nobody can inspect it. | [Reliability and observability](/guide/shortcomings/reliability#observability-is-thin), [Judges and verification](/guide/goals/judges) | [Loop-native reporting](/guide/remedies/loop-reporting) |
 
 ## Three remedies
 

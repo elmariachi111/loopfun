@@ -11,7 +11,7 @@ Most factory patterns are answers to failures people hit first with single loops
 | Pitfall | Pattern that addresses it | Who does it |
 |---|---|---|
 | People can only supervise three to five sessions at once | The tracker as control plane; agents pull work, humans move cards | [Symphony](/guide/factories/leverage#5-the-tracker-as-the-control-plane) |
-| Agents grade their own homework, or edit the tests | Holdout scenarios the agent can't see; reproductions turned into tests first | StrongDM, Cloudflare |
+| Agents grade their own homework, or edit the tests | [Holdout scenarios](/guide/goals/judges#holdout-scenarios) the agent can't see; reproductions turned into tests first | StrongDM, Cloudflare |
 | Agents weaken the checks to get green (disable a rule, skip a test) | Gate files the agent can't edit unasked; a CI guard that flags every change to them for a human | [loop.fun starter repo](/guide/versioning/starter-repo) |
 | "Fixes" for bugs that don't exist | A reproduce or analyse station before implementation | Cloudflare, Vercel |
 | Runaway retries and surprise bills | Bounded CI rounds; spend caps in tokens, dollars or iterations | Stripe, Port's spend control |
@@ -35,7 +35,7 @@ Dark factories respond by deleting the review. Everyone else responds by making 
 
 ## Slop accumulates
 
-This is the strongest argument against lights-off factories, made most forcefully by **Dex Horthy** of HumanLayer in a three-part series, "Why Software Factories Fail" ([part 1](https://x.com/dexhorthy/status/2080697380379427275), [part 2](https://x.com/dexhorthy/status/2081058573556306030), [part 3](https://x.com/dexhorthy/status/2081797628552270027)). In short: agents are good at isolated changes, but across a long run of them they "still tend to degrade the codebase beneath them" ([AAIF](https://aaif.io/blog/dex-still-thinks-long-running-coding-agents-stink)). He blames how models are trained, which no harness can fix. <Evidence level="contested" /> SlopCodeBench, a benchmark that reveals requirements step by step, found code quality declining in most agent runs ([arXiv](https://arxiv.org/abs/2603.24755)). <Evidence level="primary" />
+This is the strongest argument against lights-off factories, made most forcefully by **Dex Horthy** of HumanLayer in a three-part series, "Why Software Factories Fail" ([part 1](https://x.com/dexhorthy/status/2080697380379427275), [part 2](https://x.com/dexhorthy/status/2081058573556306030), [part 3](https://x.com/dexhorthy/status/2081797628552270027)). In short: agents are good at isolated changes, but across a long run of them they "still tend to degrade the codebase beneath them" ([AAIF](https://aaif.io/blog/dex-still-thinks-long-running-coding-agents-stink)). He blames how models are trained, which no harness can fix. <Evidence level="contested" /> A benchmark that adds requirements step by step [measured the same decline](/guide/goals/judges#slopcodebench).
 
 Horthy is candid that HumanLayer sells human-in-the-loop tooling and that he can't prove the training explanation. But the argument explains something the PR-share numbers can't: a factory can look great for a quarter while making its own future runs worse. A summary is in **[Why factories fail](/guide/factories/why-factories-fail)**; the detail is in his posts.
 

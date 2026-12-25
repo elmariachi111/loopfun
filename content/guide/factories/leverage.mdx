@@ -14,7 +14,7 @@ The single most repeated claim: **a factory is only as fast as it can tell wheth
 
 What that looks like in practice:
 
-- **Holdout scenarios.** StrongDM keeps end-to-end user stories outside the codebase so the coding agents can't see (or game) them, and scores **satisfaction**: "of all the observed trajectories through all the scenarios, what fraction of them likely satisfy the user?" ([Simon Willison](https://simonwillison.net/2026/Feb/7/software-factory/)). <Evidence level="primary" />
+- **Holdout scenarios.** StrongDM keeps its end-to-end checks where the coding agents can't game them ([how that works, and what it costs](/guide/goals/judges#holdout-scenarios)).
 - **Digital twins of dependencies.** StrongDM's "Digital Twin Universe" contains behavioural clones of Okta, Jira, Slack and Google Docs, Drive and Sheets, built by agents from public API docs. Scenarios run against the twins thousands of times an hour without rate limits or API bills ([Simon Willison](https://simonwillison.net/2026/Feb/7/software-factory/)).
 - **Reproduce before you fix.** Cloudflare's fix agent turns the reproduction into tests first; Vercel's analysis agent writes a probe that proves a feature is missing ([InfoQ](https://www.infoq.com/news/2026/08/cloudflare-astro-ai-agents/), [Vercel](https://vercel.com/blog/building-a-software-factory-for-ai-sdk)).
 - **Let the reporter verify.** Cloudflare publishes a preview release and waits for the person who filed the issue to confirm before opening a PR.
@@ -68,4 +68,4 @@ Whatever you think of the number, the framing is the lever: if a factory convert
 
 Underneath all seven is one habit. When a run fails, the fix goes into the factory (a new eval case, a better prompt, a missing permission, a new scenario) rather than into a hand-edited PR. Vercel's outcome taxonomy formalises it ([Inside the factory](/guide/factories/anatomy#how-a-run-ends)). It's what makes the 1,000th run better than the 10th.
 
-One limit: improving the factory improves what its checks can see. SlopCodeBench found that telling agents to write clean code made the first version cleaner but **didn't slow how fast quality declined** ([arXiv](https://arxiv.org/abs/2603.24755)). Whether complexity or duplication gates inside the loop do better is untested ([Why factories fail](/guide/factories/why-factories-fail#open-questions)).
+One limit: improving the factory improves what its checks can see. Telling agents to write clean code [doesn't slow how fast quality declines](/guide/goals/judges#slopcodebench). Whether complexity or duplication gates inside the loop do better is untested ([Why factories fail](/guide/factories/why-factories-fail#open-questions)).

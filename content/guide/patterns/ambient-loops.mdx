@@ -1,58 +1,63 @@
 ---
-title: Ambient loops
-description: Heartbeats, /loop, routines and cron. These are agents that wake themselves up, and they're what makes an agent feel "always on".
+title: Standing goals and ambient loops
+description: Loops with no finish line, like "keep CI green". They need a trigger, a check and a rule for when to stay silent.
 icon: HeartPulse
 ---
 
-A goal loop runs until it's done. An **ambient loop** runs because it's time, or because something happened. This is what turns an agent from a tool you use into something that runs in the background.
+A **standing goal** is never met, only maintained: "keep main green", "tell me if a customer churns". The loop that serves it is an **ambient loop**. It runs because it's time or because something happened, not because the last pass left work undone.
 
-## The shapes
+## When to use it
 
-<Tabs items={['Interval', 'Schedule', 'Heartbeat', 'Event']}>
-<Tab value="Interval">
+Use one when the work keeps coming back and nobody wants to remember to start it: watching pull requests, triaging tickets, fixing CI, rebasing. If you can describe a finished state, write a [goal that ends](/guide/goals) instead. It needs a completion condition and a budget. A standing goal needs a trigger, a definition of "a problem", and a definition of "nothing to report".
 
-**Repeat a prompt every N minutes.** Claude Code's `/loop` is the canonical example: an often-cited setup is `/loop 5m /babysit` to keep PRs moving ([docs](https://code.claude.com/docs/en/scheduled-tasks), [unofficial catalogue](https://howborisusesclaudecode.com/)).
+## The shape
 
-Good for: babysitting something that changes on a known rhythm.
+<Cycle steps={['Trigger', 'Check', 'Act or stay silent', 'Record']} center="standing" highlight={2} />
 
-</Tab>
-<Tab value="Schedule">
+| Trigger | How it works | Good for |
+|---|---|---|
+| **Interval** | Repeat every N minutes. Claude Code's `/loop` can also [choose its own delay](https://code.claude.com/docs/en/scheduled-tasks), between a minute and an hour | Something that changes at a known pace |
+| **Schedule** | Run at fixed times: cron, cloud scheduled tasks | Daily and weekly chores |
+| **Heartbeat** | Wake regularly, read a checklist, act only if something needs it | A personal agent with many small duties |
+| **Event** | A failed build, a comment or a webhook starts the run | Work that happens *because* of something |
 
-**Run at fixed times.** Claude Code routines and scheduled tasks, Antigravity's `/schedule` ([DataCamp](https://www.datacamp.com/tutorial/antigravity-cli)), Hermes cron. According to Anthropic's team, routines became the first obvious use of the Agent SDK: code review, PR babysitting, CI fixes, rebasing ([The Neuron](https://www.theneuron.ai/explainer-articles/claude-code-creators-boris-cherny-and-cat-wu-explain-how-to-use-agent-loops/)).
+**Prefer an event when there is one.** Nothing runs while nothing happens. Which tool offers what is in [State of the art](/guide/environments#tools), and what each trigger means for the machine underneath is in [Running a harness on a host](/guide/hosts/harnesses#decide-what-wakes-it).
 
-Good for: daily or weekly chores.
+### The quiet token [#heartbeat]
 
-</Tab>
-<Tab value="Heartbeat">
+An ambient loop that reports on every cycle is noise, and people stop reading it. The fix is a **quiet token**: a fixed reply that means "checked, nothing to report", which the harness drops instead of delivering.
 
-**Wake up regularly, read a checklist, act only if needed.** OpenClaw's heartbeat fires every 30 minutes by default; the agent reads `HEARTBEAT.md` and replies `HEARTBEAT_OK` if there's nothing to do, which the gateway then drops ([OpenClaw docs](https://docs.openclaw.ai/gateway/heartbeat), [explainer](https://openclawconsult.com/lab/openclaw-heartbeat-md)).
+OpenClaw's current form is `NO_REPLY`. It silences a reply only when it stands alone; inside a sentence it's delivered as text ([messages](https://docs.openclaw.ai/concepts/messages)). Its older heartbeat, which read `HEARTBEAT.md` and answered `HEARTBEAT_OK`, is retired: that file isn't read any more and the old token no longer silences anything. The successor is a scheduled job called "Proactive check", off by default ([migration guide](https://docs.openclaw.ai/gateway/heartbeat)). <Evidence level="primary" />
 
-Good for: personal-assistant style agents with many small standing goals.
+Two rules carry over to any harness:
 
-</Tab>
-<Tab value="Event">
+- **Write the silence rule into the prompt:** "report only changes that need attention; otherwise reply with the token".
+- **Log the quiet runs.** A silent agent and a dead one look the same from outside.
 
-**React to something.** A PR comment, a failed CI run, a new email, a webhook. The loop is just "wait for event → run agent". Several harnesses deliver GitHub activity into a session to drive this.
+## When it stops
 
-Good for: work that should happen *because* of something rather than *when*.
+Never by succeeding, so something else has to end it:
 
-</Tab>
-</Tabs>
+- **Expiry.** Claude Code's recurring `/loop` tasks end 30 days after you create them (7 days before version 2.1.330) and belong to one session ([docs](https://code.claude.com/docs/en/scheduled-tasks)). <Evidence level="primary" />
+- **The machine.** Claude Code background sessions survive sleep but stop at shutdown; [the conversation stays on disk](/guide/versioning/skills-and-memory#state-is-not-memory).
+- **A person.** Each run also needs its own limit, because one stuck run can cost more than a month of quiet ones.
 
-## What makes ambient loops feel alive
+### Stale goals [#stale-goals]
 
-Claire Vo's observation about OpenClaw: it "feels alive even though it's not … this AI has a heartbeat but not a brain" ([X](https://x.com/clairevo/status/2017741569521271175)). One analysis credits the **gateway** more than the heartbeat: it routes every input channel to the agent and sends output wherever it needs to go, and the heartbeat is just another input on a timer ([Bibek Poudel](https://bibek-poudel.medium.com/how-openclaw-works-understanding-ai-agents-through-a-real-architecture-5d59cc7a4764)).
+Task goals end; standing goals pile up. Six months in, an agent may still be checking things nobody cares about, and paying for each check. Give every standing goal an owner and a review date, or have the agent list the ones that haven't triggered anything lately.
 
-## The design problems
+## How it fails
 
-- **Silence.** An ambient loop that reports every cycle is noise. Write explicit silence criteria ([Panaversity](https://agentfactory.panaversity.org/docs/Building-OpenClaw-Apps/meet-your-personal-ai-employee/make-it-proactive)).
-- **Idle cost.** 48 heartbeats a day add up even when nothing happens. Some setups skip the run entirely, with no API call, when there's nothing to check; others use cron for routine checks and keep the model call for real work ([guide](https://launchmyopenclaw.com/openclaw-heartbeat-guide/)). Anthropic's loop guide recommends **smaller, faster models for routine proactive loops** ([Anthropic](https://claude.com/resources/articles/getting-started-with-loops)).
-- **Lifetimes.** One guide reports `/loop` tasks running unattended for up to 3 days <Evidence level="anecdotal" />; Claude Code background sessions stop when the machine sleeps or shuts down, and come back with `claude respawn --all` ([guide](https://claudefa.st/blog/guide/agents/agent-view)).
-- **Stale goals and injection.** See [Standing goals](/guide/goals/standing-goals) and [Security](/guide/shortcomings/security).
+- **It pays to do nothing.** A check every 30 minutes is 48 model calls a day. Do the check in plain code and call the model only when something changed, skip runs with an empty checklist, and use a smaller, faster model for routine runs, as [Anthropic suggests](https://claude.com/resources/articles/getting-started-with-loops).
+- **It keeps obeying a planted instruction.** Ambient loops read untrusted input and carry memory from run to run. In one study a single email was enough to [plant a false memory](/guide/versioning/skills-and-memory#governing). Treat standing instructions and memory as code: review changes to them. See [Security](/guide/shortcomings/security).
+- **It acts twice.** The next run may not know what the last one already did. Record each action before the run ends.
 
-## Further reading
+## Example
 
-- [The Complete Guide to /goal, /loop, /schedule & Stop Hooks in Claude Code](https://x.com/sairahul1/article/2054820977226457301) (X article)
-- [Stop Being the Loop: how to make Claude work while you sleep](https://x.com/Raytar/article/2069212188619805179) (X article)
-- [How to use /goal and /loop in Claude Code for autonomous long-running workflows](https://www.mindstudio.ai/blog/how-to-use-goal-and-loop-claude-code-autonomous-workflows)
-- [Claude Code background agents: how to use them](https://drydock.si/guides/claude-code-background-agents)
+Anthropic's Claude Code team says its first routines were code review, looking after open pull requests, CI fixes and rebasing. One listens for bug reports, drafts a fix and pings the pull request's owner ([The Neuron](https://www.theneuron.ai/explainer-articles/claude-code-creators-boris-cherny-and-cat-wu-explain-how-to-use-agent-loops/)). <Evidence level="secondary" />
+
+## Sources
+
+- [Scheduled tasks](https://code.claude.com/docs/en/scheduled-tasks) and [agent view](https://code.claude.com/docs/en/agent-view) (Claude Code docs)
+- [Heartbeat migration](https://docs.openclaw.ai/gateway/heartbeat) and [silent replies](https://docs.openclaw.ai/concepts/messages) (OpenClaw docs)
+- [Getting started with loops](https://claude.com/resources/articles/getting-started-with-loops) (Anthropic)

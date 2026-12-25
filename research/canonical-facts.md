@@ -25,12 +25,13 @@ Conventions: page paths are relative to `content/guide/` unless they start with 
 | [Managed Agents](#managed-agents) | Fleet economics (#32, built) | primary | 9 |
 | [Host retention and runtime caps](#host-retention) | Hosting (#32, built) | primary | 1 |
 | [Duty-cycle cost model](#duty-cycle-model) | Fleet economics (#32, built) | arithmetic on primary rates | 0 |
-| [Ralph origin story](#ralph-origin) | Patterns: Ralph (#27) | untagged | 10 |
-| [Mori article and graph engineering](#graph-engineering) | Patterns: graphs and teams (#27) | anecdotal | 36 |
-| [SlopCodeBench](#slopcodebench) | Judges and verification (#27) | primary | 7 |
-| [Holdout scenarios](#holdout-scenarios) | Judges and verification (#27) | primary | 5 |
-| [Haiku as the default judge](#haiku-judge) | Judges and verification (#27) | untagged | 5 |
-| [`HEARTBEAT_OK`](#heartbeat-ok) | Standing goals and ambient loops (#27) | untagged | 3 |
+| [Ralph origin story](#ralph-origin) | `/guide/patterns/ralph#origin` (built, #27) | primary | 6 |
+| [Mori article and graph engineering](#graph-engineering) | `/guide/patterns/graphs-and-teams#graph-engineering` (built, #27) | anecdotal | 11 |
+| [SlopCodeBench](#slopcodebench) | `/guide/goals/judges#slopcodebench` (built, #27) | primary | 3 |
+| [Holdout scenarios](#holdout-scenarios) | `/guide/goals/judges#holdout-scenarios` (built, #27) | primary | 2 |
+| [Haiku as the default judge](#haiku-judge) | `/guide/goals/judges#who-judges` (built, #27) | primary | 2 |
+| [Test access and reward hacking](#test-access) | `/guide/goals/judges#holdout-scenarios` (built, #27) | primary | - |
+| [Quiet token (`NO_REPLY`, formerly `HEARTBEAT_OK`)](#heartbeat-ok) | `/guide/patterns/ambient-loops#heartbeat` (built, #27) | primary | 2 |
 | [HumanLayer lights-off rewrite](#humanlayer-rewrite) | Stories: case files (#29) | anecdotal | 9 |
 | [Stripe Minions and two CI rounds](#stripe-minions) | Stories: case files (#29) | secondary | 14 |
 | [264-hour, $47,000 ping-pong](#ping-pong) | Stories: case files (#29) | anecdotal | 7 |
@@ -62,7 +63,7 @@ Conventions: page paths are relative to `content/guide/` unless they start with 
 - **Home:** `/guide/foundations/what-is-a-loop#harness-design` (built in #26). The sprint contract is told there too.
 - **Source:** https://www.anthropic.com/research/harness-design-long-running-apps (announcement: https://x.com/AnthropicAI/status/2036481033621623056). Summaries also cited: victorinollc.com, a gist, Ruh AI.
 - **Evidence:** primary (`field-reports/public-record.mdx:37`).
-- **Retold on (11):** `foundations/what-is-a-loop.mdx` (home), `patterns/maker-checker.mdx:13`, `patterns/maker-checker.mdx:17`, `patterns/maker-checker.mdx:28`, `patterns/maker-checker.mdx:39`, `patterns/maker-checker.mdx:43`, `goals/judges.mdx:22`, `goals/judges.mdx:108`, `goals/open-questions.mdx:29`, `field-reports/public-record.mdx:34`, `foundations/timeline.mdx:25`. Now links to the home: `foundations/anatomy.mdx`, `goals/index.mdx`, `shortcomings/model-choice.mdx`, `shortcomings/the-hype-debate.mdx`. Listed in `sources.mdx:17`.
+- **Retold on (4):** `patterns/maker-checker.mdx` (evaluator dropped as overhead, plus a link), `goals/judges.mdx` (why a separate evaluator), `goals/open-questions.mdx`, `field-reports/public-record.mdx`. Links to the home: `foundations/anatomy.mdx`, `goals/index.mdx`, `factories/why-factories-fail.mdx`, `shortcomings/model-choice.mdx`, `shortcomings/the-hype-debate.mdx`. Listed in `sources.mdx`.
 - **See also:** the [22× cost figure](#harness-22x), which comes from a summary of this post.
 
 ### core-model
@@ -94,7 +95,7 @@ Conventions: page paths are relative to `content/guide/` unless they start with 
 - **Home:** `environments/index.mdx`, anchor `#claude-code`.
 - **Source:** https://code.claude.com/docs/en/hooks#stop and https://code.claude.com/docs/en/goal. Plugin: https://github.com/anthropics/claude-plugins-official/blob/main/plugins/ralph-loop/hooks/stop-hook.sh
 - **Evidence:** primary.
-- **Mentioned on (7):** mechanism: `patterns/ralph.mdx` (links the home), `glossary.mdx`, `foundations/four-layers.mdx`. Used as a building block: `goals/judges.mdx`, `factories/leverage.mdx`, `versioning/starter-repo.mdx` (2 lines). Listed in `sources.mdx`.
+- **Mentioned on (5):** mechanism: `patterns/ralph.mdx` (links the home), `glossary.mdx`. Used as a building block: `factories/leverage.mdx`, `versioning/starter-repo.mdx` (2 lines). Listed in `sources.mdx`.
 
 ### hermes-goal
 
@@ -102,63 +103,64 @@ Conventions: page paths are relative to `content/guide/` unless they start with 
 - **Home:** `environments/index.mdx`, anchor `#hermes`.
 - **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/features/goals
 - **Evidence:** primary.
-- **Retold on (8):** details from the same docs page: `patterns/graphs-and-teams.mdx`, `goals/judges.mdx` (3 lines), `goals/index.mdx`, `shortcomings/model-choice.mdx`. `patterns/ralph.mdx` links the home.
+- **Retold on (4):** details from the same docs page: `goals/judges.mdx` (judge call, broken judge), `goals/index.mdx`, `shortcomings/model-choice.mdx`. `patterns/ralph.mdx` links the home.
 - **Note:** the default turn cap was 20 in earlier versions of this guide and is 250 in the docs as of December 2026.
 
 ### ralph-origin
 
-- **Fact:** Geoffrey Huntley's Ralph loop (July 2025): a shell one-liner that feeds the same prompt to a coding agent forever, progress kept in files; later an official Claude Code plugin, then `/goal`.
-- **Planned home:** Patterns: Ralph (#27), anchor `#origin`. Today `patterns/ralph.mdx:13`.
-- **Source:** primary missing. Pages credit Huntley through Steve Kinney, Sid Bharath and geocod.io. Original: Geoffrey Huntley, *Ralph Wiggum as a "software engineer"*, 14 July 2025, https://ghuntley.com/ralph/ (audit 7.2).
-- **Evidence:** untagged.
-- **Retold on (10):** `patterns/ralph.mdx:13`, `patterns/ralph.mdx:16`, `patterns/ralph.mdx:53`, `index.mdx:16`, `field-reports/public-record.mdx:10`, `foundations/timeline.mdx:11`, `foundations/timeline.mdx:15`, `foundations/what-is-a-loop.mdx` (the one-liner and a link), `glossary.mdx:12`, `app/(home)/page.tsx:230`. Listed in `sources.mdx:35`, `sources.mdx:133`.
-- **Note:** `patterns/ralph.mdx` quotes the one-liner as `claude -p`; the original uses `claude-code`, as `foundations/what-is-a-loop.mdx` now does.
+- **Fact:** Geoffrey Huntley's Ralph loop (14 July 2025): a shell one-liner, `while :; do cat PROMPT.md | claude-code ; done`, that feeds the same prompt to a coding agent forever, progress kept in files; later an official Claude Code plugin, then `/goal`.
+- **Home:** `/guide/patterns/ralph#origin` (built in #27).
+- **Source:** Geoffrey Huntley, *Ralph Wiggum as a "software engineer"*, https://ghuntley.com/ralph/
+- **Evidence:** primary.
+- **Retold on (6):** `foundations/what-is-a-loop.mdx` (the one-liner and a link), `environments/index.mdx` (`#timeline`, one line), `index.mdx` (one clause), `field-reports/public-record.mdx`, `glossary.mdx`, `app/(home)/page.tsx`. Listed in `sources.mdx`.
 
 ### graph-engineering
 
-- **Fact:** Mori's X article *Harness, Loop and Graph* (12 December 2026) and the "graph engineering" wave after Peter Steinberger's "loops or graphs" post (18 July 2026). The article coined or popularised the glossary terms stall exit, `done_when`, join rule, undo-price gate and decay check.
-- **Planned home:** Patterns: graphs and teams (#27), anchor `#graph-engineering` (exists today at `patterns/graphs-and-teams.mdx:33`). Glossary entries stay, labelled as one practitioner's terms.
-- **Source:** https://x.com/0xjmori/status/2131733742292963674. "Graph engineering" round-ups: Towards Data Science, Analytics Vidhya (https://www.analyticsvidhya.com/blog/2026/08/agent-harness-loop-graph-engineering/).
-- **Evidence:** anecdotal (`patterns/graphs-and-teams.mdx:47`, `foundations/harness-loop-graph.mdx:9`).
-- **Retold on (36):**
-  - Mori article: `foundations/harness-loop-graph.mdx` (whole page; lines 9, 33, 50, 61, 71, 79, 108, 127, 130, 151), `patterns/graphs-and-teams.mdx:35`, `patterns/graphs-and-teams.mdx:43`, `patterns/graphs-and-teams.mdx:47`, `patterns/graphs-and-teams.mdx:71`, `patterns/graphs-and-teams.mdx:72`, `patterns/graphs-and-teams.mdx:91`, `goals/index.mdx` (one sentence on `done_when`), `goals/budgets-and-lifecycle.mdx` ([stall exit](#stall-exit), home), `goals/judges.mdx:47`, `goals/judges.mdx:89`, `shortcomings/reliability.mdx:32`, `shortcomings/reliability.mdx:38`
-  - Glossary terms: `glossary.mdx:20` (stall exit), `:21` (`done_when`), `:31` (join rule), `:32` (undo-price gate), `:33` (decay check)
-  - "Graph engineering" term: `patterns/graphs-and-teams.mdx:3`, `patterns/graphs-and-teams.mdx:33`, `patterns/graphs-and-teams.mdx:42`, `shortcomings/the-hype-debate.mdx:35`, `shortcomings/reliability.mdx:68`, `index.mdx:19`, `foundations/four-layers.mdx:46`, `foundations/four-layers.mdx:70`, `environments/index.mdx` (`#timeline`), `glossary.mdx:30`
-  - Listed in `sources.mdx:112`, `sources.mdx:116`
-- **Note:** `foundations/harness-loop-graph.mdx` is a single-source page of about 2,300 words, nearly three times the single-source cap.
+- **Fact:** The "graph engineering" wave after Peter Steinberger's "loops or graphs" post (18 July 2026) and Hamel Husain's "Loop Engineering Is Dead. Enter Graph Engineering", both described as jokes; LangGraph as state machines since January 2024. Also Mori's X article *Harness, Loop and Graph* (12 December 2026): the L0 to L5 ladder, the graph design rules, and the terms stall exit, `done_when`, join rule, undo-price gate and decay check.
+- **Home:** `/guide/patterns/graphs-and-teams` (built in #27). Anchors: `#graph-engineering` (the wave), `#ladder` (Mori's rungs and the decay check), `#design-rules` (join rule, undo-price gate). `foundations/harness-loop-graph` was merged in here.
+- **Source:** the wave: https://wec.wiline.com/docs/news/loop-engineering-graph-engineering-what-survives/ and https://www.louisbouchard.ai/graph-engineering-explained/. LangGraph: https://blog.langchain.com/langgraph/. Mori: https://x.com/0xjmori/status/2131733742292963674
+- **Evidence:** secondary for the wave, anecdotal for Mori.
+- **Retold on (11):** `foundations/what-is-a-loop.mdx` (`#harness-loop-graph`, the three-part split), `goals/judges.mdx` (`#feedback-not-verdicts`), `goals/index.mdx` (one sentence on `done_when`), `goals/budgets-and-lifecycle.mdx` ([stall exit](#stall-exit), home), `shortcomings/reliability.mdx` (six pathologies), `shortcomings/the-hype-debate.mdx` (one paragraph, links the home), `environments/index.mdx` (`#timeline`), `glossary.mdx` (graph engineering, plus Mori's five terms, each labelled as one practitioner's). Listed in `sources.mdx`.
 
 ### slopcodebench
 
-- **Fact:** SlopCodeBench reveals requirements one checkpoint at a time: no agent solved a problem end to end, code quality fell in most runs, and asking for clean code didn't slow the decline.
-- **Planned home:** Judges and verification (#27), anchor `#slopcodebench`. Fullest today: `factories/why-factories-fail.mdx:34`.
+- **Fact:** SlopCodeBench reveals requirements one checkpoint at a time (36 problems, 196 checkpoints, 15 agents): no agent solved a problem end to end, the best passed 14.8% of checkpoints, structural erosion rose in 77% of runs and verbosity in 75.5%, and quality guidance cut the starting level by up to a third without slowing the decline.
+- **Home:** `/guide/goals/judges#slopcodebench` (built in #27).
 - **Source:** https://arxiv.org/abs/2603.24755 (runner: https://github.com/SprocketLab/slop-code-bench)
-- **Evidence:** primary (`factories/pitfalls.mdx:38`, `factories/why-factories-fail.mdx:34`).
-- **Retold on (7):** `shortcomings/verification.mdx:26`, `factories/leverage.mdx:71`, `factories/index.mdx:87`, `factories/pitfalls.mdx:38`, `factories/why-factories-fail.mdx:34`, `factories/why-factories-fail.mdx:52`, `factories/why-factories-fail.mdx:67`. Listed in `sources.mdx:195`.
+- **Evidence:** primary.
+- **Linked from (3):** `factories/leverage.mdx`, `factories/pitfalls.mdx`, `factories/why-factories-fail.mdx` (what Horthy makes of it stays there). `factories/index.mdx` names it on a card. Listed in `sources.mdx`.
 
 ### holdout-scenarios
 
-- **Fact:** End-to-end scenarios kept outside the codebase, "similar to a 'holdout' set in model training", so the coding agent can't game them. StrongDM's core verification idea.
-- **Planned home:** Judges and verification (#27), anchor `#holdout-scenarios`. Today `factories/leverage.mdx:17`.
-- **Source:** primary missing. Pages cite Simon Willison's write-up (https://simonwillison.net/2026/Feb/7/software-factory/); StrongDM's own site (https://factory.strongdm.ai/weather-report, audit 7.1) is only in `sources.mdx:195`.
-- **Evidence:** primary (`factories/leverage.mdx:17`), though the link is a secondary write-up.
-- **Retold on (5):** `factories/anatomy.mdx:31`, `factories/leverage.mdx:17`, `factories/pitfalls.mdx:14`, `factories/who-runs-them.mdx:49`, `glossary.mdx:48`.
-- **Note:** all six lines also tell the [StrongDM](#strongdm) story. `factories/why-factories-fail.mdx:36` and `:52` use "held out" for benchmarks, a different sense.
+- **Fact:** End-to-end scenarios "often stored outside the codebase (similar to a 'holdout' set in model training)", scored by a model for "satisfaction". StrongDM's core verification idea.
+- **Home:** `/guide/goals/judges#holdout-scenarios` (built in #27), with the trade-off (see [test access](#test-access)).
+- **Source:** https://factory.strongdm.ai/ (Justin McCarthy, 6 February 2026). Write-up: https://simonwillison.net/2026/Feb/7/software-factory/
+- **Evidence:** primary.
+- **Retold on (2):** `factories/who-runs-them.mdx` (one clause in the StrongDM story, #29), `glossary.mdx`. Linked from `factories/leverage.mdx`, `factories/anatomy.mdx`, `factories/pitfalls.mdx`.
+- **Note:** all of these also touch the [StrongDM](#strongdm) story. `factories/why-factories-fail.mdx` uses "held out" for benchmarks, a different sense.
+
+### test-access
+
+- **Fact:** What happens when agents can or can't reach the tests. ImpossibleBench: hiding tests cut cheating to near zero but lowered legitimate scores; read-only tests kept the scores and stopped edits, but not special-casing. Reward Hacking Benchmark: exploit rates from 0% to 13.9% across 13 models; simple hardening cut them by 87.7% (relative).
+- **Home:** `/guide/goals/judges` (built in #27), anchors `#false-done` and `#holdout-scenarios`.
+- **Source:** https://arxiv.org/pdf/2510.20270 (section 5.2) and https://arxiv.org/pdf/2605.02964
+- **Evidence:** primary.
 
 ### haiku-judge
 
-- **Fact:** Claude Code's `/goal` uses a separate evaluator model, Haiku by default, after every turn.
-- **Planned home:** Judges and verification (#27), anchor `#who-judges`. Today `goals/judges.mdx:27`.
-- **Source:** https://code.claude.com/docs/en/goal
-- **Evidence:** untagged (vendor docs).
-- **Retold on (6):** `goals/judges.mdx:27`, `goals/judges.mdx:103`, `goals/index.mdx:44`, `shortcomings/model-choice.mdx:21`, `environments/index.mdx` (`#claude-code`).
+- **Fact:** Claude Code's `/goal` uses a separate evaluator model, Haiku by default, after every turn. Hermes also calls a judge (your main model by default); Codex and Antigravity let the working model decide. A separate judge is a trade-off, not a rule every tool follows.
+- **Home:** `/guide/goals/judges#who-judges` (built in #27). The per-tool mechanism stays on `/guide/environments`.
+- **Source:** https://code.claude.com/docs/en/goal, https://hermes-agent.nousresearch.com/docs/user-guide/features/goals
+- **Evidence:** primary.
+- **Retold on (2):** `shortcomings/model-choice.mdx` (#35), `environments/index.mdx` (`#claude-code`).
 
 ### heartbeat-ok
 
-- **Fact:** OpenClaw's heartbeat fired every 30 minutes by default; the agent read `HEARTBEAT.md` and replied `HEARTBEAT_OK` when nothing needed attention, and the gateway dropped the message. As of December 2026 it is an ordinary automation ("Proactive check", off by default): `HEARTBEAT.md` is not read, and `NO_REPLY` replaces `HEARTBEAT_OK`, which no longer silences a reply.
-- **Planned home:** Standing goals and ambient loops (#27), anchor `#heartbeat`. Today `goals/standing-goals.mdx:26` and `patterns/ambient-loops.mdx:28`.
-- **Source:** current state: https://docs.openclaw.ai/gateway/heartbeat (linked from `environments/index.mdx#openclaw`). Other pages cite third-party guides to the old design (https://launchmyopenclaw.com/openclaw-heartbeat-guide/, openclawconsult.com, agentfactory.panaversity.org).
-- **Evidence:** untagged.
-- **Retold on (3):** `patterns/ambient-loops.mdx:28`, `goals/standing-goals.mdx:26`, `environments/index.mdx` (`#openclaw`, current state).
+- **Fact:** The quiet token: a fixed reply meaning "nothing to report" that the harness drops. In OpenClaw it is `NO_REPLY`. The older design (a 30-minute heartbeat that read `HEARTBEAT.md` and answered `HEARTBEAT_OK`) is retired: the file is not read, the old token no longer silences a reply, and the successor job, "Proactive check", is off by default.
+- **Home:** `/guide/patterns/ambient-loops#heartbeat` (built in #27).
+- **Source:** https://docs.openclaw.ai/gateway/heartbeat and https://docs.openclaw.ai/concepts/messages
+- **Evidence:** primary.
+- **Retold on (2):** `environments/index.mdx` (`#openclaw`, the tool's current state), `glossary.mdx`. `shortcomings/security.mdx` still describes loops that read `HEARTBEAT.md` (#33).
 
 ### humanlayer-rewrite
 
@@ -167,7 +169,7 @@ Conventions: page paths are relative to `content/guide/` unless they start with 
 - **Source:** https://aaif.io/blog/dex-still-thinks-long-running-coding-agents-stink (audit 7.1). Dex Horthy's series: https://x.com/dexhorthy/status/2080697380379427275 and parts 2 and 3.
 - **Evidence:** anecdotal (`factories/who-runs-them.mdx:25`).
 - **Retold on (9):** `factories/who-runs-them.mdx:11`, `factories/who-runs-them.mdx:25`, `factories/who-runs-them.mdx:51`, `factories/who-runs-them.mdx:52`, `factories/pitfalls.mdx:38`, `factories/pitfalls.mdx:40`, `factories/pitfalls.mdx:82`, `factories/why-factories-fail.mdx:10`, `factories/why-factories-fail.mdx:26`. Listed in `sources.mdx:200`.
-- **Related, not counted:** Horthy's wider argument (lights-off factories decay) is summarised on `factories/why-factories-fail.mdx` (whole page) and cited at `factories/leverage.mdx:13`, `goals/judges.mdx:29`, `shortcomings/humans.mdx:21`, `factories/index.mdx:87`, `versioning/starter-repo.mdx` (what it leaves out), `versioning/languages.mdx` (last line), `shortcomings/verification.mdx:26`. That argument's home is The debate (#37).
+- **Related, not counted:** Horthy's wider argument (lights-off factories decay) is summarised on `factories/why-factories-fail.mdx` (whole page) and cited at `factories/leverage.mdx:13`, `goals/judges.mdx:29`, `shortcomings/humans.mdx:21`, `factories/index.mdx:87`, `versioning/starter-repo.mdx` (what it leaves out), `versioning/languages.mdx` (last line). That argument's home is The debate (#37).
 
 ### stripe-minions
 
@@ -184,7 +186,7 @@ Conventions: page paths are relative to `content/guide/` unless they start with 
 - **Planned home:** Stories: case files (#29), anchor `#ping-pong`. Today `field-reports/public-record.mdx:90`.
 - **Source:** primary missing. All pages cite an aggregator post, https://baeseokjae.github.io/posts/ai-agent-api-cost-horror-story-2026/; the original report isn't linked.
 - **Evidence:** anecdotal.
-- **Retold on (7):** `field-reports/public-record.mdx:90`, `field-reports/public-record.mdx:92`, `field-reports/index.mdx:17`, `shortcomings/cost.mdx:28`, `patterns/graphs-and-teams.mdx:105`, `remedies/loop-reporting.mdx:59`, `shortcomings/reliability.mdx:26`.
+- **Retold on (7):** `field-reports/public-record.mdx:90`, `field-reports/public-record.mdx:92`, `field-reports/index.mdx:17`, `shortcomings/cost.mdx:28`, `patterns/graphs-and-teams.mdx` (one sentence, no figures), `remedies/loop-reporting.mdx:59`, `shortcomings/reliability.mdx:26`.
 
 ### vercel-factory
 
@@ -207,10 +209,10 @@ Conventions: page paths are relative to `content/guide/` unless they start with 
 ### autoresearch
 
 - **Fact:** Karpathy's autoresearch (March 2026): an agent edits `train.py`, runs 5-minute experiments and keeps or discards each; about 700 experiments in two days. Tobi Lütke's overnight run (37 experiments) is a companion story.
-- **Planned home:** Stories: case files (#29), anchor `#autoresearch`. Fullest today: `patterns/metric-loops.mdx:9`, which keeps a one-line example and a link.
+- **Planned home:** Stories: case files (#29), anchor `#autoresearch`. Today `field-reports/public-record.mdx`; `patterns/metric-loops.mdx` keeps a short example.
 - **Source:** primary missing. Pages cite Fortune, Noqta and The AI Daily Brief. Original: https://github.com/karpathy/autoresearch (audit 7.2).
-- **Evidence:** secondary (`patterns/metric-loops.mdx:19`, `field-reports/public-record.mdx:51`).
-- **Retold on (14):** `patterns/metric-loops.mdx:3`, `patterns/metric-loops.mdx:9`, `patterns/metric-loops.mdx:11`, `patterns/metric-loops.mdx:19`, `patterns/metric-loops.mdx:34`, `patterns/index.mdx:20`, `goals/budgets-and-lifecycle.mdx` (one table cell, linked), `shortcomings/the-hype-debate.mdx:23`, `field-reports/public-record.mdx:46`, `field-reports/public-record.mdx:51`, `field-reports/public-record.mdx:54`, `field-reports/index.mdx:17`, `foundations/timeline.mdx:25`, `app/(home)/page.tsx:242`.
+- **Evidence:** primary for the setup, secondary for the results.
+- **Retold on (9):** `patterns/metric-loops.mdx` (the short example), `goals/budgets-and-lifecycle.mdx` (one table cell, linked), `shortcomings/the-hype-debate.mdx:23`, `field-reports/public-record.mdx:46`, `field-reports/public-record.mdx:51`, `field-reports/public-record.mdx:54`, `field-reports/index.mdx:17`, `foundations/timeline.mdx:25`, `app/(home)/page.tsx:242`.
 
 ## Running factories
 
@@ -262,7 +264,7 @@ Conventions: page paths are relative to `content/guide/` unless they start with 
 - **Planned home:** Tokens, plans and cost (#34), anchor `#multi-agent-cost`. Today `shortcomings/cost.mdx:30`.
 - **Source:** primary missing. All three pages cite a Ruh AI summary (https://www.ruh.ai/blogs/...); check the [Anthropic post](#harness-design) for the figure before keeping it.
 - **Evidence:** secondary.
-- **Retold on (3):** `patterns/maker-checker.mdx:37`, `shortcomings/cost.mdx:30`, `field-reports/public-record.mdx:36`.
+- **Retold on (2):** `shortcomings/cost.mdx:30`, `field-reports/public-record.mdx:36`.
 
 ### sandbox-escape-17
 

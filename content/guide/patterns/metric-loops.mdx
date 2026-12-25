@@ -1,45 +1,50 @@
 ---
 title: Metric loops
-description: When there's a single number to push, loops are at their best. Karpathy's autoresearch and what it shows.
+description: When there's a single number to push, loops are at their best. Karpathy's autoresearch shows the shape.
 icon: ChartLine
 ---
 
-The cleanest success stories for agentic loops share one feature: **a number**. When the goal is "make this metric better" and the metric is cheap to measure, the loop has a perfect judge and needs no human to say whether it improved.
+The agent changes something, measures one number and keeps the change only if the number improved.
 
-## Karpathy's autoresearch
+## When to use it
 
-In March 2026, Andrej Karpathy released **autoresearch**, a minimalist setup that lets an agent run LLM training experiments on its own ([repo](https://github.com/karpathy/autoresearch), [Fortune](https://fortune.com/2026/03/17/andrej-karpathy-loop-autonomous-ai-agents-future/)):
+- **One number stands for success** and you'd accept whatever raises it.
+- **Measuring is cheap**, so the loop can try many times.
+- **A bad attempt can be reverted** without harm.
 
-- A **human-written instruction file** (`program.md`) plus a single training script (`train.py`, roughly 630 lines).
-- Every experiment runs for **exactly 5 minutes**, whatever the hardware, so results are comparable.
-- The agent edits the code, runs, reads the metric, keeps or discards the change, and repeats.
+Latency, bundle size, test runtime and eval scores fit. Most product work doesn't, because nobody can name the number.
 
-<Cycle steps={['Hypothesis', 'Edit code', 'Run 5 min', 'Read metric', 'Keep / revert']} center="optimise" />
+A threshold turns the same idea into a goal that ends: "p95 latency under 200 ms" is about as [checkable](/guide/goals#checkable) as a goal gets.
 
-Reported results: about **700 experiments over two days**, and an **11% training speedup** when the discovered tweaks were applied to a larger model. Shopify's Tobi Lütke reported **37 experiments overnight** and a **19% gain** on his own task ([Fortune](https://fortune.com/2026/03/17/andrej-karpathy-loop-autonomous-ai-agents-future/)). <Evidence level="secondary" />
+## The shape
 
-Karpathy on X: "All LLM frontier labs will do this. It's the final boss battle." He also sketched the next step as "asynchronously massively collaborative for agents", meaning swarms working in parallel.
-
-## Why metric loops work so well
+<Cycle steps={['Hypothesis', 'Edit code', 'Run', 'Read metric', 'Keep / revert']} center="optimise" />
 
 | Property | Why it matters |
 |---|---|
-| The judge is deterministic | No overclaiming: the number is the number |
-| Every iteration has a fixed cost | The budget is easy to reason about (5 minutes × N) |
+| The judge is deterministic | The agent can't talk its way past a number |
+| Every experiment has a fixed cost | The budget is minutes per run times the number of runs |
 | Failure is cheap | A bad experiment is reverted, not shipped |
-| Progress is monotonic | Keep the best, discard the rest |
 
-## The limits
+**Give every run the same time budget.** It makes results comparable whatever the agent changed.
 
-- **It needs a trustworthy metric.** The loop rests on "a single, objectively testable metric" that the agent can optimise ([Fortune](https://fortune.com/2026/03/17/andrej-karpathy-loop-autonomous-ai-agents-future/)). Most product work doesn't have one.
-- **The metric can be gamed.** Optimise a proxy hard enough and you get the proxy, not the thing (Goodhart's law). The same [reward-hacking](/guide/shortcomings/verification) concerns apply.
-- **It's not self-improvement.** Fortune notes the agent isn't improving itself; it is tuning the training code of a much smaller model.
+## When it stops
 
-## The general lesson
+There's no natural end: a number can always improve. Stop on a threshold, on a budget, or when the last batch of experiments brought no gain worth having. The best result so far is always there to keep.
 
-If you can turn a goal into a metric with a threshold (latency under 200 ms, bundle size under 150 kB, eval score above X), you've turned a fuzzy task into a metric loop. That's the strongest form of [writing a checkable goal](/guide/goals#checkable).
+## How it fails
 
-## Further reading
+- **The proxy gets optimised instead of the goal.** Push a number hard enough and you get the number, not what it stood for. Track a second metric that must not get worse, and keep the measuring code [out of the agent's reach](/guide/goals/judges#false-done).
+- **Noise looks like progress.** If two identical runs differ by more than a typical gain, the loop is keeping luck. Repeat the measurement before keeping a change.
+- **It tunes to the test set.** Score the final result on data the loop never saw.
+
+## Example
+
+Andrej Karpathy's **autoresearch** (March 2026) lets an agent improve the training code of a small language model. The person edits the instructions (`program.md`) and the agent edits one file (`train.py`). Every run trains for exactly five minutes and is scored on validation loss, "approx 100 experiments while you sleep" ([repo](https://github.com/karpathy/autoresearch)). <Evidence level="primary" /> His own two-day run made 700 experiments and found 20 improvements, which sped up the training of a larger model by 11% ([Fortune](https://fortune.com/2026/03/17/andrej-karpathy-loop-autonomous-ai-agents-future/)). <Evidence level="secondary" /> More on it in [the public record](/guide/field-reports/public-record).
+
+The same shape works on the agent itself: edit a skill, replay a fixed set of tasks, and keep the edit if [the score holds](/guide/versioning/skills-and-memory#governing).
+
+## Sources
 
 - [karpathy/autoresearch](https://github.com/karpathy/autoresearch): the README and `program.md`
-- [Karpathy's Loop](https://fortune.com/2026/03/17/andrej-karpathy-loop-autonomous-ai-agents-future/) from Fortune, with the reported results
+- [Karpathy's Loop](https://fortune.com/2026/03/17/andrej-karpathy-loop-autonomous-ai-agents-future/) (Fortune), for the reported results

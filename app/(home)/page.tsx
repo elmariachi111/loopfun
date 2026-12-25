@@ -99,6 +99,13 @@ const heroLinks = [
 const recentlyUpdated = [
   {
     date: '2026-12-25',
+    href: `${docsRoute}/goals/judges`,
+    section: 'Goals that end',
+    title: 'Judges and verification',
+    body: 'Who decides a loop is done, how agents fool that check, and what the benchmarks say about hiding or freezing the tests.',
+  },
+  {
+    date: '2026-12-25',
     href: `${docsRoute}/foundations/what-is-a-loop`,
     section: 'Foundations',
     title: 'What is an agentic loop?',
@@ -110,13 +117,6 @@ const recentlyUpdated = [
     section: 'Why loop',
     title: 'State of the art',
     body: 'Six ways to run a goal loop in one dated comparison, plus the adoption study and a single timeline.',
-  },
-  {
-    date: '2026-12-25',
-    href: `${docsRoute}/hosts`,
-    section: 'Hosting',
-    title: 'Hosting',
-    body: 'One table of what survives sleep, how long hosts keep it and when they cut a loop off, plus which host fits which loop.',
   },
 ];
 
