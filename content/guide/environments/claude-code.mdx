@@ -1,6 +1,6 @@
 ---
 title: Claude Code
-description: "Anthropic's agent has the widest set of loop primitives: a goal loop with a separate evaluator, interval loops, routines, Stop hooks and agent teams."
+description: "Anthropic's agent has the widest set of loop primitives: a goal loop with an evaluator, interval loops, routines and teams."
 icon: Terminal
 ---
 
@@ -13,7 +13,7 @@ Claude Code is where many loop patterns were first tried, partly because its tea
     ['/goal', <>Sets a completion condition. After every turn, a <strong>separate evaluator model</strong> (Haiku by default) reads the transcript and decides whether the condition is met. If not, Claude starts another turn instead of handing back control. Ends when met, when judged impossible, or on error. Also works headless: <code>claude -p "/goal …"</code>. (<a href="https://code.claude.com/docs/en/goal">docs</a>)</>],
     ['/loop', 'Repeats a prompt on an interval, for example /loop 5m /babysit. Good for babysitting things that change over time.'],
     ['Routines / scheduled tasks', 'Run prompts on a schedule. Per the team, the first routines were code review, PR babysitting, CI fixes and rebases.'],
-    ['Stop hook', 'A hook that runs when Claude tries to finish; exit code 2 blocks the stop. This is how the official ralph-loop plugin worked before /goal.'],
+    ['Stop hook', 'A hook that runs when Claude tries to finish; exit code 2 or a block decision blocks the stop. The official ralph-loop plugin used a block decision this way before /goal.'],
     ['Background sessions', <>Start with <code>claude --bg "task"</code> or <code>/bg</code>; edits can be isolated in a git worktree.</>],
     ['Agent View', <><code>claude agents</code> shows one screen listing every background session, its state and which ones need input. Research preview since May 2026 (<a href="https://cobusgreyling.substack.com/p/claude-code-agent-view">Cobus Greyling</a>).</>],
     ['Agent teams / subagents', 'Teams share a task list and message each other; subagents isolate context for side quests.'],
@@ -26,7 +26,7 @@ Claude Code is where many loop patterns were first tried, partly because its tea
 
 The evaluator is the interesting design choice. Because it's a **different, smaller model**, it's cheap to run every turn and doesn't share the worker's optimism about its own work. But it reads the **transcript**, not the world, so it judges what the agent *reported*. That makes [checkable goals](/guide/goals/writing-goals) that point at concrete commands (whose output appears in the transcript) much more reliable than vague ones.
 
-Guides consistently warn about two failure modes: goals the evaluator can't check (so the loop can't stop), and impossible goals (Claude can loop indefinitely) ([XDA](https://www.xda-developers.com/finally-understood-claude-code-goal-command/), [MindStudio](https://www.mindstudio.ai/blog/claude-code-goal-command-autonomous-agents)).
+Guides warn about two failure modes: goals the evaluator can't check, so the loop can't stop ([XDA](https://www.xda-developers.com/finally-understood-claude-code-goal-command/)), and goals that depend on systems outside the run, which can become impossible through no fault of the code ([MindStudio](https://www.mindstudio.ai/blog/claude-code-goal-command-autonomous-agents)).
 
 ## Which primitive for which job?
 
@@ -45,7 +45,7 @@ For a working Stop hook, see the [starter repo's `stop-verify.ts`](https://githu
 
 ## Limits and pricing
 
-Loops are what pushed Anthropic to add **weekly limits** in 2025, aimed at continuous 24/7 use ([TechCrunch](https://techcrunch.com/2025/07/28/anthropic-unveils-new-rate-limits-to-curb-claude-code-power-users/)). Heavy loop users have reported exhausting weekly limits in one or two days ([issue #9424](https://github.com/anthropics/claude-code/issues/9424), [#76006](https://github.com/anthropics/claude-code/issues/76006), [The Register](https://www.theregister.com/2026/01/05/claude_devs_usage_limits/)). In late October 2026 Max 20x was renamed **Ultra**, and the five-hour limit was removed for verified Ultra accounts; weekly limits remain. Sources disagree on whether that covers interactive Claude Code sessions ([Developer's Digest](https://www.developersdigest.tech/blog/claude-ultra-plan-max-20x-rename-five-hour-limit-2026), [Requesty](https://www.requesty.ai/blog/claude-max-plans-5-hour-limit-removed)). <Evidence level="contested" />
+Loops are what pushed Anthropic to add **weekly limits** in 2025, aimed at continuous 24/7 use ([TechCrunch](https://techcrunch.com/2025/07/28/anthropic-unveils-new-rate-limits-to-curb-claude-code-power-users/)). Heavy loop users have reported exhausting weekly limits in one or two days ([issue #9424](https://github.com/anthropics/claude-code/issues/9424), [#76006](https://github.com/anthropics/claude-code/issues/76006), [The Register](https://www.theregister.com/2026/01/05/claude_devs_usage_limits/)). In late October 2026 Max 20x was renamed **Ultra**, and the five-hour limit was removed for verified Ultra accounts; weekly limits remain ([Anthropic](https://support.claude.com/en/articles/17728952-what-is-the-ultra-plan)). Sources disagree on whether that covers interactive Claude Code sessions ([Developer's Digest](https://www.developersdigest.tech/blog/claude-ultra-plan-max-20x-rename-five-hour-limit-2026), [Requesty](https://www.requesty.ai/blog/claude-max-plans-5-hour-limit-removed)). <Evidence level="contested" />
 
 ## Further reading
 

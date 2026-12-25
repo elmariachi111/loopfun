@@ -1,5 +1,5 @@
 ---
-title: Always on, mostly asleep
+title: MicroVM hosts
 seoTitle: "MicroVM hosts for AI agents"
 description: Cloud computers for agents that look always on but sleep between tasks. Who offers them, how they differ and what they're good for.
 icon: Server
@@ -52,6 +52,18 @@ You don't need to understand the virtualisation underneath, but it predicts a lo
 - **Northflank**, **CodeSandbox SDK**, **Runloop** and **Koyeb** also offer isolated, agent-oriented machines.
 </Accordion>
 </Accordions>
+
+## Three ways to fake always-on
+
+Agent hosts make an agent look always on while billing mostly for work. They do it in one of three ways:
+
+| Approach | Examples | Trade-off |
+|---|---|---|
+| **Snapshot the machine**: suspend the whole microVM, resume on the next request | Fly.io Sprites, E2B and the hosts above | Runs any harness unchanged; storage is billed while asleep |
+| **Hibernate the actor**: an addressable object with its own storage and alarms | Cloudflare Agents on Durable Objects | Cheapest idle, but the agent is rewritten for the platform |
+| **Split the brain from the hands**: session log and harness outside, a disposable sandbox | Claude Managed Agents, AWS Bedrock AgentCore | Less to operate; sessions have caps, so the goal lives outside them |
+
+[Fleets on agent clouds](/guide/hosts/fleet-economics) compares the products and prices behind each.
 
 ## What actually differs between hosts
 

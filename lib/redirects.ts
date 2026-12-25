@@ -1,0 +1,31 @@
+import { docsRoute } from './shared';
+
+/**
+ * Moved guide pages: old path → new path. Every page that moves or is merged away gets an entry,
+ * so old links and search results keep working.
+ *
+ * The site is a static export (`output: 'export'`), which ignores Next's `redirects()`. Instead,
+ * the guide route (`app/guide/[[...slug]]/page.tsx`) renders each old path as a stub page with a
+ * meta refresh, a canonical link to the new path, `noindex` and a plain link. Stubs are not guide
+ * pages, so the sitemap, search index and llms.txt outputs never list them.
+ *
+ * Old paths must sit under /guide and must not match a live page (the build fails if they do).
+ * Point entries at the final URL, not at another old path.
+ */
+export const redirects: Record<string, string> = {
+  '/guide/foundations/glossary': '/guide/glossary',
+};
+
+/** The redirect target for a guide slug, or undefined when the slug is not an old path. */
+export function redirectFor(slugs: string[] | undefined): string | undefined {
+  const path = [docsRoute, ...(slugs ?? [])].join('/');
+  return redirects[path];
+}
+
+/** Slugs (relative to /guide) of every old path, for generateStaticParams. */
+export function redirectSlugs(): string[][] {
+  return Object.keys(redirects).map((from) => {
+    if (!from.startsWith(`${docsRoute}/`)) throw new Error(`Redirect source must sit under ${docsRoute}/: ${from}`);
+    return from.slice(docsRoute.length + 1).split('/');
+  });
+}

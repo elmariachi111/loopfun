@@ -15,7 +15,7 @@ Budgets come in four units, and the harnesses picked different ones:
 | **Turns** | Hermes `goals.max_turns: 20`, Ralph `--max-iterations` | Simple and predictable | One turn can cost 5k or 500k tokens |
 | **Tokens** | Codex goal token budget | Closer to real cost | Codex leaves it unset by default; reports disagree on syntax <Evidence level="contested" /> |
 | **Money** | Hermes gateway spending limits (v0.23) | What finance actually cares about | Needs pricing awareness in the harness |
-| **Time** | Karpathy's autoresearch gives every experiment exactly 5 minutes ([Noqta](https://noqta.tn/en/news/karpathy-autoresearch-autonomous-ai-research-open-source-2026)) | Natural for metric loops; makes runs comparable | Wastes slack or cuts work short |
+| **Time** | Karpathy's autoresearch gives every experiment exactly 5 minutes ([repo](https://github.com/karpathy/autoresearch)) | Natural for metric loops; makes runs comparable | Wastes slack or cuts work short |
 
 What happens **when the budget runs out** matters as much as the cap itself. Codex injects a budget-limit prompt telling the model to stop and report ([Daniel Vaughan](https://codex.danielvaughan.com/2026/05/07/codex-cli-goal-command-persisted-long-horizon-workflows-pause-resume-budget/)); Hermes auto-pauses with "⏸ Goal paused, 20/20 turns used" and waits for you to resume. Both preserve the work done so far, which is the important part.
 

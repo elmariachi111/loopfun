@@ -53,7 +53,7 @@ const sections = [
   {
     href: `${docsRoute}/hosts`,
     icon: Server,
-    title: 'Hosting',
+    title: 'MicroVM hosts',
     body: 'Where loops run: Firecracker-style microVMs that sleep between tasks, providers, costs, self-hosting and how to put a harness on one.',
   },
   {
@@ -65,7 +65,7 @@ const sections = [
   {
     href: `${docsRoute}/shortcomings`,
     icon: TriangleAlert,
-    title: 'Model choice and failure modes',
+    title: 'Shortcomings',
     body: 'Which model for which step, plus the failure modes to design around: verification, cost, memory, security and review load.',
   },
   {
@@ -84,7 +84,7 @@ const heroLinks = [
     title: 'Software factories',
     body: 'Loops as infrastructure, started by events',
   },
-  { href: `${docsRoute}/hosts`, icon: Server, title: 'Hosting', body: 'MicroVMs that sleep between tasks' },
+  { href: `${docsRoute}/hosts`, icon: Server, title: 'MicroVM hosts', body: 'Machines that sleep between tasks' },
   {
     href: `${docsRoute}/factories/guardrails-in-code`,
     icon: ShieldCheck,

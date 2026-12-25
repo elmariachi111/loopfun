@@ -1,6 +1,6 @@
 ---
 title: Off-peak tokens and arbitrage
-description: Much of what a loop does could wait. Who sells cheaper tokens for deferrable work in late 2026 (flex tiers, batch, off-peak), and a deadline-aware router.
+description: Much of a loop's work could wait. Who sells cheaper tokens for it (flex, batch, off-peak), and a deadline-aware router.
 icon: Clock
 ---
 
@@ -78,7 +78,7 @@ Most of the "arbitrage" here is really **scheduling**: matching each piece of wo
 "Use capacity when utilization is low" can mean two quite different things:
 
 1. **The provider's idle capacity.** That's what flex, batch and off-peak pricing *are*: providers selling their troughs. Routing into them is straightforward and within everyone's terms.
-2. **Your own idle capacity.** Subscription plans and daily allowances that reset whether you use them or not. Using what's left of **your own** weekly quota for deferrable loop work before it resets is a legitimate, useful scheduling trick. **Reselling** it is something else: a community Hermes plugin, for example, lists a user's unused Venice daily allowance for sale on Surplus Intelligence ([plugin docs](https://hermes-agent.nousresearch.com/docs/plugins/surplus-intelligence-seller)). Whether that's allowed depends entirely on the provider's terms. Most subscription plans are licensed for the subscriber's own use, so we'd treat resale as out of scope.
+2. **Your own idle capacity.** Subscription plans and daily allowances that reset whether you use them or not. Using what's left of **your own** weekly quota for deferrable loop work before it resets is a legitimate, useful scheduling trick. **Reselling** it is something else: a community Hermes plugin, for example, lists a user's unused Venice daily allowance for sale on Surplus Intelligence ([plugin docs](https://hermes-agent.nousresearch.com/docs/plugins/surplus-intelligence-seller)). Whether that's allowed depends entirely on the provider's terms. Most subscription plans are licensed for the subscriber's own use, which puts resale out of scope here.
 
 ## Partner, pass through or build?
 
@@ -88,7 +88,7 @@ Most of the "arbitrage" here is really **scheduling**: matching each piece of wo
 | **Pass through** | Route over each provider's own batch and flex APIs, using the customer's own keys | No resale; transparent pricing; keeps provider caches and data terms intact | Every provider's tier semantics differ and keep changing |
 | **Build a market** | Run an order book for spare capacity, or rent spot GPUs and serve open-weight models | Real spread to capture | Capital, compliance, settlement, model provenance and data-handling questions. Not low-hanging. |
 
-The current lean: **pass through, with the customer's keys, plus the deadline scheduler.** It's the version that needs no capital, takes no position on pricing, and is useful on day one. The market-building version is interesting, but it would be a business of its own, not a shared service.
+**Pass through, with the customer's keys, plus the deadline scheduler** is the strongest option. It's the version that needs no capital, takes no position on pricing, and is useful on day one. The market-building version is interesting, but it would be a business of its own, not a shared service.
 
 ## Open questions
 
