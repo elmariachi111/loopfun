@@ -57,7 +57,7 @@ These drafts were filed as GitHub issues #22 to #40, with #41 as the tracking is
 |---|---:|---:|---|
 | Baseline (18 Dec 2026) | 74 | ~73,700 | |
 | After Phase 0 (20 Dec 2026) | 74 | 73,796 | Hygiene and sources; no merges yet. The glossary moved to Reference. |
-| After Phase 1, wave 1 (25 Dec 2026) | 57 | 59,298 | #26, #28, #31, #32 merged. |
+| After Phase 1, wave 1 (25 Dec 2026) | 57 | 58,958 | #26, #28, #31, #32 merged. |
 
 Suggested labels: `hygiene`, `structure`, `merge`, `new-page`, `sources`, `tooling`, `good first issue`.
 

@@ -30,7 +30,7 @@ const sections = [
     href: `${docsRoute}/foundations/what-is-a-loop`,
     icon: Compass,
     title: 'Foundations',
-    body: 'What a loop is: one cycle, a goal and a harness around it and the building blocks of each.',
+    body: 'What a loop is: one cycle with a goal and a harness around it, and the building blocks inside.',
   },
   {
     href: `${docsRoute}/goals`,
