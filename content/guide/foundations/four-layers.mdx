@@ -21,7 +21,7 @@ It is a solved, standard part of every agent. OpenAI's [Unrolling the Codex agen
 This is what most of the 2026 conversation is about. The goal loop wraps the inner loop and **refuses to let the turn end** until some condition holds. When the agent tries to stop, something checks whether the goal is met; if not, the agent is sent back to work.
 
 - The DIY version is the [Ralph loop](/guide/patterns/ralph), a shell `while` loop or a Claude Code **Stop hook** that blocks exit and re-injects the prompt ([official plugin](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/ralph-loop)).
-- The productized version is `/goal`, now built into [Codex](/guide/environments/codex), [Claude Code](/guide/environments/claude-code), [Hermes Agent](/guide/environments/hermes) and [Google's Antigravity CLI](/guide/environments/google).
+- The productized version is `/goal`, now built into [Codex](/guide/environments#codex), [Claude Code](/guide/environments#claude-code), [Hermes Agent](/guide/environments#hermes) and [Google's Antigravity CLI](/guide/environments#google).
 
 **What ends it:** a completion check (often a separate judge model), a budget, or a human. This layer is where *goals* come in, and they get [their own section](/guide/goals).
 

@@ -15,10 +15,10 @@ Conventions: page paths are relative to `content/guide/` unless they start with 
 
 | Fact | Planned home (issue) | Evidence as tagged | Sites |
 |---|---|---|---:|
-| [Adoption study, arXiv 2608.21884](#adoption-study) | State of the art (#28) | primary; repo counts secondary | 12 |
+| [Adoption study, arXiv 2608.21884](#adoption-study) | `environments/index.mdx#adoption-study` | primary | 9 |
 | [Anthropic harness design post](#harness-design) | What a loop is (#26) | primary | 13 |
-| [Stop hook as the loop mechanism](#stop-hook) | State of the art, Claude Code tab (#28) | untagged | 14 |
-| [Hermes `/goal` "our take on the Ralph loop"](#hermes-goal) | State of the art, Hermes tab (#28) | untagged | 11 |
+| [Stop hook as the loop mechanism](#stop-hook) | `environments/index.mdx#claude-code` | primary | 7 |
+| [Hermes `/goal` "our take on the Ralph loop"](#hermes-goal) | `environments/index.mdx#hermes` | primary | 8 |
 | [Managed Agents](#managed-agents) | Fleet economics (#32) | primary | 25 |
 | [Host retention and runtime caps](#host-retention) | Choosing a host (#32) | primary | 12 |
 | [Ralph origin story](#ralph-origin) | Patterns: Ralph (#27) | untagged | 12 |
@@ -26,7 +26,7 @@ Conventions: page paths are relative to `content/guide/` unless they start with 
 | [SlopCodeBench](#slopcodebench) | Judges and verification (#27) | primary | 9 |
 | [Holdout scenarios](#holdout-scenarios) | Judges and verification (#27) | primary | 6 |
 | [Haiku as the default judge](#haiku-judge) | Judges and verification (#27) | untagged | 6 |
-| [`HEARTBEAT_OK`](#heartbeat-ok) | Standing goals and ambient loops (#27) | untagged | 5 |
+| [`HEARTBEAT_OK`](#heartbeat-ok) | Standing goals and ambient loops (#27) | untagged | 3 |
 | [HumanLayer lights-off rewrite](#humanlayer-rewrite) | Stories: case files (#29) | anecdotal | 9 |
 | [Stripe Minions and two CI rounds](#stripe-minions) | Stories: case files (#29) | secondary | 15 |
 | [264-hour, $47,000 ping-pong](#ping-pong) | Stories: case files (#29) | anecdotal | 7 |
@@ -36,7 +36,7 @@ Conventions: page paths are relative to `content/guide/` unless they start with 
 | [relux.works Codex token burn](#relux-token-burn) | Tokens, plans and cost (#34) | anecdotal | 8 |
 | [Weekly plan limits](#weekly-limits) | Tokens, plans and cost (#34) | contested | 6 |
 | [22× cost of a three-agent harness](#harness-22x) | Tokens, plans and cost (#34) | secondary | 3 |
-| [17% sandbox-escape defence rate](#sandbox-escape-17) | Security of unattended loops (#33) | secondary | 2 |
+| [17% sandbox-escape defence rate](#sandbox-escape-17) | Security of unattended loops (#33) | secondary | 1 |
 | [AgentLoop paper, arXiv 2609.33315](#agentloop) | Research agenda (#37) | primary | 6 |
 | [Blake Crosley 15 to 20% orient overhead](#crosley-overhead) | Context, memory and skills (#31) | anecdotal | 3 |
 
@@ -46,11 +46,11 @@ Conventions: page paths are relative to `content/guide/` unless they start with 
 
 ### adoption-study
 
-- **Fact:** *Loop Engineering: Building Blocks, Adoption, and Impact* (August 2026). Broad agreement on the building blocks; maker/checker the most mentioned; 36,710 repositories mined, a couple of hundred confirmed loop implementations; almost no loop state committed; benefit claims "rest almost entirely on anecdotes".
-- **Planned home:** State of the art (#28), anchor `#adoption-study`. Today `foundations/timeline.mdx:39` and `shortcomings/index.mdx:14` carry the fullest versions.
+- **Fact:** *Loop Engineering: Building Blocks, Adoption, and Impact* (August 2026). Broad agreement on the building blocks; maker/checker the most emphasized; 36,710 repositories mined, 256 inspected, 217 confirmed loops (0.59%), 180 of them on repository events; no loop state files on default branches; benefit claims "rest almost entirely on anecdotes and self-reported productivity numbers".
+- **Home:** `environments/index.mdx`, anchor `#adoption-study`.
 - **Source:** https://arxiv.org/abs/2608.21884 (PDF: https://ctreude.ca/pdf/loop-engineering-building-blocks-adoption-2026.pdf)
-- **Evidence:** primary (`remedies/loop-reporting.mdx:17`). The "217 of 256 flagged" count comes from a GitHub summary (https://github.com/TianCai19/llmNote/pull/45) and is tagged secondary.
-- **Retold on (12):** `patterns/maker-checker.mdx:7`, `goals/open-questions.mdx:31`, `remedies/loop-reporting.mdx:17`, `shortcomings/context-and-memory.mdx:62`, `shortcomings/the-hype-debate.mdx:16`, `shortcomings/index.mdx:14`, `shortcomings/reliability.mdx:56`, `index.mdx:58`, `foundations/timeline.mdx:39`, `foundations/anatomy.mdx:7`, `foundations/anatomy.mdx:35`, `foundations/anatomy.mdx:81`. Listed in `sources.mdx:22`, `sources.mdx:62`.
+- **Evidence:** primary. The 217 of 256 count is in the paper itself (abstract and section 4), so the GitHub summary is no longer cited.
+- **Linked from (9):** `patterns/maker-checker.mdx`, `goals/open-questions.mdx`, `remedies/loop-reporting.mdx`, `shortcomings/context-and-memory.mdx`, `shortcomings/the-hype-debate.mdx`, `shortcomings/index.mdx`, `shortcomings/reliability.mdx`, `index.mdx`, `foundations/anatomy.mdx`. `foundations/anatomy.mdx` also lists the paper under its sources. Listed in `sources.mdx`.
 
 ### harness-design
 
@@ -58,24 +58,25 @@ Conventions: page paths are relative to `content/guide/` unless they start with 
 - **Planned home:** What a loop is (#26), harness section, anchor `#harness-design`. Fullest today: `foundations/anatomy.mdx:77`.
 - **Source:** https://www.anthropic.com/research/harness-design-long-running-apps (announcement: https://x.com/AnthropicAI/status/2036481033621623056). Summaries also cited: victorinollc.com, a gist, Ruh AI.
 - **Evidence:** primary (`field-reports/public-record.mdx:37`).
-- **Retold on (13):** `foundations/anatomy.mdx:77`, `patterns/maker-checker.mdx:13`, `patterns/maker-checker.mdx:17`, `patterns/maker-checker.mdx:39`, `goals/writing-goals.mdx:57`, `goals/judges.mdx:22`, `goals/judges.mdx:108`, `goals/open-questions.mdx:29`, `shortcomings/model-choice.mdx:46`, `shortcomings/the-hype-debate.mdx:23` (unlinked), `field-reports/public-record.mdx:37`, `foundations/four-layers.mdx:44`, `foundations/timeline.mdx:25`. Listed in `sources.mdx:17`.
+- **Retold on (13):** `foundations/anatomy.mdx:77`, `patterns/maker-checker.mdx:13`, `patterns/maker-checker.mdx:17`, `patterns/maker-checker.mdx:39`, `goals/writing-goals.mdx:57`, `goals/judges.mdx:22`, `goals/judges.mdx:108`, `goals/open-questions.mdx:29`, `shortcomings/model-choice.mdx:46`, `shortcomings/the-hype-debate.mdx:23` (unlinked), `field-reports/public-record.mdx:37`, `foundations/four-layers.mdx:44`, `environments/index.mdx` (`#timeline`). Listed in `sources.mdx:17`.
 - **See also:** the [22× cost figure](#harness-22x), which comes from a summary of this post.
 
 ### stop-hook
 
-- **Fact:** A Claude Code Stop hook runs when the agent tries to finish; exit code 2 blocks the stop and re-injects the prompt. This is how the official ralph-wiggum / ralph-loop plugin worked before `/goal`.
-- **Planned home:** State of the art, Claude Code tab (#28), anchor `#claude-code`. Today `environments/claude-code.mdx:16`.
-- **Source:** primary missing. No page links the Claude Code hooks documentation; `foundations/four-layers.mdx:23` links a third-party mirror of the plugin (`github.com/AI-App/...`), and the audit (section 7.2) notes the official plugin path returned 404 on 18 December 2026.
-- **Evidence:** untagged.
-- **Retold on (14):** mechanism: `environments/claude-code.mdx:3`, `environments/claude-code.mdx:16`, `environments/claude-code.mdx:40`, `environments/claude-code.mdx:42`, `patterns/ralph.mdx:53`, `foundations/timeline.mdx:7`, `foundations/timeline.mdx:15`, `glossary.mdx:23`, `foundations/four-layers.mdx:23`, `environments/index.mdx:13`. Used as a building block: `goals/judges.mdx:17`, `factories/leverage.mdx:41`, `factories/starter-repo.mdx:36`, `factories/starter-repo.mdx:37`. Listed in `sources.mdx:217`.
+- **Fact:** A Claude Code Stop hook runs when Claude finishes responding. It blocks the stop with exit code 2 (reason on stderr) or with exit code 0 and a JSON `"decision": "block"` plus `reason`. After eight continuations in a row without a tool call, Claude Code ends the turn anyway. `/goal` is a wrapper around a session-scoped Stop hook; the official ralph-loop plugin uses the JSON form.
+- **Home:** `environments/index.mdx`, anchor `#claude-code`.
+- **Source:** https://code.claude.com/docs/en/hooks#stop and https://code.claude.com/docs/en/goal. Plugin: https://github.com/anthropics/claude-plugins-official/blob/main/plugins/ralph-loop/hooks/stop-hook.sh
+- **Evidence:** primary.
+- **Mentioned on (7):** mechanism: `patterns/ralph.mdx` (links the home), `glossary.mdx`, `foundations/four-layers.mdx`. Used as a building block: `goals/judges.mdx`, `factories/leverage.mdx`, `factories/starter-repo.mdx` (2 lines). Listed in `sources.mdx`.
 
 ### hermes-goal
 
-- **Fact:** Hermes Agent's docs call `/goal` "our take on the Ralph loop"; goals use a `goal_judge` model, turn caps and a kanban board.
-- **Planned home:** State of the art, Hermes tab (#28), anchor `#hermes`. Today `environments/hermes.mdx:11`.
+- **Fact:** Hermes Agent's docs call `/goal` "our take on the Ralph loop", inspired by Codex's. A `goal_judge` model rules after each turn; quality gates (shell commands, optionally with frozen files) run before it; the default budget is 250 turns, then the goal pauses; a judge error counts as *continue*.
+- **Home:** `environments/index.mdx`, anchor `#hermes`.
 - **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/features/goals
-- **Evidence:** untagged (vendor docs, so primary when tagged).
-- **Retold on (11):** the quote: `environments/hermes.mdx:11`, `patterns/ralph.mdx:54`, `environments/index.mdx:15`. Other details from the same docs page: `patterns/graphs-and-teams.mdx:23`, `goals/writing-goals.mdx:11`, `goals/writing-goals.mdx:56`, `goals/judges.mdx:27`, `goals/judges.mdx:77`, `goals/judges.mdx:103`, `goals/index.mdx:72`, `shortcomings/model-choice.mdx:21`. Listed in `sources.mdx:21`, `sources.mdx:55`.
+- **Evidence:** primary.
+- **Retold on (8):** details from the same docs page: `patterns/graphs-and-teams.mdx`, `goals/writing-goals.mdx` (2 lines), `goals/judges.mdx` (3 lines), `goals/index.mdx`, `shortcomings/model-choice.mdx`. `patterns/ralph.mdx` links the home.
+- **Note:** the default turn cap was 20 in earlier versions of this guide and is 250 in the docs as of December 2026. `goals/budgets-and-lifecycle.mdx` still says 20.
 
 ### ralph-origin
 
@@ -83,7 +84,7 @@ Conventions: page paths are relative to `content/guide/` unless they start with 
 - **Planned home:** Patterns: Ralph (#27), anchor `#origin`. Today `patterns/ralph.mdx:13`.
 - **Source:** primary missing. Pages credit Huntley through Steve Kinney, Sid Bharath and geocod.io. Original: Geoffrey Huntley, *Ralph Wiggum as a "software engineer"*, 14 July 2025, https://ghuntley.com/ralph/ (audit 7.2).
 - **Evidence:** untagged.
-- **Retold on (12):** `patterns/ralph.mdx:13`, `patterns/ralph.mdx:16`, `patterns/ralph.mdx:53`, `index.mdx:16`, `field-reports/public-record.mdx:10`, `foundations/timeline.mdx:11`, `foundations/timeline.mdx:15`, `foundations/what-is-a-loop.mdx:12`, `foundations/what-is-a-loop.mdx:15`, `glossary.mdx:12`, `foundations/four-layers.mdx:23`, `app/(home)/page.tsx:230`. Listed in `sources.mdx:35`, `sources.mdx:133`.
+- **Retold on (12):** `patterns/ralph.mdx:13`, `patterns/ralph.mdx:16`, `patterns/ralph.mdx:53`, `index.mdx:16`, `field-reports/public-record.mdx:10`, `environments/index.mdx` (`#timeline`), `foundations/what-is-a-loop.mdx:12`, `foundations/what-is-a-loop.mdx:15`, `glossary.mdx:12`, `foundations/four-layers.mdx:23`. Listed in `sources.mdx:35`, `sources.mdx:133`.
 - **Note:** the pages quote the one-liner as `claude -p`; the original uses `claude-code`.
 
 ### graph-engineering
@@ -95,7 +96,7 @@ Conventions: page paths are relative to `content/guide/` unless they start with 
 - **Retold on (42):**
   - Mori article: `foundations/harness-loop-graph.mdx` (whole page; lines 9, 33, 50, 61, 71, 79, 108, 127, 130, 151), `patterns/graphs-and-teams.mdx:35`, `patterns/graphs-and-teams.mdx:43`, `patterns/graphs-and-teams.mdx:47`, `patterns/graphs-and-teams.mdx:71`, `patterns/graphs-and-teams.mdx:72`, `patterns/graphs-and-teams.mdx:91`, `goals/writing-goals.mdx:61`, `goals/writing-goals.mdx:68`, `goals/writing-goals.mdx:73`, `goals/budgets-and-lifecycle.mdx:24`, `goals/budgets-and-lifecycle.mdx:30`, `goals/judges.mdx:47`, `goals/judges.mdx:89`, `shortcomings/reliability.mdx:32`, `shortcomings/reliability.mdx:38`
   - Glossary terms: `glossary.mdx:20` (stall exit), `:21` (`done_when`), `:31` (join rule), `:32` (undo-price gate), `:33` (decay check)
-  - "Graph engineering" term: `patterns/graphs-and-teams.mdx:3`, `patterns/graphs-and-teams.mdx:33`, `patterns/graphs-and-teams.mdx:42`, `shortcomings/the-hype-debate.mdx:35`, `shortcomings/reliability.mdx:68`, `index.mdx:19`, `environments/frameworks.mdx:42`, `foundations/four-layers.mdx:46`, `foundations/four-layers.mdx:70`, `foundations/timeline.mdx:37`, `glossary.mdx:30`, `app/(home)/page.tsx:266`
+  - "Graph engineering" term: `patterns/graphs-and-teams.mdx:3`, `patterns/graphs-and-teams.mdx:33`, `patterns/graphs-and-teams.mdx:42`, `shortcomings/the-hype-debate.mdx:35`, `shortcomings/reliability.mdx:68`, `index.mdx:19`, `foundations/four-layers.mdx:46`, `foundations/four-layers.mdx:70`, `environments/index.mdx` (`#timeline`), `glossary.mdx:30`
   - Listed in `sources.mdx:112`, `sources.mdx:116`
 - **Note:** `foundations/harness-loop-graph.mdx` is a single-source page of about 2,300 words, nearly three times the single-source cap.
 
@@ -122,15 +123,15 @@ Conventions: page paths are relative to `content/guide/` unless they start with 
 - **Planned home:** Judges and verification (#27), anchor `#who-judges`. Today `goals/judges.mdx:27`.
 - **Source:** https://code.claude.com/docs/en/goal
 - **Evidence:** untagged (vendor docs).
-- **Retold on (6):** `goals/judges.mdx:27`, `goals/judges.mdx:103`, `goals/index.mdx:44`, `shortcomings/model-choice.mdx:21`, `environments/index.mdx:13`, `environments/claude-code.mdx:13`.
+- **Retold on (6):** `goals/judges.mdx:27`, `goals/judges.mdx:103`, `goals/index.mdx:44`, `shortcomings/model-choice.mdx:21`, `environments/index.mdx` (`#claude-code`).
 
 ### heartbeat-ok
 
-- **Fact:** OpenClaw's heartbeat fires every 30 minutes by default; the agent reads `HEARTBEAT.md` and replies `HEARTBEAT_OK` when nothing needs attention, and the gateway drops the message.
+- **Fact:** OpenClaw's heartbeat fired every 30 minutes by default; the agent read `HEARTBEAT.md` and replied `HEARTBEAT_OK` when nothing needed attention, and the gateway dropped the message. As of December 2026 it is an ordinary automation ("Proactive check", off by default): `HEARTBEAT.md` is not read, and `NO_REPLY` replaces `HEARTBEAT_OK`, which no longer silences a reply.
 - **Planned home:** Standing goals and ambient loops (#27), anchor `#heartbeat`. Today `goals/standing-goals.mdx:26` and `patterns/ambient-loops.mdx:28`.
-- **Source:** primary missing. Pages cite third-party guides (https://launchmyopenclaw.com/openclaw-heartbeat-guide/, openclawconsult.com, agentfactory.panaversity.org); no page links OpenClaw's own docs.
+- **Source:** current state: https://docs.openclaw.ai/gateway/heartbeat (linked from `environments/index.mdx#openclaw`). Other pages cite third-party guides to the old design (https://launchmyopenclaw.com/openclaw-heartbeat-guide/, openclawconsult.com, agentfactory.panaversity.org).
 - **Evidence:** untagged.
-- **Retold on (5):** `patterns/ambient-loops.mdx:28`, `goals/standing-goals.mdx:26`, `environments/index.mdx:17`, `environments/openclaw.mdx:13`, `environments/openclaw.mdx:18`.
+- **Retold on (3):** `patterns/ambient-loops.mdx:28`, `goals/standing-goals.mdx:26`, `environments/index.mdx` (`#openclaw`, current state).
 
 ### humanlayer-rewrite
 
@@ -182,7 +183,7 @@ Conventions: page paths are relative to `content/guide/` unless they start with 
 - **Planned home:** Stories: case files (#29), anchor `#autoresearch`. Fullest today: `patterns/metric-loops.mdx:9`, which keeps a one-line example and a link.
 - **Source:** primary missing. Pages cite Fortune, Noqta and The AI Daily Brief. Original: https://github.com/karpathy/autoresearch (audit 7.2).
 - **Evidence:** secondary (`patterns/metric-loops.mdx:19`, `field-reports/public-record.mdx:51`).
-- **Retold on (14):** `patterns/metric-loops.mdx:3`, `patterns/metric-loops.mdx:9`, `patterns/metric-loops.mdx:11`, `patterns/metric-loops.mdx:19`, `patterns/metric-loops.mdx:34`, `patterns/index.mdx:20`, `goals/budgets-and-lifecycle.mdx:18`, `shortcomings/the-hype-debate.mdx:23`, `field-reports/public-record.mdx:46`, `field-reports/public-record.mdx:51`, `field-reports/public-record.mdx:54`, `field-reports/index.mdx:17`, `foundations/timeline.mdx:25`, `app/(home)/page.tsx:242`.
+- **Retold on (14):** `patterns/metric-loops.mdx:3`, `patterns/metric-loops.mdx:9`, `patterns/metric-loops.mdx:11`, `patterns/metric-loops.mdx:19`, `patterns/metric-loops.mdx:34`, `patterns/index.mdx:20`, `goals/budgets-and-lifecycle.mdx:18`, `shortcomings/the-hype-debate.mdx:23`, `field-reports/public-record.mdx:46`, `field-reports/public-record.mdx:51`, `field-reports/public-record.mdx:54`, `field-reports/index.mdx:17`, `environments/index.mdx` (`#timeline`).
 
 ## Running factories
 
@@ -193,8 +194,8 @@ Conventions: page paths are relative to `content/guide/` unless they start with 
 - **Source:** https://anthropic.com/engineering/managed-agents, pricing https://platform.claude.com/docs/en/about-claude/pricing, memory https://platform.claude.com/docs/en/managed-agents/memory. DigitalOcean: https://www.digitalocean.com/blog/why-we-built-managed-agents. Google: the Gemini API launch post linked in `sources.mdx:45`.
 - **Evidence:** primary (`hosts/fleet-economics.mdx:83`).
 - **Retold on (25):**
-  - Anthropic: `hosts/fleet-economics.mdx:25`, `:82`, `:83`, `:85`, `:101`, `:122`, `:141`, `:173`, `:184`, `shortcomings/context-and-memory.mdx:61`, `hosts/costs.mdx:73`, `versioning/provenance.mdx:85`, `versioning/landscape.mdx:37`, `versioning/skills-and-memory.mdx:20`, `:44`, `:50`, `environments/google.mdx:27`, `environments/frameworks.mdx:32`, `environments/index.mdx:24`, `foundations/anatomy.mdx:45`
-  - Google (Gemini API): `environments/google.mdx:3`, `environments/google.mdx:25`, `environments/frameworks.mdx:33`, `environments/index.mdx:16`, `foundations/timeline.mdx:29`
+  - Anthropic: `hosts/fleet-economics.mdx:25`, `:82`, `:83`, `:85`, `:101`, `:122`, `:141`, `:173`, `:184`, `shortcomings/context-and-memory.mdx:61`, `hosts/costs.mdx:73`, `versioning/provenance.mdx:85`, `versioning/landscape.mdx:37`, `versioning/skills-and-memory.mdx:20`, `:44`, `:50`, `environments/index.mdx` (`#sdks`), `foundations/anatomy.mdx:45`
+  - Google (Gemini API): `environments/index.mdx` (`#sdks`, `#timeline`)
   - DigitalOcean appears only on the home page (`hosts/fleet-economics.mdx:50`, `:193`).
   - Listed in `sources.mdx:30`, `:45`, `:162`, `:213`
 - **Note:** the $0.08 session-hour figure appears on `hosts/costs.mdx:73` and `hosts/fleet-economics.mdx:85` and `:122`, consistently. The skills and memory details belong to Context, memory and skills (#31) and can stay there with a link to the pricing home.
@@ -213,17 +214,17 @@ Conventions: page paths are relative to `content/guide/` unless they start with 
 - **Fact:** relux.works' analysis of 3,808 Codex sessions: goal mode re-fired about 0.03 s after each turn, 173 continuations in 48 minutes each re-reading 120k to 470k tokens, and 52 goal sessions used about half of all input tokens.
 - **Planned home:** Tokens, plans and cost (#34), anchor `#codex-goal-burn`. Today `shortcomings/cost.mdx:26`.
 - **Source:** https://relux.works/en/blog/codex-goal-token-burn/
-- **Evidence:** anecdotal (`shortcomings/cost.mdx:26`, `field-reports/public-record.mdx:87`); `environments/codex.mdx:29` adds contested.
-- **Retold on (8):** `shortcomings/cost.mdx:26`, `shortcomings/cost.mdx:27`, `goals/budgets-and-lifecycle.mdx:58`, `environments/index.mdx:36`, `environments/codex.mdx:29`, `field-reports/public-record.mdx:83`, `field-reports/public-record.mdx:85`, `field-reports/public-record.mdx:87`. Listed in `sources.mdx:125`.
+- **Evidence:** anecdotal (`shortcomings/cost.mdx:26`, `field-reports/public-record.mdx:87`).
+- **Retold on (8):** `shortcomings/cost.mdx:26`, `shortcomings/cost.mdx:27`, `goals/budgets-and-lifecycle.mdx:58`, `environments/index.mdx` (`#codex`, one sentence until #34 lands), `field-reports/public-record.mdx:83`, `field-reports/public-record.mdx:85`, `field-reports/public-record.mdx:87`. Listed in `sources.mdx:125`.
 
 ### weekly-limits
 
 - **Fact:** Anthropic added weekly usage limits for Claude Code in 2025 to curb continuous 24/7 background use; in late October 2026 Max 20x became Ultra and verified Ultra accounts lost the five-hour window, while weekly limits stayed. Codex users report burning a weekly limit in a day.
 - **Planned home:** Tokens, plans and cost (#34), anchor `#plan-limits`. Today `shortcomings/cost.mdx:37`.
 - **Source:** https://techcrunch.com/2025/07/28/anthropic-unveils-new-rate-limits-to-curb-claude-code-power-users/ (reporting; Anthropic's own announcement isn't linked). Ultra: vanja.io, Developer's Digest.
-- **Evidence:** contested (`environments/claude-code.mdx:48`).
-- **Retold on (6):** `shortcomings/cost.mdx:37`, `shortcomings/cost.mdx:39`, `environments/claude-code.mdx:48`, `environments/codex.mdx:30`, `foundations/timeline.mdx:13`, `foundations/timeline.mdx:43`. Listed in `sources.mdx:168`.
-- **Note:** `foundations/timeline.mdx:13` dates the caps "late August 2025" while the cited TechCrunch piece is dated 28 July 2025; the home page should say whether a date is the announcement or the start of the caps.
+- **Evidence:** secondary for the 2025 dates; contested on whether the Ultra change covers interactive Claude Code sessions (`environments/index.mdx#timeline`).
+- **Retold on (4):** `shortcomings/cost.mdx:37`, `shortcomings/cost.mdx:39`, `environments/index.mdx` (`#claude-code`, `#timeline`). Listed in `sources.mdx:168`.
+- **Note:** the caps were announced on 28 July 2025 and took effect on 28 August 2025 (both dates are in the TechCrunch piece).
 
 ### harness-22x
 
@@ -237,9 +238,9 @@ Conventions: page paths are relative to `content/guide/` unless they start with 
 
 - **Fact:** OpenClaw-style personal agents were reported highly susceptible to sandbox escape, with an average defence rate of about 17%.
 - **Planned home:** Security of unattended loops (#33), anchor `#sandbox-escape`. Today `shortcomings/security.mdx:18`.
-- **Source:** https://arxiv.org/html/2603.10387, linked on `shortcomings/security.mdx:18` next to the SoftwareSeni summary. `environments/openclaw.mdx:24` cites only SoftwareSeni.
+- **Source:** https://arxiv.org/html/2603.10387, linked on `shortcomings/security.mdx:18` next to the SoftwareSeni summary.
 - **Evidence:** secondary.
-- **Retold on (2):** `shortcomings/security.mdx:18`, `environments/openclaw.mdx:24`.
+- **Retold on (1):** `shortcomings/security.mdx:18`.
 
 ## What's still open and context
 

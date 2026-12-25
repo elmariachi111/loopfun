@@ -59,7 +59,7 @@ export default async function Page(props: PageProps<'/guide/[[...slug]]'>) {
 
 /** Stub for a page that moved (see lib/redirects.ts): meta refresh plus a plain link. */
 function MovedPage({ to }: { to: string }) {
-  const target = to.startsWith('/guide/') ? source.getPage(to.split('/').slice(2)) : undefined;
+  const target = to.startsWith('/guide/') ? source.getPage(to.split('#')[0].split('/').slice(2)) : undefined;
   const title = target?.data.title ?? to;
 
   return (
@@ -91,7 +91,7 @@ export async function generateMetadata(props: PageProps<'/guide/[[...slug]]'>): 
   if (movedTo) {
     return {
       title: 'Page moved',
-      alternates: { canonical: movedTo },
+      alternates: { canonical: movedTo.split('#')[0] },
       robots: { index: false, follow: true },
     };
   }

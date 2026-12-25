@@ -59,7 +59,7 @@ What's the minimum state needed to resume a task reliably after an arbitrary int
 
 - Codex persists goals on the thread but only runs while a session is open. Claude Code background sessions stop on sleep or shutdown and come back with `claude respawn --all`.
 - Anthropic's Managed Agents keep the **session log outside the harness**, so a harness crash loses nothing ([Anthropic](https://anthropic.com/engineering/managed-agents)).
-- The [arXiv adoption study](https://arxiv.org/abs/2608.21884) found **no loop state files on the default branches** it scanned. State lives outside version control, so it is invisible and fragile.
+- The [adoption study](/guide/environments#adoption-study) found **no loop state files on the default branches** it scanned. State lives outside version control, so it is invisible and fragile.
 
 ## Memory as liability
 

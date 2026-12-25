@@ -1,46 +1,175 @@
 ---
-title: Loops across environments
-description: "How today's harnesses implement goal loops, scheduled loops and multi-agent setups: a common design, with different details."
+title: State of the art
+seoTitle: "Agent goal loops compared: Claude Code, Codex, Hermes and more"
+description: "How Claude Code, Codex, Hermes, Antigravity, OpenClaw and the SDKs run loops in December 2026, who uses them, and how it got here."
 icon: BookOpenText
 ---
 
-By late 2026, every major agent environment has a built-in goal loop and some form of scheduling. The pages in this section explain how each one works conceptually. For flags and syntax, follow the links to each tool's docs.
-
-## Side by side
-
-| | Goal loop | Who judges "done" | Budget / cap | Other loop primitives |
-|---|---|---|---|---|
-| [**Claude Code**](/guide/environments/claude-code) | `/goal <condition>`; also headless via `claude -p` | A **separate evaluator model** (Haiku by default) reads the transcript after each turn | Ends when met, judged impossible, or on error | `/loop`, routines, Stop hooks, ralph-loop plugin, background sessions and Agent View, agent teams |
-| [**Codex**](/guide/environments/codex) | `/goal` with pause / resume / clear, persisted per thread | The model itself, prompted each turn by a continuation template | Optional token budget; states for achieved, unmet and budget-limited | Hooks, plugins, memories, parallel sub-agents |
-| [**Hermes Agent**](/guide/environments/hermes) | `/goal`, "our take on the Ralph loop" | A **judge model** (defaults to the main model; can be routed to a cheap one) | `goals.max_turns` = 20, then auto-pause; a broken judge defaults to *continue* | Kanban (cards with goals), cron, gateway spending limits |
-| [**Google Antigravity**](/guide/environments/google) | `agy /goal` runs "until the goal is verified complete" | Built-in verification (thinly documented) | Tool permissions still apply | `/schedule`, `/boost`, async sub-agents, Teamwork, Managed Agents API |
-| [**OpenClaw**](/guide/environments/openclaw) | None as such; standing goals in `HEARTBEAT.md` | The agent itself (`HEARTBEAT_OK` = nothing to do) | Heartbeat interval (30 min default) | Gateway routing all channels, memory files |
-| [**SDKs & frameworks**](/guide/environments/frameworks) | Whatever you build | Whatever you build | Whatever you build | Agent SDKs, managed agents, LangGraph checkpointing |
-
-## What everyone converged on
-
-Across all of them, a goal turns into the same five parts: a **natural-language condition**, a **judge** (ideally a different, cheaper model), a **budget** (turns or tokens), a **lifecycle** (active, paused, achieved, unmet, budget-limited), and **durable state** (files, git, thread store). See [What is a goal?](/guide/goals).
-
-There is a shift in investment too: vendors are building **infrastructure around the model**, not just improving models. OpenAI's direction is hosted shells, skills, compaction and persistent state ([Shell, skills and compaction](https://developers.openai.com/blog/skills-shell-tips), [The next evolution of the Agents SDK](https://openai.com/index/the-next-evolution-of-the-agents-sdk/)). Anthropic separates session log, harness and sandbox ([Managed Agents](https://anthropic.com/engineering/managed-agents)). Google provisions a whole remote Linux environment per agent ([Managed Agents in the Gemini API](https://blog.google/innovation-and-ai/technology/developers-tools/managed-agents-gemini-api/)).
-
-## Where they diverge
-
-<Accordions>
-<Accordion title="Who judges">
-Claude Code and Hermes use a separate judge call; Codex lets the working model decide, nudged by a continuation prompt. A separate judge costs a little per turn but reduces premature "done". See [Judges](/guide/goals/judges).
-</Accordion>
-<Accordion title="What the budget counts">
-Turns (Hermes), tokens (Codex, optional), money (Hermes gateway limits), or an impossibility judgment (Claude Code). See [Budgets](/guide/goals/budgets-and-lifecycle).
-</Accordion>
-<Accordion title="Pacing between continuations">
-One analysis claims Codex re-fires about 0.03 s after each turn while Claude Code pauses between continuations. That difference matters a lot when the agent is *waiting* for something ([relux.works](https://relux.works/en/blog/codex-goal-token-burn/)). <Evidence level="anecdotal" />
-</Accordion>
-<Accordion title="Where the goal lives">
-Codex keeps it on the thread, Claude Code in the session, Hermes in its session store, OpenClaw in markdown files. Nothing is portable between tools.
-</Accordion>
-</Accordions>
-
-<Callout type="info" title="Snapshot, not spec">
-  These tools ship weekly. Treat this section as a conceptual snapshot from November 2026, and check the linked docs for
-  current behaviour. Spot something outdated? "Improve this page" is at the bottom.
+<Callout type="info" title="Snapshot: December 2026">
+  Researched in December 2026. These tools ship weekly and defaults change between releases, so check each vendor's docs
+  before relying on a detail.
 </Callout>
+
+Four of the big agent harnesses now ship a `/goal` command: set a condition, and the agent keeps going until it is met. **They differ in who decides that, and in what happens when nobody can.** Read the table for those two columns first; the tabs below it explain the mechanism.
+
+| | Goal loop | Who decides "done" | Built-in limit | Scheduled work |
+|---|---|---|---|---|
+| <a href="#claude-code">**Claude Code**</a> | `/goal`, a wrapper around a Stop hook | A **separate small model**, reading the transcript | None by default: write a turn or time limit into the condition | `/loop`, cloud scheduled tasks |
+| <a href="#codex">**Codex**</a> | `/goal`, or Persistent mode on supported models | The **working model** | Optional token budget | Scheduled tasks |
+| <a href="#hermes">**Hermes Agent**</a> | `/goal`, plus shell-command gates | A **judge model**, after any gates pass | 250 turns, then it pauses | Cron, kanban |
+| <a href="#google">**Google Antigravity**</a> | `/goal`, enforced by a stop hook | The **working model**, after auditing its own evidence | None: "there's no iteration cap" | `/schedule`, `/automation` |
+| <a href="#openclaw">**OpenClaw**</a> | None; standing orders and recurring jobs | The agent, on each run | The job's schedule | Automations |
+| <a href="#sdks">**SDKs and DIY**</a> | Whatever you build | Whatever you build | Whatever you build | Whatever you build |
+
+{/* Row links are plain <a> tags on purpose: a client-side link would not fire the hash change that opens a tab. */}
+
+Nothing is portable between them. A goal lives in the Claude Code session, on the Codex thread, in Hermes' session store or in OpenClaw's workspace files.
+
+## Tool by tool [#tools]
+
+<Tabs items={['Claude Code', 'Codex', 'Hermes', 'Google', 'OpenClaw', 'SDKs and DIY']}>
+<Tab value="Claude Code" keepMounted>
+
+### Claude Code [#claude-code]
+
+**Mechanism.** `/goal` wraps a session-scoped Stop hook ([docs](https://code.claude.com/docs/en/goal)). After each turn a separate model (Haiku by default) reads the condition and the conversation and answers met, not yet met or impossible; its reason steers the next turn. It calls no tools, so it judges what Claude *reported*. Name a command whose output lands in the transcript. <Evidence level="primary" />
+
+**What stops it.** The condition is met or judged impossible, an error needs you to fix it, or Claude answers several times without using a tool. To cap a run, write "or stop after 20 turns" into the condition. While background work is running the check waits, with a check-in after 30 minutes.
+
+**The Stop hook itself** is the place for a deterministic check. It runs when Claude finishes responding and blocks the stop in one of two ways: exit code 2, with the reason on stderr, or exit code 0 with a JSON `"decision": "block"` and a `reason` ([hooks reference](https://code.claude.com/docs/en/hooks#stop)). After eight continuations in a row without a tool call, Claude Code ends the turn anyway. <Evidence level="primary" /> The official ralph-loop plugin uses the JSON form to feed the same prompt back ([script](https://github.com/anthropics/claude-plugins-official/blob/main/plugins/ralph-loop/hooks/stop-hook.sh)); the starter repo's [`stop-verify.ts`](https://github.com/elmariachi111/loopfun-software-factory-template/blob/main/tools/agent-hooks/stop-verify.ts) blocks while checks are red.
+
+**Around it.** `/loop` repeats a prompt [on an interval](https://code.claude.com/docs/en/scheduled-tasks). Cloud scheduled tasks, [formerly routines](https://code.claude.com/docs/en/routines), run on a schedule, an API call or a GitHub event. Agent view and agent teams [run sessions in parallel](https://code.claude.com/docs/en/agents).
+
+**Plan limits.** Heavy loop users report using up a weekly limit in a day or two ([#9424](https://github.com/anthropics/claude-code/issues/9424), [#76006](https://github.com/anthropics/claude-code/issues/76006), [The Register](https://www.theregister.com/2026/01/05/claude_devs_usage_limits/)). <Evidence level="anecdotal" /> See [Cost](/guide/shortcomings/cost).
+
+</Tab>
+<Tab value="Codex" keepMounted>
+
+### OpenAI Codex [#codex]
+
+**Mechanism.** `/goal` now covers two designs. On supported models it turns on **Persistent mode**: the agent carries on within one turn, and there is "no separate goal to manage". On other models it is the April 2026 design, "reminders between turns to resume unfinished work" ([docs](https://learn.chatgpt.com/docs/long-running-work)). In both, no second model checks the result: the working model decides, so the goal should include tests or measurements it can run. <Evidence level="primary" />
+
+**Waiting.** Persistent mode can rest between checks without using model tokens, though OpenAI warns it "can use substantially more tokens on some tasks". The older design has a costly weakness here. One analysis of 3,808 sessions found the 52 with goal mode used about half of all input tokens, because the loop restarted 0.03 seconds after every turn while it waited ([relux.works](https://relux.works/en/blog/codex-goal-token-burn/)). <Evidence level="anecdotal" />
+
+**What stops it.** You can pause, edit or clear a goal, and it pauses itself when it needs a decision. `goals.max_goal_token_budget` sets the default and largest token budget; without it, goals have no configured limit ([config reference](https://learn.chatgpt.com/docs/config-file/config-reference)). Three empty continuation turns in a row also block the goal ([changelog](https://learn.chatgpt.com/docs/changelog), 0.155.0). The goal is stored with the chat.
+
+**Around it.** The docs mark goals, hooks, sub-agents and memories as stable; memories are off by default ([feature flags](https://learn.chatgpt.com/docs/config-file/config-basic)). For the inner loop, read [Unrolling the Codex agent loop](https://openai.com/index/unrolling-the-codex-agent-loop/). <Evidence level="primary" />
+
+</Tab>
+<Tab value="Hermes" keepMounted>
+
+### Hermes Agent [#hermes]
+
+**Mechanism.** Nous Research's open-source agent calls its `/goal` "our take on the Ralph loop", directly inspired by Codex's ([docs](https://hermes-agent.nousresearch.com/docs/user-guide/features/goals)). After each turn a judge model returns a verdict: done, continue, wait, blocked, or stuck on you or on something external. The judge defaults to your main model and can be routed to a cheap one; a call is about 200 output tokens. <Evidence level="primary" />
+
+**Gates run before the judge.** A quality gate is a shell command that must exit 0 before the goal can complete. Failing output becomes the next prompt, and each gate gets three retries by default. Because an agent can turn a gate green by editing the test, a gate can **freeze** files: if they change, it fails.
+
+**What stops it.** A budget of 250 turns by default, after which the goal pauses. If the judge itself errors, the verdict is *continue*, so that budget is the real backstop. Money limits sit elsewhere: a cost ceiling per [delegation call](https://hermes-agent.nousresearch.com/docs/user-guide/features/delegation) and a per-chat spend limit for [paid MCP tools](https://hermes-agent.nousresearch.com/docs/user-guide/features/mcp).
+
+**Goal or kanban.** `/goal` stays in one session and never fans out. Many tasks with dependencies or handoffs belong on the [kanban board](https://hermes-agent.nousresearch.com/docs/user-guide/features/kanban), where a single card can run its own goal loop. Recurring work goes to cron.
+
+</Tab>
+<Tab value="Google" keepMounted>
+
+### Google Antigravity [#google]
+
+**Mechanism.** `/goal` works in the Antigravity app, CLI and IDE. When the agent tries to finish, a stop hook sends it back with the original request, the time spent and the number of continuations, and tells it to match every deliverable to evidence such as test results or build logs ([docs](https://antigravity.google/docs/commands/goal/)). The same model that did the work does the audit. <Evidence level="primary" />
+
+**What stops it.** The agent declares the goal complete, or you cancel it. "There's no iteration cap", so put the scope and the finish line in the goal. Tool permissions and plan review still apply, and the loop waits for running sub-agents instead of re-prompting. Users have reported agents stuck in endless file-reading loops ([forum](https://discuss.ai.google.dev/t/antigravity-agent-stuck-in-endless-file-reading-loop-gemini-models/188526)). <Evidence level="anecdotal" />
+
+**Around it.** `/schedule` wakes the agent within a conversation and `/automation` sets up background runs. `/swarm` splits a task among agents and adds a verifier that reads the diffs and runs the tests ([docs](https://antigravity.google/docs/swarm/)). `/teamwork` runs agent teams for hours or days ([announcement](https://blog.google/innovation-and-ai/technology/developers-tools/antigravity-teamwork-multi-agent/)). [Graphs and teams](/guide/patterns/graphs-and-teams) covers when that pays off.
+
+**Consolidation.** Antigravity replaces Gemini CLI and Jules, which shuts down on 31 December 2026 ([migration guide](https://antigravity.google/docs/migration/jules/)).
+
+</Tab>
+<Tab value="OpenClaw" keepMounted>
+
+### OpenClaw [#openclaw]
+
+**Mechanism.** Peter Steinberger's open-source personal agent has no finish line. A gateway takes input from chat apps, email and schedules and wakes the agent. Its **standing orders**, usually in `AGENTS.md`, say what it may do alone, what triggers it, what needs approval and when to escalate ([docs](https://docs.openclaw.ai/automation/standing-orders)). <Evidence level="primary" />
+
+**The heartbeat is now an ordinary automation.** OpenClaw became known for a timer that read `HEARTBEAT.md` every 30 minutes. Current versions don't read that file, and a migration command turns old heartbeats into scheduled jobs you can edit, disable or delete ([migration guide](https://docs.openclaw.ai/gateway/heartbeat)). A new install has one such job, "Proactive check": every 30 minutes, but **switched off** until you enable it. A run with nothing to report answers `NO_REPLY`, and nothing is sent; the older `HEARTBEAT_OK` marker no longer silences a reply. <Evidence level="primary" />
+
+**What limits it.** The schedule, active hours, an option to wait until the agent is idle, and skipping runs whose checklist is empty. Each wake-up that isn't skipped costs a model call.
+
+**The risk to plan for** is persistent memory. A single email can plant instructions that a personal agent stores and later acts on ([arXiv 2607.05189](https://arxiv.org/abs/2607.05189)). <Evidence level="primary" /> See [Security](/guide/shortcomings/security), and [Ambient loops](/guide/patterns/ambient-loops) for the pattern.
+
+</Tab>
+<Tab value="SDKs and DIY" keepMounted>
+
+### SDKs, frameworks and DIY [#sdks]
+
+| Route | You get | You build |
+|---|---|---|
+| **Shell loop** around `claude -p` or `codex exec` ([Ralph](/guide/patterns/ralph)) | Full control and transparency | Stop conditions, budgets, state |
+| **Agent SDKs** ([Claude](https://claude.com/resources/articles/building-agents-with-the-claude-agent-sdk), [OpenAI](https://openai.com/index/the-next-evolution-of-the-agents-sdk/)) | A production inner loop | The outer loops |
+| **Managed runtimes** ([Anthropic](https://anthropic.com/engineering/managed-agents), [Google](https://blog.google/innovation-and-ai/technology/developers-tools/managed-agents-gemini-api/)) | Durable sessions and sandboxes; prices in [Fleet economics](/guide/hosts/fleet-economics) | Goals and triggers |
+| **Graph frameworks** ([LangGraph](https://github.com/langchain-ai/langgraph)) | Checkpointed state you can resume | Nodes and their stop logic |
+
+A loop you build yourself needs what the products above took a year to add:
+
+- a completion check that doesn't rely on the agent's word
+- a hard cap on turns, tokens, money or time
+- a breaker for the same error several times in a row
+- a way to sleep while it waits on something external
+- state saved after every pass, so a crash doesn't repeat paid work
+- an isolated workspace, and permissions enforced [outside the model](https://www.loams.dev/blog/what-agents-need-from-infrastructure)
+- a log a person can read, and a pause that keeps progress
+
+</Tab>
+</Tabs>
+
+## What they agree on, and where they split [#convergence]
+
+Every `/goal` has a **condition in plain language**, a **check when the agent wants to stop** and a **lifecycle** (active, done, cancelled, and in most tools paused). Three choices still separate them:
+
+- **Who judges.** Claude Code and Hermes pay for a second opinion every turn. Codex and Antigravity ask the worker to prove its own case. [Judges](/guide/goals/judges) covers the trade-off.
+- **What happens at the limit.** Hermes pauses at a default turn budget, Codex offers a token budget, and Claude Code and Antigravity leave the limit to you. See [Budgets](/guide/goals/budgets-and-lifecycle).
+- **What waiting costs.** Claude Code and Antigravity hold the loop while background work runs, Hermes can park it on a process, and Codex's Persistent mode rests. A loop that polls instead re-reads its context every time.
+
+## Who actually runs loops [#adoption-study]
+
+The first academic study of the practice, [Loop Engineering: Building Blocks, Adoption, and Impact](https://arxiv.org/abs/2608.21884) (August 2026), compared what practitioners write with what repositories show. <Evidence level="primary" />
+
+- **The advice is consistent.** Sources agree on triggers, machine-checkable stop conditions, state files, budgets and escalation to people. The most emphasized building block is **maker/checker separation**.
+- **Committed loops are rare.** Of 36,710 repositories, 256 were flagged and inspected and **217 confirmed, or 0.59%**. Of those, 189 used Claude Code.
+- **Most are reviewers.** 180 of the 217 ran on repository events, mostly automatic pull request reviews. Only 21 ran on a schedule.
+- **State stays invisible.** The scan found no loop state files on default branches, although the advice calls for them.
+- **The benefits are unproven.** Claims "rest almost entirely on anecdotes and self-reported productivity numbers".
+
+The study scanned open-source repositories and only their default branches, so private loops don't show up.
+
+## How it got here [#timeline]
+
+Loops moved out of user hacks and **into the harness**: first a shell one-liner, then a plugin, then a command with a judge, a budget and a pause button.
+
+### 2025: hacks
+
+- **14 July 2025.** Geoffrey Huntley describes [Ralph](https://ghuntley.com/ralph/), a coding agent in an endless shell loop ([the pattern](/guide/patterns/ralph)).
+- **28 July 2025.** Anthropic announces **weekly limits** for Claude subscribers, to curb use "continuously in the background, 24/7". They take effect on **28 August** ([TechCrunch](https://techcrunch.com/2025/07/28/anthropic-unveils-new-rate-limits-to-curb-claude-code-power-users/)). <Evidence level="secondary" />
+- **November 2025.** Anthropic ships Ralph as a Claude Code plugin built on a Stop hook ([commit](https://github.com/anthropics/claude-code/commit/68f90e05dd919b626c43351624fd0dc10c70b341)), and publishes [Effective harnesses for long-running agents](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents). Steinberger releases the project later named [OpenClaw](https://en.wikipedia.org/wiki/Peter_Steinberger_(programmer)).
+
+### Early 2026: harnesses
+
+- **January 2026.** OpenAI [unrolls the Codex agent loop](https://openai.com/index/unrolling-the-codex-agent-loop/). Dan Shapiro's [five levels](https://www.danshapiro.com/blog/2026/01/the-five-levels-from-spicy-autocomplete-to-the-software-factory/) give "software factory" a new meaning.
+- **February 2026.** Sixteen Claude agents [write a C compiler](https://www.anthropic.com/engineering/building-c-compiler) over nearly 2,000 sessions. Nous Research releases [Hermes Agent](https://www.marktechpost.com/2026/02/26/nous-research-releases-hermes-agent-to-fix-ai-forgetfulness-with-multi-level-memory-and-dedicated-remote-terminal-access-support/).
+- **March 2026.** Karpathy releases [autoresearch](https://github.com/karpathy/autoresearch), the best-known [metric loop](/guide/patterns/metric-loops). Anthropic splits [planner, generator and evaluator](https://www.anthropic.com/research/harness-design-long-running-apps).
+- **30 April 2026.** Codex CLI 0.128.0 adds **`/goal`**, "their own version of the Ralph loop" ([Simon Willison](https://simonwillison.net/2026/Apr/30/codex-goals/)).
+- **May 2026.** Claude Code 2.1.139 adds `/goal` with a separate evaluator, and agent view ([changelog](https://code.claude.com/docs/en/changelog), 11 May). Codex hooks become generally available, and its goal mode leaves experimental status on 21 May ([changelog](https://learn.chatgpt.com/docs/changelog)). Google launches [Managed Agents](https://blog.google/innovation-and-ai/technology/developers-tools/managed-agents-gemini-api/) in the Gemini API and tells most Gemini CLI users to [move to Antigravity CLI](https://developers.googleblog.com/an-important-update-transitioning-gemini-cli-to-antigravity-cli/) by 18 June.
+
+### Mid 2026: a name and a backlash
+
+- **June 2026.** Steinberger: "You should be designing loops that prompt your agents." Boris Cherny, head of Claude Code: "I don't prompt Claude anymore." Addy Osmani quotes both in the essay that spreads the term [**loop engineering**](https://addyosmani.com/blog/loop-engineering/) (7 June). Andrew Ng describes [three nested loops](https://www.deeplearning.ai/the-batch/issue-359) (26 June), and Anthropic publishes [Getting started with loops](https://claude.com/resources/articles/getting-started-with-loops) (30 June).
+- **July 2026.** Critics call it a buzzword for a `while` loop, and "[graph engineering](https://towardsdatascience.com/graph-engineering-for-ai-agents-from-prompts-and-loops-to-workflows/)" briefly trends. See [The hype debate](/guide/shortcomings/the-hype-debate).
+- **August 2026.** The [adoption study](#adoption-study) appears. Antigravity's [Teamwork](https://blog.google/innovation-and-ai/technology/developers-tools/antigravity-teamwork-multi-agent/) runs agent teams for hours or days.
+
+### Late 2026: consolidation
+
+- **October 2026.** GitHub [Agentic Workflows](https://github.blog/changelog/2026-10-28-github-agentic-workflows-generally-available/) become generally available (28 October). Google announces the [end of Jules](https://jules.google/docs/changelog/) (29 October). Anthropic renames Max 20x to **Ultra** (30 October) and starts lifting its five-hour limit for verified accounts; weekly limits stay ([Anthropic](https://support.claude.com/en/articles/17728952-what-is-the-ultra-plan), [vanja.io](https://vanja.io/claude-ultra/)). Sources disagree on whether that covers interactive Claude Code sessions ([Developer's Digest](https://www.developersdigest.tech/blog/claude-ultra-plan-max-20x-rename-five-hour-limit-2026), [Requesty](https://www.requesty.ai/blog/claude-max-plans-5-hour-limit-removed)). <Evidence level="contested" />
+- **December 2026.** Warp publishes the [Open Factory Spec](https://www.warp.dev/blog/introducing-the-open-factory-spec-an-open-specification-for-software-factories) (10 December). Codex CLI 0.178.0 connects `/goal` to Persistent mode ([changelog](https://learn.chatgpt.com/docs/changelog), 15 December).
+
+## Sources
+
+- Vendor docs: [Claude Code goals](https://code.claude.com/docs/en/goal) and [hooks](https://code.claude.com/docs/en/hooks), [Codex long-running work](https://learn.chatgpt.com/docs/long-running-work), [Hermes persistent goals](https://hermes-agent.nousresearch.com/docs/user-guide/features/goals), [Antigravity goal command](https://antigravity.google/docs/commands/goal/), [OpenClaw automation](https://docs.openclaw.ai/automation)
+- Research: [Loop Engineering: Building Blocks, Adoption, and Impact](https://arxiv.org/abs/2608.21884)
+- Community guides to each tool are in the [source library](/guide/sources#tool-guides)

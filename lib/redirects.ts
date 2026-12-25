@@ -14,6 +14,13 @@ import { docsRoute } from './shared';
  */
 export const redirects: Record<string, string> = {
   '/guide/foundations/glossary': '/guide/glossary',
+  '/guide/foundations/timeline': '/guide/environments#timeline',
+  '/guide/environments/claude-code': '/guide/environments#claude-code',
+  '/guide/environments/codex': '/guide/environments#codex',
+  '/guide/environments/hermes': '/guide/environments#hermes',
+  '/guide/environments/google': '/guide/environments#google',
+  '/guide/environments/openclaw': '/guide/environments#openclaw',
+  '/guide/environments/frameworks': '/guide/environments#sdks',
 };
 
 /** The redirect target for a guide slug, or undefined when the slug is not an old path. */
