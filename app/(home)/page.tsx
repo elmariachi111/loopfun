@@ -92,11 +92,18 @@ const heroLinks = [
     body: "Rules in code an agent can't talk past",
   },
   { href: `${docsRoute}/versioning`, icon: GitBranch, title: 'Versioning and guardrails', body: 'When git stops capturing agent work' },
-  { href: `${docsRoute}/shortcomings/model-choice`, icon: Cpu, title: 'Models', body: 'Which model for which step' },
+  { href: `${docsRoute}/factories/models`, icon: Cpu, title: 'Models', body: 'Which model for which step, hosted or local' },
 ];
 
 // Newest first. Add an entry when a page is added or substantially rewritten; keep it to the last few.
 const recentlyUpdated = [
+  {
+    date: '2026-12-25',
+    href: `${docsRoute}/factories/models`,
+    section: 'Software factories',
+    title: 'Models and local inference',
+    body: 'Which model each loop step needs, what Ollama, LM Studio, vLLM and SGLang cover for Claude Code, and how to pick a local one.',
+  },
   {
     date: '2026-12-25',
     href: `${docsRoute}/foundations/what-is-a-loop`,
@@ -110,13 +117,6 @@ const recentlyUpdated = [
     section: 'Why loop',
     title: 'State of the art',
     body: 'Six ways to run a goal loop in one dated comparison, plus the adoption study and a single timeline.',
-  },
-  {
-    date: '2026-12-25',
-    href: `${docsRoute}/hosts`,
-    section: 'Hosting',
-    title: 'Hosting',
-    body: 'One table of what survives sleep, how long hosts keep it and when they cut a loop off, plus which host fits which loop.',
   },
 ];
 

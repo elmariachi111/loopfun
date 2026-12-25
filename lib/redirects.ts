@@ -27,6 +27,8 @@ export const redirects: Record<string, string> = {
   '/guide/hosts/custom-stacks': '/guide/hosts',
   '/guide/hosts/gvisor-and-kubernetes': '/guide/hosts',
   '/guide/hosts/costs': '/guide/hosts/fleet-economics',
+  '/guide/hosts/self-hosted': '/guide/factories/models#self-hosting',
+  '/guide/shortcomings/model-choice': '/guide/factories/models',
   '/guide/foundations/timeline': '/guide/environments#timeline',
   '/guide/environments/claude-code': '/guide/environments#claude-code',
   '/guide/environments/codex': '/guide/environments#codex',

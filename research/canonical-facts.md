@@ -23,8 +23,10 @@ Conventions: page paths are relative to `content/guide/` unless they start with 
 | [Stop hook as the loop mechanism](#stop-hook) | `environments/index.mdx#claude-code` | primary | 7 |
 | [Hermes `/goal` "our take on the Ralph loop"](#hermes-goal) | `environments/index.mdx#hermes` | primary | 8 |
 | [Managed Agents](#managed-agents) | Fleet economics (#32, built) | primary | 9 |
-| [Host retention and runtime caps](#host-retention) | Hosting (#32, built) | primary | 1 |
+| [Host retention and runtime caps](#host-retention) | Hosting (#32, built) | primary | 0 |
 | [Duty-cycle cost model](#duty-cycle-model) | Fleet economics (#32, built) | arithmetic on primary rates | 0 |
+| [Serving models locally](#local-inference) | `factories/models.mdx#local-inference` (#35, built) | primary; Raschka's measurements anecdotal | 0 |
+| [Self-hosted sandboxes](#self-hosted-sandboxes) | `factories/models.mdx#self-hosting` (#35, built) | primary | 0 |
 | [Ralph origin story](#ralph-origin) | Patterns: Ralph (#27) | untagged | 10 |
 | [Mori article and graph engineering](#graph-engineering) | Patterns: graphs and teams (#27) | anecdotal | 36 |
 | [SlopCodeBench](#slopcodebench) | Judges and verification (#27) | primary | 7 |
@@ -62,7 +64,7 @@ Conventions: page paths are relative to `content/guide/` unless they start with 
 - **Home:** `/guide/foundations/what-is-a-loop#harness-design` (built in #26). The sprint contract is told there too.
 - **Source:** https://www.anthropic.com/research/harness-design-long-running-apps (announcement: https://x.com/AnthropicAI/status/2036481033621623056). Summaries also cited: victorinollc.com, a gist, Ruh AI.
 - **Evidence:** primary (`field-reports/public-record.mdx:37`).
-- **Retold on (11):** `foundations/what-is-a-loop.mdx` (home), `patterns/maker-checker.mdx:13`, `patterns/maker-checker.mdx:17`, `patterns/maker-checker.mdx:28`, `patterns/maker-checker.mdx:39`, `patterns/maker-checker.mdx:43`, `goals/judges.mdx:22`, `goals/judges.mdx:108`, `goals/open-questions.mdx:29`, `field-reports/public-record.mdx:34`, `foundations/timeline.mdx:25`. Now links to the home: `foundations/anatomy.mdx`, `goals/index.mdx`, `shortcomings/model-choice.mdx`, `shortcomings/the-hype-debate.mdx`. Listed in `sources.mdx:17`.
+- **Retold on (11):** `foundations/what-is-a-loop.mdx` (home), `patterns/maker-checker.mdx:13`, `patterns/maker-checker.mdx:17`, `patterns/maker-checker.mdx:28`, `patterns/maker-checker.mdx:39`, `patterns/maker-checker.mdx:43`, `goals/judges.mdx:22`, `goals/judges.mdx:108`, `goals/open-questions.mdx:29`, `field-reports/public-record.mdx:34`, `foundations/timeline.mdx:25`. Now links to the home: `foundations/anatomy.mdx`, `goals/index.mdx`, `factories/models.mdx`, `shortcomings/the-hype-debate.mdx`. Listed in `sources.mdx:17`.
 - **See also:** the [22× cost figure](#harness-22x), which comes from a summary of this post.
 
 ### core-model
@@ -102,7 +104,7 @@ Conventions: page paths are relative to `content/guide/` unless they start with 
 - **Home:** `environments/index.mdx`, anchor `#hermes`.
 - **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/features/goals
 - **Evidence:** primary.
-- **Retold on (8):** details from the same docs page: `patterns/graphs-and-teams.mdx`, `goals/judges.mdx` (3 lines), `goals/index.mdx`, `shortcomings/model-choice.mdx`. `patterns/ralph.mdx` links the home.
+- **Retold on (8):** details from the same docs page: `patterns/graphs-and-teams.mdx`, `goals/judges.mdx` (3 lines), `goals/index.mdx`, `factories/models.mdx`. `patterns/ralph.mdx` links the home.
 - **Note:** the default turn cap was 20 in earlier versions of this guide and is 250 in the docs as of December 2026.
 
 ### ralph-origin
@@ -150,7 +152,7 @@ Conventions: page paths are relative to `content/guide/` unless they start with 
 - **Planned home:** Judges and verification (#27), anchor `#who-judges`. Today `goals/judges.mdx:27`.
 - **Source:** https://code.claude.com/docs/en/goal
 - **Evidence:** untagged (vendor docs).
-- **Retold on (6):** `goals/judges.mdx:27`, `goals/judges.mdx:103`, `goals/index.mdx:44`, `shortcomings/model-choice.mdx:21`, `environments/index.mdx` (`#claude-code`).
+- **Retold on (6):** `goals/judges.mdx:27`, `goals/judges.mdx:103`, `goals/index.mdx:44`, `factories/models.mdx` (`#routing`), `environments/index.mdx` (`#claude-code`).
 
 ### heartbeat-ok
 
@@ -229,7 +231,23 @@ Conventions: page paths are relative to `content/guide/` unless they start with 
 - **Home:** `hosts/index.mdx`, anchor `#retention-and-caps` (built in #32).
 - **Source:** vendor docs per host, linked in the table.
 - **Evidence:** primary.
-- **Retold on (1):** `hosts/self-hosted.mdx` (Docker cloud's one-hour default; #35). `hosts/operations.mdx` and `hosts/fleet-economics.mdx` link the anchor.
+- **Retold on (0):** `hosts/operations.mdx`, `hosts/fleet-economics.mdx` and `factories/models.mdx` link the anchor.
+
+### local-inference
+
+- **Fact:** What Ollama, LM Studio, vLLM and SGLang support of the Anthropic Messages API and what they leave out; Anthropic doesn't support routing Claude Code to non-Claude models; the `/goal` judge follows `ANTHROPIC_DEFAULT_HAIKU_MODEL`; Raschka's checks and measurements (June 2026); default context and concurrency limits; prefix caching and the attribution block.
+- **Home:** `factories/models.mdx`, anchors `#local-inference`, `#local-checklist`, `#concurrency` (built in #35, checked 25 December 2026).
+- **Source:** each server's docs, linked in the table; https://code.claude.com/docs/en/llm-gateway; https://magazine.sebastianraschka.com/p/using-local-coding-agents
+- **Evidence:** primary for compatibility, anecdotal for the measurements.
+- **Retold on (0):** the home only. The same page owns the step-to-model table (`#routing`) and the Fable 5.2 fallback figures (`#model-upgrades`, system card).
+
+### self-hosted-sandboxes
+
+- **Fact:** Docker Sandboxes, E2B Embed, Microsandbox and OpenSandbox: where each runs and its limits. E2B Embed is one node by design; multi-node is E2B's managed BYOC for enterprise customers.
+- **Home:** `factories/models.mdx`, anchor `#self-hosting` (built in #35).
+- **Source:** vendor docs and READMEs, linked in the table.
+- **Evidence:** primary.
+- **Retold on (0):** `hosts/index.mdx`, `hosts/fleet-economics.mdx`, `versioning/index.mdx` and `factories/home-lab.mdx` link the anchor.
 
 ### duty-cycle-model
 
