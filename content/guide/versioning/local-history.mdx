@@ -1,76 +1,91 @@
 ---
-title: Local history
-description: "Operation logs, undo for anything, cheap branches and copy-on-write workspaces: Jujutsu, GitButler, Sapling, AgentFS."
+title: Local history and provenance
+description: "Undo for anything an agent does, one workspace per attempt, and the session behind each commit: jj, GitButler, Entire, git-ai."
 icon: Undo2
 ---
 
-The second layer sits on the machine where the agent works. Its job is to make sure **no intermediate state is lost**, that **any mistake can be undone**, and that **several agents can work in parallel** without stepping on each other. Everything here can push to an ordinary git remote. Most of it is open source and runs locally.
+Two gaps open up on the machine where an agent works. Git drops most of what happens **between** commits, and it never records **why** a commit exists. Local-history tools close the first gap: no intermediate state is lost, any mistake can be undone, and several agents can work side by side. Provenance tools close the second: for any commit or line, they can say which agent wrote it, from which prompt. Nearly everything here still pushes to an ordinary git remote.
 
-## Operation logs: undo for anything
+## Operation logs: undo for anything [#operation-logs]
 
-The key idea is an **operation log**. Instead of only recording commits, the tool records every change to the repository: each commit, rebase, amend, branch move and checkout. Any of them can be undone, in any order. For a loop that runs unsupervised for hours, this works like a flight recorder plus a rewind button.
+Instead of recording only commits, these tools record **every change to the repository**: each commit, rebase, amend and branch move. Any of them can be rolled back. For a loop that runs unsupervised for hours, that's a flight recorder plus a rewind button.
 
-### Jujutsu (jj)
+- **[Jujutsu (jj)](https://github.com/jj-vcs/jj)** is git-compatible and can share a folder with git, so the agent uses jj while the remote, PRs and CI still see git. The working copy is itself a commit, snapshotted on every command, so a half-finished edit is **always saved**. `jj undo` steps back; restoring from the [operation log](https://docs.jj-vcs.dev/latest/operation-log/) returns the whole repository to an earlier point. Conflicts are stored in the commit instead of stopping a rebase. There's no 1.0 yet.
+- **[GitButler](https://gitbutler.com)** keeps **parallel and stacked branches in one working directory**, so several agent sessions can each own a branch without separate checkouts. Agents address files and hunks by ID instead of driving interactive rebases, and an operation log restores earlier states ([agent docs](https://docs.gitbutler.com/ai-agents/overview)). It's source-available, not open source: each version becomes MIT after two years.
+- **[Sapling](https://sapling-scm.com)**, from Meta, organises work as stacks of draft commits with no branch names, and amending one restacks the rest. Edward Yang runs three agent streams at different points of one stack and prefers it to jj for that ([ezyang](https://blog.ezyang.com/2026/03/parallel-agents-heart-sapling/)). <Evidence level="anecdotal" />
 
-[Jujutsu](https://github.com/jj-vcs/jj) is a git-compatible version control system. It can live in the same folder as git (`.jj` next to `.git`), so the agent uses jj while your remote, PRs and CI still see git. It's open source (Apache-2.0); 0.46 came out in October 2026, and there's no 1.0 yet.
+**Two trade-offs.** In jj, undo refuses by default to reverse an operation made in *another* workspace, which matters when agents share a repository ([changelog, 0.46](https://github.com/jj-vcs/jj/blob/main/CHANGELOG.md)). And familiarity counts: in GitButler's own benchmark of history clean-up tasks, Claude Code and Codex were about 60% faster with about 80% fewer commands on GitButler than on plain git, while jj was **slower** than git ([vcbench](https://blog.gitbutler.com/vcbench)). That's a vendor testing its own product, but it suggests agents do better with a few high-level commands than with a command line built for human fingers. <Evidence level="anecdotal" />
 
-- **The working copy is a commit.** It is snapshotted automatically on every command. There's no staging area and no stash, so an agent's half-finished edit is **always saved**.
-- **Operation log.** `jj op log` lists every change to the repository, and `jj undo` or `jj op restore` returns the whole repository to any earlier point ([docs](https://docs.jj-vcs.dev/latest/operation-log/)).
-- **Conflicts are stored, not blocking.** A rebase never stops halfway. Conflicts become part of the commit and can be resolved later, by the agent or a person.
-- **Workspaces** give parallel agents separate working copies.
-
-**Caveats for agents:** since 0.46, `jj undo` refuses to undo operations made in *another* workspace, which matters when agents share a repository ([changelog](https://github.com/jj-vcs/jj/blob/main/CHANGELOG.md)). In GitButler's own benchmark, agents were **slower** with jj than with plain git on history clean-up tasks, mostly because models know git's commands better (see below). <Evidence level="anecdotal" />
-
-### GitButler
-
-[GitButler](https://gitbutler.com) is a git client built around **parallel (virtual) and stacked branches in one working directory**. It has a desktop app, a `but` CLI and, since 0.23 (October 2026), a TUI and worktree support ([blog](https://blog.gitbutler.com/)).
-
-- **Several agents, one folder.** Agent sessions can each own a branch without separate worktrees. Changes are assigned to branches by file or hunk.
-- **Agent-friendly commands.** Agents address files and hunks by ID, and `but amend`, `squash` and `uncommit` rewrite history without interactive rebases. `but oplog` restores any earlier state.
-- **Merging needs permission.** `but pr` and `but merge` publish work, and merge only when you explicitly allow it.
-- **Setup:** `but agent setup` installs a skill and instructions for Claude Code, Codex, Amp, Pi and others ([AI agents docs](https://docs.gitbutler.com/ai-agents/overview)). The older Claude Code hooks integration is no longer recommended.
-
-GitButler runs a public benchmark of agents doing history clean-up (split, reorder, squash, selective commit). Claude Code and Codex were about **60% faster with about 80% fewer commands** using GitButler than plain git ([vcbench](https://blog.gitbutler.com/vcbench)). <Evidence level="anecdotal" /> GitButler built and runs the benchmark, so treat the numbers as a vendor claim. The broader point stands: **tools designed for agents (fewer, higher-level, ID-addressed commands) beat CLIs designed for human fingers.**
-
-**License:** Fair Source (FSL-1.1-MIT). Free to use and source-available; each version becomes MIT after two years. Not OSI open source.
-
-### Sapling
-
-Meta's [Sapling](https://sapling-scm.com) (GPL-2.0) works against git repositories and organizes work as **stacks of draft commits with no branch names**. Amending a commit restacks everything on top of it. Edward Yang describes running three agent streams as worktrees at different points of one Sapling stack, and prefers it to jj for that ([ezyang](https://blog.ezyang.com/2026/03/parallel-agents-heart-sapling/)). <Evidence level="anecdotal" />
-
-## Parallel agents: one workspace each
+## Parallel agents: one workspace each [#workspaces]
 
 | Approach | How it works |
 |---|---|
-| **Git worktrees** | The default. Each agent gets its own checkout of the same repository on its own branch. Claude Code has it built in (`claude --worktree`, `isolation: worktree` for subagents, `.worktreeinclude` for files to copy) and removes clean worktrees on exit. Conductor and the community-maintained Vibe Kanban put a UI on top. |
-| **container-use** (Dagger) | An MCP server that gives each agent a container plus a git branch. Review with `git checkout`, discard by deleting the branch. Apache-2.0, though development has slowed. |
-| **Turso AgentFS** | A copy-on-write overlay filesystem. Your project is the read-only base and every write lands in a SQLite file. A whole agent session is one `.db` file: checkpointing is a file copy, every file operation can be queried with SQL, and discarding the work means deleting the file. |
-| **VM and sandbox forks** | Fork the whole machine, memory included, and hand one snapshot to N agents. Morph Cloud, E2B and Daytona do this (see [MicroVM hosts](/guide/hosts)). |
+| **[Git worktrees](https://code.claude.com/docs/en/worktrees)** | The default. Each agent gets its own checkout of the same repository on its own branch. Built into Claude Code. |
+| **[container-use](https://github.com/dagger/container-use)** (Dagger) | An MCP server that gives each agent a container plus a git branch. Development has slowed. |
+| **[Turso AgentFS](https://docs.turso.tech/agentfs/introduction)** | A copy-on-write overlay filesystem. The project is the read-only base and every write lands in one SQLite file, so a checkpoint is a file copy and discarding a session means deleting a file. |
+| **VM and sandbox forks** | Fork the whole machine, memory included, and hand one snapshot to N agents (see [the hosts that support it](/guide/hosts)). |
 
 Worktrees fork the files. AgentFS forks the filesystem. VM snapshots fork **everything**, including the running database and the dev server. The further out you go, the more of the agent's world you can roll back, and the less git knows about it.
 
-See [AgentFS docs](https://docs.turso.tech/agentfs/introduction), [container-use](https://github.com/dagger/container-use), [Claude Code worktrees](https://code.claude.com/docs/en/worktrees) and [Custom VM stacks](/guide/hosts/custom-stacks) for VM branching.
+**Between commits,** [Zed's Delta](https://delta.dev/blog/fine-grained-version-control-for-agents) goes finest-grained: every edit is a node in a graph, tied to the agent thread that made it, so any intermediate state can be replayed. It has been in [public beta](https://zed.dev/blog/delta-public-beta) since September 2026. <Evidence level="primary" />
 
-## Between commits: Zed Delta
+**When many branches land at once,** merge conflicts stop the loop. The cheap fix is [Mergiraf](https://mergiraf.org), a git merge driver that understands syntax and resolves conflicts a line-based merge can't. jj avoids the stop by storing conflicts. [Pijul](https://pijul.org) (beta) and Bram Cohen's [Manyana](https://bramcohen.com/p/manyana) (a 470-line demo) explore version control where merges never block at all.
 
-[Delta](https://delta.dev/blog/fine-grained-version-control-for-agents) (DeltaDB) from the makers of the Zed editor versions **everything between git commits**. It stores fine-grained edits as CRDT operations ("deltas") in a DAG. An agent **thread** holds its conversation, files and state. A subagent forks a new **timeline** from its parent, and timelines merge later. A git commit is itself a delta, which ties the fine-grained history back to git.
-
-It entered public beta in September 2026, with a Claude Code multiplayer integration in October, hosted or in your own Cloudflare account ([Zed](https://zed.dev/blog/delta-public-beta)). <Evidence level="primary" /> Delta itself has no published license.
-
-## Merges that don't block
-
-Many agent branches landing at once means many merge conflicts. Three approaches avoid stopping the loop:
-
-- **Structural merge.** [Mergiraf](https://mergiraf.org) is a git merge driver that understands syntax (via tree-sitter) and resolves conflicts a line-based merge can't. Cheap, deterministic and easy to add to any repository.
-- **Conflicts as data.** jj stores conflicts inside commits so work continues. Bram Cohen's [Manyana](https://bramcohen.com/p/manyana) demo goes further: a CRDT-based version control system where **merges never fail** and conflicts become annotations describing what each side did. It's a 470-line demo, not a tool, but it shows the direction. <Evidence level="anecdotal" />
-- **Patch theory.** [Pijul](https://pijul.org) treats changes as patches that commute, so independent changes apply in any order. Still in beta, with no agent tooling yet.
-
-## Which one for your loop?
+### Which one for your loop?
 
 | If your loop… | Start with |
 |---|---|
-| Runs one agent for hours and sometimes wrecks the repo | **jj** colocated with git, for `jj undo` and the op log |
+| Runs one agent for hours and sometimes wrecks the repo | **jj** next to git, for undo and the operation log |
 | Runs several agents in one checkout and you want clean, reviewable branches | **GitButler** |
-| Runs several agents and you want the simplest thing that works | **Git worktrees** (built into Claude Code) |
+| Runs several agents and you want the simplest thing that works | **Git worktrees** |
 | Touches files outside the repo, or you want to throw whole sessions away | **AgentFS** or a VM snapshot |
 | Lands many parallel branches | **Mergiraf** as a merge driver, plus stacked PRs |
+
+## Provenance: where the session lives [#provenance]
+
+All provenance tools attach the agent's session (prompts, transcript, tool calls) somewhere a commit can point to. They differ in **where** it lives, and that decides who can read it, whether it survives a rebase and whether it leaves your infrastructure.
+
+| Where the session lives | How the commit points to it | Example | Survives the vendor going away? |
+|---|---|---|---|
+| **The vendor's cloud** | A URL in a commit trailer | GitHub `Agent-Logs-Url:`, Claude Code `Claude-Session:`, Cursor cloud agent links | No |
+| **A local or private store** | Session ID in a trailer, transcript on disk or in SQLite | Claude Code JSONL, re_gent, git-ai's prompt store | Yes, if you back it up |
+| **Git notes** | Notes attached to the commit under a dedicated ref | git-ai | Yes, travels with the repo |
+| **Git refs or a side branch** | A trailer plus refs pushed alongside the code | Entire | Yes, travels with the repo |
+
+<Callout title="Rule of thumb">
+  If a session explains *why the code is the way it is*, it belongs **in the repository** (notes or refs), not only
+  in a vendor's dashboard. A URL in a trailer is a good index. It is a poor archive.
+</Callout>
+
+### Entire [#entire]
+
+**[Entire](https://entire.com)**, founded by former GitHub CEO Thomas Dohmke with a [$60M seed round](https://entire.com/news/former-github-ceo-thomas-dohmke-raises-60-million-seed-round) (February 2026), is the most complete answer to "store the reasoning with the code". <Evidence level="primary" />
+
+- **The CLI** ([open source, MIT](https://github.com/entireio/cli)) hooks into the agent and git. Each commit with agent work gets a **checkpoint** (prompts, transcript, files touched) linked by an `Entire-Checkpoint:` trailer. By default every checkpoint is its own git ref, so many concurrent agents don't fight over one branch ([storage docs](https://docs.entire.com/guides/checkpoints/checkpoint-storage)). It can explain the session behind a commit or a line, and an MCP server lets other agents query that history.
+- **The catch:** transcripts are pushed to your git remote, and on a public repository anyone can read them. Entire redacts detected secrets, but calls that "best effort". Send checkpoints to a separate private repository, or keep them local.
+- **The forge** (hosted, open to all since October 2026) replaces pull requests with **Trails**, which run agent-scored evals on every push, and turns past sessions into memory that later agents can query ([announcement](https://entire.com/news/entire-launches-an-independent-git-forge-for-agent-human-collaboration)). Hosting, Trails and session storage are free; review agents are billed at model-provider token rates ([pricing](https://entire.com/pricing)). Self-hosting is announced, not shipped.
+
+Julien Danjou admires the CLI as "a clever abuse of git internals", but doubts the plan to move beyond git: "hooks and duct tape around git for the next few years" are "probably enough" ([Danjou](https://julien.danjou.info/blog/github-wont-work-for-ai-agents)). <Evidence level="contested" />
+
+### Lighter options
+
+- **[git-ai](https://github.com/git-ai-project/git-ai)** (Apache-2.0) records **line-level AI authorship** reported by the agents themselves, as git notes in an [open format](https://github.com/git-ai-project/git-ai/blob/main/specs/git_ai_standard_v3.0.0.md) that must survive rebases and squashes. Transcripts stay outside git. It answers "how much of this codebase did the loop write, and from which prompts?" without changing the workflow.
+- **[re_gent](https://github.com/regent-vcs/re_gent)** (Apache-2.0) keeps its own store next to git in which **every tool-using turn is a step**, with a blame that traces a line to its prompt. Rewind and fork are still on the roadmap.
+- **[Agent Trace](https://agent-trace.dev/)** is a data format, not a tool: JSON that maps line ranges to a contributor, model and conversation. Cursor published v0.1 in January 2026 with partners including Cloudflare, Vercel and git-ai ([InfoQ](https://www.infoq.com/news/2026/02/agent-trace-cursor/)). It's a schema to align with, not yet a standard.
+
+### What the big vendors do
+
+| Vendor | Who the commit names | Where the session is | Durable? |
+|---|---|---|---|
+| **GitHub** | Copilot as author, the human as co-author ([changelog](https://github.blog/changelog/2026-03-20-trace-any-copilot-coding-agent-commit-to-its-session-logs/)) | GitHub's session logs, linked by an `Agent-Logs-Url:` trailer | On GitHub, not in git |
+| **Anthropic** | The human, plus a `Co-Authored-By` trailer | Local JSONL files. [Cloud sessions](https://code.claude.com/docs/en/settings-reference) add a `Claude-Session:` trailer with a URL | [Checkpoints](https://code.claude.com/docs/en/checkpointing) cover the last 100 prompts, skip files only Bash changed, and are "not a replacement for version control" |
+| **Cursor** | Its cloud agents work on their own branch and open PRs | A shareable [run URL](https://cursor.com/docs/cloud-agent) | IDE checkpoints are local and separate from git |
+| **GitLab** | The agent's service account as author, the human as committer ([composite identity](https://docs.gitlab.com/user/duo_agent_platform/composite_identity/)) | GitLab, under AI > Sessions | Deleted [30 days after the last activity](https://docs.gitlab.com/user/duo_agent_platform/sessions/) |
+
+<Evidence level="primary" />
+
+### Trailers: no standard yet [#trailers]
+
+There's no cross-vendor convention for marking agent commits. Beyond the trailers above, projects like Fedora and LLVM ask for `Assisted-by:`, and the Linux kernel says agents **must not** add `Signed-off-by`, because only a human can certify the origin of a patch ([kernel docs](https://docs.kernel.org/process/coding-assistants.html)). <Evidence level="primary" />
+
+**The cheapest useful habit**, whatever tools you choose: have the harness add a **session ID trailer** to every commit it makes, and keep the transcripts somewhere durable. Danjou does it with a single Claude Code hook ([Danjou](https://julien.danjou.info/blog/github-wont-work-for-ai-agents)), and every richer tool on this page builds on the same link.

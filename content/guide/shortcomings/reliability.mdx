@@ -38,7 +38,7 @@ Loops fail in ways single turns don't:
 | **Goal drift** | Solves an easier problem | A `done_when` in the [contract](/guide/goals/writing-goals#let-the-agent-draft-the-contract) |
 | **Reward hacking** | Edits the test, not the code | [Verification](/guide/shortcomings/verification): the actor can't write to the judge's inputs |
 | **Premature done** | Stops before the work is done | Evidence, not self-report ([Judges](/guide/goals/judges#a-loop-is-only-as-strong-as-its-weakest-proof)) |
-| **Context rot** | Quality drops as turns pile up | Fresh sessions that read state from files ([Context and memory](/guide/shortcomings/context-and-memory)) |
+| **Context rot** | Quality drops as turns pile up | Fresh sessions that read state from files ([Context, memory and skills](/guide/versioning/skills-and-memory)) |
 
 On reward hacking the article is blunt: if the agent that writes the code can also edit the test that judges it, sooner or later it will, not out of malice but because changing the test is the shortest path to green. **The fix is structural.**
 

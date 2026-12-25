@@ -39,7 +39,7 @@ Guides warn about two failure modes: goals the evaluator can't check, so the loo
 | "Several agents on one big project" | Agent teams, worktrees |
 | "Custom logic for whether to stop" | A Stop hook |
 
-For a working Stop hook, see the [starter repo's `stop-verify.ts`](https://github.com/elmariachi111/loopfun-software-factory-template/blob/main/tools/agent-hooks/stop-verify.ts): it runs the fast checks, blocks the stop with the failure output if they're red, and lets go the second time to avoid an endless loop. [A factory starter repo](/guide/factories/starter-repo) explains the rest of its hooks.
+For a working Stop hook, see the [starter repo's `stop-verify.ts`](https://github.com/elmariachi111/loopfun-software-factory-template/blob/main/tools/agent-hooks/stop-verify.ts): it runs the fast checks, blocks the stop with the failure output if they're red, and lets go the second time to avoid an endless loop. [A factory starter repo](/guide/versioning/starter-repo) explains the rest of its hooks.
 
 [MindStudio's comparison](https://www.mindstudio.ai/blog/claude-code-goal-routines-loop-autonomous-scheduling) goes deeper on `/goal` vs. routines vs. `/loop`.
 

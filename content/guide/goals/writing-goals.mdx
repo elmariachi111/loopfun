@@ -76,7 +76,7 @@ done_when:    a new test reproduces the bug on current code
 
 Before the agent changes a file, write down what green means, and **include a test that fails on the current code**. A test that already passes before the fix proves nothing about the fix. Run it, watch it fail, then let the loop start. <Evidence level="anecdotal" />
 
-This is test-first development applied to loops, and it doubles as a test of the goal: **if you can't write the check, you don't understand the task yet.** Writing the check is writing the spec. It also blunts the [reward hacking](/guide/shortcomings/verification) loophole a little, because the reproducing test exists before the agent has any reason to weaken it. Something outside the agent still has to stop it editing that test later, such as a scope clause in the goal or a [gate guard](/guide/factories/starter-repo).
+This is test-first development applied to loops, and it doubles as a test of the goal: **if you can't write the check, you don't understand the task yet.** Writing the check is writing the spec. It also blunts the [reward hacking](/guide/shortcomings/verification) loophole a little, because the reproducing test exists before the agent has any reason to weaken it. Something outside the agent still has to stop it editing that test later, such as a scope clause in the goal or a [gate guard](/guide/versioning/starter-repo).
 
 ## The "loopability" test
 

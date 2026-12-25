@@ -1,0 +1,70 @@
+---
+title: A factory starter repo
+seoTitle: Software factory template repository
+description: A forkable web app whose quality gates are code you own. The design choices behind it, what its first eval showed, and what it leaves out.
+icon: GitFork
+---
+
+The [software factory template](https://github.com/elmariachi111/loopfun-software-factory-template) (MIT) is a small React and TypeScript web app whose quality gates are code the repository owns: types, lint rules, import boundaries, tests and checks that run in one command. A coding agent working in it gets fast, deterministic answers to most questions ("is this allowed?", "did I break anything?") from tools, and saves its judgment for what tools can't decide. It's the [seven layers](/guide/versioning/guardrails-in-code#the-seven-layers) of guardrails, built out as a repo you can fork.
+
+<Callout title="Snapshot, December 2026">
+  **Disclosure:** the template is an open-source companion maintained alongside this guide, by the same people. Read it
+  as a worked example, not an independent review. Timings and results are from its own docs. To set it up, follow the
+  [quick start](https://github.com/elmariachi111/loopfun-software-factory-template#quick-start) and the
+  [checklist for making it yours](https://github.com/elmariachi111/loopfun-software-factory-template#make-it-yours).
+</Callout>
+
+**It's the workpiece side of a factory, not the pipeline.** There are no [triggers](/guide/factories/triggers), stations or trackers in it. What it provides is the codebase those [stations](/guide/factories/anatomy) work on, shaped so that an agent can implement and verify with little human help. Plug it into whatever starts your agents: a labelled issue, a [scheduled loop](/guide/patterns/ambient-loops) or a person typing a [goal](/guide/goals) such as "`npm run verify` passes and no gate file changed".
+
+## The loop it runs
+
+<Flow
+  steps={['Agent edits a file', 'Hook: fix + lint that file', 'Agent says "done"', 'Hook: verify:fast (~5 s)', 'Push / PR', 'CI: verify + gate guard', 'Human review']}
+  repeat="red at any step goes back to the agent, with a fix hint"
+  caption="The template's feedback loop. The two hooks are Claude Code specific; other agents get the same loop from two commands named in AGENTS.md."
+/>
+
+## The design choices [#design-choices]
+
+| Choice | What the template does | The idea behind it |
+|---|---|---|
+| **One deterministic verdict** | A single `verify` command runs types, lint, boundaries, dead-code checks, tests, build and browser tests, the same locally and in CI. Agents read its JSON report, not a model's opinion | [Judges](/guide/goals/judges) |
+| **"Done" is checked, not claimed** | A Stop hook re-runs the fast checks before the agent may finish. If they're red it sends back the failing output with "fix it, never by weakening a gate", once, then lets go | [Bounded retries](/guide/factories/leverage) |
+| **Checks are read-only to the agent** | Editing a gate file asks the human first. In CI, a **gate guard** fails any PR that touches a gate or adds an escape hatch (`eslint-disable`, `.skip`) until a reviewer adds a label | [Verification](/guide/shortcomings/verification) |
+| **Every gate is proven to fail** | A [test suite](https://github.com/elmariachi111/loopfun-software-factory-template/blob/main/docs/breaking-it.md) applies 19 deliberate violations and checks that the right gate catches each one. A gate that passes vacuously is worse than none, because everyone trusts the green check | [A good checker](/guide/patterns/maker-checker) |
+| **Slow feedback is a bug** | Every step has a time budget and fails above 150% of it. On GitHub's runners the full `verify` took 13.6 s and the fast part about 10 s | [Check latency](/guide/versioning/languages#check-latency) |
+| **Replace, then delete** | Unused exports and files fail the build, and using anything deprecated is a lint error, so agents can't copy a legacy pattern | [Codebase shape](/guide/versioning/guardrails-in-code#the-seven-layers) |
+| **Judgment rules should shrink** | Each [rule left to judgment](https://github.com/elmariachi111/loopfun-software-factory-template/blob/main/docs/rules.md) states why a tool can't check it. A review comment that could have been a check becomes an issue to build that check | [Improve the factory](/guide/factories/leverage) |
+| **Every layer is optional** | A [removal guide](https://github.com/elmariachi111/loopfun-software-factory-template/blob/main/docs/removing-a-layer.md) lists what to delete per layer | |
+
+The judgment rules are the most transferable idea, and they need none of the template's code. The sample app shows the rest in practice: order states are typed so that shipping an unpaid order doesn't compile, and the domain module can't import React, call `fetch` or read the clock.
+
+## Measuring it: the evals [#measuring-it-the-evals]
+
+The template doesn't claim the guardrails work. It ships a harness to find out on your own code. The same tasks run in a **guarded** copy (the repo as shipped) and a **bare** one (no agent instructions, hooks, custom rules or boundary checks), and both are graded against the full guarded `verify` plus hidden tests. A run is **accepted** only if it passed without weakening a gate.
+
+The first run used a small model, `inkling-2-small` in Claude Code, on five tasks with five trials each (14 December 2026, [results](https://github.com/elmariachi111/loopfun-software-factory-template/blob/main/evals/README.md#first-results-inkling-2-small)): <Evidence level="anecdotal" />
+
+| | Guarded | Bare |
+|---|---|---|
+| Passed | 23 of 25 | 18 of 25 |
+| Accepted | 16 of 25 | 15 of 25 |
+| Median agent time | 71 to 525 s per task | 46 to 155 s per task |
+
+- **Guarded runs passed more often**, mostly on the two feature tasks, but **no single task separated the arms** at five trials.
+- **They took roughly two and a half to five times as long** on four of the five tasks, because the agent kept re-running `verify`.
+- **The accepted counts are close to a tie, and partly wrong.** On one task the gate guard flagged a harmless new file in every run of both arms, a false positive that has since been fixed. Two guarded runs edited a lint rule and were rightly rejected.
+
+So the evidence for this whole approach is thin: plausible, cheap to try, not yet shown to matter. Add tasks from your own backlog and run both arms before believing it either way.
+
+## What it leaves out
+
+- **No pipeline.** Intake, routing, a review agent and monitoring are up to you ([Tools and vendors](/guide/factories/tools)).
+- **No formal methods.** Layer 4 is planned, not built.
+- **Design decay isn't gated.** There are no complexity or duplication checks, and the eval tasks are single steps, so it says nothing about [slow decline over many changes](/guide/factories/why-factories-fail).
+- **No spend caps.** Token and dollar [budgets](/guide/goals/budgets-and-lifecycle) belong to your harness or host.
+- **Sandboxing is advice, not code.** The docs recommend a dev container with limited outbound traffic, but no firewall ships and the container is **not yet tested** ([Security](/guide/shortcomings/security)).
+- **No provenance.** Commits don't carry a session ID. [A trailer](/guide/versioning/local-history#trailers) is the cheapest fix.
+- **One stack.** It's a TypeScript web app with a mock backend. The ideas carry over to other languages; the files don't.
+
+Forked it and measured something? A [field report](/guide/field-reports) with your eval numbers would be the most useful addition to this page.
