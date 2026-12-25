@@ -99,6 +99,13 @@ const heroLinks = [
 const recentlyUpdated = [
   {
     date: '2026-12-25',
+    href: `${docsRoute}/what-to-loop`,
+    section: 'Why loop',
+    title: 'What to loop',
+    body: 'Nine kinds of work teams have handed to loops, the evidence for each, and how it typically fails.',
+  },
+  {
+    date: '2026-12-25',
     href: `${docsRoute}/field-reports`,
     section: 'Why loop',
     title: 'Stories from the trenches',
@@ -110,13 +117,6 @@ const recentlyUpdated = [
     section: 'Software factories',
     title: 'Tokens, plans and cost',
     body: 'What a loop burns and why, plans or API keys, who sells cheaper tokens, and a monthly estimate you can redo.',
-  },
-  {
-    date: '2026-12-25',
-    href: `${docsRoute}/goals/judges`,
-    section: 'Goals that end',
-    title: 'Judges and verification',
-    body: 'Who decides a loop is done, how agents fool that check, and what the benchmarks say about hiding or freezing the tests.',
   },
 ];
 
