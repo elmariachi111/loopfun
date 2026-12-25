@@ -34,7 +34,7 @@ The goal, its memory and its progress belong in **files and git** inside the mac
 
 ### Decide what wakes it
 
-This is the decision that matters most for a [standing goal](/guide/goals/standing-goals). Three options, from best to worst for cost:
+This is the decision that matters most for a [standing goal](/guide/patterns/ambient-loops). Three options, from best to worst for cost:
 
 - **Push events.** Point a GitHub, Slack, Stripe or email webhook at the machine's URL. The machine sleeps until something actually happens.
 - **An external schedule.** A cron job elsewhere (GitHub Actions, a Cloudflare cron trigger, a Claude Code routine, Kubernetes) or the host's own scheduler ([Sprites](https://docs.fly.io/sprites/sprites-2/automations), [DigitalOcean](https://docs.digitalocean.com/products/managed-agents/agent-harness-runtime/how-to/run-agents-with-triggers/)) wakes the machine every N minutes, so it can sleep between beats.

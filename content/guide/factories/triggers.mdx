@@ -27,7 +27,7 @@ Platforms now sell the trigger layer itself. Warp's Automation Platform lists sc
 The triggers fall into three groups, and each needs a different kind of goal:
 
 1. **Work requests** (issues, labels, Slack mentions, specs). A person asked for something. Each one is a bounded goal with a clear "done".
-2. **Signals** (alerts, CI failures, PRs). Nobody asked; the world changed. These are a [standing goal](/guide/goals/standing-goals) firing: "keep main green", "keep error rates down".
+2. **Signals** (alerts, CI failures, PRs). Nobody asked; the world changed. These are a [standing goal](/guide/patterns/ambient-loops) firing: "keep main green", "keep error rates down".
 3. **Schedules** (nightly, weekly, fleet-wide). Maintenance that nobody would ever file a ticket for: migrations, dependency upgrades, docs drift.
 
 The third family is where factories quietly do the most volume. Spotify's Fleet Management system has been opening automated PRs since 2022 (reportedly 652,000 of them in 2024), well before agents arrived; the agent made the changes smarter, not the fleet possible ([Tech Trenches](https://techtrenches.dev/p/honk-is-not-magic-its-15-years-of)). <Evidence level="secondary" />

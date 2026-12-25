@@ -18,8 +18,8 @@ Two caveats keep this honest:
 
 | Domain | The fundamental issue | Read more |
 |---|---|---|
-| **Verification** | Self-reported success isn't success. Agents declare victory early or game the check. | [Verification](/guide/shortcomings/verification) |
-| **Termination** | The loop doesn't know when it's genuinely finished, or that it has stopped making progress. | [Verification](/guide/shortcomings/verification), [Reliability](/guide/shortcomings/reliability) |
+| **Verification** | Self-reported success isn't success. Agents declare victory early or game the check. | [Judges and verification](/guide/goals/judges) |
+| **Termination** | The loop doesn't know when it's genuinely finished, or that it has stopped making progress. | [Judges and verification](/guide/goals/judges), [Reliability](/guide/shortcomings/reliability) |
 | **Cost** | Context is re-read on every turn, poll loops spin, idle wake-ups add up, and quotas run out. | [Cost](/guide/shortcomings/cost) |
 | **Context and memory** | Long runs collect noise; compaction is lossy; handoffs between sessions are conventions, not standards. | [Context, memory and skills](/guide/versioning/skills-and-memory) |
 | **Model choice** | Different steps need different capability and cost; cheap per token isn't cheap per task. | [Models and local inference](/guide/factories/models) |

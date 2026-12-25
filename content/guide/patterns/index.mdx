@@ -8,19 +8,13 @@ Every loop answers two questions: **what triggers the next iteration** and **wha
 
 | Pattern | Next iteration triggered by | Ends when | Typical use |
 |---|---|---|---|
-| [Ralph loop](/guide/patterns/ralph) | The previous iteration ending | Completion promise, iteration cap, or never | Grinding through a backlog or spec |
-| [Maker/checker](/guide/patterns/maker-checker) | The checker rejecting the work | The checker approves | Anything where quality matters |
-| [Metric loop](/guide/patterns/metric-loops) | A finished experiment | Budget exhausted; best result kept | Optimisation with a clear number |
-| [Ambient loop](/guide/patterns/ambient-loops) | A timer or an event | Never; it's a standing process | Babysitting, monitoring, inboxes |
-| [Graphs and teams](/guide/patterns/graphs-and-teams) | An orchestrator, or another node | The orchestrator decides | Large or parallel projects |
+| [Ralph loop](/guide/patterns/ralph) | The previous iteration ending | A cap, a finished plan, or never | Working through a spec or backlog |
+| [Maker/checker](/guide/patterns/maker-checker) | The checker rejecting the work | The checker approves, or the rounds run out | Work where quality matters |
+| [Metric loop](/guide/patterns/metric-loops) | A finished experiment | A threshold or the budget; best result kept | Optimisation with a clear number |
+| [Ambient loop](/guide/patterns/ambient-loops) | A timer or an event | It expires or someone retires it | Standing goals: monitoring, triage, inboxes |
+| [Graphs and teams](/guide/patterns/graphs-and-teams) | An orchestrator, or another node | The outer goal is met | Large or parallel projects |
 
-<Cards>
-  <Card title="The Ralph loop" href="/guide/patterns/ralph" description="The dumbest smart way to run a coding agent." />
-  <Card title="Maker/checker" href="/guide/patterns/maker-checker" description="Separate the worker from the grader." />
-  <Card title="Metric loops" href="/guide/patterns/metric-loops" description="Karpathy's autoresearch and the power of a single number." />
-  <Card title="Ambient loops" href="/guide/patterns/ambient-loops" description="Heartbeats, /loop, routines: agents that wake themselves up." />
-  <Card title="Graphs and teams" href="/guide/patterns/graphs-and-teams" description="When one loop isn't enough: planners, evaluators, teams, kanban." />
-</Cards>
+Every page has the same parts: when to use the pattern, its shape, when it stops, how it fails and one real example. All of them depend on something that can tell finished from unfinished, which is the subject of [Judges and verification](/guide/goals/judges).
 
 <Callout type="idea" title="Know a pattern that's missing?">
   Patterns emerge from practice. If you've been running a shape that isn't here, share it in a

@@ -14,7 +14,7 @@ icon: Server
 
 ## Hibernation saves on waiting, not on working
 
-A [standing goal](/guide/goals/standing-goals) spends most of its life waiting for a heartbeat, a CI run or a reply. Agent hosts suspend the machine in those gaps and wake it for the next request, so **idle time becomes cheap**. **Busy time doesn't**: a three-hour `/goal` run or a [Ralph loop](/guide/patterns/ralph) keeps the machine awake, and you pay for every minute.
+A [standing goal](/guide/patterns/ambient-loops) spends most of its life waiting for a heartbeat, a CI run or a reply. Agent hosts suspend the machine in those gaps and wake it for the next request, so **idle time becomes cheap**. **Busy time doesn't**: a three-hour `/goal` run or a [Ralph loop](/guide/patterns/ralph) keeps the machine awake, and you pay for every minute.
 
 | | Working loop | Waiting loop |
 |---|---|---|

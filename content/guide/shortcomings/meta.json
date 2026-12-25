@@ -1,5 +1,5 @@
 {
   "title": "Shortcomings",
   "icon": "TriangleExclamationPoint",
-  "pages": ["index", "verification", "cost", "security", "humans", "reliability", "the-hype-debate"]
+  "pages": ["index", "cost", "security", "humans", "reliability", "the-hype-debate"]
 }
