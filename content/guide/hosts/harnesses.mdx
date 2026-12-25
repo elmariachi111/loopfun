@@ -4,7 +4,7 @@ description: How to put Claude Code, Codex, Hermes, OpenClaw, Kimi or DeepSeek o
 icon: PlugZap
 ---
 
-Every host in this section gives you roughly the same thing: a Linux machine, a way to run commands on it, a URL and a pause button. Turning that into a standing agent is a recipe that barely changes from host to host. What does change is **how well your harness tolerates being put to sleep**.
+Most [hosts](/guide/hosts) give you a Linux machine, a way to run commands on it, a URL and a pause button. Turning that into a standing agent is a recipe that barely changes from host to host. What does change is **how well your harness tolerates being put to sleep**.
 
 ## The recipe
 
@@ -37,7 +37,7 @@ The goal, its memory and its progress belong in **files and git** inside the mac
 This is the decision that matters most for a [standing goal](/guide/goals/standing-goals). Three options, from best to worst for cost:
 
 - **Push events.** Point a GitHub, Slack, Stripe or email webhook at the machine's URL. The machine sleeps until something actually happens.
-- **An external schedule.** A cron job elsewhere (GitHub Actions, a Cloudflare cron trigger, a Claude Code routine, Kubernetes) calls the host's API or the machine's URL every N minutes. The heartbeat lives outside the machine, so the machine can sleep between beats.
+- **An external schedule.** A cron job elsewhere (GitHub Actions, a Cloudflare cron trigger, a Claude Code routine, Kubernetes) or the host's own scheduler ([Sprites](https://docs.fly.io/sprites/sprites-2/automations), [DigitalOcean](https://docs.digitalocean.com/products/managed-agents/agent-harness-runtime/how-to/run-agents-with-triggers/)) wakes the machine every N minutes, so it can sleep between beats.
 - **An in-process timer.** The harness's own cron or heartbeat. Simple, but it **keeps the machine awake** (or wakes it on the platform's terms), which defeats the point of a hibernating host.
 
 </Step>
@@ -45,7 +45,7 @@ This is the decision that matters most for a [standing goal](/guide/goals/standi
 
 ### Hold the machine awake while it works, then let go
 
-While the harness is busy, it must not be put to sleep mid-turn. Sprites have **tasks** for this, Unikraft lets an app block scale-down, and E2B lets you extend the timeout. When the work is done, release the hold and let the idle timer do its job. A forgotten hold is the commonest way to pay for an always-on machine by accident.
+While the harness is busy, it must not be put to sleep mid-turn. Sprites have [keep-awake leases](https://docs.fly.io/sprites/keeping-sprites-running), Unikraft lets an app block scale-down, and E2B lets you extend the timeout. Release the hold when the work is done. A forgotten one turns the host into an always-on machine by accident.
 
 </Step>
 <Step>
@@ -73,11 +73,11 @@ Take a snapshot before a large refactor, a dependency upgrade or a run with perm
 
 | Harness | Headless mode | Known paths onto these hosts | Sleeps well? |
 |---|---|---|---|
-| [**Claude Code**](/guide/environments/claude-code) and the Agent SDK | `claude -p`, `/goal`, session resume | E2B `claude` template, Docker Sandboxes, Vercel and Morph guides, Agent SDK hosting guide (Modal, E2B, Vercel, Daytona and others) | **Yes.** Sessions and goals resume from disk. Anthropic's hosting guide notes that tokens, not containers, dominate the bill ([hosting](https://code.claude.com/docs/en/agent-sdk/hosting)). |
+| [**Claude Code**](/guide/environments/claude-code) and the Agent SDK | `claude -p`, `/goal`, session resume | E2B `claude` template, Docker Sandboxes, Vercel and Morph guides, [Agent SDK hosting guide](https://code.claude.com/docs/en/agent-sdk/hosting) | **Yes.** Sessions and goals resume from disk. |
 | [**Codex CLI**](/guide/environments/codex) | `codex exec`, thread resume | E2B `codex` template, Docker Sandboxes | **Yes.** Goals persist on the thread. Beware fast re-firing while a goal waits ([Pacing](/guide/goals/budgets-and-lifecycle#pacing-what-a-goal-costs-while-it-waits)). |
-| [**Hermes Agent**](/guide/environments/hermes) | CLI plus a messaging **gateway** | kagent `AgentHarness`; native terminal backends for Docker, SSH, Singularity, **Modal** and **Daytona** ([backends](https://www.mintlify.com/NousResearch/hermes-agent/user-guide/features/terminal-backends)) <Evidence level="secondary" />; E2B guide | **Best split.** Keep the gateway, which holds chat connections, on a small always-on machine, and let Hermes run commands in a sandbox that hibernates. With these backends the sandbox is the security boundary, so Hermes skips its dangerous-command prompt. |
-| [**OpenClaw**](/guide/environments/openclaw) | Gateway plus heartbeat | kagent `AgentHarness`, Fly.io blueprint, Cloudflare's experimental Moltworker | **Partly.** Its 30-minute heartbeat is an in-process timer, and Fly reports that OpenClaw "is more stable" on an always-on machine ([Fly.io](https://fly.io/customer-stories/kiloclaw/)). To hibernate it, fire the heartbeat from outside. |
-| **Kimi Code CLI** (Moonshot) | `kimi -p`, ACP over stdio ([review](https://dev.to/andrew-ooo/kimi-code-cli-review-moonshots-terminal-ai-agent-fa7)) <Evidence level="secondary" /> | E2B guide; any Linux host | **Yes.** It speaks ACP, which is also how kagent reaches harnesses. |
+| [**Hermes Agent**](/guide/environments/hermes) | CLI plus a messaging **gateway** | kagent `AgentHarness`; native [terminal backends](https://hermes-agent.nousresearch.com/docs/user-guide/features/tools) for Docker, SSH, **Modal**, **Daytona** and **Vercel Sandbox**, with plugins for Singularity and Sprites <Evidence level="primary" />; E2B guide | **Best split.** Keep the gateway, which holds chat connections, on a small always-on machine, and let Hermes run commands in a sandbox that hibernates. With sandboxed backends the sandbox is the security boundary, so Hermes [skips its dangerous-command checks](https://hermes-agent.nousresearch.com/docs/user-guide/security). |
+| [**OpenClaw**](/guide/environments/openclaw) | Gateway with a built-in scheduler | kagent `AgentHarness`, Fly.io blueprint, Cloudflare's experimental Moltworker, MyClaw | **Partly.** The gateway holds chat connections open and runs its own cron, so Fly reports it "is more stable" on an always-on machine ([Fly.io](https://fly.io/customer-stories/kiloclaw/)). To hibernate it, fire the schedule from outside. |
+| **Kimi Code CLI** (Moonshot) | [`kimi -p`](https://moonshotai.github.io/kimi-code/en/reference/kimi-command.html), [ACP over stdio](https://moonshotai.github.io/kimi-code/en/reference/kimi-acp.html) <Evidence level="primary" /> | E2B guide; any Linux host | **Yes.** It speaks ACP, which is also how kagent reaches harnesses. |
 | **DeepSeek Harness** (official, MIT) and **DeepSeek-TUI** (community) | Plugin-based loop with a swappable model adapter ([The New Stack](https://thenewstack.io/deepseek-harness-open-source-plugins/)) <Evidence level="secondary" /> | Any Linux host | **Yes**, for the harness. If you also self-host DeepSeek's open-weight models, keep model serving on separate GPU machines: no host here can snapshot a GPU. |
 | **OpenCode, Gemini CLI, Copilot CLI, Kiro, Droid, Docker Agent** | Headless modes | Docker Sandboxes, E2B guides | Generally yes. Check where each keeps its state. |
 
@@ -86,9 +86,7 @@ Take a snapshot before a large refactor, a dependency upgrade or a run with perm
   September 29, 2026) are consumer and workplace assistants that each get **their own cloud computer and browser**,
   keep working after you close the app, and check in on a cadence or when something needs you
   ([Claude Duet](https://claude.com/blog/claude-duet), [VentureBeat on dots](https://venturebeat.com/ai/openai-launches-dots-always-on-ai-agent-coworkers-and-chatgpt-space-where-they-can-collaborate-with-human-teams)).
-  They are vendor-run versions of exactly the setup on this page: a waiting loop on a cloud machine, with approvals
-  before consequential actions. Neither offers a way to bring your own harness or runtime. They're a useful benchmark
-  for what a self-built standing agent should feel like.
+  They are vendor-run versions of the setup on this page, and neither lets you bring your own harness or runtime.
 </Callout>
 
 ## Further reading

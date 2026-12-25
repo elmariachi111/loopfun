@@ -53,8 +53,8 @@ const sections = [
   {
     href: `${docsRoute}/hosts`,
     icon: Server,
-    title: 'MicroVM hosts',
-    body: 'Where loops run: Firecracker-style microVMs that sleep between tasks, providers, costs, self-hosting and how to put a harness on one.',
+    title: 'Hosting',
+    body: 'Where loops run: machines that sleep between tasks, what survives, runtime caps, fleet costs, self-hosting and how to put a harness on one.',
   },
   {
     href: `${docsRoute}/factories`,
@@ -84,7 +84,7 @@ const heroLinks = [
     title: 'Software factories',
     body: 'Loops as infrastructure, started by events',
   },
-  { href: `${docsRoute}/hosts`, icon: Server, title: 'MicroVM hosts', body: 'Machines that sleep between tasks' },
+  { href: `${docsRoute}/hosts`, icon: Server, title: 'Hosting', body: 'Machines that sleep between tasks' },
   {
     href: `${docsRoute}/versioning/guardrails-in-code`,
     icon: ShieldCheck,
@@ -113,10 +113,10 @@ const recentlyUpdated = [
   },
   {
     date: '2026-12-25',
-    href: `${docsRoute}/versioning/local-history`,
-    section: 'Versioning and guardrails',
-    title: 'Local history and provenance',
-    body: 'Undo for anything an agent does, one workspace per attempt, and the session behind each commit.',
+    href: `${docsRoute}/hosts`,
+    section: 'Hosting',
+    title: 'Hosting',
+    body: 'One table of what survives sleep, how long hosts keep it and when they cut a loop off, plus which host fits which loop.',
   },
 ];
 

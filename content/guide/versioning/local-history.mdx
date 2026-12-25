@@ -23,7 +23,7 @@ Instead of recording only commits, these tools record **every change to the repo
 | **[Git worktrees](https://code.claude.com/docs/en/worktrees)** | The default. Each agent gets its own checkout of the same repository on its own branch. Built into Claude Code. |
 | **[container-use](https://github.com/dagger/container-use)** (Dagger) | An MCP server that gives each agent a container plus a git branch. Development has slowed. |
 | **[Turso AgentFS](https://docs.turso.tech/agentfs/introduction)** | A copy-on-write overlay filesystem. The project is the read-only base and every write lands in one SQLite file, so a checkpoint is a file copy and discarding a session means deleting a file. |
-| **VM and sandbox forks** | Fork the whole machine, memory included, and hand one snapshot to N agents (see [the hosts that support it](/guide/hosts)). |
+| **VM and sandbox forks** | Fork the whole machine, memory included, and hand one snapshot to N agents (see [Hosting](/guide/hosts#the-trade-offs-behind-the-table)). |
 
 Worktrees fork the files. AgentFS forks the filesystem. VM snapshots fork **everything**, including the running database and the dev server. The further out you go, the more of the agent's world you can roll back, and the less git knows about it.
 

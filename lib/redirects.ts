@@ -23,6 +23,10 @@ export const redirects: Record<string, string> = {
   '/guide/shortcomings/context-and-memory': '/guide/versioning/skills-and-memory',
   '/guide/versioning/landscape': '/guide/versioning',
   '/guide/versioning/provenance': '/guide/versioning/local-history',
+  '/guide/hosts/firecracker': '/guide/hosts',
+  '/guide/hosts/custom-stacks': '/guide/hosts',
+  '/guide/hosts/gvisor-and-kubernetes': '/guide/hosts',
+  '/guide/hosts/costs': '/guide/hosts/fleet-economics',
 };
 
 /** The redirect target for a guide slug, or undefined when the slug is not an old path. */
