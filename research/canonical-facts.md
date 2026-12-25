@@ -19,8 +19,9 @@ Conventions: page paths are relative to `content/guide/` unless they start with 
 | [Anthropic harness design post](#harness-design) | What a loop is (#26) | primary | 13 |
 | [Stop hook as the loop mechanism](#stop-hook) | State of the art, Claude Code tab (#28) | untagged | 14 |
 | [Hermes `/goal` "our take on the Ralph loop"](#hermes-goal) | State of the art, Hermes tab (#28) | untagged | 11 |
-| [Managed Agents](#managed-agents) | Fleet economics (#32) | primary | 25 |
-| [Host retention and runtime caps](#host-retention) | Choosing a host (#32) | primary | 12 |
+| [Managed Agents](#managed-agents) | Fleet economics (#32, built) | primary | 9 |
+| [Host retention and runtime caps](#host-retention) | Hosting (#32, built) | primary | 1 |
+| [Duty-cycle cost model](#duty-cycle-model) | Fleet economics (#32, built) | arithmetic on primary rates | 0 |
 | [Ralph origin story](#ralph-origin) | Patterns: Ralph (#27) | untagged | 12 |
 | [Mori article and graph engineering](#graph-engineering) | Patterns: graphs and teams (#27) | anecdotal | 42 |
 | [SlopCodeBench](#slopcodebench) | Judges and verification (#27) | primary | 9 |
@@ -165,7 +166,7 @@ Conventions: page paths are relative to `content/guide/` unless they start with 
 - **Source:** https://vercel.com/blog/building-a-software-factory-for-ai-sdk
 - **Evidence:** primary (`factories/who-runs-them.mdx:20`, `factories/anatomy.mdx:46`, `factories/triggers.mdx:39`).
 - **Retold on (15):** `factories/who-runs-them.mdx:10`, `factories/who-runs-them.mdx:20`, `factories/who-runs-them.mdx:39`, `factories/who-runs-them.mdx:40`, `factories/triggers.mdx:13`, `factories/triggers.mdx:39`, `factories/triggers.mdx:47`, `factories/anatomy.mdx:19`, `factories/anatomy.mdx:34`, `factories/anatomy.mdx:46`, `factories/anatomy.mdx:76`, `factories/leverage.mdx:19`, `factories/leverage.mdx:21`, `factories/pitfalls.mdx:48`, `factories/tools.mdx:15`. Listed in `sources.mdx:191`.
-- **Note:** "Vercel Sandbox" (a host product, `hosts/firecracker.mdx`, `factories/pitfalls.mdx:18`) is a different fact.
+- **Note:** "Vercel Sandbox" (a host product, `hosts/index.mdx`, `factories/pitfalls.mdx:18`) is a different fact.
 
 ### strongdm
 
@@ -188,25 +189,28 @@ Conventions: page paths are relative to `content/guide/` unless they start with 
 
 ### managed-agents
 
-- **Fact:** Anthropic's Claude Managed Agents separate session log, harness and sandbox; about $0.08 per running session-hour on top of tokens, idle free; memory versions; self-hosted option (November 2026). Two other products share the name: DigitalOcean Managed Agents and Google's Managed Agents in the Gemini API.
-- **Planned home:** Fleet economics (#32), anchor `#managed-runtimes`. Today `hosts/fleet-economics.mdx:82`.
-- **Source:** https://anthropic.com/engineering/managed-agents, pricing https://platform.claude.com/docs/en/about-claude/pricing, memory https://platform.claude.com/docs/en/managed-agents/memory. DigitalOcean: https://www.digitalocean.com/blog/why-we-built-managed-agents. Google: the Gemini API launch post linked in `sources.mdx:45`.
-- **Evidence:** primary (`hosts/fleet-economics.mdx:83`).
-- **Retold on (25):**
-  - Anthropic: `hosts/fleet-economics.mdx:25`, `:82`, `:83`, `:85`, `:101`, `:122`, `:141`, `:173`, `:184`, `shortcomings/context-and-memory.mdx:61`, `hosts/costs.mdx:73`, `versioning/provenance.mdx:85`, `versioning/landscape.mdx:37`, `versioning/skills-and-memory.mdx:20`, `:44`, `:50`, `environments/google.mdx:27`, `environments/frameworks.mdx:32`, `environments/index.mdx:24`, `foundations/anatomy.mdx:45`
-  - Google (Gemini API): `environments/google.mdx:3`, `environments/google.mdx:25`, `environments/frameworks.mdx:33`, `environments/index.mdx:16`, `foundations/timeline.mdx:29`
-  - DigitalOcean appears only on the home page (`hosts/fleet-economics.mdx:50`, `:193`).
-  - Listed in `sources.mdx:30`, `:45`, `:162`, `:213`
-- **Note:** the $0.08 session-hour figure appears on `hosts/costs.mdx:73` and `hosts/fleet-economics.mdx:85` and `:122`, consistently. The skills and memory details belong to Context, memory and skills (#31) and can stay there with a link to the pricing home.
+- **Fact:** Anthropic's Claude Managed Agents separate session log, harness and sandbox; $0.08 per running session-hour on top of tokens, idle free; memory versions; self-hosted sandboxes, and a self-hosted service on request. Two other products share the name: DigitalOcean Managed Agents and Google's Managed Agents in the Gemini API.
+- **Home:** `hosts/fleet-economics.mdx`, anchor `#managed-runtimes` (built in #32). Also covers AWS AgentCore, DigitalOcean and MyClaw.
+- **Source:** https://anthropic.com/engineering/managed-agents, pricing https://platform.claude.com/docs/en/about-claude/pricing, memory https://platform.claude.com/docs/en/managed-agents/memory, self-hosting https://platform.claude.com/docs/en/managed-agents/self-hosted. DigitalOcean: https://digitalocean.com/blog/managed-agents-public-preview. Google: the Gemini API launch post linked in `sources.mdx`.
+- **Evidence:** primary.
+- **Retold on:** `shortcomings/context-and-memory.mdx`, `versioning/provenance.mdx`, `versioning/landscape.mdx`, `versioning/skills-and-memory.mdx`, `environments/google.mdx`, `environments/frameworks.mdx`, `environments/index.mdx`, `foundations/anatomy.mdx`, `foundations/timeline.mdx`. The price is on the home page only. `hosts/index.mdx` links the anchor.
+- **Note:** the skills and memory details belong to Context, memory and skills (#31) and can stay there with a link to the pricing home. Google's product is told in `environments/google.mdx`.
 
 ### host-retention
 
-- **Fact:** How long each host keeps a sleeping machine, and how long a session may run. E2B keeps paused sandboxes indefinitely (Hobby sessions capped at 1 hour, Pro at 24); Vercel snapshots expire 30 days after last use (sessions up to 45 minutes on Hobby, 24 hours on Pro); Modal filesystem snapshots 30 days, memory snapshots 7; Daytona archives after 7 days; Blaxel's low tiers have a TTL; Cloudflare backups 3 days; Docker cloud sandboxes 1 hour; AgentCore sessions 8 hours.
-- **Planned home:** Choosing a host (#32), one table, anchor `#retention-and-caps`. Fullest today: the table at `hosts/operations.mdx:26`.
-- **Source:** vendor docs per host, e.g. https://docs.e2b.dev/sandbox/persistence, https://vercel.com/docs/sandbox/concepts/snapshots, https://e2b.dev/pricing, https://docs.blaxel.ai/Sandboxes/best-practices.
-- **Evidence:** primary where tagged (`hosts/fleet-economics.mdx:73`, `hosts/firecracker.mdx` Vercel section).
-- **Retold on (12):** `hosts/index.mdx:32`, `hosts/index.mdx:67`, `hosts/operations.mdx:3`, `hosts/operations.mdx:24`, `hosts/operations.mdx:26`, `hosts/firecracker.mdx:93`, `hosts/firecracker.mdx:102`, `hosts/firecracker.mdx:113`, `hosts/firecracker.mdx:114`, `hosts/costs.mdx:40`, `hosts/fleet-economics.mdx:73`, `hosts/fleet-economics.mdx:169`.
-- **Note:** the short versions disagree on Modal. `hosts/index.mdx:67` says "Vercel and Modal snapshots expire after 30 days"; `hosts/fleet-economics.mdx:169` says "Modal memory snapshots last 7 days". The operations table reconciles them (filesystem 30, memory 7); the merged table should keep both numbers. AgentCore's 8 hours and Docker's 1 hour each appear on one page only.
+- **Fact:** How long each host keeps a sleeping machine, and how long an awake one may run. Thirteen hosts in one table, checked 25 December 2026. Modal: filesystem snapshots 30 days (configurable), memory snapshots 7 days (fixed).
+- **Home:** `hosts/index.mdx`, anchor `#retention-and-caps` (built in #32).
+- **Source:** vendor docs per host, linked in the table.
+- **Evidence:** primary.
+- **Retold on (1):** `hosts/self-hosted.mdx` (Docker cloud's one-hour default; #35). `hosts/operations.mdx` and `hosts/fleet-economics.mdx` link the anchor.
+
+### duty-cycle-model
+
+- **Fact:** The reference agent (2 vCPU, 4 GB, awake 60 hours a month), its price per awake hour on nine hosts, and fleet costs for 3 to 100 agents. Compute and storage only.
+- **Home:** `hosts/fleet-economics.mdx`, anchor `#one-model-the-duty-cycle` (built in #32). Calculation: `research/agent-clouds-fleet-model.py`.
+- **Source:** vendor pricing pages, linked in the page's meter table.
+- **Evidence:** arithmetic on primary rates; the usage profile is an assumption.
+- **Retold on:** none. Token costs for the same agent go to #34 (`research/handover-32-to-34-token-costs.md`).
 
 ### relux-token-burn
 

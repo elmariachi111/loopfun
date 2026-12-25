@@ -45,11 +45,11 @@ Meta's [Sapling](https://sapling-scm.com) (GPL-2.0) works against git repositori
 | **Git worktrees** | The default. Each agent gets its own checkout of the same repository on its own branch. Claude Code has it built in (`claude --worktree`, `isolation: worktree` for subagents, `.worktreeinclude` for files to copy) and removes clean worktrees on exit. Conductor and the community-maintained Vibe Kanban put a UI on top. |
 | **container-use** (Dagger) | An MCP server that gives each agent a container plus a git branch. Review with `git checkout`, discard by deleting the branch. Apache-2.0, though development has slowed. |
 | **Turso AgentFS** | A copy-on-write overlay filesystem. Your project is the read-only base and every write lands in a SQLite file. A whole agent session is one `.db` file: checkpointing is a file copy, every file operation can be queried with SQL, and discarding the work means deleting the file. |
-| **VM and sandbox forks** | Fork the whole machine, memory included, and hand one snapshot to N agents. Morph Cloud, E2B and Daytona do this (see [MicroVM hosts](/guide/hosts)). |
+| **VM and sandbox forks** | Fork the whole machine, memory included, and hand one snapshot to N agents. Morph Cloud, E2B and Daytona do this (see [Hosting](/guide/hosts#the-trade-offs-behind-the-table)). |
 
 Worktrees fork the files. AgentFS forks the filesystem. VM snapshots fork **everything**, including the running database and the dev server. The further out you go, the more of the agent's world you can roll back, and the less git knows about it.
 
-See [AgentFS docs](https://docs.turso.tech/agentfs/introduction), [container-use](https://github.com/dagger/container-use), [Claude Code worktrees](https://code.claude.com/docs/en/worktrees) and [Custom VM stacks](/guide/hosts/custom-stacks) for VM branching.
+See [AgentFS docs](https://docs.turso.tech/agentfs/introduction), [container-use](https://github.com/dagger/container-use), [Claude Code worktrees](https://code.claude.com/docs/en/worktrees) and [Hosting](/guide/hosts#the-trade-offs-behind-the-table) for VM branching.
 
 ## Between commits: Zed Delta
 

@@ -142,30 +142,30 @@ Missing something good? Use "Improve this page" at the bottom.
 
 | Source | Why it matters |
 |---|---|
-| [Fly.io Sprites docs: lifecycle](https://docs.fly.io/sprites/concepts/lifecycle) | Warm and cold sleep, what survives, services and tasks |
+| [Fly.io Sprites docs: lifecycle](https://docs.fly.io/sprites/concepts/lifecycle) | When a Sprite suspends, what survives, what keeps it awake. See also [Sprites 2](https://docs.fly.io/sprites/sprites-2/overview) |
 | [E2B docs: sandbox persistence](https://docs.e2b.dev/sandbox/persistence) | Pause and resume with memory, indefinite retention |
 | [E2B docs: Claude Code in a sandbox](https://docs.e2b.dev/agents/claude-code) | Ready-made harness templates |
-| [Blaxel docs](https://docs.blaxel.ai/) and [the perpetual sandbox](https://blaxel.ai/blog/perpetual-sandbox) | Standby with millisecond resume (vendor claims) |
-| [Vercel Sandbox: persistent sandboxes](https://vercel.com/docs/sandbox/concepts/persistent-sandboxes) | Disk-only persistence, Active CPU pricing |
+| [Blaxel docs](https://docs.blaxel.ai/) and [the perpetual sandbox](https://blaxel.ai/blog/perpetual-sandbox) | Standby with millisecond resume (vendor claims); [expiry by quota tier](https://docs.blaxel.ai/Sandboxes/Expiration) |
+| [Vercel Sandbox: persistent sandboxes](https://vercel.com/docs/sandbox/concepts/persistent-sandboxes) | Disk-only persistence; [snapshot expiry](https://vercel.com/docs/sandbox/concepts/snapshots) and [Active CPU pricing](https://vercel.com/docs/sandbox/pricing) |
 | [Morph Cloud: wake-on](https://cloud.morph.so/docs/documentation/instances/wake-on) and [branching](https://cloud.morph.so/docs/documentation/instances/branch) | Waking paused VMs, cloning running ones |
-| [Unikraft Cloud: scale to zero](https://unikraft.com/docs/features/scale-to-zero) | Stateful standby on connection-driven wake |
-| [Modal: sandbox snapshots](https://modal.com/docs/guide/sandbox-snapshots) | Filesystem and experimental memory snapshots |
-| [Daytona: persistence](https://www.daytona.io/docs/en/persistence) | Container and VM lifecycle defaults |
+| [Unikraft Cloud: scale to zero](https://unikraft.com/docs/features/scale-to-zero) | Stateful standby on connection-driven wake; [plans](https://unikraft.com/pricing) |
+| [Modal: sandbox snapshots](https://modal.com/docs/guide/sandbox-snapshots) | Filesystem snapshots (30 days by default) and alpha memory snapshots (7 days) |
+| [Daytona: persistence](https://www.daytona.io/docs/en/persistence) | Container and VM lifecycle defaults; [rates](https://www.daytona.io/pricing) |
 | [GKE: About Agent Substrate](https://docs.cloud.google.com/kubernetes-engine/ai-ml/about-agent-substrate) | Many agents on few pods, snapshot when idle |
 | [Kubernetes blog: Agent Sandbox](https://kubernetes.io/blog/2026/03/20/running-agents-on-kubernetes-with-agent-sandbox) | The Sandbox resource for one isolated pod per agent |
 | [kagent: the future of kagent](https://kagent.dev/blog/the-future-of-kagent) | kagent moving onto Agent Substrate; harnesses as resources |
-| [Docker Sandboxes docs](https://docs.docker.com/ai/sandboxes/) | Local microVMs for coding agents, credential-injecting proxy |
+| [Docker Sandboxes docs](https://docs.docker.com/ai/sandboxes/) | Local microVMs for coding agents, credential-injecting proxy; [cloud sandbox lifetimes](https://docs.docker.com/sandboxes-cli/cloud/lifetimes/) |
 | [Claude Agent SDK: hosting](https://code.claude.com/docs/en/agent-sdk/hosting) | Hosting patterns; tokens dominate container cost |
 | [Upstash: 15 sandbox providers compared](https://upstash.com/blog/ai-agent-sandbox-providers-compared-2026) | Broad comparison (written by a vendor in the space) |
 | [Cloudflare: Durable Objects pricing](https://developers.cloudflare.com/durable-objects/platform/pricing/) and [Agents limits](https://developers.cloudflare.com/agents/platform/limits/) | No duration billing while hibernated; 128 MB billing unit |
-| [Cloudflare: Containers pricing](https://developers.cloudflare.com/containers/pricing/) | Active-CPU billing for Sandbox containers, instance types |
+| [Cloudflare: Containers pricing](https://developers.cloudflare.com/containers/pricing/) | Active-CPU billing for Sandbox containers, instance types; [sandbox lifetime](https://developers.cloudflare.com/sandbox/concepts/lifetime/) |
 | [Modal: sandbox resources and pricing](https://modal.com/docs/guide/sandbox-resources) | max(request, usage) billing at 3× list |
-| [DigitalOcean: Harness Runtime pricing](https://www.digitalocean.com/pricing/harness-runtime) and [Agent Droplets](https://digitalocean.com/blog/introducing-agent-droplets) | Active-CPU agent sessions; one-bill narrative with bundled inference |
-| [MyClaw pricing](https://myclaw.ai/pricing) | Flat-fee managed OpenClaw (plan lineup conflicts with its llms.txt) |
-| [Fly.io Sprites](https://fly.io/sprites) | Usage-metered CPU and memory, plan allowances |
+| [DigitalOcean: Harness Runtime pricing](https://www.digitalocean.com/pricing/harness-runtime) and [Agent Droplets](https://digitalocean.com/blog/introducing-agent-droplets) | Active-CPU agent sessions with bundled inference; [session limits](https://docs.digitalocean.com/products/managed-agents/agent-harness-runtime/details/limits/) |
+| [MyClaw pricing](https://myclaw.ai/pricing) | Flat-fee cloud computer for OpenClaw, Hermes, Claude Code and other agents |
+| [Fly.io Sprites](https://fly.io/sprites) | Usage-metered CPU and memory; [Free plan rules](https://docs.fly.io/about/free-plan) |
 | [E2B pricing](https://e2b.dev/pricing) | Provisioned per-second billing, plan fees and session caps |
-| [AWS Bedrock AgentCore pricing](https://aws.amazon.com/bedrock/agentcore/pricing/) and [lifecycle settings](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-lifecycle-settings.html) | CPU free during I/O wait; 8-hour sessions |
-| [Claude pricing: Managed Agents](https://platform.claude.com/docs/en/about-claude/pricing) | $0.08 per running session-hour, idle free |
+| [AWS Bedrock AgentCore pricing](https://aws.amazon.com/bedrock/agentcore/pricing/) and [lifecycle settings](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-lifecycle-settings.html) | CPU free during I/O wait; 8-hour microVMs; [session storage](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-persistent-filesystems.html) (preview, 14 days) |
+| [Claude pricing: Managed Agents](https://platform.claude.com/docs/en/about-claude/pricing) | $0.08 per running session-hour, idle free; [self-hosted option](https://platform.claude.com/docs/en/managed-agents/self-hosted) |
 | [Fly.io: AI sandbox pricing, compared](https://fly.io/learn/ai-sandbox-pricing/) | Cross-vendor rate table (written by a vendor) |
 
 ## Costs, limits and models

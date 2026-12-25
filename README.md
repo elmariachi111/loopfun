@@ -46,7 +46,7 @@ content/guide/            # all guide pages (MDX) + meta.json sidebar order
   versioning/             # versioning agent work: provenance, local history, forges, skills and memory
   # Running factories
   factories/              # software factories: triggers, stations, leverage, cases, tools, factories as code, guardrails, starter repo, pitfalls
-  hosts/                  # microVM hosts: Firecracker, custom stacks, gVisor/k8s, self-hosted, harnesses, costs, fleet economics, ops
+  hosts/                  # hosting: choosing a host, fleet economics, harnesses, operations, self-hosted
   # What's still open
   shortcomings/           # verification, cost, memory, models, security, humans…
   remedies/               # speculative service proposals (collapsed)
