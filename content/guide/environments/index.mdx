@@ -104,7 +104,7 @@ Nothing is portable between them. A goal lives in the Claude Code session, on th
 | Route | You get | You build |
 |---|---|---|
 | **Shell loop** around `claude -p` or `codex exec` ([Ralph](/guide/patterns/ralph)) | Full control and transparency | Stop conditions, budgets, state |
-| **Agent SDKs** ([Claude](https://claude.com/resources/articles/building-agents-with-the-claude-agent-sdk), [OpenAI](https://openai.com/index/the-next-evolution-of-the-agents-sdk/)) | A production inner loop | The outer loops |
+| **Agent SDKs** ([Claude](https://www.anthropic.com/engineering/building-agents-with-the-claude-agent-sdk), [OpenAI](https://openai.com/index/the-next-evolution-of-the-agents-sdk/)) | A production inner loop | The outer loops |
 | **Managed runtimes** ([Anthropic](https://anthropic.com/engineering/managed-agents), [Google](https://blog.google/innovation-and-ai/technology/developers-tools/managed-agents-gemini-api/)) | Durable sessions and sandboxes; prices in [Fleet economics](/guide/hosts/fleet-economics) | Goals and triggers |
 | **Graph frameworks** ([LangGraph](https://github.com/langchain-ai/langgraph)) | Checkpointed state you can resume | Nodes and their stop logic |
 
@@ -175,4 +175,4 @@ Loops moved out of user hacks and **into the harness**: first a shell one-liner,
 
 - Vendor docs: [Claude Code goals](https://code.claude.com/docs/en/goal) and [hooks](https://code.claude.com/docs/en/hooks), [Codex long-running work](https://learn.chatgpt.com/docs/long-running-work), [Hermes persistent goals](https://hermes-agent.nousresearch.com/docs/user-guide/features/goals), [Antigravity goal command](https://antigravity.google/docs/commands/goal/), [OpenClaw automation](https://docs.openclaw.ai/automation)
 - Research: [Loop Engineering: Building Blocks, Adoption, and Impact](https://arxiv.org/abs/2608.21884)
-- Community guides to each tool are in the [source library](/guide/sources#tool-guides)
+- Everything else this page cites is in the [source library](/guide/sources#why-loop)

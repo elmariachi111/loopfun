@@ -22,7 +22,7 @@ content/guide/                 all guide pages (MDX) + meta.json per folder (sid
   versioning/                  "Repos and code" group
   factories/ hosts/            "Running factories" group
   shortcomings/ research-agenda.mdx remedies/   "What's still open" group
-  glossary.mdx, sources.mdx    "Reference" group: vocabulary; the source library (every source, grouped)
+  glossary.mdx, sources.mdx    "Reference" group: vocabulary; the source library (every cited source, by part and page)
 components/diagrams.tsx        Cycle, Flow, LoopLayers, Quote, Evidence, Defs
 components/mdx.tsx             which components MDX pages can use (registry)
 brand/STYLEGUIDE.md            colors, type, shapes, components, writing rules. Read section 7 at least.
@@ -31,6 +31,7 @@ lib/shared.ts                  site config, GitHub links
 .github/ISSUE_TEMPLATE/        the field-report form behind every "Share your story" button
 lib/redirects.ts               moved pages: old path → new path
 scripts/review-overdue.mjs     lists pages whose sources are due for a check
+scripts/check-links.mjs        checks internal links, anchors and redirects in out/
 app/                           Next.js routes (home, guide renderer, OG images, llms.txt)
 ```
 
@@ -39,12 +40,13 @@ app/                           Next.js routes (home, guide renderer, OG images, 
 ```sh
 npm ci            # Node 20+; no other setup, no env vars needed
 npm run dev       # http://localhost:3000
-npm run build     # static export to out/. ALWAYS run before committing: it's the only check.
+npm run build     # static export to out/. ALWAYS run before committing.
 npm run types:check
+npm run check:links      # after a build: internal links, #anchors and redirects
 npm run review:overdue   # pages whose sources need a check; see "Checking sources"
 ```
 
-There are no tests. `npm run build` fails on broken MDX or frontmatter, so it is the gate. For a visual check, serve `out/` (`npx serve out`) and screenshot with Playwright.
+There are no tests. `npm run build` fails on broken MDX or frontmatter, so it is the gate; `npm run check:links` then finds broken links and anchors, which the build doesn't. For a visual check, serve `out/` (`npx serve out`) and screenshot with Playwright.
 
 ## Adding or changing pages
 
@@ -56,7 +58,7 @@ There are no tests. `npm run build` fails on broken MDX or frontmatter, so it is
    ```sh
    node -e "const l=require('lucide-react');for(const f of require('child_process').execSync('grep -rh \"^icon:\" content/guide').toString().trim().split('\n')){const i=f.split(': ')[1];if(!l.icons[i])console.log('MISSING',i)}"
    ```
-4. **Add new sources to `content/guide/sources.mdx`**, in a section for the topic (see the existing "… research" sections near the end).
+4. **Add new sources to `content/guide/sources.mdx`**, on the line of the first page (in sidebar order) that links them. Each source is listed once. Put `°` after weak ones: aggregators, vendor marketing, single unconfirmed posts. When the last page that cites a source drops it, remove it there too.
 5. Link generously to other guide pages (`/guide/goals/judges` etc.); cross-links are a big part of the value.
 6. **Moving, renaming or merging a page:** add `old path → new path` to `lib/redirects.ts` (the build renders a `noindex` meta-refresh stub there, kept out of the sitemap and llms.txt; it fails if the old path is still a live page), update `meta.json`, and fix inbound links: `grep -rn "/guide/<old-path>" content app lib`. One name per section: the folder `meta.json` title, the index page `title`, the home page and the "Start here" paths all use it.
 7. **Add new or substantially rewritten pages to "Recently updated"** on the home page: the `recentlyUpdated` array in `app/(home)/page.tsx`, newest first. Keep the last three or so and drop the oldest.

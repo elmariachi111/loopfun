@@ -42,7 +42,7 @@ There's no natural end: a number can always improve. Stop on a threshold, on a b
 
 ## Example
 
-Andrej Karpathy's **autoresearch** (March 2026) lets an agent improve the training code of a small language model. The person edits the instructions (`program.md`) and the agent edits one file (`train.py`). Every run trains for exactly five minutes and is scored on validation loss, "approx 100 experiments while you sleep" ([repo](https://github.com/karpathy/autoresearch)). <Evidence level="primary" /> His own two-day run made 700 experiments and found 20 improvements, which sped up the training of a larger model by 11% ([Fortune](https://fortune.com/2026/03/17/andrej-karpathy-loop-autonomous-ai-agents-future/)). <Evidence level="secondary" /> The [case file](/guide/field-reports/autoresearch) has the rest.
+Andrej Karpathy's **autoresearch** (March 2026) lets an agent improve the training code of a small language model. The person edits the instructions (`program.md`) and the agent edits one file (`train.py`). Every run trains for exactly five minutes and is scored on validation loss, "approx 100 experiments while you sleep" ([repo](https://github.com/karpathy/autoresearch)). <Evidence level="primary" /> The [case file](/guide/field-reports/autoresearch) has his results and what others got.
 
 The same shape works on the agent itself: edit a skill, replay a fixed set of tasks, and keep the edit if [the score holds](/guide/versioning/skills-and-memory#governing).
 

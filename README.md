@@ -29,6 +29,7 @@ npm install
 npm run dev      # local dev server on http://localhost:3000
 npm run build    # static export into out/
 npm start        # serve out/ locally
+npm run check:links # after a build: internal links, anchors, redirects
 npm run review:overdue # pages whose sources are due for a check
 ```
 
@@ -55,7 +56,7 @@ content/guide/            # all guide pages (MDX) + meta.json sidebar order
   remedies/               # Proposals: three problems with a sketched fix (collapsed)
   # Reference
   glossary.mdx            # the vocabulary of agentic loops
-  sources.mdx             # every source, grouped
+  sources.mdx             # every cited source, by part and page
 app/(home)/page.tsx       # landing page
 app/guide/                # guide layout and page renderer
 components/diagrams.tsx   # Cycle, Flow, LoopLayers, Quote, Evidence, Defs
@@ -64,6 +65,7 @@ components/field-reports.tsx # auto-generated list of community reports
 app/global.css            # silver / graphite theme, lobster red + hermes blue
 lib/shared.ts             # site config, GitHub links
 lib/redirects.ts          # old path → new path for moved pages (rendered as static redirect stubs)
+scripts/check-links.mjs  # npm run check:links: internal links, anchors, redirects
 scripts/review-overdue.mjs # npm run review:overdue: pages whose sources are due for a check
 brand/STYLEGUIDE.md       # self-contained style guide (incl. logo SVGs) for content authors
 ```
