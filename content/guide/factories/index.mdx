@@ -1,40 +1,34 @@
 ---
 title: Software factories
-description: "When loops stop being sessions and become infrastructure. What a \"software factory\" means in late 2026 and how it relates."
+description: What "software factory" means in late 2026, the five levels, and how a factory relates to a single loop.
 icon: Factory
 ---
 
-<Callout title="Research snapshot, November 2026">
-  This section collects what practitioners, vendors and critics said about software factories through mid-November
-  2026. The term is months old in its current sense, most numbers are **self-reported by the companies that run the
-  factories**, and several vendors are actively trying to own the word. Read the evidence badges.
+<Callout title="Snapshot: December 2026">
+  The term is months old in its current sense, most numbers are **self-reported by the companies that run the
+  factories**, and several vendors are trying to own the word. Read the evidence badges.
 </Callout>
 
-## What people mean by it
-
-In 2026 the phrase **software factory** came to mean a system where AI agents take work from intake to a mergeable (sometimes deployed) change through a **repeatable pipeline**, and people design the pipeline rather than do the work inside it.
+In 2026, **software factory** came to mean a system where AI agents take work from intake to a mergeable change through a **repeatable pipeline**. People design the pipeline instead of doing the work inside it.
 
 Two definitions show the range:
 
-- **Port**, which runs a research index of company factories: "an AI-powered system where agents, guided by guardrails, shared context, and quality gates, take work from intake to production at scale". It stresses that this is "not a single product but an architecture" ([Port](https://software-factories.port.io/what-is-a-software-factory)). <Evidence level="primary" />
+- **Port**, which indexes company factories: "an AI-powered system where agents, guided by guardrails, shared context, and quality gates, take work from intake to production at scale" ([Port](https://software-factories.port.io/what-is-a-software-factory)). <Evidence level="primary" />
 - **PostHog's Jina Yoon**: "Since it's just a metaphor, there's no actual criteria for what counts as a software factory". It's a spectrum of **how much code agents write and how closely humans still read it** ([PostHog](https://newsletter.posthog.com/p/software-factories)). <Evidence level="primary" />
 
-The second definition is the more useful one. Almost every company on the following pages sits somewhere in the middle of that spectrum.
+The second is the more useful one, because most factories sit in the middle of that spectrum.
 
 ## An old word, a new meaning
 
-The term isn't new. Bob Bemer used it in 1968, Japanese firms such as Hitachi and Toshiba ran "software factories" in the 1970s and 80s, Microsoft published a *Software Factories* methodology in 2004, and the US Department of Defense uses it for its DevSecOps platform teams ([Wikipedia](https://en.wikipedia.org/wiki/Software_factory)). All of these meant **standardised process and reusable parts operated by people**.
+Bob Bemer used the term in 1968, Hitachi and Toshiba ran "software factories" in the 1970s and 80s, and Microsoft published a *Software Factories* methodology in 2004 ([Wikipedia](https://en.wikipedia.org/wiki/Software_factory)). All of these meant **standardised process and reusable parts operated by people**. The 2026 meaning swaps the workers:
 
-The 2026 meaning swaps the workers. Three things pushed it into circulation:
+- **January and February.** Dan Shapiro publishes his [five levels](https://www.danshapiro.com/blog/2026/01/the-five-levels-from-spicy-autocomplete-to-the-software-factory/). [StrongDM](/guide/field-reports/strongdm) describes a factory where nobody reads the code. Steve Yegge ships [Gas Town](https://steve-yegge.medium.com/welcome-to-gas-town-4f25ee16dd04), a multi-agent orchestrator.
+- **February to April.** OpenAI describes an internal product of roughly a million lines, none written by hand ([Harness engineering](https://openai.com/index/harness-engineering/)), then releases [Symphony](https://www.infoworld.com/article/4164173/openais-symphony-spec-pushes-coding-agents-from-prompts-to-orchestration.html), a spec that turns an issue tracker into a control plane.
+- **June to December.** Vendors adopt the word: [Factory 2.0](https://factory.ai/news/software-factory), Warp Factories, 8090, Islo. In December, Warp publishes the [Open Factory Spec](/guide/factories/tools#open-factory-spec).
 
-- **January and February 2026.** Dan Shapiro's "[The Five Levels: from Spicy Autocomplete to the Dark Factory](https://www.danshapiro.com/blog/2026/01/the-five-levels-from-spicy-autocomplete-to-the-software-factory/)" and [StrongDM's AI team](/guide/field-reports/strongdm), which runs a factory where nobody reads the code. Steve Yegge ships [Gas Town](https://steve-yegge.medium.com/welcome-to-gas-town-4f25ee16dd04), a multi-agent orchestrator.
-- **February to April 2026.** OpenAI's "[Harness engineering](https://openai.com/index/harness-engineering/)" post (an internal product of roughly a million lines, none written by hand) and then [Symphony](https://www.infoworld.com/article/4164173/openais-symphony-spec-pushes-coding-agents-from-prompts-to-orchestration.html), a spec for turning an issue tracker into a control plane for agents.
-- **June to November 2026.** Vendors adopt the word: [Factory 2.0](https://factory.ai/news/software-factory), Warp Factories, 8090's Software Factory, Islo's Enterprise Software Factory. Port holds a "[first AI Software Factory Summit](https://finance.yahoo.com/technology/ai/articles/port-announces-portcon-first-ai-153800616.html)" in November.
-- **December 2026.** Warp publishes the [Open Factory Spec](/guide/factories/factory-as-code), an MIT-licensed format for defining a whole factory as versioned files.
+## Shapiro's five levels [#shapiros-five-levels]
 
-## Shapiro's five levels
-
-Shapiro's ladder, modelled on driving automation, became the common way to say how far along a team is. As summarised by [Simon Willison](https://simonwillison.net/2026/Jan/28/the-five-levels/):
+Shapiro's ladder, modelled on driving automation, is the common way to say how far along a team is. As summarised by [Simon Willison](https://simonwillison.net/2026/Jan/28/the-five-levels/):
 
 | Level | Name | What the human does |
 |---|---|---|
@@ -45,43 +39,44 @@ Shapiro's ladder, modelled on driving automation, became the common way to say h
 | 4 | The engineering team | Acts as manager or PM; writes specs and plans with the agents |
 | 5 | The dark software factory | "A black box that turns specs into software." Nobody reviews the code |
 
-The name "dark factory" borrows from manufacturing plants that run with the lights off because robots don't need to see. **Level 5 is rare.** Most of what's called a software factory in 2026 is level 3 or 4 with automation around it: agents write the code, humans still approve every merge.
+"Dark factory" comes from manufacturing plants that run with the lights off because robots don't need to see. **Level 5 is rare.** Most of what's called a software factory is level 3 or 4 with automation around it: agents write the code, and humans still approve every merge.
 
 ## How a factory relates to loops
 
-A factory isn't a new kind of loop. It's what you get when the [four layers](/guide/foundations/what-is-a-loop#four-layers) are wired together and **left running**:
+A factory is what you get when the [four layers](/guide/foundations/what-is-a-loop#four-layers) are wired together and **left running**:
 
-| Factory piece | Loop concept | Where the guide covers it |
-|---|---|---|
-| The factory's mission ("keep open issues near zero") | A [standing goal](/guide/patterns/ambient-loops) | Goals |
-| Webhooks, labels, Slack mentions, schedules | [Ambient and scheduled loops](/guide/patterns/ambient-loops) (Layer 3) | Patterns |
-| One work item, built until checks pass | A goal loop (Layer 2) | [Foundations](/guide/foundations/what-is-a-loop#four-layers) |
-| Separate review, test and verification stations | [Maker/checker](/guide/patterns/maker-checker) | Patterns |
-| The board or tracker routing work between stations | [Graphs and teams](/guide/patterns/graphs-and-teams) (Layer 4) | Patterns |
+| Factory piece | Loop concept |
+|---|---|
+| The mission ("keep open issues near zero") | A [standing goal](/guide/patterns/ambient-loops) |
+| Webhooks, labels, Slack mentions, schedules | [Ambient and scheduled loops](/guide/patterns/ambient-loops) (Layer 3) |
+| One work item, built until checks pass | A [goal loop](/guide/goals) (Layer 2) |
+| Separate review, test and verification stations | [Maker/checker](/guide/patterns/maker-checker) |
+| The board or tracker that routes work | [Graphs and teams](/guide/patterns/graphs-and-teams) (Layer 4) |
 
 <Cycle
   steps={['Signal', 'Triage', 'Build', 'Verify', 'Ship', 'Observe']}
   center="the factory loop"
   highlight={3}
-  caption="The outermost loop of a factory. Production signals and new issues feed the next round of intake. Most practitioners say the Verify station decides whether the whole thing works."
+  caption="The outermost loop of a factory. Production signals and new issues feed the next round of intake."
 />
 
-The practical difference from a goal loop is **who starts it and who watches it**. A goal loop is something a person kicks off and checks on. A factory is started by events, processes many items at once, and is judged by throughput and quality over weeks, not by whether one run finished.
+The practical difference from a goal loop is **who starts it and who watches it**. A person starts a goal loop and checks on it. Events start a factory. It processes many items at once, and you judge it by throughput and quality over weeks.
 
-Whatever drives the factory, its stations work on a codebase. If you want to start there, the [starter repo](/guide/versioning/starter-repo) is a forkable codebase whose checks are built for agents to run, and [Versioning and guardrails](/guide/versioning) covers the ideas behind it.
+Whatever drives it, the stations work on a codebase. To start there, fork the [starter repo](/guide/versioning/starter-repo), whose checks are built for agents to run.
 
 ## In this section
 
 For factories in practice, see [Stories from the trenches](/guide/field-reports): case files on Stripe, Vercel, StrongDM, HumanLayer and a home lab, plus a [table of other published factories](/guide/field-reports#published-factories).
 
 <Cards>
-  <Card title="What starts a factory" href="/guide/factories/triggers" description="Issues, labels, Slack mentions, alerts, CI failures and schedules. Plus the intake filter that decides what's worth a run." />
-  <Card title="Inside the factory" href="/guide/factories/anatomy" description="The stations most factories share, how work moves between them, and how runs end." />
-  <Card title="Where the leverage is" href="/guide/factories/leverage" description="What practitioners found actually moves the needle: verification, environments, deterministic scaffolding and context." />
-  <Card title="Tools and vendors" href="/guide/factories/tools" description="Platforms, open-source orchestrators and the primitives factories are built from." />
+  <Card title="Inside the factory" href="/guide/factories/anatomy" description="What starts a run, which events deserve one, the stations most factories share, and how runs end." />
+  <Card title="Where the leverage is" href="/guide/factories/leverage" description="What moves the needle: verification, environments, deterministic scaffolding and context." />
+  <Card title="Tools and vendors" href="/guide/factories/tools" description="Platforms, open-source orchestrators, Warp's Open Factory Spec and the parts underneath." />
   <Card title="Models and local inference" href="/guide/factories/models" description="Which model each step needs, what changes when you serve it yourself, and running the agent on your own machine." />
-  <Card title="Factories as code" href="/guide/factories/factory-as-code" description="Warp's Open Factory Spec: workers, blueprints, gates, scorers and benchmarks in one versioned directory, and what it leaves open." />
   <Card title="Tokens, plans and cost" href="/guide/factories/tokens-and-cost" description="What a loop burns and why, plans or API keys, cheaper tiers, and a monthly estimate you can redo." />
+  <Card title="Security of unattended loops" href="/guide/factories/security" description="Prompt injection, sandbox escape, poisoned memory, and a checklist that limits the damage." />
+  <Card title="Reliability and observability" href="/guide/factories/reliability" description="How loops get stuck, how to spot it, and what you still can't see." />
+  <Card title="Shipping agent changes" href="/guide/factories/shipping" description="Separate deploy credentials, review sized to the risk, staged releases, fast undo and what to log." />
   <Card title="Pitfalls and the debate" href="/guide/factories/pitfalls" description="Which problems the patterns solve, which they don't, and the critics who think the metaphor is wrong." />
   <Card title="Why factories fail" href="/guide/factories/why-factories-fail" description="Dex Horthy's three-part case against lights-off factories: the RL argument, the planning process and SlopCodeBench." />
 </Cards>

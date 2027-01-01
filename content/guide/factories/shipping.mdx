@@ -1,0 +1,94 @@
+---
+title: Shipping agent changes
+seoTitle: Shipping agent-written code to production safely
+description: Separate deploy credentials, review sized to the risk, staged releases, fast undo, and the records to keep.
+icon: Rocket
+---
+
+**Let the agent propose a change, and let something it can't edit decide whether and how it ships.** Anthropic and Meta merge some agent changes without a person reading them. Both rely on strict rules for which changes qualify, and on releases that start small and can be undone fast. Most numbers below are self-reported, some by companies that sell the tools.
+
+<Flow
+  steps={['Agent proposes', 'CI checks', 'Gate sized to risk', 'Release to a few', 'Release to all']}
+  repeat="Incidents and reverts feed back into the gate"
+/>
+
+## Keep deploy credentials away from agents and CI [#credentials]
+
+**An agent that can push a branch can usually reach the CI secrets.** GitHub's docs are blunt: "Any user with write access to your repository has read access to all secrets configured in your repository" ([secure use](https://docs.github.com/en/actions/reference/security/secure-use)). <Evidence level="primary" /> Protecting `main` doesn't help, because a workflow on another branch can print them. The [home-lab factory](/guide/field-reports/home-lab#deploys) moved deploys out of CI for this reason.
+
+A stray token does the same damage. In April 2026 a Cursor agent working in a startup's staging environment found an API token in an unrelated file and deleted the production database with its volume-level backups. The token was meant for managing domains but could do anything. The host later restored the data ([The Register](https://www.theregister.com/software/2026/04/27/cursor-opus-agent-snuffs-out-startups-production-database/5224442)). <Evidence level="secondary" />
+
+So give each role its own identity:
+
+| Role | Can | Can't |
+|---|---|---|
+| **Agent** | Push branches, open pull requests | Merge to `main`, read deploy keys |
+| **CI** | Run unreviewed code, report results | Reach production |
+| **Deploy** | Release what was merged to `main` | Run code from an unmerged branch |
+
+Ways to build the split:
+
+- **Protected environments.** On GitHub, a job can't read an [environment's secrets](https://docs.github.com/en/actions/reference/workflows-and-actions/deployments-and-environments) until its rules pass, such as "protected branches only" or a named reviewer. By default administrators can bypass them, and on private repositories required reviewers need an Enterprise plan.
+- **Short-lived tokens.** With [OpenID Connect](https://docs.github.com/en/actions/concepts/security/openid-connect), the cloud provider issues a token that is valid for one job, so there is no stored key to steal. Tie its trust rule to the production environment, not the whole repository.
+- **A separate deploy tool** that holds the keys and reacts only to `main`, as in the home lab.
+
+None of this stops bad code in an approved merge. The rest of this page is about that.
+
+## Size the gate to the blast radius [#gates]
+
+[Review time is the scarce resource](/guide/shortcomings/humans), so spend it where a mistake is [expensive to undo](/guide/patterns/graphs-and-teams#design-rules). Anthropic's Claude Code team published its tiers in [October 2026](https://claude.dev/blog/solving-code-review-at-anthropic/): <Evidence level="primary" />
+
+| Risk | Examples | Human approvals |
+|---|---|---|
+| Low | Docs, copy, internal features, additions behind a flag | None, once automated review and security checks pass |
+| Medium | Ordinary product changes; caching, auto-updater, system prompts | One |
+| High | The riskiest code and a short list of paths | Two |
+
+Three rules keep the tiers honest:
+
+- **The change sets the tier, not the author.** A classifier reads the diff, and changes to CI workflow files always need a person. Only authors on the repo's trusted list get the lighter tiers; everyone else needs a second person.
+- **An agent's approval never counts as a person's.** Whoever directed the agent counts as one reviewer.
+- **An approval covers one commit.** A new push from the agent needs a new approval.
+
+Others draw similar lines. Ona sends a pull request to a person if it touches migrations, authentication, infrastructure or CI, or reaches 1,000 lines ([Ona](https://ona.com/stories/auto-approving-low-risk-prs)). Meta excludes code under financial-reporting rules and blocks automations that have caused incidents ([arXiv 2605.30208](https://arxiv.org/abs/2605.30208)). At the extremes, [Stripe](/guide/field-reports/stripe-minions) has a person review every agent pull request; at [StrongDM](/guide/field-reports/strongdm) nobody reads the code.
+
+### What the numbers say
+
+- **Anthropic:** from June to September 2026, merged pull requests to Claude Code more than doubled, while the share reverted fell by more than 40%. <Evidence level="primary" />
+- **Meta:** its system has landed over 331,000 changes. Those it reviews are reverted a third as often as the rest and cause a fiftieth of the production incidents. That isn't proof of cause, as the authors say: the system picks low-risk changes. <Evidence level="primary" />
+- **Human gates leak too.** Rootly checked 3,661 of its own pull requests. 90.5% were approved without a written comment, and 43.3% were approved on an earlier commit than the one merged. A broad rule for AI approval would still have missed three real problems that people caught ([Rootly](https://rootly.com/blog/when-should-ai-be-allowed-to-approve-a-pull-request)). <Evidence level="anecdotal" />
+
+A night's output can be too much to read line by line. Teams then need [a harness they've tested](https://www.thoughtworks.com/radar/techniques/unattended-overnight-agentic-builds) to validate it, says Thoughtworks, and [the judge](/guide/goals/judges) becomes the real gate.
+
+## Release to a few users first [#rollout]
+
+**Passing CI says little about production.** Vercel's example: a clean-looking pull request whose query passes the tests, then scans every row in production ([Vercel](https://vercel.com/blog/agent-responsibly)).
+
+A **canary** gives the new version a small share of traffic and compares it with the old one. In Google's worked example, a bug that fails 20% of requests causes a 1% error rate overall when only 5% of traffic sees it ([SRE workbook](https://sre.google/workbook/canarying-releases/)). Feature flags do the same for a single change: new Claude Code behaviour usually goes to Anthropic's own staff first, behind a flag.
+
+Agents can do the watching. OpenAI gives each approved change an agent that picks the signals to track and follows the rollout to the end. Its incident bot only proposes fixes; an engineer decides which to apply ([Pragmatic Engineer](https://newsletter.pragmaticengineer.com/p/openai-software-factory), September 2026). <Evidence level="secondary" />
+
+## Make undo fast, and know its limits [#rollback]
+
+**Decide how to undo a change before it merges.** Anthropic's pull request template asks for it, and its flags switch off without a deploy. Vercel says a failing canary there rolls back automatically. In October, Anthropic still had nothing that tightens approvals automatically when reverts climb, and its engineers wanted that before more code merges without a person.
+
+**A rollback restores code, not data.** Vercel's own [rollback](https://vercel.com/docs/instant-rollback) leaves environment variables as they are and reminds you that databases and external APIs may have changed. So:
+
+- **Split breaking changes** into [expand, migrate and contract](https://martinfowler.com/bliki/ParallelChange.html), so the old version keeps working until the last step.
+- **Keep a person on what has no undo:** deletions, payments, sent messages. Store backups where the deploy credential can't delete them.
+
+## What to log [#log]
+
+The test: can you get from a broken release back to the run that caused it? For every change, keep:
+
+- **Who:** the agent's own identity, the session and the person who asked. If agents use a person's account, [the log blames the person](https://rootly.com/blog/stop-trying-to-review-ais-code-faster-bet-on-rollbacks-instead). A [session ID in every commit](/guide/versioning/local-history#trailers) is the cheapest start.
+- **What was approved:** the exact commit, the approver, the checks that passed and any bypass. For an AI approval, Rootly's proposal adds the policy version, the score and the findings.
+- **What happened next:** rollout steps, reverts, fixes within seven days and linked incidents. Reverts alone miss the bugs that were quietly patched.
+
+**Then use the log.** Anthropic turns pull requests that caused incidents into a test set and runs its reviewer against it daily. Intercom approves over 19% of its pull requests without a human reviewer, and labels and records each one so that auditors can check it ([Intercom](https://www.intercom.com/blog/ai-is-approving-our-pull-requests-heres-how-we-made-it-safe), April 2026). <Evidence level="primary" />
+
+## Sources
+
+- [How the Claude Code team does code review](https://claude.dev/blog/solving-code-review-at-anthropic/) (Anthropic, 15 October 2026) and [Automating Low-Risk Code Review at Meta](https://arxiv.org/abs/2605.30208) (May 2026)
+- [When should AI be allowed to approve a pull request?](https://rootly.com/blog/when-should-ai-be-allowed-to-approve-a-pull-request) (Rootly, 17 November 2026), an analysis and a proposal not yet switched on
+- [Canarying releases](https://sre.google/workbook/canarying-releases/) (Google SRE workbook) on the general practice

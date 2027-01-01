@@ -13,12 +13,13 @@ These drafts were filed as GitHub issues #22 to #40, with #41 as the tracking is
 - [x] #25 Canonical-facts registry and page templates (`restructure/25-registry`)
 
 **Open follow-ups** (fix in the run that owns the fact)
-- Security quote: `shortcomings/security.mdx` (~line 21) quotes "WILL be able to escape containers", but the quote isn't in the FutureAGI page or the HN threads cited. Find a source or remove it. Owner: #33.
-- arXiv 2607.05189 is a memory-injection attack through a single email, not a `HEARTBEAT.md` attack. Check how `shortcomings/security.mdx` describes it. Owner: #33.
-- `shortcomings/security.mdx` still tells readers to review `HEARTBEAT.md`, which OpenClaw no longer reads (two places). It could also take one line on "denial of wallet", linked from `/guide/factories/tokens-and-cost`. Owner: #33.
-- `sources.mdx` lists Notebookcheck for the prompt-injection figures; prefer Anthropic's system card. Owner: #33.
 - `factories/pitfalls.mdx` and `factories/why-factories-fail.mdx` say HumanLayer sells human-in-the-loop tooling. Factory acquired it on 4 November 2026 and the hosted product is closing. Owner: #37.
 - `remedies/off-peak-tokens.mdx`: the "ideal flex customer" argument needs a rethink, because OpenAI is winding flex down. Owner: #37.
+- `factories/pitfalls.mdx`: the Thoughtworks blip on heavy up-front specs has left the current radar, Ona is named without its new owner (OpenAI), and the "honest summary" overlaps `/guide/what-to-loop#task-types`. Owner: #37.
+- `/guide/what-to-loop` is linked from Start here in a sentence; consider a card when the cards are renumbered. Owner: #38.
+- `shortcomings/humans.mdx` could link `/guide/factories/shipping#gates` under "What helps". Owner: #37.
+- `/guide/factories/shipping#rollback` says Anthropic has no circuit breaker that tightens approvals when reverts climb. That dates from October 2026, so recheck it. Owner: #39.
+- Over budget and worth a trim: `factories/tokens-and-cost`, `factories/models`, `factories/shipping`, the case files. Owner: #40.
 - The field-report issue form works only once it's on `main`. After the merge, test the "Share your story" button and check that "Disagree? Discuss" still opens a blank issue. Owner: whoever merges wave 2.
 - The Claude Code with Ollama example on `/guide/factories/models#local-inference` is assembled from the docs and hasn't been run. Owner: #40.
 - `shortcomings/humans.mdx` (~line 21): the "2 a.m. incident" image isn't in either cited source. Owner: #37.
@@ -35,6 +36,7 @@ These drafts were filed as GitHub issues #22 to #40, with #41 as the tracking is
 - #29: the $47,000 ping-pong dates from 2025 and has one origin, a member-only article. The case file says that its published weekly costs add up to $25,658 and that its author sells a related platform.
 - #34: harness costs cite Anthropic's own post. Hosting's token material moved to `/guide/factories/tokens-and-cost` and the hand-over note is deleted. The Ultra plan's missing five-hour limit is confirmed on Anthropic's help pages.
 - #35: Docker's one-hour sandbox expiry is no longer presented as a fixed limit.
+- #33: security has one home, `/guide/factories/security`. The 17% figure is the share of file-path attacks blocked in three scenarios, not a container escape rate. The unsourced "WILL be able to escape containers" quote is gone, 2607.05189 is described as a memory injection by email, and the injection figures cite the system card.
 - `research/canonical-facts.md`: rows for built pages use anchors instead of line numbers. Re-grep before relying on any remaining line number.
 
 **Phase 1**
@@ -42,13 +44,13 @@ These drafts were filed as GitHub issues #22 to #40, with #41 as the tracking is
 - [x] #27 Why loop: judges and pattern cards (`1aee5a0`)
 - [x] #28 Why loop: state of the art (`94252ec`)
 - [x] #29 Why loop: stories from the trenches (`76a36bd`)
-- [ ] #30 Why loop: What to loop
+- [x] #30 Why loop: What to loop (`13e1e4c`)
 - [x] #31 Repos and code (`241c5a7`)
 - [x] #32 Running factories: hosting (`c84909b`)
-- [ ] #33 Running factories: factory pages, security, reliability
+- [x] #33 Running factories: factory pages, security, reliability (`15db73f`)
 - [x] #34 Running factories: tokens, plans and cost (`ad32bc7`)
 - [x] #35 Running factories: models and local inference (`be4074d`)
-- [ ] #36 Running factories: shipping agent changes
+- [x] #36 Running factories: shipping agent changes (`7ed3c9c`)
 
 **Phase 2 and 3**
 - [ ] #37 What's still open
@@ -62,6 +64,7 @@ These drafts were filed as GitHub issues #22 to #40, with #41 as the tracking is
 | After Phase 0 (20 Dec 2026) | 74 | 73,796 | Hygiene and sources; no merges yet. The glossary moved to Reference. |
 | After Phase 1, wave 1 (25 Dec 2026) | 57 | 58,958 | #26, #28, #31, #32 merged. |
 | After Phase 1, wave 2 (25 Dec 2026) | 58 | 57,294 | #27, #29, #34, #35 merged. Two new pages and eight case files. |
+| After Phase 1, wave 3 (25 Dec 2026) | 58 | 57,682 | #30, #33, #36 merged. Phase 1 is complete. |
 
 Suggested labels: `hygiene`, `structure`, `merge`, `new-page`, `sources`, `tooling`, `good first issue`.
 

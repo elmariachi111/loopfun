@@ -40,15 +40,16 @@ content/guide/            # all guide pages (MDX) + meta.json sidebar order
   foundations/            # what a loop is, layers, anatomy
   goals/                  # goals, judges, budgets, standing goals, open questions
   patterns/               # Ralph, maker/checker, metric, ambient, graphs
+  what-to-loop.mdx        # nine task types: evidence and typical failure for each
   environments/           # State of the art: tool comparison, adoption study, timeline (one page)
   field-reports/          # Stories from the trenches: case files + community reports
   # Repos and code
   versioning/             # versioning and guardrails: history, provenance, memory and skills, forges, guardrails, starter repo, languages
   # Running factories
-  factories/              # software factories: triggers, stations, leverage, tools, tokens and cost, models and local inference, factories as code, pitfalls
+  factories/              # software factories: triggers and stations, leverage, tools, models and local inference, tokens and cost, security, reliability, shipping, pitfalls
   hosts/                  # hosting: choosing a host, fleet economics, harnesses, operations
   # What's still open
-  shortcomings/           # verification, models, security, humans…
+  shortcomings/           # problem map, human bottleneck, hype debate
   remedies/               # speculative service proposals (collapsed)
   idea-board.mdx          # open problems waiting for someone to try them
   # Reference

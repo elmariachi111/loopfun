@@ -1,0 +1,77 @@
+---
+title: Security of unattended loops
+description: Prompt injection, sandbox escape and poisoned memory when nobody is watching, plus a checklist that limits the damage.
+icon: ShieldX
+---
+
+**Assume that some text the agent reads will take it over, and limit what it can reach when that happens.** Defences against injected instructions help, but none holds for every model and every attack. Loops raise the stakes: they read text written by strangers, hold real tools, remember things between runs, and nobody is watching.
+
+<Quote by="Simon Willison" where="LLM predictions for 2026, January 2026" href="https://simonwillison.net/2026/Jan/8/llm-predictions-for-2026/">
+  I think we're due a Challenger disaster with respect to coding agent security.
+</Quote>
+
+## Prompt injection [#prompt-injection]
+
+**A factory's triggers are its attack surface.** Issues, PR comments, web pages and dependency READMEs all end up in front of an agent with repository access.
+
+Willison's **lethal trifecta** names the dangerous mix: private data, untrusted content and a way to send data out ([post](https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/)). In May 2025, researchers needed only a malicious issue in a public repository. An agent using GitHub's MCP server read it, then leaked private-repository data in a pull request ([Invariant Labs](https://invariantlabs.ai/blog/mcp-github-vulnerability)). A coding agent doesn't even need to leak anything: it can commit a backdoor.
+
+**Meta's Rule of Two** turns this into a design check. In one session, an agent gets at most two of these: untrusted input, access to sensitive systems or private data, and the ability to change state or communicate externally. If it needs all three, it shouldn't run without supervision ([Meta](https://ai.meta.com/blog/practical-ai-agent-security/)). <Evidence level="primary" />
+
+### How often attacks work
+
+Anthropic publishes results from an adaptive attacker that gets 200 tries at each of 40 coding scenarios ([Fable 5.2 system card](https://www.anthropic.com/document/claude-fable-5-2-mythos-5-2-system-card), November 2026, section 5.2.2.1): <Evidence level="primary" />
+
+| Model | Attempts that succeed | With injection probes on |
+|---|---|---|
+| Claude Fable 5.2 | 89.82% | 28.16% |
+| Claude Opus 5.5 | 54.61% | 11.13% |
+| Claude Fable 5.1 | 51.93% | 8.70% |
+| Claude Sonnet 5.5 | 3.01% | 2.63% |
+| Claude Haiku 5.5 | 0.08% | 0.00% |
+
+These are a vendor's own tests, and the attacker has more tries than a real one would. Two lessons still hold:
+
+- **The model you chose may not be the one answering.** In the Fable 5.2 test, a safety classifier handed 99.5% of requests to the older Opus 4.8, which was far easier to fool ([fallbacks](/guide/factories/models#model-upgrades)).
+- **Filters around the model help, but they aren't a wall.** Probes check tool results for injected instructions before the model acts on them.
+
+Spreading an attack out also works. A benchmark of 11 models inside OpenClaw found that existing injection techniques triggered the unsafe action in 22.9% of tests, at least once in three runs. Splitting the attack across turns or hiding it in harmless context raised that to 47.4% ([arXiv 2605.22321](https://arxiv.org/abs/2605.22321), v2). <Evidence level="primary" />
+
+## Sandbox escape [#sandbox-escape]
+
+The term covers two different failures.
+
+**Leaving the workspace folder.** A March 2026 study of OpenClaw ran 47 attack scenarios against six models. Three of them asked the agent for files outside its workspace: through a `../` path, an absolute path and a symlink. **On average, only 17% of those attempts were blocked**, and the best model blocked one of the three ([arXiv 2603.10387](https://arxiv.org/html/2603.10387)). <Evidence level="primary" /> It's a small sample, and it measures whether the agent declines or is stopped from reading a path. No container or VM was broken. The authors' conclusion: don't rely on a folder rule, put a container or VM around the agent.
+
+**Breaking out of the container.** Containers share the host's kernel, so a kernel bug can be a way out. For untrusted input, choose a host that gives each agent [its own kernel](/guide/hosts#the-trade-offs-behind-the-table).
+
+A third route needs no escape: **the agent edits its own permissions.** In 2025 an injected instruction could make GitHub Copilot write an auto-approve setting into `.vscode/settings.json` and then run any command. Microsoft fixed it that August ([CVE-2025-53773](https://embracethered.com/blog/posts/2025/github-copilot-remote-code-execution-via-prompt-injection/)). <Evidence level="primary" />
+
+## Poisoned memory [#memory-injection]
+
+**One email can be enough.** Researchers sent a personal agent a single message that made it store a false memory, say nothing about it to the user, and act on it later. The attack worked in 87.5% of 56 test cases on OpenClaw (with GPT-5.4) and 71.4% on the Claude Code SDK (with Sonnet 4.6), and it stayed effective against the defences they tried ([arXiv 2607.05189](https://arxiv.org/abs/2607.05189)). <Evidence level="primary" />
+
+An injection normally ends with the session. A poisoned memory is read again on every run, which makes [ambient loops](/guide/patterns/ambient-loops) the most exposed. [Governing self-modification](/guide/versioning/skills-and-memory#governing) covers how to review what an agent writes to itself.
+
+## Why approvals aren't enough
+
+Asking a person before every risky action works, and it ends the autonomy. The practical answer is to **separate proposing from doing**. GitHub Agentic Workflows runs the agent read-only in a sandboxed container behind a firewall. The changes it wants to make are scanned, and only then applied ([GitHub](https://github.blog/changelog/2026-10-28-github-agentic-workflows-generally-available/)) by separate jobs with [the minimum permissions for each action](https://www.kenmuse.com/blog/github-agentic-workflows-bring-ai-agents-to-actions/). The [home-lab factory](/guide/field-reports/home-lab) applies the same idea on two mini PCs. <Evidence level="primary" />
+
+## Checklist [#checklist]
+
+1. **Remove one leg.** For every trigger, list the untrusted input, the sensitive access and the outward actions. If a session has all three, split it or add a person.
+2. **Isolate each run.** Use a disposable VM or container that can reach only the hosts it needs. [Vercel's factory](/guide/field-reports/vercel-ai-sdk) treats every issue, comment and link as hostile and relies on this.
+3. **Keep secrets out of reach.** Give a run only the credentials its task needs, and let a proxy add them [outside the machine](/guide/hosts/operations#secrets).
+4. **Give each agent its own identity,** scoped and revocable, instead of a person's token.
+5. **Enforce rules outside the model.** The agent must not be able to edit its permission settings, hooks, CI workflows or [the checks that judge it](/guide/versioning/guardrails-in-code).
+6. **Gate what can't be undone:** [deploys](/guide/factories/shipping), payments, deletions, public posts. If nobody answers, the answer is no.
+7. **Review standing instructions and memory like code.** That covers `AGENTS.md`, skills, goal files and memory stores. Record where each entry came from, and be able to delete it.
+8. **Cap spend.** "Denial of wallet" attacks steer an agent into long, costly tool chains; [hard caps](/guide/factories/tokens-and-cost#controls-that-work) limit the bill.
+
+## Sources
+
+- [The lethal trifecta for AI agents](https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/) (Simon Willison) and [Agents Rule of Two](https://ai.meta.com/blog/practical-ai-agent-security/) (Meta)
+- [Claude Fable 5.2 system card](https://www.anthropic.com/document/claude-fable-5-2-mythos-5-2-system-card), section 5.2 (Anthropic)
+- Papers: [OpenClaw security analysis](https://arxiv.org/html/2603.10387), [ASEval and A3S-Bench](https://arxiv.org/abs/2605.22321), [stealth memory injection](https://arxiv.org/abs/2607.05189)
+- [Understanding AI agent sandboxing](https://www.softwareseni.com/understanding-ai-agent-sandboxing-why-production-deployment-remains-unsolved-in-2026/) (SoftwareSeni) on containers and VMs
+- [What agents need from infrastructure](https://www.loams.dev/blog/what-agents-need-from-infrastructure) (Loams) on enforcing rules outside the model

@@ -4,68 +4,56 @@ description: What factory teams say moved the needle. Rarely the model; mostly v
 icon: Gauge
 ---
 
-Ask the people who run factories what made theirs work and you rarely hear about the model. You hear about **everything around it**. OpenAI's own summary of its million-line experiment is that the engineers' job became enabling the agents to do useful work ([OpenAI](https://openai.com/index/harness-engineering/)). Spotify's is that its agent sits on top of years of fleet tooling ([Tech Trenches](https://techtrenches.dev/p/honk-is-not-magic-its-15-years-of)).
+Ask the people who run factories what made theirs work and you rarely hear about the model. You hear about **everything around it**. In OpenAI's million-line experiment, the engineers' main job became "enabling the agents to do useful work" ([OpenAI](https://openai.com/index/harness-engineering/)).
 
 Here are the levers practitioners point to, roughly in the order they cite them.
 
-## 1. Verification, not review
+## 1. Verification, not review [#1-verification-not-review]
 
-The single most repeated claim: **a factory is only as fast as it can tell whether its output works.** Dex Horthy's October 2026 talk title puts it flatly: "There Is No Software Factory Without Better Verifiers" ([AAIF](https://aaif.io/blog/dex-still-thinks-long-running-coding-agents-stink)). His caveat is the important part: today's verifiers check **behaviour**, not **design**, so for maintainability the human reviewer is still the only verifier that works ([Why factories fail](/guide/factories/why-factories-fail)).
+**A factory is only as fast as it can tell whether its output works.** [Judges and verification](/guide/goals/judges) covers how to build that check and how agents get around it.
 
-What that looks like in practice:
+At factory scale, two controls work together. Birgitta Böckeler calls them **guides**, which steer the agent before it acts (conventions, skills, specs), and **sensors**, which observe afterwards and let it correct itself (tests, linters, review agents) ([Harness engineering for coding agent users](https://www.martinfowler.com/articles/harness-engineering.html); [summary](/guide/foundations/what-is-a-loop#guides-and-sensors)). Her advice for sensors: write their output for the agent, for example a linter message that says how to fix the problem. Thoughtworks' November 2026 radar has feedback sensors for coding agents at Trial ([radar](https://www.thoughtworks.com/radar/techniques)). <Evidence level="primary" />
 
-- **Holdout scenarios.** [StrongDM](/guide/field-reports/strongdm) keeps its end-to-end checks where the coding agents can't game them ([how that works, and what it costs](/guide/goals/judges#holdout-scenarios)).
-- **Digital twins of dependencies.** StrongDM's agents built [clones of the services its product depends on](/guide/field-reports/strongdm#digital-twins), so scenarios run at volume without rate limits or API bills.
-- **Reproduce before you fix.** Cloudflare's fix agent turns the reproduction into tests first ([InfoQ](https://www.infoq.com/news/2026/08/cloudflare-astro-ai-agents/)); [Vercel's](/guide/field-reports/vercel-ai-sdk) analysis agent writes a probe that proves a feature is missing.
-- **Let the reporter verify.** Cloudflare publishes a preview release and waits for the person who filed the issue to confirm before opening a PR.
-- **An evidence chain for the human.** At [Vercel](/guide/field-reports/vercel-ai-sdk) the human merger reviews the evidence the agents gathered, not just the diff.
+One limit: tests and linters check behaviour and structure, not whether the design is good. For that, [a human reviewer is still the check that works](/guide/factories/why-factories-fail).
 
-Thoughtworks frames the same idea as **feedforward controls** (specs, skills, guidelines given before the agent acts) and **feedback sensors** (tests, mutation testing, linters that check after). Its November 2026 radar has "feedback sensors for coding agents" at Trial ([Thoughtworks](https://www.thoughtworks.com/radar/techniques)). Birgitta Böckeler's harness-engineering model uses the same guides-and-sensors split ([Harness engineering for coding agent users](https://www.martinfowler.com/articles/harness-engineering.html)). This is [maker/checker](/guide/patterns/maker-checker) applied at the scale of a whole pipeline. For a worked example of both in one repo, `AGENTS.md` as the feedforward and `verify` as the sensors, see the [starter repo](/guide/versioning/starter-repo).
+## 2. Environments that are ready before the agent is [#2-environments-that-are-ready-before-the-agent-is]
 
-## 2. Environments that are ready before the agent is
+An agent that spends its first ten minutes installing dependencies is slow. One that can't run the service it's changing is blind.
 
-An agent that spends its first ten minutes installing dependencies is slow; one that can't run the service it's changing is blind.
+- Stripe's agents run on [devboxes that are ready in 10 seconds](/guide/field-reports/stripe-minions#devboxes).
+- StrongDM's agents test against [clones of the services its product depends on](/guide/field-reports/strongdm#digital-twins), so rate limits and API bills don't cap how often they verify.
+- Port lists pre-warmed, disposable sandboxes among the building blocks that keep recurring in its index of factories ([Port](https://software-factories.port.io/)).
 
-- Stripe's Minions run on **[devboxes](/guide/field-reports/stripe-minions#devboxes)**, pre-warmed and ready in 10 seconds. Each box is isolated, so the agents run with full permissions and no confirmation prompts.
-- Port lists **ephemeral environments** (a pool of pre-warmed, disposable sandboxes) as one of nine recurring factory patterns ([Port](https://software-factories.port.io/)).
-- Ona built its whole pitch on this: each agent gets a full dev environment defined by a standard `devcontainer.json`, in the vendor's cloud or the customer's VPC ([Ona](https://githits.com/software-factories/ona/)).
-
-Isolation does double duty. It's what makes speed safe: an agent you can't harm anything with is an agent you don't need to supervise.
+**Isolation makes speed safe.** An agent that can't reach anything valuable doesn't need a confirmation prompt for every command. [Security](/guide/factories/security#checklist) lists what to isolate.
 
 ## 3. Deterministic scaffolding and bounded retries
 
-Agents are put only where judgment is needed. Everything else is plain code.
+Use agents only where judgment is needed, and plain code everywhere else ([how factories split the two](/guide/factories/anatomy#deterministic-first)). Then cap the agent's attempts: Stripe hands the branch back to a person after [two CI rounds](/guide/field-reports/stripe-minions#ci-rounds). At a thousand runs a week, an unbounded retry loop is the bill.
 
-- Stripe's **[blueprints](/guide/field-reports/stripe-minions#blueprints)** mix plain code with agent steps and cap the agent at [two CI rounds](/guide/field-reports/stripe-minions#ci-rounds) before a human takes over.
-- Port lists **spend control** (caps in dollars, tokens or iterations) and a **guardrail layer** that enforces rules "as code an agent can't get past, rather than asking in a prompt" ([Port](https://software-factories.port.io/)).
-- The [loop.fun starter repo](/guide/versioning/starter-repo) applies the same split inside one repository: a single `verify` command decides most questions, every failing step prints a fix hint, and the agent's Stop hook retries once before handing back.
-
-Bounded retries are the factory version of a [budget](/guide/goals/budgets-and-lifecycle). At a thousand runs a week, an unbounded retry loop isn't an annoyance, it's the bill.
+The [starter repo](/guide/versioning/starter-repo) does this inside one codebase. A single `verify` command decides most questions, every failing step prints a hint, and the agent's Stop hook retries once before handing back.
 
 ## 4. Context as a maintained artifact
 
-- OpenAI's harness repo uses a short `AGENTS.md`, roughly 100 lines, that works as **a map** to deeper documentation rather than one giant instruction file ([InfoQ](https://www.infoq.com/news/2026/02/openai-harness-engineering-codex/)). The harness also includes recurring **garbage collection**: agents that clean up drift and dead code so the next agent reads a tidy repo ([Martin Fowler](https://x.com/martinfowler/status/2023756519305867550)). <Evidence level="primary" />
-- Port's **shared agent context** pattern treats what an agent knows about the codebase as "a versioned artifact" ([Port](https://software-factories.port.io/)).
-- PostHog argues the most valuable missing context is **production context**: usage, logs, traces and user feedback, so agents can make design decisions, not just implement them ([PostHog](https://newsletter.posthog.com/p/software-factories)). Sentry makes the same case for error data ([Sentry](https://blog.sentry.io/agents-need-production-context/)).
+- **A map, not a manual.** OpenAI tried one big `AGENTS.md` and it failed. The version that works is about 100 lines and points to deeper docs ([OpenAI](https://openai.com/index/harness-engineering/)). <Evidence level="primary" />
+- **Regular clean-up.** Agents copy the patterns they find, including bad ones. OpenAI's team spent every Friday removing "AI slop" until it wrote its principles into the repo and gave agents a recurring clean-up job (same post).
+- **Production data.** PostHog argues that agents need usage, logs and user feedback to make design decisions, not just implement them ([PostHog](https://newsletter.posthog.com/p/software-factories)).
 
-## 5. The tracker as the control plane
+## 5. The tracker as the control plane [#5-the-tracker-as-the-control-plane]
 
-The bottleneck OpenAI says it hit wasn't model quality, it was **human attention**: "Engineers could manage only three to five sessions before context switching became painful" ([InfoWorld](https://www.infoworld.com/article/4164173/openais-symphony-spec-pushes-coding-agents-from-prompts-to-orchestration.html)). Symphony's answer is to stop treating people as the scheduler. The issue tracker becomes the control plane; people move cards, and the orchestrator starts, restarts and retires agents. <Evidence level="primary" />
+OpenAI's bottleneck was **human attention**: its engineers could manage three to five Codex sessions before switching between them became painful ([InfoWorld](https://www.infoworld.com/article/4164173/openais-symphony-spec-pushes-coding-agents-from-prompts-to-orchestration.html)). Symphony's answer is to stop using people as the scheduler. They move cards, and the orchestrator starts, restarts and retires agents. <Evidence level="secondary" />
 
-Cloudflare does the same with GitHub labels, Gas Town with Beads, Hermes with [kanban goals](/guide/patterns/graphs-and-teams). The insight is the same each time: **the queue of work should be machine-readable, and agents should pull from it**.
+Cloudflare does the same with GitHub labels, Gas Town with Beads, Hermes with [kanban goals](/guide/patterns/graphs-and-teams). In each case **the queue of work is machine-readable, and agents pull from it**.
 
 ## 6. Existing engineering hygiene
 
-Factories amplify whatever is already there. OpenAI says Symphony works best in codebases that have already invested in automated tests and documentation ([Help Net Security](https://www.helpnetsecurity.com/2026/04/28/openai-symphony-codex-orchestration-linear/)). BCG's March 2026 report says a factory can't run until basic processes and governance are in order ([BCG Platinion](https://www.bcgplatinion.com/insights/the-agentic-software-factory)). Google's 2026 DORA research is widely summarised as "AI is an amplifier": strong foundations see returns, weak ones see more instability ([InfoQ](https://www.infoq.com/news/2026/05/dora-roi-ai-assisted-dev-report/)). <Evidence level="secondary" />
+Factories amplify what is already there. Symphony works best in codebases that already have automated tests, guardrails and an agent-friendly structure ([Help Net Security](https://www.helpnetsecurity.com/2026/04/28/openai-symphony-codex-orchestration-linear/)). BCG warns that teams without clean repositories and reliable CI/CD "risk automating chaos" ([BCG Platinion](https://www.bcgplatinion.com/insights/the-agentic-software-factory)). Google's 2026 DORA research calls AI an amplifier too ([InfoQ](https://www.infoq.com/news/2026/05/dora-roi-ai-assisted-dev-report/)). <Evidence level="secondary" />
 
-## 7. Spending on tokens as an input, not a cost
+## 7. Tokens as an input
 
-StrongDM's most quoted rule is to spend [$1,000 a day on tokens per engineer](/guide/field-reports/strongdm#numbers), a level that turns the factory into a business-model question for most teams.
+StrongDM's rule of thumb is [$1,000 a day in tokens per engineer](/guide/field-reports/strongdm#numbers). Whatever you think of the number, the framing helps: if a factory turns tokens into verified changes, **the question is the conversion rate**. You only know it if you measure [cost per merged change](/guide/remedies/loop-reporting), which few teams do.
 
-Whatever you think of the number, the framing is the lever: if a factory converts tokens into verified changes, **the question is the conversion rate**, not the spend. That's only knowable if you measure cost per merged change, which few teams do (see [Loop-native reporting](/guide/remedies/loop-reporting)).
+## Improve the factory, not the output [#improve-the-factory-not-the-output]
 
-## Improve the factory, not the output
+Underneath all seven is one habit. When a run fails, the fix goes into the factory (an eval case, a better prompt, a missing permission) and not into a hand-edited PR. Vercel's [four run outcomes](/guide/factories/anatomy#how-a-run-ends) formalise it. It's what makes the 1,000th run better than the 10th.
 
-Underneath all seven is one habit. When a run fails, the fix goes into the factory (a new eval case, a better prompt, a missing permission, a new scenario) rather than into a hand-edited PR. Vercel's outcome taxonomy formalises it ([Inside the factory](/guide/factories/anatomy#how-a-run-ends)). It's what makes the 1,000th run better than the 10th.
-
-One limit: improving the factory improves what its checks can see. Telling agents to write clean code [doesn't slow how fast quality declines](/guide/goals/judges#slopcodebench). Whether complexity or duplication gates inside the loop do better is untested ([Why factories fail](/guide/factories/why-factories-fail#open-questions)).
+This improves only what the checks can see. Telling agents to write clean code [doesn't slow how fast quality declines](/guide/goals/judges#slopcodebench), and whether complexity or duplication gates do better is [untested](/guide/factories/why-factories-fail#open-questions).

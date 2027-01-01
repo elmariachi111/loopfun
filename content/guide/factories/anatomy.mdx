@@ -1,87 +1,84 @@
 ---
 title: Inside the factory
-description: The stations most factories share, the state machine that moves work between them, and the four ways a run can end.
+description: What starts a run, which events deserve one, the stations most factories share, and the four ways a run can end.
 icon: Workflow
 ---
 
-No two factories are built the same way, but the published ones converge on a similar line of **narrow stations**, each a small loop with one job, joined by a state machine that lives outside any agent's context.
+A coding agent waits for a person to type. **A factory waits for something to happen**, then moves the work through a line of narrow stations. Each station is a small loop with one job, and the state that joins them lives outside any agent's context.
+
+## What starts a run [#triggers]
+
+| Trigger family | In use today | The goal behind it |
+|---|---|---|
+| **Work requests.** Somebody asked | New issues ([Vercel](/guide/field-reports/vercel-ai-sdk)), issue labels (Cloudflare's [Astro triage](https://www.infoq.com/news/2026/08/cloudflare-astro-ai-agents/)), tracker states ([OpenAI Symphony](https://www.infoworld.com/article/4164173/openais-symphony-spec-pushes-coding-agents-from-prompts-to-orchestration.html)), Slack threads ([Stripe](/guide/field-reports/stripe-minions)) | A bounded goal with a clear "done" |
+| **Signals.** The world changed | Production alerts ([Sentry](https://blog.sentry.io/agents-need-production-context/)), CI failures ([GitHub Agentic Workflows](https://www.infoq.com/news/2026/02/github-agentic-workflows/)), new pull requests ([Cloudflare's reviewer](https://software-factories.port.io/companies/cloudflare)) | A [standing goal](/guide/patterns/ambient-loops) firing: "keep main green" |
+| **Schedules.** Nobody would file a ticket | Dependency bumps, docs drift, migrations across many repos ([Spotify](https://www.infoq.com/presentations/spotify-ai-codebase-migration-agent/)) | Maintenance |
+
+Schedules can carry a lot of volume without any agent. Spotify's Fleet Management, the system its coding agent sits on, processed a reported 652,000 automated PRs in 2024 ([Tech Trenches](https://techtrenches.dev/p/honk-is-not-magic-its-15-years-of)). <Evidence level="secondary" />
+
+## The intake filter [#intake-filter]
+
+Wiring a webhook to an agent is easy. **Deciding which events deserve a run is the hard part.**
+
+- **Classify first.** Vercel built issue classification before any agent wrote code.
+- **Filter noisy signals.** One public spec acts on a Sentry alert only for server errors and unhandled exceptions with at least 3 events or 2 affected users within an hour, and on CI failures only on the main branch ([MYOS](https://github.com/ahmedtvmer/MYOS/issues/585)). <Evidence level="anecdotal" />
+- **Don't fire twice.** Webhook providers retry. Acknowledge at once, queue the event and deduplicate, or one alert starts two agents ([background-agents PR](https://github.com/ColeMurray/background-agents/pull/2632)). <Evidence level="anecdotal" />
+- **Send judgment calls back.** OpenAI says ambiguous problems may still need an engineer in an interactive session ([InfoWorld](https://www.infoworld.com/article/4164173/openais-symphony-spec-pushes-coding-agents-from-prompts-to-orchestration.html)).
+
+Every trigger also carries text that a stranger may have written. Treat it as [hostile input](/guide/factories/security#prompt-injection).
 
 ## The stations
 
 <Flow
-  steps={['Intake', 'Classify', 'Reproduce / analyse', 'Plan', 'Implement', 'Verify', 'Review', 'Merge / release', 'Monitor']}
+  steps={['Intake', 'Reproduce / analyse', 'Plan', 'Implement', 'Verify', 'Review', 'Merge / release', 'Monitor']}
   repeat="production signals and reporter feedback become new intake"
   caption="A composite of the published factories. Few have every station; most have intake, implement, verify and a human gate."
 />
 
-<Accordions>
-<Accordion title="Intake and classify">
-Turn an event into a work item and decide whether it's worth a run. [Vercel's AI SDK factory](/guide/field-reports/vercel-ai-sdk) classifies every issue first. See [What starts a factory](/guide/factories/triggers).
-</Accordion>
-<Accordion title="Reproduce or analyse">
-Prove the problem exists before fixing it. Cloudflare's Astro factory has a reproduction agent and a diagnosis agent that "instruments the code"; the fix agent then "converts the reproduction into tests before implementing a solution" ([InfoQ](https://www.infoq.com/news/2026/08/cloudflare-astro-ai-agents/)). Vercel's analysis step writes a probe to confirm a feature is really missing. This station is what stops a factory from "fixing" bugs that aren't there.
-</Accordion>
-<Accordion title="Plan">
-Break the work into buildable units. Heavier at the enterprise end: 8090's line runs Refinery (requirements into a PRD), Foundry (PRD into architecture), then Planner (architecture into agent tasks) before any code is written ([Ry Walker](https://rywalker.com/research/8090-software-factory)). Lighter factories skip it for small fixes.
-</Accordion>
-<Accordion title="Implement">
-The goal loop proper: edit, run tests, iterate until checks pass. Usually one agent in an isolated sandbox. This is the part every coding agent already does, which is why vendors insist that "the agent is one component inside a factory" ([Mastra](https://mastra.ai/articles/best-software-factory)).
-</Accordion>
-<Accordion title="Verify">
-Check the change against something the implementing agent didn't write. [StrongDM](/guide/field-reports/strongdm) runs [holdout scenarios](/guide/goals/judges#holdout-scenarios) against clones of third-party services. Cloudflare ships a **preview release** and asks the original reporter to confirm the fix before a PR is even opened ([InfoQ](https://www.infoq.com/news/2026/08/cloudflare-astro-ai-agents/)). See [Where the leverage is](/guide/factories/leverage#1-verification-not-review).
-</Accordion>
-<Accordion title="Review">
-A separate agent reviews the diff, then (almost everywhere) a human approves it. That holds at both [Vercel](/guide/field-reports/vercel-ai-sdk) and [Stripe](/guide/field-reports/stripe-minions), where the code itself comes from agents.
-</Accordion>
-<Accordion title="Merge, release and backport">
-Shepherding the PR through CI, rebasing and resolving conflicts is its own station in Symphony ([InfoWorld](https://www.infoworld.com/article/4164173/openais-symphony-spec-pushes-coding-agents-from-prompts-to-orchestration.html)). Vercel has a dedicated backport agent. Gas Town has a "Refinery" role that only handles merges ([Echofold](https://echofold.ai/articles/gas-town-multi-agent-orchestrator-claude-code)).
-</Accordion>
-<Accordion title="Monitor">
-Watch what shipped and feed problems back into intake. Factory's "Factory 2.0" pitch is exactly this closed loop: bug reports and customer feedback become planned changes, code, tests, reviews, deployments and monitoring ([Factory](https://factory.ai/news/software-factory)). PostHog argues it's the station most factories are missing ([PostHog](https://newsletter.posthog.com/p/software-factories)).
-</Accordion>
-</Accordions>
+| Station | Its job | In practice |
+|---|---|---|
+| **Reproduce or analyse** | Prove the problem exists, so the factory doesn't "fix" bugs that aren't there | Astro's fix agent turns the reproduction into tests before it writes a fix ([InfoQ](https://www.infoq.com/news/2026/08/cloudflare-astro-ai-agents/)). Vercel's writes a probe to confirm that a feature is missing |
+| **Plan** | Break the work into buildable units | Common at the enterprise end, where a requirements document comes first. Lighter factories skip it for small fixes |
+| **Implement** | Edit, run tests, repeat until the checks pass | Usually one agent in an isolated sandbox: the part every coding agent already does |
+| **Verify** | Check against something the implementing agent didn't write | StrongDM's [holdout scenarios](/guide/goals/judges#holdout-scenarios). Astro ships a **preview release** and opens a PR only after the reporter confirms the fix |
+| **Review** | A second agent reads the diff, then a person approves | Both [Vercel](/guide/field-reports/vercel-ai-sdk) and [Stripe](/guide/field-reports/stripe-minions) keep the person |
+| **Merge and release** | Rebase, resolve conflicts, get the PR through CI, backport | Symphony shepherds PRs toward review. Vercel has a backport agent |
+| **Monitor** | Watch what shipped and feed problems back | Factory's [2.0 pitch](https://factory.ai/news/software-factory) is this closed loop. [PostHog](https://newsletter.posthog.com/p/software-factories) argues most factories lack it |
 
 ## One agent per station
 
-The strongest shared design choice: **many narrow agents beat one capable generalist.** [Vercel](/guide/field-reports/vercel-ai-sdk) considered a single agent with every skill and built one agent per task instead, because each is easier to test and debug.
-
-Factory's product moved the same way, from one generalist Droid to a coordinator handing work to role-specific Droids for code, review, docs, test and knowledge ([Masuda](https://daisuke.masuda.tokyo/article-2026-08-11-1401)). <Evidence level="secondary" />
+The most common design choice is **many narrow agents instead of one capable generalist**. [Vercel](/guide/field-reports/vercel-ai-sdk) considered a single agent with every skill and built one per task, because each is easier to test and debug. Factory's product also splits roles: a coordinator hands work to Code, Review, Test, Docs and Knowledge Droids ([Masuda](https://daisuke.masuda.tokyo/article-2026-08-11-1401)). <Evidence level="secondary" />
 
 ## State lives outside the agents
 
-Stations hand off through something durable and inspectable, never through one long shared context:
+Stations hand off through something durable that a person can inspect:
 
 | Factory | Where state lives |
 |---|---|
-| Cloudflare Astro | Issue **labels** as a state machine (`triage needed` … `fix verified`), plus a `report.md` file each subagent reads and appends to ([InfoQ](https://www.infoq.com/news/2026/08/cloudflare-astro-ai-agents/)) |
-| OpenAI Symphony | The **Linear board**. Each issue maps to a workspace; the orchestrator restarts agents that stall or crash ([Help Net Security](https://www.helpnetsecurity.com/2026/04/28/openai-symphony-codex-orchestration-linear/)) |
-| Gas Town | **Beads**, a git-backed issue ledger Yegge calls the atomic unit of work; "convoys" bundle related beads ([Yegge](https://steve-yegge.medium.com/gas-town-emergency-user-manual-cf0e4556d74b)) |
-| 8090 | A **knowledge graph** linking requirements, architecture and implementation ([Ry Walker](https://rywalker.com/research/8090-software-factory)) |
-| Vercel Board | A shared **message board** agents post to and read from ([Vercel](https://vercel.com/blog/introducing-vercel-board)) |
+| Cloudflare Astro | Issue **labels** as a state machine (`triage needed` … `fix verified`), plus a `report.md` file that carries findings between subagents ([InfoQ](https://www.infoq.com/news/2026/08/cloudflare-astro-ai-agents/)) |
+| OpenAI Symphony | The **Linear board**. Each open task gets a workspace, and the orchestrator restarts agents that stall or crash ([Help Net Security](https://www.helpnetsecurity.com/2026/04/28/openai-symphony-codex-orchestration-linear/)) |
+| Gas Town | **Beads**, a git-backed issue ledger ([Yegge](https://steve-yegge.medium.com/gas-town-emergency-user-manual-cf0e4556d74b)) |
+| Vercel Board | A shared **message board** that agents claim tasks from and report to ([Vercel](https://vercel.com/blog/introducing-vercel-board)) |
 
-This is the [context rot](/guide/versioning/skills-and-memory#context-rot) problem solved by brute force: if each station starts fresh and reads the ticket, nothing rots.
+This also limits [context rot](/guide/versioning/skills-and-memory#context-rot): each station starts fresh and reads the ticket.
 
-## Deterministic where possible, agentic where needed
+## Deterministic where possible, agentic where needed [#deterministic-first]
 
-Stripe calls its pipelines **[blueprints](/guide/field-reports/stripe-minions#blueprints)**: workflows in code where each step is either plain code or an agent. Linting and pushing never involve a model; fixing a CI failure does, within a limit of [two CI rounds](/guide/field-reports/stripe-minions#ci-rounds).
+Stripe's **[blueprints](/guide/field-reports/stripe-minions#blueprints)** are workflows in code where each step is either plain code or an agent. Linting and pushing never involve a model. GitHub gives the same advice for its Agentic Workflows: keep builds, tests and deployments in ordinary Actions, and use agents for work that needs interpretation ([FAQ](https://github.github.com/gh-aw/reference/faq/)). <Evidence level="primary" />
 
-Warp's [Open Factory Spec](/guide/factories/factory-as-code) also calls its workflow a **blueprint**, but goes the other way: its transitions between stages are "semantic rather than mechanistic", decided by an agent ([Warp](https://www.warp.dev/blog/factory-blueprints-a-new-format-for-defining-software-factories-as-code)). Same word, opposite default.
+Warp's [Open Factory Spec](/guide/factories/tools#open-factory-spec) uses the word "blueprint" for the opposite default: an agent decides which stage comes next.
 
-Inside a single repository the same rule applies one level down: the Verify station is cheaper and more trustworthy when the codebase answers most questions with deterministic checks. The [starter repo](/guide/versioning/starter-repo) is a template built that way.
+## How a run ends [#how-a-run-ends]
 
-The same instinct appears in GitHub's guidance for its Markdown-defined Agentic Workflows: use them for tasks that benefit from flexibility, **not** for core build and release processes that need strict reproducibility ([htek.dev](https://htek.dev/articles/github-agentic-workflows-hands-on-guide)).
-
-## How a run ends
-
-Vercel sorts every run into one of four outcomes, and only one of them ships ([Vercel](https://vercel.com/blog/building-a-software-factory-for-ai-sdk)):
+Vercel sorts every run into one of four outcomes, and only the first one ships ([Vercel](https://vercel.com/blog/building-a-software-factory-for-ai-sdk)): <Evidence level="primary" />
 
 <Defs
   items={[
     ['Success', 'The change is correct and goes to human review.'],
-    ['Flawed', 'The agent produced something wrong. Fix the factory: better prompts, context or eval cases.'],
-    ['Blocked', 'The agent lacked something it needed. Fix the environment: provision the missing access, data or tool.'],
-    ['Manual', 'The work needs a person. Hand it back.'],
+    ['Flawed', 'The agent produced the wrong thing. Fix the factory: better prompts, better context or a new eval case.'],
+    ['Blocked', 'The environment lacked something, such as a credential or a service. Provision it.'],
+    ['Manual', 'A boundary drawn on purpose: this work needs a person. Ask now and then whether it still does.'],
   ]}
 />
 
-The point of the taxonomy is that **failures are bug reports against the factory, not the product.** A flawed run isn't patched by hand and forgotten; it becomes a new eval case so the next run doesn't fail the same way. That's the loop *around* the factory, and it's what separates a factory from a cron job that calls an agent.
+The point is that **failures are bug reports against the factory, not the product**. A flawed run isn't patched by hand and forgotten. It becomes an eval case, so the next run doesn't fail the same way.

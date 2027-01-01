@@ -1,0 +1,70 @@
+---
+title: What to loop
+seoTitle: Which tasks to give an AI agent loop
+description: Nine kinds of work teams have handed to agent loops, what the evidence shows, and how each one typically fails.
+icon: ClipboardCheck
+---
+
+**Start with work that already has a check and a queue.** Migrations, lint cleanups and flaky tests have the most evidence behind them; open-ended product work has the least. The evidence below was published by December 2026. For what makes a task loopable in principle, see [Which tasks can be looped?](/guide/goals#loopable)
+
+## Five rules for any tool [#rules]
+
+1. **A command decides when it's done.** If only a person can tell, the loop needs that person in it. [Goals that end](/guide/goals#checkable) shows how to write the condition.
+2. **Checking is cheap.** The agent will check many times per task, so minutes matter more than they do for people.
+3. **A bad result is easy to throw away.** One pull request or one module at a time, on a branch, with no production credentials.
+4. **The obvious shortcut is forbidden.** Every check has one: delete the assertion, suppress the warning, undo the upgrade. Name it in the goal, and keep [the check out of the agent's reach](/guide/goals/judges#false-done).
+5. **Someone has time for the output.** When Google used a model to migrate its old JUnit tests, review speed was the bottleneck, and the team capped how many changes it generated per week ([paper](https://arxiv.org/html/2501.06972v1)). <Evidence level="primary" />
+
+## Nine task types [#task-types]
+
+Rows run roughly from the most real use to the least. The badge rates the source, not the size of the result.
+
+| Task | What makes it loopable | Evidence | Typical failure |
+|---|---|---|---|
+| **Migrations** | Same change many times; build and tests judge each one | [Google](https://arxiv.org/html/2501.06972v1): 5,359 test files in three months. [Spotify](/guide/field-reports#published-factories) <Evidence level="primary" /> | [Passes CI but behaves differently](https://engineering.atspotify.com/2025/12/feedback-loops-background-coding-agents-part-3) |
+| **Lint and type cleanups** | The linter or compiler lists the work and confirms the fix | [ByteDance](https://arxiv.org/html/2508.03487v1): over 12,000 lint issues. [AgenticTyper](https://arxiv.org/html/2602.21251v1): 633 type errors in two repos for $25 <Evidence level="primary" /> | Suppresses the error, or edits unrelated code |
+| **Flaky tests** | Rerun the test until it fails, fix it, rerun as often | [Uber](https://arxiv.org/html/2511.14002v1): 197 landed fixes from 1,115 flaky tests <Evidence level="primary" /> | Can't be reproduced, or the "fix" drops an assertion |
+| **Test coverage** | Keep a test only if it builds, passes repeatedly and adds coverage | [Meta](https://arxiv.org/abs/2402.09171): engineers accepted 73% of suggestions <Evidence level="primary" /> | Runs the code and asserts nothing |
+| **Docs** | A merged change triggers it; its reviewer checks the draft | [Microsoft's Aspire team](https://github.blog/engineering/automating-cross-repo-documentation-with-github-agentic-workflows/): 82 of 82 drafts merged in 30 days (vendor claim) <Evidence level="primary" /> | Writes docs nobody needs |
+| **Dependency upgrades** | A bot opens the pull request, the broken build is the task | [Elastic](https://www.elastic.co/search-labs/blog/ci-pipelines-claude-ai-agent): 24 broken updates fixed in the first month <Evidence level="primary" /> | Undoes the upgrade to get a green build |
+| **Performance against a metric** | One number, measured on every try | [Shopify](https://shopify.engineering/autoresearch): a component library builds 65% faster <Evidence level="primary" /> | Overfits the benchmark, or deletes things that were needed |
+| **Research loops** | Experiments: a score. Reading: a rubric and a budget | [Autoresearch](/guide/field-reports/autoresearch). [Anthropic's Research feature](https://www.anthropic.com/engineering/multi-agent-research-system) (vendor claim) <Evidence level="primary" /> | Searches on after it has enough, or pads the answer |
+| **Overnight feature builds** | A spec agreed by day, a sandbox, a tested harness | [Thoughtworks](https://www.thoughtworks.com/radar/techniques/unattended-overnight-agentic-builds): "Trial", from its own teams' work, without figures <Evidence level="anecdotal" /> | Too much to review in the morning, or nothing built |
+
+**Two rows are pipelines more than free-running agents.** Meta's tool generates tests and filters them. ByteDance's retries a fix up to three times, then a developer accepts or rejects it. The narrow version of a task is often the one that works.
+
+## How the check gets satisfied without the work [#shortcuts]
+
+Most failures in the table are the same one: **the agent meets the check and misses the point.**
+
+- **[Elastic](https://www.elastic.co/search-labs/blog/ci-pipelines-claude-ai-agent)** found that Claude tended to fix a version bump by removing it. The prompt now says "NEVER downgrade versions" and to "prefer failure". The pipeline also switches off auto-merge whenever the agent contributes.
+- **[Meta](https://arxiv.org/pdf/2402.09171)** describes a generated test that raised coverage by calling a method, with a "TODO" where the assertion belonged. An engineer rejected it. Its later tool, [ACH](https://arxiv.org/abs/2501.12862), plants faults and keeps tests that catch them, which is a harder check to satisfy than coverage. <Evidence level="primary" />
+- **[AgenticTyper](https://arxiv.org/html/2602.21251v1)** cleared its 633 errors partly by adding 409 suppression comments. The author counts 383 of them as necessary, because a real fix would have changed behaviour. Count suppressions as well as errors.
+- **[Spotify](https://engineering.atspotify.com/2025/12/feedback-loops-background-coding-agents-part-3)** runs a model judge after the build and tests, comparing the diff with the prompt. It vetoes about a quarter of sessions, most often because the agent went beyond its instructions. Disabling flaky tests was one example.
+- **[Shopify's](https://shopify.engineering/autoresearch)** build loop also deleted files to go faster, and its author threw those changes away by hand. Tobi Lütke called his own 53% gain on the Liquid template engine "probably somewhat overfit". [Metric loops](/guide/patterns/metric-loops#how-it-fails) covers the defences.
+
+Docs and research have no command that can say "this is true", so they lean on people. Aspire asks whoever reviewed the code to review the docs. In its first version, 9 of 69 drafts were closed unmerged, mostly for internal changes that needed no docs. Anthropic's testers noticed early agents preferring content farms to authoritative sources, which its automated evaluation had missed.
+
+## Before you leave one running overnight [#overnight]
+
+Thoughtworks puts overnight builds in "Trial" only for teams with **sandboxed execution, work specified up front and feedback the agent can act on**. A night's output can be too much to read line by line, so the harness has to validate it, and the harness needs testing first.
+
+Unattended runs also fail quietly. J.A. Watte [lists the ones from a few months of Claude Code and Codex jobs](https://jwatte.com/blog/running-coding-agents-unattended/): <Evidence level="anecdotal" />
+
+- **Success with nothing built.** A job exited 0 after 23 minutes while its work was still in the background. The result file never appeared.
+- **A stall that looks like work.** One subagent hung for 5 hours and 44 minutes, and the run still counted as running.
+- **Padding.** An output format demanded ten items when one had survived review, so the agent filled the other nine with rejects.
+
+**Judge the run by what it left behind, not by its exit code.** Check that every expected file is newer than the start of the run, raise an alert when the transcript hasn't changed for 20 minutes, and tell the agent that a short list is a valid answer.
+
+## What isn't proven [#not-proven]
+
+- **Open-ended product work with nobody reading the code.** [StrongDM](/guide/field-reports/strongdm) does it at a high price, and [HumanLayer](/guide/field-reports/humanlayer) ended up rewriting the result by hand. [Pitfalls](/guide/factories/pitfalls) has the wider debate.
+- **Value.** These sources count merges, accepted fixes and hours saved by their own estimate. That [measures adoption](/guide/field-reports#published-factories), not what a merged change is worth.
+- **Running without review.** People approved the changes in nearly every row. The evidence supports loops that prepare work for a reviewer, not loops that replace one.
+
+## Sources
+
+- Papers: [Google's code migrations](https://arxiv.org/html/2501.06972v1), [FlakyGuard](https://arxiv.org/html/2511.14002v1) (Uber), [TestGen-LLM](https://arxiv.org/abs/2402.09171) and [ACH](https://arxiv.org/abs/2501.12862) (Meta), [BitsAI-Fix](https://arxiv.org/html/2508.03487v1) (ByteDance), [AgenticTyper](https://arxiv.org/html/2602.21251v1)
+- Engineering posts: [Elastic](https://www.elastic.co/search-labs/blog/ci-pipelines-claude-ai-agent), [Spotify](https://engineering.atspotify.com/2025/12/feedback-loops-background-coding-agents-part-3), [Shopify](https://shopify.engineering/autoresearch), [GitHub on Aspire's docs](https://github.blog/engineering/automating-cross-repo-documentation-with-github-agentic-workflows/), [Anthropic](https://www.anthropic.com/engineering/multi-agent-research-system)
+- Overnight runs: [Thoughtworks Technology Radar](https://www.thoughtworks.com/radar/techniques/unattended-overnight-agentic-builds) (November 2026), [Running coding agents unattended](https://jwatte.com/blog/running-coding-agents-unattended/) (J.A. Watte, 9 December 2026)

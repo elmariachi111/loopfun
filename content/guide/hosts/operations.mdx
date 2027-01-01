@@ -11,17 +11,17 @@ Starting an agent on a hibernating host takes minutes. Keeping a few dozen of th
 Claude Code, Codex, Hermes and most other harnesses update themselves, or ship new versions weekly. A snapshot freezes whatever version was installed when it was taken. If you restore agents from different snapshots, they end up on mixed versions, each with slightly different loop behaviour.
 
 - **Bake versions into images or templates** and rebuild them on a schedule, instead of letting each machine self-update at random. kagent, for example, builds one snapshot per harness and wakes every agent from it, which takes about a minute the first time ([kagent](https://kagent.dev/docs/kagent/concepts/agent-substrate/)).
-- **Roll out like any deployment.** Move a few agents to the new image, watch their loops for a day, then move the rest.
+- **[Roll out in stages](/guide/factories/shipping#rollout).** Move a few agents to the new image, watch their loops for a day, then move the rest.
 - **Pin what the goal depends on**: model IDs, MCP server versions, and the harness's goal and judge settings ([Judges](/guide/goals/judges)).
 
 ## Secrets
 
 A memory snapshot captures **everything that was in RAM**, including any token the harness had loaded. A disk snapshot captures every key written to a dotfile. Snapshots are then stored, sometimes for weeks, and can be forked.
 
-- **Prefer credentials injected from outside the machine.** Docker Sandboxes' proxy adds credentials to outbound requests so the key never enters the VM. Sprites [connectors](https://docs.fly.io/sprites/concepts/connectors) keep the token out of the Sprite. Claude Code's cloud environments and Codex cloud route traffic through an egress proxy in the same way.
+- **Prefer credentials injected from outside the machine.** Docker Sandboxes' proxy adds them to outbound requests, so the key never enters the VM. Sprites [connectors](https://docs.fly.io/sprites/concepts/connectors), Claude Code's cloud environments and Codex cloud work in a similar way.
 - **Never write keys into shell profiles.** Some vendor quickstarts do this (`export …_API_KEY` appended to `~/.bashrc`). The key then lives in every snapshot and every fork.
-- **Use scoped, revocable tokens** per agent, such as Morph's agent tokens or per-sandbox access tokens, so one leaked snapshot doesn't expose your account.
-- **Check snapshot encryption and retention** with your host, the same way you would for a database backup.
+- **Use scoped, revocable tokens** per agent, so one leaked snapshot doesn't expose your account. Deploy keys shouldn't be on the machine at all ([separate deploy credentials](/guide/factories/shipping#credentials)).
+- **Check snapshot encryption and retention** with your host, as for a database backup.
 
 ## Expiry and runtime caps
 
@@ -37,7 +37,7 @@ Assume open connections die in the pause. Google's Agent Substrate docs say it p
 
 ## Observability
 
-Loops [fail quietly](/guide/shortcomings/reliability), and sleeping loops fail even more quietly: an agent that never wakes up looks exactly like an agent with nothing to do. Track, per agent:
+Loops [fail quietly](/guide/factories/reliability), and sleeping loops fail even more quietly: an agent that never wakes up looks exactly like an agent with nothing to do. Track, per agent:
 
 - **Wakes per day, and why** (webhook, schedule, manual). A sudden drop usually means a broken trigger, not a quiet week.
 - **Busy time per wake.** A creeping increase is an early sign of a goal going stale or a context growing without bound.
@@ -50,7 +50,7 @@ Sleeping machines are cheap enough to forget about. A fleet of abandoned agents 
 
 ## Further reading
 
-- [Security](/guide/shortcomings/security) and [A control plane for loop side effects](/guide/remedies/control-plane) on this site
+- [Security](/guide/factories/security) and [A control plane for loop side effects](/guide/remedies/control-plane) on this site
 - [Fly.io: keeping Sprites running](https://docs.fly.io/sprites/keeping-sprites-running)
 - [Blaxel: sandbox best practices](https://docs.blaxel.ai/Sandboxes/best-practices)
 - [Amazon Bedrock AgentCore pricing: hidden costs that bill while your agent idles](https://builder.aws.com/content/3KC60kJzFVDfHVxJ5CNecLZVPmA/amazon-bedrock-agentcore-pricing-hidden-costs-that-bill-while-your-agent-idles)

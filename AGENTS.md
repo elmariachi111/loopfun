@@ -18,7 +18,7 @@ The guide's intent:
 content/guide/                 all guide pages (MDX) + meta.json per folder (sidebar order)
   meta.json                    top-level sidebar: sections and "---Group---" separators
   index.mdx                    "Start here": landing cards for every section (numbered ①②…)
-  foundations/ goals/ patterns/ environments/ field-reports/   "Why loop" group
+  foundations/ goals/ patterns/ what-to-loop.mdx environments/ field-reports/   "Why loop" group
   versioning/                  "Repos and code" group
   factories/ hosts/            "Running factories" group
   shortcomings/ remedies/ idea-board.mdx   "What's still open" group

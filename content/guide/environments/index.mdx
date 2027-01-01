@@ -92,7 +92,7 @@ Nothing is portable between them. A goal lives in the Claude Code session, on th
 
 **What limits it.** The schedule, active hours, an option to wait until the agent is idle, and skipping runs whose checklist is empty. Each wake-up that isn't skipped costs a model call.
 
-**The risk to plan for** is persistent memory. A single email can plant instructions that a personal agent stores and later acts on ([arXiv 2607.05189](https://arxiv.org/abs/2607.05189)). <Evidence level="primary" /> See [Security](/guide/shortcomings/security), and [Ambient loops](/guide/patterns/ambient-loops) for the pattern.
+**The risk to plan for** is persistent memory. A single email can plant [a false memory](/guide/factories/security#memory-injection) that a personal agent stores and later acts on. See [Ambient loops](/guide/patterns/ambient-loops) for the pattern.
 
 </Tab>
 <Tab value="SDKs and DIY" keepMounted>
