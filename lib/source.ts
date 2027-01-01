@@ -18,6 +18,15 @@ const docs = defineDocs({
       // Optional search-result title, when the sidebar title is too short or playful to rank
       // ("Start here"). Only the <title> tag changes; the page heading and share card keep `title`.
       seoTitle: z.string().optional(),
+      // `snapshot`: products, prices, statuses; drifts within months. `evergreen`: concepts and stories.
+      status: z.enum(['snapshot', 'evergreen']),
+      // The day someone last opened the page's sources and compared its claims with them. Not the
+      // last edit: see "Checking sources" in AGENTS.md. YAML may hand over a Date, so normalise it.
+      sourcesChecked: z
+        .union([z.string(), z.date()])
+        .transform((value) => (value instanceof Date ? value.toISOString().slice(0, 10) : value))
+        .pipe(z.iso.date())
+        .optional(),
     }),
     postprocess: {
       includeProcessedMarkdown: true,

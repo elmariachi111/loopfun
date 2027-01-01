@@ -1,52 +1,57 @@
 ---
 title: Start here
 seoTitle: "Loop engineering guide: start here"
-description: A field guide to loop engineering. Design agentic loops, choose models, pick hosting, run software factories and plan for failure modes.
+description: A field guide to loop engineering. Three reading paths, for a first loop, for running agents at scale and for following the field.
 icon: Flag
+status: evergreen
 ---
 
-A field guide for people who already work with AI agents and want to design better **loops** around them. Each section collects patterns, hints and tools you can take into your own loops: how to phrase a goal a machine can check, which shapes recur, where loops run, what they cost, and what tends to break.
+A field guide for people who already work with AI agents and want better **loops** around them: programs that keep an agent working toward an outcome and decide, after every step, whether to go on. It covers how to phrase a goal a machine can check, which patterns recur, where loops run, what they cost and what breaks. Every claim links to its source, and command flags stay in each tool's own docs.
 
-Command flags live in each tool's own docs, linked from the pages. Every claim links to the source it came from.
+## Pick a path
 
-## Why loops matter now
+<Tabs items={["I'm setting up my first loop", 'I run agents at scale', 'I follow the field']}>
+<Tab value="I'm setting up my first loop">
 
-In a year and a half, an idea went from a joke to a product category: a bash one-liner in July 2025, a `/goal` command in Codex, Claude Code, Hermes and Antigravity during 2026, and a name, **loop engineering**, in June. The [timeline](/guide/environments#timeline) has the dates and sources.
+1. **[What is an agentic loop?](/guide/foundations/what-is-a-loop)** One cycle, a goal and a harness around it.
+2. **[What to loop](/guide/what-to-loop):** Nine kinds of work teams have handed to loops, with the evidence and the typical failure for each.
+3. **[Goals that end](/guide/goals):** Write a goal a machine can check.
+4. **[Judges and verification](/guide/goals/judges):** Decide who says it's done.
+5. **[Budgets, lifecycle and persistence](/guide/goals/budgets-and-lifecycle):** Cap it before it starts.
+6. **[Loop patterns](/guide/patterns):** Shapes to borrow, from Ralph to graphs.
+7. **[Shortcomings](/guide/shortcomings):** How loops fail and what helps.
 
-Loops are now standard harness features, and the hard questions have moved elsewhere: *how do you know the loop is done, what does it cost, and who reviews what it produced?*
+To start from code, fork the [factory starter repo](/guide/versioning/starter-repo).
 
-<Callout title="The working definition">
-  An agentic loop is a program that keeps an agent working toward an outcome by deciding, after every
-  step, whether to continue. Almost everything interesting about loops is in how that decision gets made.
-</Callout>
+</Tab>
+<Tab value="I run agents at scale">
 
-## Where to go
+1. **[Software factories](/guide/factories):** When loops become infrastructure.
+2. **[Inside the factory](/guide/factories/anatomy):** Triggers, stations and gates.
+3. **[Hosting](/guide/hosts):** Machines that sleep between tasks, and what survives.
+4. **[Tokens, plans and cost](/guide/factories/tokens-and-cost):** What a run costs and who pays.
+5. **[Security of unattended loops](/guide/factories/security):** Injection, secrets and sandbox escape.
+6. **[Versioning and guardrails](/guide/versioning):** History that keeps the reasons, and checks in code.
+7. **[Shipping agent changes](/guide/factories/shipping):** From a green check to production.
 
-<Cards>
-  <Card icon={<span>①</span>} title="Foundations" href="/guide/foundations/what-is-a-loop" description="What a loop is: one cycle, a goal and a harness around it, the four layers and the building blocks." />
-  <Card icon={<span>②</span>} title="Goals that end" href="/guide/goals" description="Write a goal a machine can check, decide who judges it, and give it a budget. Most open problems sit here." />
-  <Card icon={<span>③</span>} title="Patterns" href="/guide/patterns" description="Ralph, maker/checker, metric loops, standing goals, graphs: shapes to borrow and recombine." />
-  <Card icon={<span>④</span>} title="State of the art" href="/guide/environments" description="How Claude Code, Codex, Hermes, Google's Antigravity, OpenClaw and the SDKs run loops today, and how the practice got here." />
-  <Card icon={<span>⑤</span>} title="Hosting" href="/guide/hosts" description="Where agents run: hosts that sleep between tasks, what survives, what it costs, and how to run a harness on one." />
-  <Card icon={<span>⑥</span>} title="Software factories" href="/guide/factories" description="When loops become infrastructure: triggers, stations, leverage, tools, cost and shipping." />
-  <Card icon={<span>⑦</span>} title="Versioning and guardrails" href="/guide/versioning" description="What a repo needs when agents write most of it: history that keeps the reasons, reviewable memory and checks in code." />
-  <Card icon={<span>⑧</span>} title="Shortcomings" href="/guide/shortcomings" description="How loops fail, what helps today and what is still open, plus the human bottleneck and the debate." />
-  <Card icon={<span>⑨</span>} title="Stories from the trenches" href="/guide/field-reports" description="Real loops, told once each: what worked, what broke, what it cost. Add yours." />
-</Cards>
+</Tab>
+<Tab value="I follow the field">
 
-<Callout title="Want something to run, not just read?">
-  The [software factory starter repo](/guide/versioning/starter-repo) turns this guide's lessons into a forkable web app:
-  deterministic quality gates, agent hooks that won't let "done" pass while checks are red, a guard against weakened
-  tests, and evals that measure whether any of it helps. [Use the template on GitHub](https://github.com/elmariachi111/loopfun-software-factory-template).
-</Callout>
+1. **[State of the art](/guide/environments):** How the tools run loops today, who uses them, and the [timeline](/guide/environments#timeline).
+2. **[The debate](/guide/shortcomings/the-debate):** The claims for and against.
+3. **[Stories from the trenches](/guide/field-reports):** Real loops: what worked, what broke, what it cost.
+4. **[Tools and vendors](/guide/factories/tools):** Who sells a factory.
+5. **[The human bottleneck](/guide/shortcomings/humans):** Review, understanding and fatigue.
+6. **[Research agenda](/guide/research-agenda):** Every open problem in one list.
 
-Looking for a first task? [What to loop](/guide/what-to-loop) lists nine kinds of work teams have handed to loops, with the evidence and the typical failure for each.
+</Tab>
+</Tabs>
 
-Short on time? Read [What is an agentic loop?](/guide/foundations/what-is-a-loop), [Goals that end](/guide/goals) and [Shortcomings](/guide/shortcomings), in that order, then sketch your own loop against them.
+The sidebar has every page. The [glossary](/guide/glossary) explains the terms.
 
 ## Reading the evidence
 
-The 2026 discourse about loops is loud and young. Much of it consists of practitioner blogs, vendor content and posts on X. Where a claim rests on thin ground, you'll see a badge:
+Much of what is written about loops comes from practitioner blogs, vendors and posts on X. A badge shows how strong a claim's source is:
 
 - <Evidence level="primary" /> the vendor's own docs or engineering blog, or a paper
 - <Evidence level="secondary" /> reported by others, not checked against the original
@@ -55,14 +60,12 @@ The 2026 discourse about loops is loud and young. Much of it consists of practit
 
 The one [academic study of the practice](/guide/environments#adoption-study) so far found no systematic evidence for the claimed benefits.
 
-<Callout type="warn" title="Before you rely on a number">
-  - **Follow the link.** Pages summarize their sources; where a detail matters, read the original.
-  - **Dates, versions and prices disagree** between sources. Many are SEO content or vendor blogs with a stake in the topic.
-  - **Tools change weekly.** State of the art and the host pages are snapshots and will drift.
-</Callout>
+### Sources checked [#sources-checked]
 
-All sources are collected in the [source library](/guide/sources).
+**The guide is a snapshot from January 2027.** Some pages carry a date under their title. On that day, someone opened the sources the page rests on and compared the claims with them. It isn't the date of the last edit. A page without a date hasn't had that full check.
+
+Tools and prices change weekly, so follow the link before you rely on a number. All sources are in the [source library](/guide/sources).
 
 ## Add what you know
 
-The most useful additions come from people who run loops. [Share your story](/guide/field-reports) so we can learn from each other. Every page also has links to improve it or start a discussion.
+Ran a loop? [Share your story](/guide/field-reports), wins and failures alike. Every page also has links to improve it or start a discussion.

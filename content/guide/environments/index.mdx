@@ -1,12 +1,14 @@
 ---
 title: State of the art
 seoTitle: "Agent goal loops compared: Claude Code, Codex, Hermes and more"
-description: "How Claude Code, Codex, Hermes, Antigravity, OpenClaw and the SDKs run loops in December 2026, who uses them, and how it got here."
+description: "How Claude Code, Codex, Hermes, Antigravity, OpenClaw and the SDKs run loops in January 2027, who uses them, and how it got here."
 icon: BookOpenText
+status: snapshot
+sourcesChecked: 2027-01-01
 ---
 
-<Callout type="info" title="Snapshot: December 2026">
-  Researched in December 2026. These tools ship weekly and defaults change between releases, so check each vendor's docs
+<Callout type="info" title="Snapshot: January 2027">
+  Checked in January 2027. These tools ship weekly and defaults change between releases, so check each vendor's docs
   before relying on a detail.
 </Callout>
 
@@ -64,7 +66,7 @@ Nothing is portable between them. A goal lives in the Claude Code session, on th
 
 **Gates run before the judge.** A quality gate is a shell command that must exit 0 before the goal can complete. Failing output becomes the next prompt, and each gate gets three retries by default. Because an agent can turn a gate green by editing the test, a gate can **freeze** files: if they change, it fails.
 
-**What stops it.** A budget of 250 turns by default, after which the goal pauses. If the judge itself errors, the verdict is *continue*, so that budget is the real backstop. Money limits sit elsewhere: a cost ceiling per [delegation call](https://hermes-agent.nousresearch.com/docs/user-guide/features/delegation) and a per-chat spend limit for [paid MCP tools](https://hermes-agent.nousresearch.com/docs/user-guide/features/mcp).
+**What stops it.** A budget of 250 turns by default, after which the goal pauses. If the judge itself errors, the verdict is *continue*, so that budget is the real backstop. Other limits sit elsewhere: an optional iteration cap for [delegated subagents](https://hermes-agent.nousresearch.com/docs/user-guide/features/delegation) and a per-chat spend limit for [paid MCP tools](https://hermes-agent.nousresearch.com/docs/user-guide/features/mcp).
 
 **Goal or kanban.** `/goal` stays in one session and never fans out. Many tasks with dependencies or handoffs belong on the [kanban board](https://hermes-agent.nousresearch.com/docs/user-guide/features/kanban), where a single card can run its own goal loop. Recurring work goes to cron.
 
@@ -79,7 +81,7 @@ Nothing is portable between them. A goal lives in the Claude Code session, on th
 
 **Around it.** `/schedule` wakes the agent within a conversation and `/automation` sets up background runs. `/swarm` splits a task among agents and adds a verifier that reads the diffs and runs the tests ([docs](https://antigravity.google/docs/swarm/)). `/teamwork` runs agent teams for hours or days ([announcement](https://blog.google/innovation-and-ai/technology/developers-tools/antigravity-teamwork-multi-agent/)). [Graphs and teams](/guide/patterns/graphs-and-teams) covers when that pays off.
 
-**Consolidation.** Antigravity replaces Gemini CLI and Jules, which shuts down on 31 December 2026 ([migration guide](https://antigravity.google/docs/migration/jules/)).
+**Consolidation.** Antigravity replaces Gemini CLI and Jules, which was due to shut down on 31 December 2026 ([migration guide](https://antigravity.google/docs/migration/jules/)).
 
 </Tab>
 <Tab value="OpenClaw" keepMounted>
@@ -102,7 +104,7 @@ Nothing is portable between them. A goal lives in the Claude Code session, on th
 | Route | You get | You build |
 |---|---|---|
 | **Shell loop** around `claude -p` or `codex exec` ([Ralph](/guide/patterns/ralph)) | Full control and transparency | Stop conditions, budgets, state |
-| **Agent SDKs** ([Claude](https://claude.com/resources/articles/building-agents-with-the-claude-agent-sdk), [OpenAI](https://openai.com/index/the-next-evolution-of-the-agents-sdk/)) | A production inner loop | The outer loops |
+| **Agent SDKs** ([Claude](https://www.anthropic.com/engineering/building-agents-with-the-claude-agent-sdk), [OpenAI](https://openai.com/index/the-next-evolution-of-the-agents-sdk/)) | A production inner loop | The outer loops |
 | **Managed runtimes** ([Anthropic](https://anthropic.com/engineering/managed-agents), [Google](https://blog.google/innovation-and-ai/technology/developers-tools/managed-agents-gemini-api/)) | Durable sessions and sandboxes; prices in [Fleet economics](/guide/hosts/fleet-economics) | Goals and triggers |
 | **Graph frameworks** ([LangGraph](https://github.com/langchain-ai/langgraph)) | Checkpointed state you can resume | Nodes and their stop logic |
 
@@ -147,7 +149,8 @@ Loops moved out of user hacks and **into the harness**: first a shell one-liner,
 
 - **14 July 2025.** Geoffrey Huntley describes [Ralph](https://ghuntley.com/ralph/), a coding agent in an endless shell loop ([the pattern](/guide/patterns/ralph)).
 - **28 July 2025.** Anthropic announces **weekly limits** for Claude subscribers, to curb use "continuously in the background, 24/7". They take effect on **28 August** ([TechCrunch](https://techcrunch.com/2025/07/28/anthropic-unveils-new-rate-limits-to-curb-claude-code-power-users/)). <Evidence level="secondary" />
-- **November 2025.** Anthropic ships Ralph as a Claude Code plugin built on a Stop hook ([commit](https://github.com/anthropics/claude-code/commit/68f90e05dd919b626c43351624fd0dc10c70b341)), and publishes [Effective harnesses for long-running agents](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents). Steinberger releases the project later named [OpenClaw](https://en.wikipedia.org/wiki/Peter_Steinberger_(programmer)).
+- **November 2025.** Anthropic publishes [Effective harnesses for long-running agents](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents). Peter Steinberger starts the weekend project later named [OpenClaw](https://openclaw.ai/blog/introducing-openclaw).
+- **December 2025.** Anthropic releases Ralph as an official Claude Code plugin built on a Stop hook ([DreamHost](https://www.dreamhost.com/blog/ralph-wiggum/)). <Evidence level="secondary" />
 
 ### Early 2026: harnesses
 
@@ -160,7 +163,7 @@ Loops moved out of user hacks and **into the harness**: first a shell one-liner,
 ### Mid 2026: a name and a backlash
 
 - **June 2026.** Steinberger: "You should be designing loops that prompt your agents." Boris Cherny, head of Claude Code: "I don't prompt Claude anymore." Addy Osmani quotes both in the essay that spreads the term [**loop engineering**](https://addyosmani.com/blog/loop-engineering/) (7 June). Andrew Ng describes [three nested loops](https://www.deeplearning.ai/the-batch/issue-359) (26 June), and Anthropic publishes [Getting started with loops](https://claude.com/resources/articles/getting-started-with-loops) (30 June).
-- **July 2026.** Critics call it a buzzword for a `while` loop, and "[graph engineering](https://towardsdatascience.com/graph-engineering-for-ai-agents-from-prompts-and-loops-to-workflows/)" briefly trends. See [The debate](/guide/shortcomings/the-debate).
+- **July 2026.** Critics call it a buzzword for a `while` loop, and "[graph engineering](https://wec.wiline.com/docs/news/loop-engineering-graph-engineering-what-survives/)" briefly trends. See [The debate](/guide/shortcomings/the-debate).
 - **August 2026.** The [adoption study](#adoption-study) appears. Antigravity's [Teamwork](https://blog.google/innovation-and-ai/technology/developers-tools/antigravity-teamwork-multi-agent/) runs agent teams for hours or days.
 
 ### Late 2026: consolidation
@@ -172,4 +175,4 @@ Loops moved out of user hacks and **into the harness**: first a shell one-liner,
 
 - Vendor docs: [Claude Code goals](https://code.claude.com/docs/en/goal) and [hooks](https://code.claude.com/docs/en/hooks), [Codex long-running work](https://learn.chatgpt.com/docs/long-running-work), [Hermes persistent goals](https://hermes-agent.nousresearch.com/docs/user-guide/features/goals), [Antigravity goal command](https://antigravity.google/docs/commands/goal/), [OpenClaw automation](https://docs.openclaw.ai/automation)
 - Research: [Loop Engineering: Building Blocks, Adoption, and Impact](https://arxiv.org/abs/2608.21884)
-- Community guides to each tool are in the [source library](/guide/sources#tool-guides)
+- Everything else this page cites is in the [source library](/guide/sources#why-loop)

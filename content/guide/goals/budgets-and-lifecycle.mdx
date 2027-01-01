@@ -2,6 +2,7 @@
 title: Budgets, lifecycle and persistence
 description: Every goal needs a way to end without success, a set of states it moves through, and somewhere to live between sessions.
 icon: Hourglass
+status: evergreen
 ---
 
 Meeting the goal is only one way a loop can end. **Every goal also needs a budget, a rule for giving up when progress stalls, a way to wait without spending, and a place to live between sessions.** In the [plan, act, check, decide cycle](/guide/foundations/what-is-a-loop#cycle), these are the parts of Decide that aren't "met".
@@ -14,7 +15,7 @@ A **budget** ends the loop when the goal is impossible, the judge is broken or t
 |---|---|---|---|
 | **Turns** | Hermes `goals.max_turns`, Ralph `--max-iterations`, "or stop after 20 turns" in a Claude Code condition | Simple and predictable | One turn can cost 5k or 500k tokens |
 | **Tokens** | Codex `goals.max_goal_token_budget`; goals have no configured limit unless you set it ([config reference](https://developers.openai.com/codex/config-reference)) <Evidence level="primary" /> | Closer to real cost | Says nothing about price or time |
-| **Money** | A cost ceiling per [Hermes delegation call](/guide/environments#hermes) | What finance actually cares about | Needs pricing awareness in the harness |
+| **Money** | Claude Code `--max-budget-usd` in print mode, checked against an estimate ([CLI reference](https://code.claude.com/docs/en/cli-reference)) <Evidence level="primary" /> | What finance actually cares about | Spend can pass the cap |
 | **Time** | [Autoresearch](/guide/field-reports/autoresearch) gives every experiment 5 minutes | Natural for metric loops; makes runs comparable | Wastes slack or cuts work short |
 
 **What happens when the budget runs out** matters as much as the cap. Codex injects a prompt telling the model to summarise progress and remaining work instead of starting something new. That makes it a soft stop: one expensive turn can overshoot the cap ([Daniel Vaughan](https://codex.danielvaughan.com/2026/05/07/codex-cli-goal-command-persisted-long-horizon-workflows-pause-resume-budget/)). Hermes pauses the goal and waits for you to resume. Both keep the work done so far. <Evidence level="secondary" />

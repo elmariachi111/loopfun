@@ -27,7 +27,7 @@ Conventions: page paths are relative to `content/guide/` unless they start with 
 | [Duty-cycle cost model](#duty-cycle-model) | Fleet economics (#32, built) | arithmetic on primary rates | 0 |
 | [Serving models locally](#local-inference) | `factories/models.mdx#local-inference` (#35, built) | primary; Raschka's measurements anecdotal | 0 |
 | [Self-hosted sandboxes](#self-hosted-sandboxes) | `factories/models.mdx#self-hosting` (#35, built) | primary | 0 |
-| [Ralph origin story](#ralph-origin) | `/guide/patterns/ralph#origin` (built, #27) | primary | 6 |
+| [Ralph origin story](#ralph-origin) | `/guide/patterns/ralph#origin` (built, #27) | primary | 3 |
 | [Mori article and graph engineering](#graph-engineering) | `/guide/patterns/graphs-and-teams#graph-engineering` (built, #27) | anecdotal | 11 |
 | [SlopCodeBench](#slopcodebench) | `/guide/goals/judges#slopcodebench` (built, #27) | primary | 3 |
 | [Holdout scenarios](#holdout-scenarios) | `/guide/goals/judges#holdout-scenarios` (built, #27) | primary | 2 |
@@ -119,15 +119,15 @@ Conventions: page paths are relative to `content/guide/` unless they start with 
 - **Home:** `/guide/patterns/ralph#origin` (built in #27).
 - **Source:** Geoffrey Huntley, *Ralph Wiggum as a "software engineer"*, https://ghuntley.com/ralph/
 - **Evidence:** primary.
-- **Retold on (6):** `foundations/what-is-a-loop.mdx` (the one-liner and a link), `environments/index.mdx` (`#timeline`, one line), `index.mdx` (one clause), `glossary.mdx`, `app/(home)/page.tsx`. Listed in `sources.mdx`.
+- **Retold on (3):** `foundations/what-is-a-loop.mdx` (the one-liner and a link), `environments/index.mdx` (`#timeline`, one line), `glossary.mdx`. Listed in `sources.mdx`.
 
 ### graph-engineering
 
 - **Fact:** The "graph engineering" wave after Peter Steinberger's "loops or graphs" post (18 July 2026) and Hamel Husain's "Loop Engineering Is Dead. Enter Graph Engineering", both described as jokes; LangGraph as state machines since January 2024. Also Mori's X article *Harness, Loop and Graph* (12 December 2026): the L0 to L5 ladder, the graph design rules, and the terms stall exit, `done_when`, join rule, undo-price gate and decay check.
-- **Home:** `/guide/patterns/graphs-and-teams` (built in #27). Anchors: `#graph-engineering` (the wave), `#ladder` (Mori's rungs and the decay check), `#design-rules` (join rule, undo-price gate). `foundations/harness-loop-graph` was merged in here.
+- **Home:** `/guide/patterns/graphs-and-teams` (built in #27). Anchors: `#graph-engineering` (the wave), `#ladder` (Mori's rungs and the decay check), `#design-rules` (join rule, pricing gates by the cost of undoing). `foundations/harness-loop-graph` was merged in here.
 - **Source:** the wave: https://wec.wiline.com/docs/news/loop-engineering-graph-engineering-what-survives/ and https://www.louisbouchard.ai/graph-engineering-explained/. LangGraph: https://blog.langchain.com/langgraph/. Mori: https://x.com/0xjmori/status/2131733742292963674
 - **Evidence:** secondary for the wave, anecdotal for Mori.
-- **Retold on (11):** `foundations/what-is-a-loop.mdx` (`#harness-loop-graph`, the three-part split), `goals/judges.mdx` (`#feedback-not-verdicts`), `goals/index.mdx` (one sentence on `done_when`), `goals/budgets-and-lifecycle.mdx` ([stall exit](#stall-exit), home), `factories/reliability.mdx` (six pathologies), `shortcomings/the-debate.mdx` (one clause, links the home), `environments/index.mdx` (`#timeline`), `glossary.mdx` (graph engineering, plus Mori's five terms, each labelled as one practitioner's). Listed in `sources.mdx`.
+- **Retold on (11):** `foundations/what-is-a-loop.mdx` (`#harness-loop-graph`, the three-part split), `goals/judges.mdx` (`#feedback-not-verdicts`), `goals/index.mdx` (one sentence on `done_when`), `goals/budgets-and-lifecycle.mdx` ([stall exit](#stall-exit), home), `factories/reliability.mdx` (six pathologies), `shortcomings/the-debate.mdx` (one clause, links the home), `environments/index.mdx` (`#timeline`), `glossary.mdx` (graph engineering, plus four of Mori's terms, each labelled as one practitioner's). Listed in `sources.mdx`.
 
 ### slopcodebench
 
@@ -219,7 +219,7 @@ Conventions: page paths are relative to `content/guide/` unless they start with 
 - **Home:** `field-reports/autoresearch.mdx` (built, #29).
 - **Source:** https://github.com/karpathy/autoresearch and https://github.com/karpathy/nanochat. The 700 and Lütke's figures: Fortune, https://fortune.com/2026/03/17/andrej-karpathy-loop-autonomous-ai-agents-future/
 - **Evidence:** primary for the setup and the 11%; secondary for the 700; anecdotal for Lütke.
-- **Still retold on:** `patterns/metric-loops.mdx`, `patterns/index.mdx` (#27).
+- **Mentioned on:** `patterns/metric-loops.mdx` (the setup, as the example of the pattern; the results stay on the home page).
 - **Links to the home:** `goals/budgets-and-lifecycle.mdx`, `shortcomings/the-debate.mdx`. `environments/index.mdx` has a one-line timeline entry.
 
 ### home-lab

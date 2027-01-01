@@ -3,10 +3,12 @@ title: Fleet economics
 seoTitle: "AI agent hosting costs compared"
 description: "What an agent costs to host at a given duty cycle, for one agent or a hundred, and why the meter matters more than the rate."
 icon: Scale
+status: snapshot
+sourcesChecked: 2027-01-01
 ---
 
-<Callout type="info" title="Snapshot: December 2026">
-  Rates were read from the vendors' own pricing pages on 25 December 2026. Several of these products are in beta or
+<Callout type="info" title="Snapshot: January 2027">
+  Rates were read from the vendors' own pricing pages on 1 January 2027. Several of these products are in beta or
   public preview. Check before quoting.
 </Callout>
 
@@ -55,7 +57,7 @@ An awake agent spends most of its time waiting for the model, so what counts is 
 |---|---|---|
 | **CPU and memory used** | [Sprites](https://fly.io/sprites) ($0.0385 per CPU-hour, $0.021875 per GB-hour), [AgentCore](https://aws.amazon.com/bedrock/agentcore/pricing/) ($0.1276, $0.0169 on Arm), [Modal](https://modal.com/docs/guide/sandbox-resources) ($0.1419 per physical core, $0.024; billed on your request if that's higher) | Agents that mostly wait on the model |
 | **CPU used, memory allocated** | [DigitalOcean](https://www.digitalocean.com/pricing/harness-runtime) ($0.044, $0.0095), [Cloudflare Sandbox](https://developers.cloudflare.com/containers/pricing/) ($0.072, $0.009), [Vercel](https://vercel.com/docs/sandbox/pricing) ($0.128, $0.0212) | The same, with a small machine |
-| **The reserved machine** | [E2B](https://e2b.dev/pricing) and [Daytona](https://www.daytona.io/pricing) ($0.0504 per vCPU, $0.0162 per GiB), [Blaxel](https://blaxel.ai/pricing) ($0.0414 per GB of memory, CPU included), [Morph](https://cloud.morph.so/pricing) ($0.05 per unit of 1 vCPU and 4 GB) | Busy, CPU-heavy work |
+| **The reserved machine** | [E2B](https://e2b.dev/pricing) and [Daytona](https://www.daytona.io/pricing) ($0.0504 per vCPU, $0.0162 per GiB, on demand), [Blaxel](https://blaxel.ai/pricing) ($0.0414 per GB of memory, CPU included), [Morph](https://cloud.morph.so/pricing) ($0.05 per unit of 1 vCPU and 4 GB) | Busy, CPU-heavy work |
 | **Running session time** | [Claude Managed Agents](https://platform.claude.com/docs/en/about-claude/pricing) ($0.08 an hour) | Not thinking about machine size |
 | **Awake time of a 128 MB object** | [Cloudflare Agents](https://developers.cloudflare.com/durable-objects/platform/pricing/) ($12.50 per million GB-seconds) | Agents written for the platform |
 | **A monthly plan** | [MyClaw](https://myclaw.ai/pricing) ($20 to $200), [Unikraft](https://unikraft.com/pricing) ($0 to $199, by number of running and standby instances) | Busy agents, predictable bills |

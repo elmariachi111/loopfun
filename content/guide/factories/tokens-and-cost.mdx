@@ -3,10 +3,12 @@ title: Tokens, plans and cost
 seoTitle: "What AI agent loops cost in tokens"
 description: "What a loop burns and why, when a subscription beats an API key, who sells cheaper tokens, and a monthly estimate you can redo."
 icon: Coins
+status: snapshot
+sourcesChecked: 2027-01-01
 ---
 
-<Callout type="info" title="Snapshot: December 2026">
-  Prices, plan limits and terms were read from the vendors' own pages on 25 December 2026. They change monthly. Check
+<Callout type="info" title="Snapshot: January 2027">
+  Prices, plan limits and terms were read from the vendors' own pages on 1 January 2027. They change monthly. Check
   before quoting.
 </Callout>
 
@@ -54,7 +56,7 @@ With a subscription the binding constraint is **the weekly limit**, not dollars.
 | ChatGPT [Pro](https://help.openai.com/en/articles/9793128-about-chatgpt-pro-plans) ($100, $200 or $500) | No | Yes |
 
 - **The allowance isn't published in tokens,** so you can't work out in advance whether a loop fits. With an API key every token has a list price, and your spend and rate limits are the ceiling.
-- **Everything shares one allowance.** Claude and Claude Code draw on the same limits, and so do ChatGPT and Codex. An overnight loop can use up tomorrow's working day: users of both report emptying a week in a day or two ([Claude Code #9424](https://github.com/anthropics/claude-code/issues/9424), [#76006](https://github.com/anthropics/claude-code/issues/76006), [Codex, on DEV](https://dev.to/melonape/codex-ate-my-weekly-limit-in-a-day-what-people-are-actually-doing-about-it-af1)). <Evidence level="anecdotal" />
+- **Everything shares one allowance.** Claude and Claude Code draw on the same limits, and so do ChatGPT and Codex. An overnight loop can use up tomorrow's working day: users of both report emptying a week in a day or two ([Claude Code #9424](https://github.com/anthropics/claude-code/issues/9424), [Codex, on DEV](https://dev.to/melonape/codex-ate-my-weekly-limit-in-a-day-what-people-are-actually-doing-about-it-af1)). <Evidence level="anecdotal" />
 - **Scripts count too.** Signed in with a plan, `claude -p` and the Agent SDK [draw from the subscription](https://support.claude.com/en/articles/15036540-use-the-claude-agent-sdk-with-your-claude-plan). Max and Ultra also include [$100 and $200 of monthly API credit](https://platform.claude.com/docs/en/about-claude/api-credits-for-subscribers), which covers the Agent SDK with an API key but not Claude Code.
 - **The cache differs.** Claude Code keeps the main conversation's cache for [an hour on a plan and five minutes on an API key](https://code.claude.com/docs/en/prompt-caching), unless you change it. The [estimate](#monthly-estimate) shows what that is worth.
 

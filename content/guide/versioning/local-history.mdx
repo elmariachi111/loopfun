@@ -2,6 +2,8 @@
 title: Local history and provenance
 description: "Undo for anything an agent does, one workspace per attempt, and the session behind each commit: jj, GitButler, Entire, git-ai."
 icon: Undo2
+status: snapshot
+sourcesChecked: 2027-01-01
 ---
 
 Two gaps open up on the machine where an agent works. Git drops most of what happens **between** commits, and it never records **why** a commit exists. Local-history tools close the first gap: no intermediate state is lost, any mistake can be undone, and several agents can work side by side. Provenance tools close the second: for any commit or line, they can say which agent wrote it, from which prompt. Nearly everything here still pushes to an ordinary git remote.
@@ -21,7 +23,7 @@ Instead of recording only commits, these tools record **every change to the repo
 | Approach | How it works |
 |---|---|
 | **[Git worktrees](https://code.claude.com/docs/en/worktrees)** | The default. Each agent gets its own checkout of the same repository on its own branch. Built into Claude Code. |
-| **[container-use](https://github.com/dagger/container-use)** (Dagger) | An MCP server that gives each agent a container plus a git branch. Development has slowed. |
+| **[container-use](https://github.com/dagger/container-use)** (Dagger) | An MCP server that gives each agent a container plus a git branch. The repository is archived and no longer maintained, so treat it as a design to copy. |
 | **[Turso AgentFS](https://docs.turso.tech/agentfs/introduction)** | A copy-on-write overlay filesystem. The project is the read-only base and every write lands in one SQLite file, so a checkpoint is a file copy and discarding a session means deleting a file. |
 | **VM and sandbox forks** | Fork the whole machine, memory included, and hand one snapshot to N agents (see [Hosting](/guide/hosts#the-trade-offs-behind-the-table)). |
 

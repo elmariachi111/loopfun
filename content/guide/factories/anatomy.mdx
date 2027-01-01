@@ -2,6 +2,8 @@
 title: Inside the factory
 description: What starts a run, which events deserve one, the stations most factories share, and the four ways a run can end.
 icon: Workflow
+status: evergreen
+sourcesChecked: 2027-01-01
 ---
 
 A coding agent waits for a person to type. **A factory waits for something to happen**, then moves the work through a line of narrow stations. Each station is a small loop with one job, and the state that joins them lives outside any agent's context.
@@ -21,8 +23,8 @@ Schedules can carry a lot of volume without any agent. Spotify's Fleet Managemen
 Wiring a webhook to an agent is easy. **Deciding which events deserve a run is the hard part.**
 
 - **Classify first.** Vercel built issue classification before any agent wrote code.
-- **Filter noisy signals.** One public spec acts on a Sentry alert only for server errors and unhandled exceptions with at least 3 events or 2 affected users within an hour, and on CI failures only on the main branch ([MYOS](https://github.com/ahmedtvmer/MYOS/issues/585)). <Evidence level="anecdotal" />
-- **Don't fire twice.** Webhook providers retry. Acknowledge at once, queue the event and deduplicate, or one alert starts two agents ([background-agents PR](https://github.com/ColeMurray/background-agents/pull/2632)). <Evidence level="anecdotal" />
+- **Filter noisy signals.** One public spec acts on a Sentry alert only for server errors and unhandled exceptions with at least 3 events or 2 affected users within an hour (a regression always counts), and on CI failures only on the main branch ([MYOS](https://github.com/ahmedtvmer/MYOS/issues/585)). <Evidence level="anecdotal" />
+- **Don't fire twice.** Webhook providers retry. Acknowledge at once, do the work in the background and deduplicate, or one alert starts two agents ([background-agents PR](https://github.com/ColeMurray/background-agents/pull/2632)). <Evidence level="anecdotal" />
 - **Send judgment calls back.** OpenAI says ambiguous problems may still need an engineer in an interactive session ([InfoWorld](https://www.infoworld.com/article/4164173/openais-symphony-spec-pushes-coding-agents-from-prompts-to-orchestration.html)).
 
 Every trigger also carries text that a stranger may have written. Treat it as [hostile input](/guide/factories/security#prompt-injection).
@@ -57,7 +59,7 @@ Stations hand off through something durable that a person can inspect:
 |---|---|
 | Cloudflare Astro | Issue **labels** as a state machine (`triage needed` … `fix verified`), plus a `report.md` file that carries findings between subagents ([InfoQ](https://www.infoq.com/news/2026/08/cloudflare-astro-ai-agents/)) |
 | OpenAI Symphony | The **Linear board**. Each open task gets a workspace, and the orchestrator restarts agents that stall or crash ([Help Net Security](https://www.helpnetsecurity.com/2026/04/28/openai-symphony-codex-orchestration-linear/)) |
-| Gas Town | **Beads**, a git-backed issue ledger ([Yegge](https://steve-yegge.medium.com/gas-town-emergency-user-manual-cf0e4556d74b)) |
+| Gas Town | **Beads**, an issue tracker for agents built on the versioned database Dolt ([repo](https://github.com/gastownhall/beads)) |
 | Vercel Board | A shared **message board** that agents claim tasks from and report to ([Vercel](https://vercel.com/blog/introducing-vercel-board)) |
 
 This also limits [context rot](/guide/versioning/skills-and-memory#context-rot): each station starts fresh and reads the ticket.

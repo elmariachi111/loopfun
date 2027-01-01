@@ -196,7 +196,7 @@ The visual style only works with the matching voice. If you have the repo, read 
 - **Short paragraphs, bold the key phrase,** tables for comparisons.
 - **Honest about sources, sure of the page.** Tag weak sources with `<Evidence />`; leave out what can't be confirmed instead of writing "we couldn't confirm". No sections about how a page fits the rest of the guide.
 - **Community voice, not a company's.** No "our repo", "our take" or "we recommend": say "this guide" or "the maintainers", or just state the point. An inclusive "we" for everyone running loops is fine.
-- Every page needs frontmatter `title`, `description` and a Lucide `icon`, and must be listed in its folder's `meta.json`.
+- Every page needs frontmatter `title`, `description`, a Lucide `icon` and a `status` (`snapshot` or `evergreen`), and must be listed in its folder's `meta.json`.
 - **One home per fact.** A figure, quote or story is told in full on one page and linked everywhere else. Check `research/canonical-facts.md` and `grep -rn` before retelling anything.
 - **Single-source pages stay short.** A page built on one source stays under ~800 words, says so in its first paragraph, and is a case file unless the source is primary research.
 

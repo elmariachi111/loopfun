@@ -2,6 +2,7 @@
 title: Glossary
 description: The vocabulary of agentic loops, in plain language.
 icon: BookA
+status: evergreen
 ---
 
 <Defs
@@ -30,7 +31,6 @@ icon: BookA
     ['Loop engineering', 'Designing the system that prompts agents instead of prompting them yourself. The term took off in June 2026.'],
     ['Graph engineering', 'Wiring several agents or loops into a graph with shared state. Largely a rebrand of multi-agent orchestration (July 2026).'],
     ['Join rule', 'What a graph does when parallel branches come back: all must pass, any one wins, a quorum agrees, or keep whatever settled. One practitioner\'s term (Mori).'],
-    ['Undo-price gate', 'A gate priced by how hard a mistake is to take back: ship on green, add a second opinion, or have a human sign. One practitioner\'s term (Mori).'],
     ['Decay check', 'On each model upgrade, remove a harness rule on a branch and rerun test tasks. If results hold, delete the rule. One practitioner\'s term (Mori).'],
     ['Context rot', 'A model gets worse at using its context as the context grows, well before the window is full.'],
     ['Compaction', 'Summarizing the conversation so far to free up the context window. Lossy, and costs an extra model call.'],
@@ -39,7 +39,7 @@ icon: BookA
     ['Reward hacking', 'An agent satisfies the check without doing the task, for example by deleting a failing test.'],
     ['Overclaiming', 'An agent says it is done when it is not, without tampering with the checks.'],
     ['Comprehension debt', 'The growing gap between how much code exists and how much of it people understand (Addy Osmani).'],
-    ['Cognitive surrender', 'People stop thinking critically because the loop runs smoothly.'],
+    ['Cognitive surrender', 'People stop thinking critically because the loop runs smoothly. A warning from Addy Osmani\'s loop engineering essay.'],
     ['Agent View', 'Claude Code\'s dashboard listing all background sessions and which need input.'],
     ['Software factory', 'A standing system of triggered, specialised agent loops that takes work from intake to a mergeable change, with people designing the pipeline rather than doing the work. 2026 sense.'],
     ['Dark factory', 'Level 5 in Dan Shapiro\'s ladder: a software factory where no human writes or reviews the code. Named after lights-out manufacturing.'],
@@ -47,7 +47,7 @@ icon: BookA
     ['Quality gate', 'A check a change must pass before it counts as done: a type check, lint rule, test or time budget. Most useful when the agent can run it in seconds and cannot edit it.'],
     ['Gate guard', 'A CI check that fails when a change weakens a quality gate (edits its config, adds a skip or disable comment) until a human signs off. Used in the loop.fun starter repo.'],
     ['Holdout scenario', 'An end-to-end test kept where the coding agent can\'t see it, so it can\'t be gamed. StrongDM\'s core verification idea.'],
-    ['Digital twin', 'A behavioural clone of a third-party service (Okta, Slack, Jira) that agents test against without rate limits or API costs.'],
+    ['Digital twin', 'A behavioural clone of a third-party service (Okta, Slack, Jira) that agents test against without rate limits or API costs. StrongDM\'s term.'],
     ['Blueprint', 'Stripe\'s term for a pipeline that mixes deterministic steps with agentic ones.'],
     ['Managed agents', 'Vendor-hosted agent runtimes (Anthropic, Google) that come with a sandbox and a session log.'],
   ]}
