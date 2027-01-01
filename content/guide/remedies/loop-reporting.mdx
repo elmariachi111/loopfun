@@ -52,14 +52,14 @@ These are the loop failures that keep recurring. Each one can be computed from a
 | Detector | Signal | Why it matters |
 |---|---|---|
 | **Repetition** | Identical tool + normalized arguments, divided by total tool calls. One guide suggests investigating above 0.3 and treating 0.5 as a near-certain loop ([OptScale](https://optscale.ai/blog/runaway-agents-loops-drift-recursion)). <Evidence level="anecdotal" /> | [Thrashing](/guide/shortcomings/reliability#stuck-loops) |
-| **Poll spin** | Continuations while the external state they wait on hasn't changed | The [173-continuation](/guide/shortcomings/cost#the-numbers-people-cite) wait |
-| **Context re-read tax** | Input tokens per iteration rising while output and progress stay flat; falling cache-hit rate | The dominant [cost](/guide/shortcomings/cost) of long loops |
+| **Poll spin** | Continuations while the external state they wait on hasn't changed | The [173-continuation](/guide/factories/tokens-and-cost#codex-goal-burn) wait |
+| **Context re-read tax** | Input tokens per iteration rising while output and progress stay flat; falling cache-hit rate | The dominant [cost](/guide/factories/tokens-and-cost) of long loops |
 | **Diminishing returns** | No change in diff, metric, tests or task list for M iterations | The [AgentLoop](https://arxiv.org/abs/2609.33315) stopping signal |
 | **Judge overhead** | Share of spend going to evaluation rather than work | A strong judge can quietly double the bill |
-| **Ping-pong** | Two agents alternately answering each other with no external change | The 264-hour livelock |
-| **Idle standing goals** | Heartbeats or routines that end in "nothing to do" for weeks | [Standing goals go stale](/guide/goals/standing-goals#standing-goals-go-stale) |
+| **Ping-pong** | Two agents alternately answering each other with no external change | The [$47,000 ping-pong](/guide/field-reports/ping-pong) |
+| **Idle standing goals** | Heartbeats or routines that end in "nothing to do" for weeks | [Stale goals](/guide/patterns/ambient-loops#stale-goals) |
 | **Fan-out** | Sub-agent calls per iteration trending up | Hidden multiplier on cost |
-| **Tier mismatch** | Deferrable steps billed at standard rates | Money left on the table; see [off-peak tokens](/guide/remedies/off-peak-tokens) |
+| **Tier mismatch** | Deferrable steps billed at standard rates | Money left on the table; see [cheaper tiers](/guide/factories/tokens-and-cost#cheaper-tiers) |
 
 Each detector should come with a **dollar figure** ("this goal spent $31 in iterations that changed nothing"), because that's what makes people act on it.
 
@@ -82,8 +82,8 @@ The queue ranks runs by roughly **blast radius × uncertainty**: a "claimed" out
 
 Two headline metrics fall out of this:
 
-- **Cost per verified achievement.** Tokens and dollars divided by goals that passed an independent check. The metric [Cost](/guide/shortcomings/cost) argues for.
-- **False-done rate.** The share of "claimed" outcomes that later fail verification. The most direct measure of the [verification](/guide/shortcomings/verification) problem.
+- **Cost per verified achievement.** Tokens and dollars divided by goals that passed an independent check. See [Controls that work](/guide/factories/tokens-and-cost#controls-that-work).
+- **False-done rate.** The share of "claimed" outcomes that later fail verification. The most direct measure of the [verification](/guide/goals/judges#false-done) problem.
 
 ## The low-hanging version
 

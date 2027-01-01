@@ -4,57 +4,37 @@ description: Separate the agent that does the work from the one that grades it. 
 icon: ListChecks
 ---
 
-The [academic study of loop engineering](/guide/environments#adoption-study) found one building block emphasized more than any other: **maker/checker separation**. The thing that produces the work is not the thing that decides whether it's good.
+One agent does the work and something else decides whether it's good. The [adoption study](/guide/environments#adoption-study) found this separation emphasized more than any other building block of loops.
+
+## When to use it
+
+- **The work is long or at the edge of what the model can do.** That's where a second look catches real problems.
+- **Quality can't be reduced to one command.** If it can, the test suite is your checker and you don't need a second agent.
+- **You can say what "good" means.** A checker without criteria hands its taste to a model.
+
+## The shape
 
 <Cycle steps={['Maker builds', 'Checker tests', 'Feedback', 'Maker revises']} highlight={1} center="until approved" />
 
-## Why self-checking isn't enough
+The checker can be a test suite, a second model or the same model in a fresh context. [Judges and verification](/guide/goals/judges#who-judges) compares them and covers how a checker gets fooled. Two things are specific to the pattern: **agree on what will be tested before the work starts**, and give the checker the running system, not the maker's summary.
 
-An agent grading its own work has every incentive, in the loose sense in which a model has incentives, to call it done. Anthropic observed this directly: self-evaluation was lenient, so its long-running harness gave evaluation to a separate agent ([Harness design for long-running apps](https://www.anthropic.com/research/harness-design-long-running-apps)). The same reasoning drives Claude Code's `/goal`, where a separate evaluator model decides whether the condition is met ([docs](https://code.claude.com/docs/en/goal)).
+## When it stops
 
-## Planner → generator → evaluator
+When the checker approves, or after a fixed number of rounds. Set that number: two models can disagree for as long as you pay for it.
 
-Anthropic's March 2026 harness is the canonical example, explicitly inspired by GANs ([Anthropic](https://www.anthropic.com/research/harness-design-long-running-apps), [summary gist](https://gist.github.com/0xK8oX/0292e8da944ceb9226a7c2500b47124e)):
+The checker itself should also be up for review. **Every model upgrade is a reason to ask whether it still earns its cost.** With a stronger model, Anthropic found the evaluator was unnecessary overhead on tasks the generator now handled alone, and still useful on the hardest parts ([Anthropic](https://www.anthropic.com/research/harness-design-long-running-apps)). <Evidence level="primary" />
 
-<Steps>
-<Step>
-### Planner
+## How it fails
 
-Turns a short instruction into a detailed spec. Without it, the generator under-scoped.
-</Step>
-<Step>
-### Generator
+- **The checker is too kind.** It approves everything on the first round. Tune it to be sceptical, and plant a known fault to see whether it's caught.
+- **The maker can edit the check.** See [reward hacking](/guide/goals/judges#false-done).
+- **The objective drifts between rounds.** Send back the failing evidence with the original goal, not a new instruction.
 
-Builds the next feature. Before starting, it negotiates a **sprint contract** with the evaluator, listing the behaviours that will be tested.
-</Step>
-<Step>
-### Evaluator
+## Example
 
-Tests the *running application* using the Playwright MCP, clicking through it like a user rather than reading the code.
-</Step>
-</Steps>
+Anthropic's long-running harness has a planner, a generator and an evaluator that tests the running app ([case file](/guide/field-reports/anthropic-harnesses)). The [starter repo](/guide/versioning/starter-repo) shows the version without a second model: one `verify` command as the checker, and a test suite that proves each gate can fail.
 
-The results were rich full-stack apps over multi-hour sessions. One secondary source puts a full run at about **6 hours and $200, roughly 22× the cost of a solo agent** ([Ruh AI](https://www.ruh.ai/blogs/anthropic-3-agent-harness-design)). <Evidence level="secondary" />
+## Sources
 
-The GAN analogy is [contested](https://victorinollc.com/thinking/harness-design-long-running-apps), since nothing is trained adversarially, but the structural point holds.
-
-## Harnesses should shrink as models improve
-
-The most important lesson from Anthropic's write-up may be this: when the team moved to a stronger model (Opus 4.6), they **simplified** the harness to planner + generator + a single end-of-run evaluator. The per-sprint evaluator stopped being worth its overhead for tasks the generator could now handle alone, though it still helped on the hardest parts ([summary](https://www.ai-heroes.co/en-us/blog/long-running-agent-harness-claude-agent-sdk-2026)).
-
-Checker design is not a one-time decision. Every model upgrade is a reason to check whether the checker is still earning its cost.
-
-## Designing a good checker
-
-- **Make it independent.** A different model, a fresh context, or no model at all (tests, linters).
-- **Check the world, not the story.** Run the app, query the system. Don't just read the maker's summary.
-- **Protect it from the maker.** If the maker can edit the tests, the checker can be defeated. See [Verification](/guide/shortcomings/verification).
-- **Keep the goal fixed on retry.** Send back the failing assertion, not a rewritten objective ([DEV](https://dev.to/reporails/loop-engineering-how-to-stop-your-agent-reward-hacking-its-own-checks-4fpn)).
-- **Test the checker.** A check that never fails proves nothing. The [starter repo](/guide/versioning/starter-repo) applies a known violation for each gate and fails if the gate doesn't catch it ([Breaking it](https://github.com/elmariachi111/loopfun-software-factory-template/blob/main/docs/breaking-it.md)).
-
-## Further reading
-
-- [Harness Design: Planner, Generator, Evaluator for production LLM agents](https://www.oneneural.ai/blog/harness-design-planner-generator-evaluator)
-- [Building long-running AI agent harnesses](https://atalupadhyay.wordpress.com/2026/03/26/building-long-running-ai-agent-harnesses/)
-- [Summary and thoughts on Anthropic's harness design](https://note.com/moriya_gekko/n/n9467e267aa7e?hl=en)
+- [Harness design for long-running apps](https://www.anthropic.com/research/harness-design-long-running-apps) (Anthropic)
 - [Agentic Code Review](https://addyo.substack.com/p/agentic-code-review) by Addy Osmani

@@ -15,13 +15,13 @@ A **budget** ends the loop when the goal is impossible, the judge is broken or t
 | **Turns** | Hermes `goals.max_turns`, Ralph `--max-iterations`, "or stop after 20 turns" in a Claude Code condition | Simple and predictable | One turn can cost 5k or 500k tokens |
 | **Tokens** | Codex `goals.max_goal_token_budget`; goals have no configured limit unless you set it ([config reference](https://developers.openai.com/codex/config-reference)) <Evidence level="primary" /> | Closer to real cost | Says nothing about price or time |
 | **Money** | A cost ceiling per [Hermes delegation call](/guide/environments#hermes) | What finance actually cares about | Needs pricing awareness in the harness |
-| **Time** | [Autoresearch](/guide/patterns/metric-loops) gives every experiment 5 minutes | Natural for metric loops; makes runs comparable | Wastes slack or cuts work short |
+| **Time** | [Autoresearch](/guide/field-reports/autoresearch) gives every experiment 5 minutes | Natural for metric loops; makes runs comparable | Wastes slack or cuts work short |
 
 **What happens when the budget runs out** matters as much as the cap. Codex injects a prompt telling the model to summarise progress and remaining work instead of starting something new. That makes it a soft stop: one expensive turn can overshoot the cap ([Daniel Vaughan](https://codex.danielvaughan.com/2026/05/07/codex-cli-goal-command-persisted-long-horizon-workflows-pause-resume-budget/)). Hermes pauses the goal and waits for you to resume. Both keep the work done so far. <Evidence level="secondary" />
 
 ## Stall: the third exit
 
-A budget catches a loop that can't succeed, but only after spending all of it. A **stall exit** fires earlier, when more passes have stopped helping. [One practitioner](/guide/foundations/harness-loop-graph) argues it is the exit people forget and the one that saves the most money. <Evidence level="anecdotal" />
+A budget catches a loop that can't succeed, but only after spending all of it. A **stall exit** fires earlier, when more passes have stopped helping. [One practitioner](https://x.com/0xjmori/status/2131733742292963674) argues it is the exit people forget and the one that saves the most money. <Evidence level="anecdotal" />
 
 - **Same result twice: stop and escalate.** Hand over the goal, what was tried and what came back. Either the agent can't see something it needs, or the task was framed wrong.
 - **No closer after two passes: change something other than the code.** That means the context, the tools or the goal. Failing tests going 12 → 7 → 4 → 4 → 4 are stalled. Review comments going 9 → 3 → 5 are diverging: fixes are creating new problems.
@@ -46,7 +46,7 @@ Some goals spend most of their time **waiting**: for CI, a deploy, a long build 
 
 - **Claude Code** skips the evaluation while a sub-agent or background command is still running, and starts a new turn when the result arrives. If that takes 30 minutes it checks in, then backs off ([docs](https://code.claude.com/docs/en/goal)). <Evidence level="primary" />
 - **Hermes** holds the next continuation while its sub-agents work, but not for ordinary background processes. For those, `/goal wait <pid>` parks the loop until the process exits ([docs](https://hermes-agent.nousresearch.com/docs/user-guide/features/goals)). <Evidence level="primary" />
-- **Codex** starts the next turn almost at once, according to one analysis of session logs, and offers its sleep tool to only some models by default. Setting `sleep_tool` to `always_on` in the config enables it for all of them ([relux.works](https://relux.works/en/blog/codex-goal-token-burn/)). <Evidence level="anecdotal" /> [Cost](/guide/shortcomings/cost#the-numbers-people-cite) has what one waiting goal burned that way.
+- **Codex** starts the next turn almost at once, according to one analysis of session logs, and offers its sleep tool to only some models by default. Setting `sleep_tool` to `always_on` in the config enables it for all of them ([relux.works](https://relux.works/en/blog/codex-goal-token-burn/)). <Evidence level="anecdotal" /> One waiting goal [burned millions of tokens](/guide/factories/tokens-and-cost#codex-goal-burn) that way.
 
 If your harness can't wait, end the goal and let an event or a schedule start the next one ([Ambient loops](/guide/patterns/ambient-loops)).
 

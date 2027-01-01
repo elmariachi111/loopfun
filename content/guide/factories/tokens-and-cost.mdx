@@ -1,0 +1,120 @@
+---
+title: Tokens, plans and cost
+seoTitle: "What AI agent loops cost in tokens"
+description: "What a loop burns and why, when a subscription beats an API key, who sells cheaper tokens, and a monthly estimate you can redo."
+icon: Coins
+---
+
+<Callout type="info" title="Snapshot: December 2026">
+  Prices, plan limits and terms were read from the vendors' own pages on 25 December 2026. They change monthly. Check
+  before quoting.
+</Callout>
+
+**A loop's bill is mostly the number of model calls times the context each one re-reads.** The big savings come from fewer calls, smaller contexts and a warm prompt cache, before anyone compares price lists. Tokens also dwarf hosting, typically "by an order of magnitude or more" ([Agent SDK hosting](https://code.claude.com/docs/en/agent-sdk/hosting)). <Evidence level="primary" />
+
+## What a loop burns, and why
+
+- **Every step re-sends the conversation.** Turn 30 pays for turns 1 to 29 again, minus the cache discount. A Gartner figure, quoted second-hand, is 5 to 30 times a chatbot's tokens per task ([Spheron](https://www.spheron.network/blog/agentic-ai-inference-cost-2026/)). <Evidence level="secondary" />
+- **Waiting turns into polling** when the harness can't sleep. See [Pacing](/guide/goals/budgets-and-lifecycle#pacing-what-a-goal-costs-while-it-waits).
+- **Ambient loops pay to find nothing,** unless a cheap check runs before the model does.
+- **Sub-agents start cold.** In Claude Code each one builds [its own prompt cache](https://code.claude.com/docs/en/prompt-caching) instead of reading its parent's.
+
+### A goal that waits by spinning [#codex-goal-burn]
+
+The best-documented case is one team's analysis of its own Codex sessions, July to September 2026 ([relux.works](https://relux.works/en/blog/codex-goal-token-burn/)). <Evidence level="anecdotal" />
+
+- An orchestrator in goal mode **waited for its child agents**. Goal mode started a new turn 0.03 seconds after each one ended: **173 continuations in 48 minutes**, with 120,000 to 470,000 tokens re-read per model call and 149 million input tokens in total. A provider error (429) stopped it.
+- **52 of 3,808 sessions used goal mode, and they consumed half of all input tokens.**
+- When a $200 ChatGPT Pro account ran out of its weekly limit, that typically took **about a day**.
+
+The 48-minute run is an extreme: its third-party model sent malformed tool calls, which disabled the longer waits. Two other sessions still burned 20 and 83 million input tokens per hour of waiting. The authors' fixes: enable the sleep tool, wait for all children in one call, budget every goal. On supported models, [Codex](/guide/environments#codex) now has a mode that can rest between checks.
+
+### What a multi-agent harness costs [#multi-agent-cost]
+
+Anthropic ran the same prompt through one agent and through its [planner, generator and evaluator harness](/guide/field-reports/anthropic-harnesses) ([post](https://www.anthropic.com/research/harness-design-long-running-apps)): <Evidence level="primary" />
+
+| | Duration | Cost | Result |
+|---|---|---|---|
+| Single agent | 20 min | $9 | The game's core feature was broken |
+| Full harness | 6 h | $200 | "Over 20x more expensive", and clearly better output |
+
+A later, simpler version of the harness, on a newer model and a different app, took just under 4 hours and $124.70. The author's rule: an evaluator is worth its cost when the task sits **beyond what the model does reliably alone**.
+
+## Subscription or API key? [#plan-limits]
+
+With a subscription the binding constraint is **the weekly limit**, not dollars. Anthropic announced weekly limits on 28 July 2025, effective 28 August, citing people who ran Claude Code "continuously in the background, 24/7" ([TechCrunch](https://techcrunch.com/2025/07/28/anthropic-unveils-new-rate-limits-to-curb-claude-code-power-users/)). <Evidence level="secondary" />
+
+**Use a plan for your own loops, and an API key for CI, servers, products and anything shared.** Plan limits today: <Evidence level="primary" />
+
+| Plan, per month | Five-hour limit | Weekly limit |
+|---|---|---|
+| Claude [Pro](https://support.claude.com/en/articles/8325606-what-is-the-pro-plan) ($20), [Max](https://support.claude.com/en/articles/11049741-what-is-the-max-plan) ($100) | Yes | Yes |
+| Claude [Ultra](https://support.claude.com/en/articles/17728952-what-is-the-ultra-plan) ($200, formerly Max 20x) | No, once the account is verified | Yes |
+| ChatGPT [Plus](https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan) ($20) | Yes | Yes |
+| ChatGPT [Pro](https://help.openai.com/en/articles/9793128-about-chatgpt-pro-plans) ($100, $200 or $500) | No | Yes |
+
+- **The allowance isn't published in tokens,** so you can't work out in advance whether a loop fits. With an API key every token has a list price, and your spend and rate limits are the ceiling.
+- **Everything shares one allowance.** Claude and Claude Code draw on the same limits, and so do ChatGPT and Codex. An overnight loop can use up tomorrow's working day: users of both report emptying a week in a day or two ([Claude Code #9424](https://github.com/anthropics/claude-code/issues/9424), [#76006](https://github.com/anthropics/claude-code/issues/76006), [Codex, on DEV](https://dev.to/melonape/codex-ate-my-weekly-limit-in-a-day-what-people-are-actually-doing-about-it-af1)). <Evidence level="anecdotal" />
+- **Scripts count too.** Signed in with a plan, `claude -p` and the Agent SDK [draw from the subscription](https://support.claude.com/en/articles/15036540-use-the-claude-agent-sdk-with-your-claude-plan). Max and Ultra also include [$100 and $200 of monthly API credit](https://platform.claude.com/docs/en/about-claude/api-credits-for-subscribers), which covers the Agent SDK with an API key but not Claude Code.
+- **The cache differs.** Claude Code keeps the main conversation's cache for [an hour on a plan and five minutes on an API key](https://code.claude.com/docs/en/prompt-caching), unless you change it. The [estimate](#monthly-estimate) shows what that is worth.
+
+**What the terms say about unattended use** <Evidence level="primary" />
+
+- **Anthropic.** Plan limits "assume ordinary, individual usage". Products and services should use API keys, and nobody may route other people's requests through plan credentials ([legal page](https://code.claude.com/docs/en/legal-and-compliance)). Your own scripts and CI may use a [long-lived plan token](https://code.claude.com/docs/en/authentication).
+- **OpenAI.** "The right way to authenticate automation is with an API key." Running as your ChatGPT account is documented as an advanced option for [trusted private runners](https://learn.chatgpt.com/docs/auth/ci-cd-auth). Sharing credentials and reselling access are [prohibited](https://help.openai.com/en/articles/9793128-about-chatgpt-pro-plans).
+
+## Batch, flex and off-peak prices [#cheaper-tiers]
+
+Work that can wait costs less. Prices are relative to the same vendor's standard rate. <Evidence level="primary" />
+
+| Tier | Who | Price | The catch |
+|---|---|---|---|
+| **Batch** | [Anthropic](https://platform.claude.com/docs/en/build-with-claude/batch-processing), [OpenAI](https://developers.openai.com/api/docs/guides/batch.md), [Google](https://ai.google.dev/gemini-api/docs/batch-api), [Bedrock](https://aws.amazon.com/bedrock/pricing/), [Mistral](https://docs.mistral.ai/inference/batch-processing) | 50% off | Up to 24 hours at the first three. Anthropic says most finish within an hour |
+| **Completion windows** | [OpenAI](https://developers.openai.com/api/docs/guides/background.md) background mode, public beta | 30% off within 2 hours, 40% off within 8 | Selected models. Standard requests can't reuse the cache these create |
+| **Flex** | [Gemini](https://ai.google.dev/gemini-api/docs/flex-inference) (preview), [Bedrock](https://docs.aws.amazon.com/bedrock/latest/userguide/service-tiers-inference.md), [OpenAI](https://developers.openai.com/api/docs/guides/flex-processing.md) (older models) | 50% off | Requests can be refused or evicted, so the loop must retry. **OpenAI is winding its version down** |
+| **Off-peak** | [DeepSeek](https://api-docs.deepseek.com/quick_start/pricing) | Half the peak rate | Peak is 01:00 to 04:00 and 06:00 to 10:00 UTC, Monday to Friday, except Chinese public holidays |
+| **Cheapest provider** | [OpenRouter `:floor`](https://openrouter.ai/docs/guides/routing/model-variants/floor) | Varies | Sorts by price and admits flex endpoints. Changing provider can lose the cache |
+| **Fast or priority** (the inverse) | [OpenAI](https://developers.openai.com/api/docs/pricing.md), [Anthropic](https://platform.claude.com/docs/en/about-claude/pricing), [Gemini](https://ai.google.dev/gemini-api/docs/priority-inference), [Bedrock](https://aws.amazon.com/bedrock/pricing/) | 2× on current OpenAI and Anthropic models that offer it, 1.75 to 2× on Gemini, 1.75× on Bedrock | Only for steps that block a person |
+
+**Batch fits single calls,** such as judges, evals and nightly sweeps. A loop that needs a tool result before its next call would wait for a new batch every turn. Flex and completion windows suit those better. [Off-peak tokens](/guide/remedies/off-peak-tokens) proposes a router that picks the tier from a deadline.
+
+## A worked monthly estimate [#monthly-estimate]
+
+List prices for Claude Sonnet 5.6, per million tokens: input $2, output $10, cache read $0.10, cache write $2.50 (five minutes) or $4 (one hour) ([pricing](https://platform.claude.com/docs/en/about-claude/pricing)). <Evidence level="primary" /> The workloads are assumptions, not measurements. Replace them with your own.
+
+**A heartbeat.** It wakes every 30 minutes (1,440 times a month), reads 40,000 tokens of instructions and memory, and writes 2,000, in one model call. That is 57.6M tokens in and 2.88M out.
+
+| Setup | Input | Output | Month |
+|---|---|---|---:|
+| No cache | 57.6 × $2 = $115.20 | 2.88 × $10 = $28.80 | **$144** |
+| Five-minute cache, expired at every wake | 57.6 × $2.50 = $144.00 | $28.80 | **$173** |
+| One-hour cache, kept warm by each wake | 57.6 × $0.10 + one write of $0.16 = $5.92 | $28.80 | **$35** |
+| No cache, but a script skips 9 of 10 wakes | 5.76 × $2 = $11.52 | 0.288 × $10 = $2.88 | **$14** |
+
+**A nightly goal.** It runs 22 nights a month, 60 model calls a night, with 100,000 tokens of context on average and 1,000 tokens of output per call. Of the 6M input tokens a night, 0.16M are new and the rest are re-read.
+
+| Setup | Input per night | Output per night | Month |
+|---|---|---|---:|
+| Five-minute cache, warm | 0.16 × $2.50 + 5.84 × $0.10 = $0.98 | 0.06 × $10 = $0.60 | **$35** |
+| No cache | 6 × $2 = $12.00 | $0.60 | **$277** |
+
+Two things follow. **The cache matters more than the tier:** a 50% discount that breaks a 95% cache discount loses money. And **a wake interval longer than the cache lifetime pays for a cache it never reads.** On Claude Opus 5.6 every price here doubles.
+
+## Controls that work
+
+1. **Set a hard cap in the harness.** [Budgets](/guide/goals/budgets-and-lifecycle#budgets-the-second-exit) compares turns, tokens, money and time. [Hermes](/guide/environments#hermes) stops at a default number of turns, [Codex](/guide/environments#codex) takes an optional token budget, and [Claude Code](/guide/environments#claude-code) goals and [Antigravity](/guide/environments#google) have no default cap. In scripts, `claude -p` accepts a [dollar limit](https://code.claude.com/docs/en/cli-reference) that includes sub-agents.
+2. **Set a second cap at the provider.** Harness figures are estimates. A [workspace spend limit](https://code.claude.com/docs/en/costs) doesn't depend on them.
+3. **Wake on events, and check before calling a model.** An exit code is free.
+4. **Keep the prefix stable.** A change to the instructions or tool definitions invalidates the cache after it.
+5. **Stop on [stall](/guide/goals/budgets-and-lifecycle#stall-the-third-exit)** before the budget is gone.
+6. **Route by step:** a cheap judge, a strong planner ([Match the model to the step](/guide/factories/models#routing)).
+7. **Track cost per verified result,** not tokens. A cheap loop that never finishes isn't cheap.
+
+**Overspending can also be an attack.** "Denial of wallet" means steering an agent into long, pointless tool chains ([Sondera](https://blog.sondera.ai/p/ai-agent-token-costs-security-risk)). <Evidence level="secondary" /> Caps limit the damage; [Security](/guide/shortcomings/security) covers the cause.
+
+## Sources
+
+- Prices: [Anthropic](https://platform.claude.com/docs/en/about-claude/pricing), [OpenAI](https://developers.openai.com/api/docs/pricing.md), [Gemini](https://ai.google.dev/gemini-api/docs/pricing), [Bedrock](https://aws.amazon.com/bedrock/pricing/), [DeepSeek](https://api-docs.deepseek.com/quick_start/pricing)
+- Plans: [Claude Code on a plan](https://support.claude.com/en/articles/11145838-use-claude-code-with-your-pro-max-or-ultra-plan), [Codex pricing](https://learn.chatgpt.com/docs/pricing)
+- [Why Codex burns a weekly limit in a day](https://relux.works/en/blog/codex-goal-token-burn/), Relux Works
+- [Harness design for long-running apps](https://www.anthropic.com/research/harness-design-long-running-apps), Anthropic

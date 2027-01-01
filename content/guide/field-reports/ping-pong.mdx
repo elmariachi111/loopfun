@@ -1,0 +1,44 @@
+---
+title: The $47,000 ping-pong
+description: Two agents asked each other for clarification for 11 days. No step limit, no spending cap, and a bill that looked like growth.
+icon: ReceiptText
+caseFile: true
+---
+
+Two agents in a four-agent system kept answering each other for 11 days, and the bill came to $47,000. The story surfaced in early November 2025 and has one origin: a [member-only article on Towards AI](https://pub.towardsai.net/we-spent-47-000-running-ai-agents-in-production-heres-what-nobody-tells-you-about-a2a-and-mcp-5f845848de33) by Teja Kusireddy. The details here follow two published summaries of it, from [Tech Startups](https://techstartups.com/2025/11/14/ai-agents-horror-stories-how-a-47000-failure-exposed-the-hype-and-hidden-risks-of-multi-agent-systems/) and [ZenML](https://www.zenml.io/llmops-database/production-deployment-challenges-and-infrastructure-gaps-for-multi-agent-ai-systems). <Evidence level="anecdotal" />
+
+## Who
+
+The team behind GetOnStack. **Interests to know about:** according to ZenML, the article goes on to present GetOnStack's own platform for running multi-agent systems safely, so the story doubles as its sales pitch.
+
+## The loop
+
+A research tool for market data with four LangChain-style agents: research, analysis, verification and summary. They worked by sending each other messages, with no orchestrator above them.
+
+The analysis agent asked the verification agent for clarification. The verifier replied with more instructions, the analyst expanded its answer and asked for confirmation, and the verifier requested changes. **Each message was a reasonable reply to the one before it.** Nothing in the system could tell that the pair as a whole was getting nowhere.
+
+## The setup
+
+There was no step limit, stop condition, spending cap, alert or shared state. The system had worked in development and in its first weeks in production.
+
+## The numbers
+
+- **11 days**, often retold as 264 hours, which is the same figure multiplied out.
+- **API costs by week:** $127, then $891, $6,240 and $18,400.
+- **Total:** $47,000. The four published weeks add up to $25,658, and the summaries don't explain the difference. Treat the total as the author's claim, not an audited bill.
+
+## What broke
+
+- **Nobody owned the end.** Each agent had a role, and none of them had the job of deciding that the work was finished.
+- **The warning was misread.** Costs rose every week, and the team took it for more users.
+- **The bill was the alarm.** With no cost alerts or view across agents, the loop became visible only through what it cost.
+
+Afterwards the team spent six weeks on infrastructure, including message queues, tracing, cost alerts and circuit breakers. ZenML's summary points out that spending limits, timeouts and loop caps already existed in ordinary tools.
+
+**What to copy:** give every conversation between agents a turn limit and a hard budget, and stop it when messages keep flowing but nothing outside them changes. [The stall exit](/guide/goals/budgets-and-lifecycle#stall-the-third-exit) covers the general rule, and [Graphs and teams](/guide/patterns/graphs-and-teams) the multi-agent case.
+
+## Sources
+
+- [We Spent $47,000 Running AI Agents in Production](https://pub.towardsai.net/we-spent-47-000-running-ai-agents-in-production-heres-what-nobody-tells-you-about-a2a-and-mcp-5f845848de33), Towards AI (the original, member-only)
+- [How a $47,000 AI agent failure exposed the hidden risks of multi-agent systems](https://techstartups.com/2025/11/14/ai-agents-horror-stories-how-a-47000-failure-exposed-the-hype-and-hidden-risks-of-multi-agent-systems/), Tech Startups, 14 November 2025
+- [Production deployment challenges for multi-agent AI systems](https://www.zenml.io/llmops-database/production-deployment-challenges-and-infrastructure-gaps-for-multi-agent-ai-systems), ZenML's case database

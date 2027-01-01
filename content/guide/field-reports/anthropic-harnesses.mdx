@@ -1,0 +1,49 @@
+---
+title: Anthropic's long-running harnesses
+description: Two experiments in building whole apps unattended. What the structure bought, what it cost, and which parts a better model made redundant.
+icon: Construction
+caseFile: true
+---
+
+Anthropic published two posts on agents that build a complete web app without a person in between: [Effective harnesses for long-running agents](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents) by Justin Young (November 2025) and [Harness design for long-running application development](https://www.anthropic.com/research/harness-design-long-running-apps) by Prithvi Rajasekaran (March 2026). Everything here comes from those two posts by the vendor of the model. <Evidence level="primary" />
+
+## Who
+
+Engineers at Anthropic, testing their own models through the Claude Agent SDK. These were experiments, not production work.
+
+## The loop
+
+**First harness.** An initializer session expands a prompt such as "build a clone of claude.ai" into a list of over 200 features, all marked as failing. Every later session starts with an empty context, picks one feature, builds it, tests it and commits. The list, a progress file and git carry the state from session to session.
+
+**Second harness.** Three roles instead of one:
+
+1. A **planner** turns one to four sentences into a full product spec.
+2. A **generator** builds it, one feature per sprint.
+3. An **evaluator** clicks through the running app with Playwright and fails the sprint if any criterion misses its threshold.
+
+Before each sprint, generator and evaluator negotiate a **sprint contract** that says what "done" means. One sprint alone had 27 criteria.
+
+## The numbers
+
+The same one-sentence prompt, a retro game maker, run both ways on Opus 4.5: <Evidence level="primary" />
+
+| | Duration | Cost | Result |
+|---|---:|---:|---|
+| Single agent | 20 min | $9 | Looked right, but the game didn't respond to input |
+| Full harness | 6 h | $200 | A 16-feature spec over ten sprints, and a playable game |
+
+In the post's words, the harness was "over 20x more expensive". A slimmer version on Opus 4.6 built a music production app in 3 h 50 min for $124.70, and **the three evaluator passes came to about $10 of that**.
+
+## What broke
+
+- **Doing everything at once.** Without the feature list, the agent ran out of context with a feature half built, and the next session had to guess what had happened. One feature per session fixed it.
+- **Declaring victory.** Later sessions saw some progress and called the project done, or marked features complete without an end-to-end test. Browser testing "dramatically improved performance".
+- **A lenient judge.** The evaluator found real bugs, then "talk[ed] itself into deciding they weren't a big deal". It took several rounds of reading its logs and correcting its prompt.
+- **Scaffolding that aged.** Opus 4.5 no longer needed the context resets that Sonnet 4.5 did. With Opus 4.6, the sprints went too, and the evaluator moved to a single pass after each build. It still earned its cost on work at the edge of what the model can do alone.
+
+**The lesson that outlasts the numbers:** every component of a harness "encodes an assumption about what the model can't do on its own", so test each one again when the model changes. [Maker/checker](/guide/patterns/maker-checker) turns the design into a pattern, and [Anatomy of a loop](/guide/foundations/anatomy#a-worked-example-anthropics-long-running-harness) maps the first harness to its building blocks.
+
+## Sources
+
+- [Effective harnesses for long-running agents](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents), Anthropic, November 2025
+- [Harness design for long-running application development](https://www.anthropic.com/research/harness-design-long-running-apps), Anthropic, March 2026

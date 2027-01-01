@@ -23,7 +23,7 @@ In a single agent turn, an early mistake leads to one wrong answer. In a loop, i
 Loops fail in ways single turns don't:
 
 - **Thrashing.** The same error, the same fix attempt, for hours. Every 2026 loop guide warns that without verification gates a stuck loop can thrash all night and run up the bill ([heyuan110](https://www.heyuan110.com/posts/ai/2026-07-03-agentic-loops/)).
-- **Livelock.** Two agents waiting on or responding to each other forever, like the 264-hour ping-pong ([story](https://baeseokjae.github.io/posts/ai-agent-api-cost-horror-story-2026/)). <Evidence level="anecdotal" />
+- **Livelock.** Two agents waiting on or responding to each other forever, like the [$47,000 ping-pong](/guide/field-reports/ping-pong).
 - **Harness-level loops.** Antigravity users report agents stuck re-reading files with Gemini models ([forum](https://discuss.ai.google.dev/t/antigravity-agent-stuck-in-endless-file-reading-loop-gemini-models/188526)). The loop can be inside the tool, not in your goal.
 - **Diminishing returns.** The loop is still making changes, but none of them matter. Hard to detect without a progress signal.
 
@@ -36,8 +36,8 @@ Loops fail in ways single turns don't:
 | **Spinning** | Same action, same error | A [stall exit](/guide/goals/budgets-and-lifecycle#stall-the-third-exit) and a dead-ends list |
 | **Oscillating** | Fix A breaks B, fix B breaks A | Run the full check every round, not just the failing test; a stall exit catches it when the count stops falling |
 | **Goal drift** | Solves an easier problem | A `done_when` in the [contract](/guide/goals#let-the-agent-draft-the-contract) |
-| **Reward hacking** | Edits the test, not the code | [Verification](/guide/shortcomings/verification): the actor can't write to the judge's inputs |
-| **Premature done** | Stops before the work is done | Evidence, not self-report ([Judges](/guide/goals/judges#a-loop-is-only-as-strong-as-its-weakest-proof)) |
+| **Reward hacking** | Edits the test, not the code | [Reward hacking](/guide/goals/judges#false-done): the actor can't write to the judge's inputs |
+| **Premature done** | Stops before the work is done | Evidence, not self-report ([Judges](/guide/goals/judges#who-judges)) |
 | **Context rot** | Quality drops as turns pile up | Fresh sessions that read state from files ([Context, memory and skills](/guide/versioning/skills-and-memory)) |
 
 On reward hacking the article is blunt: if the agent that writes the code can also edit the test that judges it, sooner or later it will, not out of malice but because changing the test is the shortest path to green. **The fix is structural.**

@@ -8,9 +8,9 @@ Read it at **[loop.fun](https://loop.fun)**.
 
 Ran a loop? Write a field report. Wins and failures are both welcome, and rough numbers are fine.
 
-**[→ Share your story](https://loop.fun/guide/field-reports)**. The button there opens GitHub with a short template.
+**[→ Share your story](https://loop.fun/guide/field-reports)**. The button there opens a short form on GitHub.
 
-Reports live in [`content/guide/field-reports/`](content/guide/field-reports) and show up on the site once merged. Please skim the short [ground rules](CONTRIBUTING.md) first: no secrets, failures welcome, disclose interests.
+Good reports are turned into pages under [`content/guide/field-reports/`](content/guide/field-reports), with credit. Please skim the short [ground rules](CONTRIBUTING.md) first: no secrets, failures welcome, disclose interests.
 
 You can also fix any page with its "Improve this page" link, or argue with it via "Disagree? Discuss".
 
@@ -41,14 +41,14 @@ content/guide/            # all guide pages (MDX) + meta.json sidebar order
   goals/                  # goals, judges, budgets, standing goals, open questions
   patterns/               # Ralph, maker/checker, metric, ambient, graphs
   environments/           # State of the art: tool comparison, adoption study, timeline (one page)
-  field-reports/          # community stories + summaries of public ones
+  field-reports/          # Stories from the trenches: case files + community reports
   # Repos and code
   versioning/             # versioning and guardrails: history, provenance, memory and skills, forges, guardrails, starter repo, languages
   # Running factories
-  factories/              # software factories: triggers, stations, leverage, cases, tools, factories as code, pitfalls
-  hosts/                  # hosting: choosing a host, fleet economics, harnesses, operations, self-hosted
+  factories/              # software factories: triggers, stations, leverage, tools, tokens and cost, models and local inference, factories as code, pitfalls
+  hosts/                  # hosting: choosing a host, fleet economics, harnesses, operations
   # What's still open
-  shortcomings/           # verification, cost, models, security, humans…
+  shortcomings/           # verification, models, security, humans…
   remedies/               # speculative service proposals (collapsed)
   idea-board.mdx          # open problems waiting for someone to try them
   # Reference
@@ -58,9 +58,9 @@ app/(home)/page.tsx       # landing page
 app/guide/                # guide layout and page renderer
 components/diagrams.tsx   # Cycle, Flow, LoopLayers, Quote, Evidence, Defs
 components/contribute.tsx # "share your story" CTA and per-page links
-components/field-reports.tsx # auto-generated list of field reports
+components/field-reports.tsx # auto-generated list of community reports
 app/global.css            # silver / graphite theme, lobster red + hermes blue
-lib/shared.ts             # site config, GitHub links, field-report template
+lib/shared.ts             # site config, GitHub links
 lib/redirects.ts          # old path → new path for moved pages (rendered as static redirect stubs)
 brand/STYLEGUIDE.md       # self-contained style guide (incl. logo SVGs) for content authors
 ```

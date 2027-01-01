@@ -23,14 +23,14 @@ The [shortcomings](/guide/shortcomings) section maps what goes wrong with loops.
 | What keeps coming up | Where the guide documents it | Remedy |
 |---|---|---|
 | Every loop rebuilds credentials, retries, rate limits, budgets and state storage for each external tool it touches. A re-run iteration can repeat a side effect (a second email, a second call). | [Reliability](/guide/shortcomings/reliability), [Security](/guide/shortcomings/security) | [A control plane for loop side effects](/guide/remedies/control-plane) |
-| Loops pay interactive prices for work that could wait hours, and polling while waiting costs more still. | [Cost](/guide/shortcomings/cost), [Pacing](/guide/goals/budgets-and-lifecycle#pacing-what-a-goal-costs-while-it-waits) | [Off-peak tokens and arbitrage](/guide/remedies/off-peak-tokens) |
-| Nobody can say what a goal cost, whether it was really achieved, or which iterations were wasted. Loop state lives where nobody can inspect it. | [Reliability and observability](/guide/shortcomings/reliability#observability-is-thin), [Verification](/guide/shortcomings/verification) | [Loop-native reporting](/guide/remedies/loop-reporting) |
+| Loops pay interactive prices for work that could wait hours, and polling while waiting costs more still. | [Tokens, plans and cost](/guide/factories/tokens-and-cost), [Pacing](/guide/goals/budgets-and-lifecycle#pacing-what-a-goal-costs-while-it-waits) | [Off-peak tokens and arbitrage](/guide/remedies/off-peak-tokens) |
+| Nobody can say what a goal cost, whether it was really achieved, or which iterations were wasted. Loop state lives where nobody can inspect it. | [Reliability and observability](/guide/shortcomings/reliability#observability-is-thin), [Judges and verification](/guide/goals/judges) | [Loop-native reporting](/guide/remedies/loop-reporting) |
 
 ## Three remedies
 
 <Cards>
   <Card title="A control plane for loop side effects" href="/guide/remedies/control-plane" description="One egress point for model and tool calls, with loop-aware retries, idempotency, budgets and a state sink." />
-  <Card title="Off-peak tokens and arbitrage" href="/guide/remedies/off-peak-tokens" description="Who sells cheaper tokens for deferrable work today, and a deadline-aware router to use them." />
+  <Card title="Off-peak tokens and arbitrage" href="/guide/remedies/off-peak-tokens" description="Why loops suit cheaper token tiers, what breaks the saving, and a deadline-aware router to use them." />
   <Card title="Loop-native reporting" href="/guide/remedies/loop-reporting" description="Langfuse-style tracing, but organized by goal and iteration, with inefficiency detection and achievement triage." />
 </Cards>
 

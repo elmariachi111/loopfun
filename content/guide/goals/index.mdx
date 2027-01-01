@@ -5,7 +5,7 @@ description: What a goal consists of, how to write one a machine can check, and 
 icon: Crosshair
 ---
 
-A goal is a **persistent statement of what "done" means**, checked every time the agent tries to stop. A prompt is used up once it's answered; a goal sits outside the conversation and outlives single turns. This page is about goals with a finish line. "Keep CI green" has none, and needs triggers and silence rules instead: see [Standing goals](/guide/goals/standing-goals).
+A goal is a **persistent statement of what "done" means**, checked every time the agent tries to stop. A prompt is used up once it's answered; a goal sits outside the conversation and outlives single turns. This page is about goals with a finish line. "Keep CI green" has none, and needs triggers and silence rules instead: see [Standing goals and ambient loops](/guide/patterns/ambient-loops).
 
 ## The five parts of a goal [#five-parts]
 
@@ -27,7 +27,7 @@ In terms of the [cycle](/guide/foundations/what-is-a-loop#cycle), the condition 
 
 1. **Describe a state of the world, not an activity.** "All tests in `test/auth` pass and `npm run build` exits 0", not "work on the auth tests".
 2. **Name the command or output that proves it.** Claude Code's evaluator reads only the conversation and runs nothing itself, so the proof has to show up in the agent's own output.
-3. **Say what must not change.** "…without modifying files under `test/`" closes the most common loophole ([reward hacking](/guide/shortcomings/verification)).
+3. **Say what must not change.** "…without modifying files under `test/`" closes the most common loophole ([reward hacking](/guide/goals/judges#false-done)).
 4. **Avoid conditions that need taste.** "The UI looks good" needs a person or a carefully designed rubric.
 5. **One goal, one end state.** Codex's docs want a goal "bigger than one prompt but smaller than an open-ended backlog". Split anything larger into parts you can check separately.
 6. **Say when to give up and ask.**
@@ -59,9 +59,9 @@ You don't have to write all of that yourself. Give the agent one line, let it dr
 | `boundaries` | Which files, directories and tools are in scope |
 | `stop_when` | When to stop and ask a person |
 
-**The proof is the field that matters.** Without it, the agent can solve an easier version of the task and call it done. Some practitioners name that field `done_when` ([Harness, loop and graph](/guide/foundations/harness-loop-graph)). A contract is also what one agent hands to the next, and code can refuse one with no proof before spending a token ([Graphs and teams](/guide/patterns/graphs-and-teams#designing-the-graph)).
+**The proof is the field that matters.** Without it, the agent can solve an easier version of the task and call it done. Some practitioners name that field `done_when` ([Harness, Loop and Graph](https://x.com/0xjmori/status/2131733742292963674)). A contract is also what one agent hands to the next, and code can refuse one with no proof before spending a token ([Graphs and teams](/guide/patterns/graphs-and-teams#design-rules)).
 
-Anthropic's harness goes a step further: a generator and an evaluator [negotiate a sprint contract](/guide/foundations/what-is-a-loop#harness-design) with each other.
+Anthropic's harness goes a step further: a generator and an evaluator [negotiate a sprint contract](/guide/field-reports/anthropic-harnesses#the-loop) with each other.
 
 ## Write the check before the code
 

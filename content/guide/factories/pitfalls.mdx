@@ -11,13 +11,13 @@ Most factory patterns are answers to failures people hit first with single loops
 | Pitfall | Pattern that addresses it | Who does it |
 |---|---|---|
 | People can only supervise three to five sessions at once | The tracker as control plane; agents pull work, humans move cards | [Symphony](/guide/factories/leverage#5-the-tracker-as-the-control-plane) |
-| Agents grade their own homework, or edit the tests | Holdout scenarios the agent can't see; reproductions turned into tests first | StrongDM, Cloudflare |
+| Agents grade their own homework, or edit the tests | [Holdout scenarios](/guide/goals/judges#holdout-scenarios) the agent can't see; reproductions turned into tests first | [StrongDM](/guide/field-reports/strongdm), Cloudflare |
 | Agents weaken the checks to get green (disable a rule, skip a test) | Gate files the agent can't edit unasked; a CI guard that flags every change to them for a human | [loop.fun starter repo](/guide/versioning/starter-repo) |
 | "Fixes" for bugs that don't exist | A reproduce or analyse station before implementation | Cloudflare, Vercel |
-| Runaway retries and surprise bills | Bounded CI rounds; spend caps in tokens, dollars or iterations | Stripe, Port's spend control |
-| Slow, flaky or unsafe environments | Pre-warmed, isolated, disposable sandboxes | Stripe devboxes, Vercel Sandbox, Ona |
+| Runaway retries and surprise bills | Bounded CI rounds; spend caps in tokens, dollars or iterations | [Stripe](/guide/field-reports/stripe-minions#ci-rounds), Port's spend control |
+| Slow, flaky or unsafe environments | Pre-warmed, isolated, disposable sandboxes | [Stripe devboxes](/guide/field-reports/stripe-minions#devboxes), Vercel Sandbox, Ona |
 | Context rot in long sessions | Narrow stations that start fresh and hand off through files, labels or a ledger | Cloudflare `report.md`, Beads |
-| Rate limits and costs of real third-party APIs during testing | Digital twins of dependencies | StrongDM |
+| Rate limits and costs of real third-party APIs during testing | Digital twins of dependencies | [StrongDM](/guide/field-reports/strongdm#digital-twins) |
 | Agents borrowing a human's credentials | Per-agent scoped identity; only the secrets each station needs | Port's identity layer, Vercel |
 | One giant instruction file nobody maintains | A short `AGENTS.md` that maps to deeper docs; cleanup agents | OpenAI |
 | Ambiguous tickets producing confident nonsense | Classify at intake; route judgment work back to humans | Vercel, Symphony |
@@ -27,7 +27,7 @@ These patterns are real progress. But the remaining problems are the ones that m
 
 ## The review bottleneck moves, it doesn't disappear
 
-Almost every factory still has a human approve the merge, and those people become the constraint. OpenAI says human QA capacity became its bottleneck as output rose ([OpenAI](https://openai.com/index/harness-engineering/)). Spotify reportedly says "PR review is the new bottleneck" ([Ry Walker](https://rywalker.com/research/spotify-honk)). PostHog's humans skim at least 80% of agent PRs ([PostHog](https://newsletter.posthog.com/p/software-factories)).
+Almost every factory still has a human approve the merge, and those people become the constraint. OpenAI says human QA capacity became its bottleneck as output rose ([OpenAI](https://openai.com/index/harness-engineering/)). Spotify says review is "becoming the new bottleneck" ([InfoQ](https://www.infoq.com/presentations/spotify-ai-codebase-migration-agent/)). PostHog's humans skim at least 80% of agent PRs ([PostHog](https://newsletter.posthog.com/p/software-factories)).
 
 The industry data points the same way: more merged PRs, more review time, more PRs merged without review, and higher delivery instability when foundations are weak ([The human bottleneck](/guide/shortcomings/humans#the-review-bottleneck), [InfoQ on DORA 2026](https://www.infoq.com/news/2026/05/dora-roi-ai-assisted-dev-report/)). <Evidence level="secondary" />
 
@@ -35,7 +35,7 @@ Dark factories respond by deleting the review. Everyone else responds by making 
 
 ## Slop accumulates
 
-This is the strongest argument against lights-off factories, made most forcefully by **Dex Horthy** of HumanLayer in a three-part series, "Why Software Factories Fail" ([part 1](https://x.com/dexhorthy/status/2080697380379427275), [part 2](https://x.com/dexhorthy/status/2081058573556306030), [part 3](https://x.com/dexhorthy/status/2081797628552270027)). In short: agents are good at isolated changes, but across a long run of them they "still tend to degrade the codebase beneath them" ([AAIF](https://aaif.io/blog/dex-still-thinks-long-running-coding-agents-stink)). He blames how models are trained, which no harness can fix. <Evidence level="contested" /> SlopCodeBench, a benchmark that reveals requirements step by step, found code quality declining in most agent runs ([arXiv](https://arxiv.org/abs/2603.24755)). <Evidence level="primary" />
+This is the strongest argument against lights-off factories, made most forcefully by **Dex Horthy** of HumanLayer in a three-part series, "Why Software Factories Fail" ([part 1](https://x.com/dexhorthy/status/2080697380379427275), [part 2](https://x.com/dexhorthy/status/2081058573556306030), [part 3](https://x.com/dexhorthy/status/2081797628552270027)). In short: agents are good at isolated changes, but across a long run of them they "still tend to degrade the codebase beneath them" ([AAIF](https://aaif.io/blog/dex-still-thinks-long-running-coding-agents-stink)). He blames how models are trained, which no harness can fix. <Evidence level="contested" /> A benchmark that adds requirements step by step [measured the same decline](/guide/goals/judges#slopcodebench).
 
 Horthy is candid that HumanLayer sells human-in-the-loop tooling and that he can't prove the training explanation. But the argument explains something the PR-share numbers can't: a factory can look great for a quarter while making its own future runs worse. A summary is in **[Why factories fail](/guide/factories/why-factories-fail)**; the detail is in his posts.
 
@@ -54,9 +54,9 @@ Commentators flagged exactly this risk in Cloudflare's triage system, which read
 
 ## Cost at factory scale
 
-StrongDM's $1,000-per-engineer-per-day benchmark is the most quoted number in the debate, and Willison's reaction ("more of a business model exercise") is the most common response ([Simon Willison](https://simonwillison.net/2026/Feb/7/software-factory/)). Gas Town users report burning around $100 an hour ([paddo.dev](https://paddo.dev/blog/gastown-two-kinds-of-multi-agent/)). <Evidence level="anecdotal" />
+StrongDM's benchmark of [$1,000 in tokens per engineer per day](/guide/field-reports/strongdm#numbers) is the most quoted number in the debate. Gas Town users report burning around $100 an hour ([paddo.dev](https://paddo.dev/blog/gastown-two-kinds-of-multi-agent/)). <Evidence level="anecdotal" />
 
-The deeper problem is that nobody publishes **cost per verified change**. Factories report PR share, never what each merged PR cost in tokens and review time. Until they do, "the factory pays for itself" is a claim, not a finding. See [Cost](/guide/shortcomings/cost).
+The deeper problem is that nobody publishes **cost per verified change**. Factories report PR share, never what each merged PR cost in tokens and review time. Until they do, "the factory pays for itself" is a claim, not a finding. See [Tokens, plans and cost](/guide/factories/tokens-and-cost).
 
 ## The split between deciding and building
 
@@ -78,8 +78,8 @@ On the other side, the bulls argue that "most companies in the knowledge economy
 <Callout title="The honest summary">
   **Factories work for scoped, checkable, high-volume work**: triage, reproductions, dependency bumps, migrations,
   CI fixes, small bugs with clear reports. That's where every documented success sits. **Lights-off factories for
-  open-ended product work are unproven**: one well-documented team (StrongDM) runs one at a cost most can't
-  justify, and one well-documented team (HumanLayer) tried it, then rewrote the result by hand. The rest of the industry sits at
+  open-ended product work are unproven**: one well-documented team ([StrongDM](/guide/field-reports/strongdm)) runs one at a cost most can't
+  justify, and one ([HumanLayer](/guide/field-reports/humanlayer)) tried it, then rewrote the result by hand. The rest of the industry sits at
   Shapiro's level 3 or 4, with agents writing and humans approving.
 </Callout>
 

@@ -60,7 +60,7 @@ const sections = [
     href: `${docsRoute}/factories`,
     icon: Factory,
     title: 'Software factories',
-    body: 'Loops as infrastructure: triggers, stations, leverage, who runs them, and why they fail.',
+    body: 'Loops as infrastructure: triggers, stations, leverage, tools, and why they fail.',
   },
   {
     href: `${docsRoute}/shortcomings`,
@@ -71,8 +71,8 @@ const sections = [
   {
     href: `${docsRoute}/field-reports`,
     icon: NotebookPen,
-    title: 'Field reports',
-    body: 'Stories from people running loops: what worked, what broke, what it cost.',
+    title: 'Stories from the trenches',
+    body: 'Real loops, told once each: what worked, what broke, what it cost.',
   },
 ];
 
@@ -92,31 +92,31 @@ const heroLinks = [
     body: "Rules in code an agent can't talk past",
   },
   { href: `${docsRoute}/versioning`, icon: GitBranch, title: 'Versioning and guardrails', body: 'When git stops capturing agent work' },
-  { href: `${docsRoute}/shortcomings/model-choice`, icon: Cpu, title: 'Models', body: 'Which model for which step' },
+  { href: `${docsRoute}/factories/models`, icon: Cpu, title: 'Models', body: 'Which model for which step, hosted or local' },
 ];
 
 // Newest first. Add an entry when a page is added or substantially rewritten; keep it to the last few.
 const recentlyUpdated = [
   {
     date: '2026-12-25',
-    href: `${docsRoute}/foundations/what-is-a-loop`,
-    section: 'Foundations',
-    title: 'What is an agentic loop?',
-    body: 'One model for the whole guide: plan, act, check, decide, wrapped by a goal and a harness.',
-  },
-  {
-    date: '2026-12-25',
-    href: `${docsRoute}/environments`,
+    href: `${docsRoute}/field-reports`,
     section: 'Why loop',
-    title: 'State of the art',
-    body: 'Six ways to run a goal loop in one dated comparison, plus the adoption study and a single timeline.',
+    title: 'Stories from the trenches',
+    body: 'Eight case files from original sources, sorted by what works, what breaks and what it costs.',
   },
   {
     date: '2026-12-25',
-    href: `${docsRoute}/hosts`,
-    section: 'Hosting',
-    title: 'Hosting',
-    body: 'One table of what survives sleep, how long hosts keep it and when they cut a loop off, plus which host fits which loop.',
+    href: `${docsRoute}/factories/tokens-and-cost`,
+    section: 'Software factories',
+    title: 'Tokens, plans and cost',
+    body: 'What a loop burns and why, plans or API keys, who sells cheaper tokens, and a monthly estimate you can redo.',
+  },
+  {
+    date: '2026-12-25',
+    href: `${docsRoute}/goals/judges`,
+    section: 'Goals that end',
+    title: 'Judges and verification',
+    body: 'Who decides a loop is done, how agents fool that check, and what the benchmarks say about hiding or freezing the tests.',
   },
 ];
 

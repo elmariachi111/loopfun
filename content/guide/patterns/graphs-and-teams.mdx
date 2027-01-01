@@ -1,106 +1,87 @@
 ---
 title: Graphs and teams
-description: When one loop isn't enough, the patterns are planners, sub-agents, agent teams, kanban boards and "graph engineering".
+description: "When one loop isn't enough: sub-agents, teams, boards and \"graph engineering\", and the rules that keep handoffs from failing."
 icon: Network
 ---
 
-At [Layer 4](/guide/foundations/what-is-a-loop#four-layers), loops orchestrate other loops. The motivation is usually one of three:
+Several loops hand work to each other, and something decides which one runs next. This is [layer 4](/guide/foundations/what-is-a-loop#four-layers): a script, a lead agent or a board becomes the outer loop.
 
-1. **Context isolation.** A sub-agent explores a codebase or runs a noisy tool and returns a summary, so the main agent's context stays clean. Google's [subagents in Gemini CLI](https://developers.googleblog.com/en/subagents-have-arrived-in-gemini-cli/) were introduced with exactly this argument: specialized instructions and tools, isolated contexts, no accumulation of intermediate results.
-2. **Parallelism.** Several agents work at once on independent parts.
-3. **Specialisation.** Planner, implementer, reviewer and tester each get a narrower job.
+## When to use it
 
-## The shapes in the wild
+**Start with one loop, and split it only when the work forces you to.** Three reasons hold up:
 
-<Accordions>
-<Accordion title="Sub-agents (fan-out / fan-in)">
-A lead agent spawns workers and collects results. Codex spawns parallel sub-agents with a configurable thread cap; Antigravity runs async background sub-agents and hands control back to you immediately ([Codex docs](https://developers.openai.com/codex/subagents), [Antigravity I/O deep dive](https://antigravity.google/blog/google-io-2026-feature-deep-dive/)).
-</Accordion>
-<Accordion title="Agent teams with a shared task list">
-Claude Code's agent teams share a task list and message each other ([docs](https://code.claude.com/docs/en/agent-teams)). Anthropic's C compiler project used parallel agents and a synchronization approach across nearly 2,000 sessions ([Anthropic](https://www.anthropic.com/engineering/building-c-compiler)).
-</Accordion>
-<Accordion title="Kanban of goals">
-Hermes points users to **kanban** for many independent tasks with dependencies or handoffs; a single card can carry its own `--goal` and keep iterating ([docs](https://hermes-agent.nousresearch.com/docs/user-guide/features/goals)). Each card is a goal loop and the board is the orchestrator.
-</Accordion>
-<Accordion title="Teams over hours or days">
-Google's **Antigravity Teamwork** runs autonomous agent teams on long-horizon challenges for hours or days ([Google](https://blog.google/innovation-and-ai/technology/developers-tools/antigravity-teamwork-multi-agent/)). The Antigravity CLI's `/boost` runs deeper multi-agent reasoning loops ([Antigravity CLI reference](https://antigravity.google/docs/cli/reference/)).
-</Accordion>
-<Accordion title="Planner → generator → evaluator">
-A fixed pipeline of specialised loops. See [Maker/checker](/guide/patterns/maker-checker).
-</Accordion>
-</Accordions>
+- **Isolation.** A sub-agent does the noisy work and returns a summary, so the main context stays clean.
+- **Parallelism.** Parts of the work don't depend on each other.
+- **Independence.** A reviewer shouldn't share the builder's context ([maker/checker](/guide/patterns/maker-checker)).
 
-## "Graph engineering"
+First check that the problem isn't inside one loop. If the agent retries what already failed, it needs state on disk or a [stall exit](/guide/goals/budgets-and-lifecycle#stall-the-third-exit). If "done" can't be trusted, it needs [a better judge](/guide/goals/judges). A graph helps when **every step is right and the whole thing is slow, or when one failure reruns everything.**
 
-On 18 July 2026 Peter Steinberger asked on X: "Are we still talking loops or did we shift to graphs yet?" A screenshot in [Mori's December 2026 article](https://x.com/0xjmori/status/2131733742292963674) shows the post at about 3.1 million views. It set off a wave of "graph engineering" articles ([Towards Data Science](https://towardsdatascience.com/graph-engineering-for-ai-agents-from-prompts-and-loops-to-workflows/), [Louis Bouchard](https://www.louisbouchard.ai/graph-engineering-explained/), [Zero Future Tech](https://zerofuturetech.substack.com/p/graph-engineering-why-ai-agents-are)). <Evidence level="secondary" />
+Claude Code's docs say teams "add coordination overhead and use significantly more tokens than a single session", and advise a single session or sub-agents for sequential work, edits to the same file and tasks with many dependencies ([docs](https://code.claude.com/docs/en/agent-teams)). <Evidence level="primary" />
 
-The best-known reply, "Loop Engineering is dead. Long live Graph Engineering!", was widely read as a joke ([WiLine](https://wec.wiline.com/docs/news/loop-engineering-graph-engineering-what-survives/)).
-
-The sober take, shared by most commentators:
-
-- **A loop is a graph with one node that points back at itself.** Graphs contain loops; they don't replace them ([Analytics Vidhya](https://www.analyticsvidhya.com/blog/2026/08/agent-harness-loop-graph-engineering/)).
-- **Loop engineering is about making one agent reliable; graph engineering is about coordinating many.** They're different layers, not successive eras.
-- **It's not new.** AutoGen, Google's ADK and LangGraph supported multi-agent graphs well before the term trended ([Data Engineer Things](https://blog.dataengineerthings.org/graph-engineering-explained-like-youre-new-here-018973b9b52e)). In January 2024 LangChain's Harrison Chase was already describing LangGraph as a way to build state machines ("state machine = labeled, directed graph"), quoted in [Mori's article](https://x.com/0xjmori/status/2131733742292963674). Some argue the shape of the agent graph matters less than the infrastructure underneath it ([iii.dev](https://iii.dev/blog/loops-graphs-and-the-layer-that-matters/)).
-
-## Designing the graph
-
-[Mori's December 2026 article](https://x.com/0xjmori/status/2131733742292963674) gives the most concrete design advice in the graph-engineering wave. It's one practitioner's checklist, not measured results. <Evidence level="anecdotal" /> Its starting point: **a loop is a graph with one node and an arrow back to itself**, and you need more nodes only once several loops have to hand work to each other. See [Harness, loop and graph](/guide/foundations/harness-loop-graph) for the rest of the framing.
-
-### Five parts and four shapes
-
-| Part | What it is | Example |
-| --- | --- | --- |
-| **Node** | One bounded job | Reproduce, fix, verify |
-| **Edge** | A real dependency | This output feeds that input |
-| **State** | What survives between nodes | Issue, plan, attempts, dead ends |
-| **Router** | Picks the next edge | Code or a model, reading the state |
-| **Gate** | An edge that needs proof | Tests pass, a human says yes |
-
-Every agent system you'll read about is built from four shapes. A single bug fix can use all of them:
+## The shape
 
 | Shape | Form | In a bug fix |
-| --- | --- | --- |
+|---|---|---|
 | **Chain** | A → B → C | Reproduce → fix → verify |
-| **Router** | A → (B \| C \| D) | Triage: a bug goes to reproduce, a question goes to answer |
-| **Fan-out / join** | A → (B, C, D) → E | Verify runs unit, end-to-end, lint and type checks at once |
+| **Router** | A → (B \| C \| D) | A bug goes to reproduce, a question to answer |
+| **Fan-out and join** | A → (B, C, D) → E | Unit tests, lint and type checks run at once |
 | **Cycle** | A → B → check → A | Fix → verify → fix, at most three times |
 
-### Rules that make a graph help
+Harnesses package these as:
 
-- **The early-start test.** Most arrows in a workflow diagram are habits, the order someone happened to think of the steps. For each arrow ask: what breaks if B starts before A finishes? If the answer is "nothing", delete the arrow and run them in parallel. An audit of other callers can start before the fix lands; the pull request can't.
-- **Edges are contracts.** Weak graphs pass free text and the next node guesses what the last one meant. Strong graphs pass a typed object and check it in code: a fix node that receives a [contract](/guide/goals#let-the-agent-draft-the-contract) with no `done_when` fails before a token is spent. **Code for plumbing, model for judgment.**
-- **Every fan-out needs a join rule.** Three branches go out, two come back, one times out. Decide in advance what happens:
+- **Sub-agents** that report back to a lead ([Codex](https://developers.openai.com/codex/subagents)).
+- **Teams** with a shared task list that also message each other ([Claude Code](https://code.claude.com/docs/en/agent-teams)), or a swarm with its own verifier ([Antigravity](https://antigravity.google/docs/swarm/)).
+- **A kanban board**, where one card can run its own goal loop ([Hermes](https://hermes-agent.nousresearch.com/docs/user-guide/features/kanban)).
 
-  | Join | Meaning | Use it for |
-  | --- | --- | --- |
-  | **All** | Every branch must pass | Verification: unit and end-to-end and lint |
-  | **Any** | The first good result wins | Trying several approaches at once |
-  | **Quorum** | K of N must agree | Three reviewers, two must agree |
-  | **Settled** | Keep whatever came back | Research, noting which branches failed |
+### "Graph engineering" [#graph-engineering]
 
-- **Side effects go after the pause.** A graph that runs for an hour will be interrupted: a crash, a rate limit, a human who has to approve. When it resumes, the interrupted step usually starts again from the top, so any side effect before the pause runs twice. Pause, then `open_pr()`; or make the step idempotent (`open_pr_if_missing()`). Never `open_pr()` and then pause.
-- **Split where things fail separately.** Two steps that break for different reasons are two nodes; two that always break together are one.
-- **Give every worker its own context.** Four agents in one context aren't a team; they're one agent wearing four hats, and the first opinion written down becomes everyone's.
-- **If the answer never changes, it's code.** Merging, sorting, deduplicating and counting are plain functions with zero tokens. Use a model only where a different answer could also be right.
-- **Freeze what passed.** Once a node clears its gate, its output is read-only. When something fails, rerun only that node with its feedback. Rerunning good work is a free chance to break it.
+On 18 July 2026 Peter Steinberger asked on X: "Are we still talking loops or did we shift to graphs yet?" Hours later Hamel Husain published "Loop Engineering Is Dead. Enter Graph Engineering". Writers who traced the episode call both posts jokes; the term stuck anyway ([WiLine](https://wec.wiline.com/docs/news/loop-engineering-graph-engineering-what-survives/), [Louis Bouchard](https://www.louisbouchard.ai/graph-engineering-explained/)). <Evidence level="secondary" />
 
-### Gate on the price of undo
+The idea is older than the name: LangChain introduced LangGraph in January 2024 as a way to specify state machines as graphs ([LangChain](https://blog.langchain.com/langgraph/)). **A loop is a graph with one node and an arrow back to itself.** Graphs contain loops; they don't replace them.
 
-Gates should be priced by **how hard a mistake is to take back**, not by how confident the model is:
+### A ladder from loop to graph [#ladder]
 
-| Undo price | Examples | Gate |
-| --- | --- | --- |
-| One-click undo | Docs, tests, one function | Ships on green |
-| Cleanup undo | Shared helpers, auth, schemas | Green, plus a trace and a second opinion |
-| No undo | Migrations, deletes, emails, money | A human signs |
+The most concrete design advice from that wave is one practitioner's X article, [Harness, Loop and Graph](https://x.com/0xjmori/status/2131733742292963674) by Mori (12 December 2026). It reports no measurements. <Evidence level="anecdotal" /> Its ladder shows how far you are from needing a graph, and its rule is to **climb only when the rung below is solid**:
 
-"You're the slowest and most expensive node in the graph." The goal isn't an agent that never needs you; it's **putting you only where a mistake can't be taken back.** See [Humans](/guide/shortcomings/humans) for what happens to attention when every change asks for it.
+| Mori's rung | Shape | In this guide |
+|---|---|---|
+| **L0** agent loop | Model → tool → result → model | [Layer 1](/guide/foundations/what-is-a-loop#four-layers) |
+| **L1** verify loop | Act → check → fix | Layer 2 with a [deterministic judge](/guide/goals/judges#who-judges) |
+| **L2** review loop | Builder → separate judge → fix | [Maker/checker](/guide/patterns/maker-checker) |
+| **L3** session loop | Fresh session, same goal, state in files | [Ralph](/guide/patterns/ralph) |
+| **L4** triggered loop | An event or a clock starts the run | [Ambient loops](/guide/patterns/ambient-loops) |
+| **L5** improvement loop | Traces → change the harness | [Improve the factory](/guide/factories/leverage#improve-the-factory-not-the-output) |
 
-And the article's warning about all of the above: **don't build the graph first.** Start with a harness and one loop, watch it do the job, collect traces, and formalise only the nodes that earn it.
+L5 includes a **decay check**: on each model upgrade, remove a harness rule on a branch, rerun your test tasks, and delete the rule if the results hold.
 
-## What gets harder with more loops
+### Design rules [#design-rules]
 
-- **Shared state.** Who owns the truth when five agents edit the same repo? Worktrees help for files; nothing standard exists for goals.
-- **Silent failures between agents.** An [arXiv study of multi-agent systems](https://arxiv.org/pdf/2606.04896) documents messages that get "silently delivered" across channel boundaries but never acted on.
-- **Ping-pong.** The most-cited cost horror story is two agents in a four-agent setup sending requests back and forth for 264 hours ([AI agent cost horror stories](https://baeseokjae.github.io/posts/ai-agent-api-cost-horror-story-2026/)). <Evidence level="anecdotal" />
-- **Supervision.** Claude Code's Agent View, a single screen showing every session and which need input, exists because people lost track ([Cobus Greyling](https://cobusgreyling.medium.com/claude-code-agent-view-703491634ea7)).
+These come from the same article:
+
+- **Question every arrow.** What breaks if B starts before A finishes? If nothing does, run them in parallel.
+- **Pass typed objects, not prose,** and check them in code. A handoff with no [proof of done](/guide/goals#let-the-agent-draft-the-contract) should fail before a token is spent.
+- **Give every fan-out a join rule:** *all* must pass (verification), *any* good result wins (competing attempts), a *quorum* agrees (reviewers), or keep whatever *settled* (research).
+- **Put side effects after the pause.** An interrupted step usually restarts from the top, so opening a pull request and then waiting for approval can open two.
+- **Freeze what passed.** Rerun only the node that failed.
+- **If the answer never changes, use code.** Merging, sorting and counting need no model.
+- **Price each gate by the cost of undoing a mistake:** docs and tests ship on green, shared code and schemas get a second opinion, and migrations, deletes, emails and money wait for a person.
+
+## When it stops
+
+The outer loop needs its own goal and budget; nodes that each stay within limits can still add up to a runaway. Cap every cycle in the graph, cap the total, and decide what happens when one branch never returns.
+
+## How it fails
+
+- **Ping-pong.** Two agents answer each other with nothing new happening. It's behind [the $47,000 ping-pong](/guide/field-reports/ping-pong). Detect exchanges that change no state.
+- **Handoffs that fail silently.** In one Hermes deployment, scheduled agents couldn't write to another agent's memory, and the job still finished without an error ([arXiv 2606.04896](https://arxiv.org/pdf/2606.04896)). <Evidence level="primary" /> Have the receiver confirm.
+- **Shared state.** Worktrees keep agents' files apart, but no standard says who owns the goal or the plan.
+- **Agreement mistaken for proof.** Agents with the same model and the same context tend to agree with each other ([WiLine](https://wec.wiline.com/docs/news/loop-engineering-graph-engineering-what-survives/)). Count independent evidence, not votes.
+
+## Example
+
+Anthropic built a C compiler with parallel agents and no orchestrator. Each worked in its own container and claimed a task by writing a lock file to the shared repository, so git's own synchronisation kept two agents off the same task ([Anthropic](https://www.anthropic.com/engineering/building-c-compiler)). <Evidence level="primary" />
+
+## Sources
+
+- [Harness, Loop and Graph](https://x.com/0xjmori/status/2131733742292963674) by Mori
+- [Building effective agents](https://www.anthropic.com/engineering/building-effective-agents) (Anthropic, 2024), which already describes chaining, routing, parallelisation and evaluator loops

@@ -10,11 +10,11 @@ icon: Server
   monthly, so check the linked page before relying on one.
 </Callout>
 
-**Pick a host by what your loop does most of the day.** A loop that waits needs a machine that sleeps, wakes on an event and is still there next month. A loop that works needs a fair hourly price and no short runtime cap. A single personal agent needs neither: a small always-on VM or [a machine at home](/guide/hosts/self-hosted) will do.
+**Pick a host by what your loop does most of the day.** A loop that waits needs a machine that sleeps, wakes on an event and is still there next month. A loop that works needs a fair hourly price and no short runtime cap. A single personal agent needs neither: a small always-on VM or [a machine at home](/guide/factories/models#self-hosting) will do.
 
 ## Hibernation saves on waiting, not on working
 
-A [standing goal](/guide/goals/standing-goals) spends most of its life waiting for a heartbeat, a CI run or a reply. Agent hosts suspend the machine in those gaps and wake it for the next request, so **idle time becomes cheap**. **Busy time doesn't**: a three-hour `/goal` run or a [Ralph loop](/guide/patterns/ralph) keeps the machine awake, and you pay for every minute.
+A [standing goal](/guide/patterns/ambient-loops) spends most of its life waiting for a heartbeat, a CI run or a reply. Agent hosts suspend the machine in those gaps and wake it for the next request, so **idle time becomes cheap**. **Busy time doesn't**: a three-hour `/goal` run or a [Ralph loop](/guide/patterns/ralph) keeps the machine awake, and you pay for every minute.
 
 | | Working loop | Waiting loop |
 |---|---|---|
@@ -64,7 +64,7 @@ A goal that sleeps longer than column four loses its machine: 30 days is fine fo
 - **Who can wake it.** A public URL lets GitHub, Slack or Stripe wake the agent directly, and lets strangers try. Sprites URLs are [private until you open them](https://docs.fly.io/sprites/concepts/services); E2B's are [reachable by anyone who knows them](https://docs.e2b.dev/network/public-url) unless you restrict them.
 - **One machine or many copies.** Morph [branches](https://cloud.morph.so/docs/documentation/instances/branch) a running VM, memory included, so five agents can try five fixes from the same half-finished state. E2B and Daytona VMs fork too. Sprites fork the disk only.
 - **Isolation.** Most hosts here give each agent its own kernel in a microVM, often [Firecracker](https://firecracker-microvm.github.io/). Modal also runs gVisor, a sandboxed kernel, and Daytona defaults to containers, so ask for a VM if the agent runs untrusted code.
-- **Hosted or yours.** E2B's engine is [open source](/guide/hosts/self-hosted#e2b-self-hosted). Daytona's public repository has had [no updates since June 2026](https://github.com/daytonaio/daytona), when development moved to a private codebase.
+- **Hosted or yours.** E2B's engine is [open source](/guide/factories/models#self-hosting). Daytona's public repository has had [no updates since June 2026](https://github.com/daytonaio/daytona), when development moved to a private codebase.
 
 ## Which host for which loop
 
@@ -79,7 +79,7 @@ A goal that sleeps longer than column four loses its machine: 30 days is fine fo
 | Thousands of small agents you can write in TypeScript | **Cloudflare Agents** | The platform rewrite |
 | No infrastructure at all, or enterprise controls | A [managed runtime](/guide/hosts/fleet-economics#managed-runtimes) | Session caps, and Claude only on Anthropic's |
 
-No host here can snapshot a GPU, so keep [local model serving](/guide/hosts/self-hosted) on its own machines.
+No host here can snapshot a GPU, so keep [local model serving](/guide/factories/models#local-inference) on its own machines.
 
 ## Running your own fleet on Kubernetes [#kubernetes]
 

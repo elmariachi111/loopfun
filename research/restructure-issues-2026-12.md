@@ -15,13 +15,12 @@ These drafts were filed as GitHub issues #22 to #40, with #41 as the tracking is
 **Open follow-ups** (fix in the run that owns the fact)
 - Security quote: `shortcomings/security.mdx` (~line 21) quotes "WILL be able to escape containers", but the quote isn't in the FutureAGI page or the HN threads cited. Find a source or remove it. Owner: #33.
 - arXiv 2607.05189 is a memory-injection attack through a single email, not a `HEARTBEAT.md` attack. Check how `shortcomings/security.mdx` describes it. Owner: #33.
-- OpenClaw heartbeat: retired as a mechanism, `NO_REPLY` replaces `HEARTBEAT_OK`, and a new install's "Proactive check" is off by default (sources in `/guide/environments#openclaw`). `goals/standing-goals`, `patterns/ambient-loops` and the glossary still describe the old behaviour. Owner: #27.
-- "Use a separate judge" isn't universal: Codex and Antigravity let the working model decide. Owner: #27.
-- `patterns/ralph.mdx` quotes the one-liner as `claude -p`; Huntley's original is `claude-code`. Owner: #27.
-- Anthropic's own harness post gives the cost: $200 and 6 h against $9 and 20 min, "over 20x more expensive". Cite it instead of the Ruh AI summary's 22×. Owner: #34.
-- Token-cost material cut from hosting is in `research/handover-32-to-34-token-costs.md`; repoint the token sentence on `hosts/fleet-economics.mdx`. State of the art keeps one relux and one weekly-limit sentence until #34 lands. Owner: #34.
-- `hosts/self-hosted.mdx` says Docker cloud sandboxes expire after an hour; the limit is a removable default. Owner: #35.
-- waxell.ai also reports the $47,000 LangChain loop (four agents, 11 days); compare it with the aggregator source. Owner: #29.
+- `shortcomings/security.mdx` still tells readers to review `HEARTBEAT.md`, which OpenClaw no longer reads (two places). It could also take one line on "denial of wallet", linked from `/guide/factories/tokens-and-cost`. Owner: #33.
+- `sources.mdx` lists Notebookcheck for the prompt-injection figures; prefer Anthropic's system card. Owner: #33.
+- `factories/pitfalls.mdx` and `factories/why-factories-fail.mdx` say HumanLayer sells human-in-the-loop tooling. Factory acquired it on 4 November 2026 and the hosted product is closing. Owner: #37.
+- `remedies/off-peak-tokens.mdx`: the "ideal flex customer" argument needs a rethink, because OpenAI is winding flex down. Owner: #37.
+- The field-report issue form works only once it's on `main`. After the merge, test the "Share your story" button and check that "Disagree? Discuss" still opens a blank issue. Owner: whoever merges wave 2.
+- The Claude Code with Ollama example on `/guide/factories/models#local-inference` is assembled from the docs and hasn't been run. Owner: #40.
 - `shortcomings/humans.mdx` (~line 21): the "2 a.m. incident" image isn't in either cited source. Owner: #37.
 - Licences and statuses in the `versioning/index.mdx` tool tables date from November 2026. Owner: #39.
 - Unopened sources: the developersdigest GLM and software-factories pages, the futureagi gateways page, agentconn's loop-engineering page, the morphllm agent-observability page (blocked) and the remaining MindStudio further-reading pages. Owners: whichever run merges those pages.
@@ -32,19 +31,23 @@ These drafts were filed as GitHub issues #22 to #40, with #41 as the tracking is
 - #28: the Codex "core features" claim now rests on OpenAI's own feature-flag docs instead of morphllm.com.
 - #28: OpenClaw's tab describes the heartbeat as retired. Hermes' default turn cap is 250, not 20, and the "gateway spending limits" claim is gone because its source doesn't contain it.
 - #32: the caps table separates Modal's filesystem snapshots (30 days, configurable) from its memory snapshots (7 days).
+- #27: ambient loops, the glossary and the judges page describe OpenClaw's `NO_REPLY` and the tools that let the working model judge itself. The Ralph one-liner uses `claude-code`. Claude Code's `/loop` tasks expire after 30 days, not 3.
+- #29: the $47,000 ping-pong dates from 2025 and has one origin, a member-only article. The case file says that its published weekly costs add up to $25,658 and that its author sells a related platform.
+- #34: harness costs cite Anthropic's own post. Hosting's token material moved to `/guide/factories/tokens-and-cost` and the hand-over note is deleted. The Ultra plan's missing five-hour limit is confirmed on Anthropic's help pages.
+- #35: Docker's one-hour sandbox expiry is no longer presented as a fixed limit.
 - `research/canonical-facts.md`: rows for built pages use anchors instead of line numbers. Re-grep before relying on any remaining line number.
 
 **Phase 1**
 - [x] #26 Why loop: core concepts (`f976e1b`)
-- [ ] #27 Why loop: judges and pattern cards
+- [x] #27 Why loop: judges and pattern cards (`1aee5a0`)
 - [x] #28 Why loop: state of the art (`94252ec`)
-- [ ] #29 Why loop: stories from the trenches
+- [x] #29 Why loop: stories from the trenches (`76a36bd`)
 - [ ] #30 Why loop: What to loop
 - [x] #31 Repos and code (`241c5a7`)
 - [x] #32 Running factories: hosting (`c84909b`)
 - [ ] #33 Running factories: factory pages, security, reliability
-- [ ] #34 Running factories: tokens, plans and cost
-- [ ] #35 Running factories: models and local inference
+- [x] #34 Running factories: tokens, plans and cost (`ad32bc7`)
+- [x] #35 Running factories: models and local inference (`be4074d`)
 - [ ] #36 Running factories: shipping agent changes
 
 **Phase 2 and 3**
@@ -58,6 +61,7 @@ These drafts were filed as GitHub issues #22 to #40, with #41 as the tracking is
 | Baseline (18 Dec 2026) | 74 | ~73,700 | |
 | After Phase 0 (20 Dec 2026) | 74 | 73,796 | Hygiene and sources; no merges yet. The glossary moved to Reference. |
 | After Phase 1, wave 1 (25 Dec 2026) | 57 | 58,958 | #26, #28, #31, #32 merged. |
+| After Phase 1, wave 2 (25 Dec 2026) | 58 | 57,294 | #27, #29, #34, #35 merged. Two new pages and eight case files. |
 
 Suggested labels: `hygiene`, `structure`, `merge`, `new-page`, `sources`, `tooling`, `good first issue`.
 

@@ -16,7 +16,7 @@ export function baseOptions(): BaseLayoutProps {
     links: [
       { text: 'Guide', url: docsRoute, active: 'nested-url' },
       { text: 'Shortcomings', url: `${docsRoute}/shortcomings` },
-      { text: 'Field reports', url: `${docsRoute}/field-reports` },
+      { text: 'Stories', url: `${docsRoute}/field-reports` },
       { text: 'Sources', url: `${docsRoute}/sources` },
       { text: 'Template', url: starterRepoUrl, external: true },
       {

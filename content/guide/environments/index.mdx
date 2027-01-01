@@ -40,7 +40,7 @@ Nothing is portable between them. A goal lives in the Claude Code session, on th
 
 **Around it.** `/loop` repeats a prompt [on an interval](https://code.claude.com/docs/en/scheduled-tasks). Cloud scheduled tasks, [formerly routines](https://code.claude.com/docs/en/routines), run on a schedule, an API call or a GitHub event. Agent view and agent teams [run sessions in parallel](https://code.claude.com/docs/en/agents).
 
-**Plan limits.** Heavy loop users report using up a weekly limit in a day or two ([#9424](https://github.com/anthropics/claude-code/issues/9424), [#76006](https://github.com/anthropics/claude-code/issues/76006), [The Register](https://www.theregister.com/2026/01/05/claude_devs_usage_limits/)). <Evidence level="anecdotal" /> See [Cost](/guide/shortcomings/cost).
+**Plan limits.** On a subscription, the [weekly limit](/guide/factories/tokens-and-cost#plan-limits) is what long-running loops tend to hit first.
 
 </Tab>
 <Tab value="Codex" keepMounted>
@@ -49,7 +49,7 @@ Nothing is portable between them. A goal lives in the Claude Code session, on th
 
 **Mechanism.** `/goal` now covers two designs. On supported models it turns on **Persistent mode**: the agent carries on within one turn, and there is "no separate goal to manage". On other models it is the April 2026 design, "reminders between turns to resume unfinished work" ([docs](https://learn.chatgpt.com/docs/long-running-work)). In both, no second model checks the result: the working model decides, so the goal should include tests or measurements it can run. <Evidence level="primary" />
 
-**Waiting.** Persistent mode can rest between checks without using model tokens, though OpenAI warns it "can use substantially more tokens on some tasks". The older design has a costly weakness here. One analysis of 3,808 sessions found the 52 with goal mode used about half of all input tokens, because the loop restarted 0.03 seconds after every turn while it waited ([relux.works](https://relux.works/en/blog/codex-goal-token-burn/)). <Evidence level="anecdotal" />
+**Waiting.** Persistent mode can rest between checks without using model tokens, though OpenAI warns it "can use substantially more tokens on some tasks". The older design restarts at once while it waits, which [burns tokens fast](/guide/factories/tokens-and-cost#codex-goal-burn).
 
 **What stops it.** You can pause, edit or clear a goal, and it pauses itself when it needs a decision. `goals.max_goal_token_budget` sets the default and largest token budget; without it, goals have no configured limit ([config reference](https://learn.chatgpt.com/docs/config-file/config-reference)). Three empty continuation turns in a row also block the goal ([changelog](https://learn.chatgpt.com/docs/changelog), 0.155.0). The goal is stored with the chat.
 
@@ -165,7 +165,7 @@ Loops moved out of user hacks and **into the harness**: first a shell one-liner,
 
 ### Late 2026: consolidation
 
-- **October 2026.** GitHub [Agentic Workflows](https://github.blog/changelog/2026-10-28-github-agentic-workflows-generally-available/) become generally available (28 October). Google announces the [end of Jules](https://jules.google/docs/changelog/) (29 October). Anthropic renames Max 20x to **Ultra** (30 October) and starts lifting its five-hour limit for verified accounts; weekly limits stay ([Anthropic](https://support.claude.com/en/articles/17728952-what-is-the-ultra-plan), [vanja.io](https://vanja.io/claude-ultra/)). Sources disagree on whether that covers interactive Claude Code sessions ([Developer's Digest](https://www.developersdigest.tech/blog/claude-ultra-plan-max-20x-rename-five-hour-limit-2026), [Requesty](https://www.requesty.ai/blog/claude-max-plans-5-hour-limit-removed)). <Evidence level="contested" />
+- **October 2026.** GitHub [Agentic Workflows](https://github.blog/changelog/2026-10-28-github-agentic-workflows-generally-available/) become generally available (28 October). Google announces the [end of Jules](https://jules.google/docs/changelog/) (29 October). Anthropic renames Max 20x to **Ultra** (30 October) and starts lifting its five-hour limit for verified accounts; [weekly limits stay](/guide/factories/tokens-and-cost#plan-limits) ([Anthropic](https://support.claude.com/en/articles/17728952-what-is-the-ultra-plan)). <Evidence level="primary" />
 - **December 2026.** Warp publishes the [Open Factory Spec](https://www.warp.dev/blog/introducing-the-open-factory-spec-an-open-specification-for-software-factories) (10 December). Codex CLI 0.178.0 connects `/goal` to Persistent mode ([changelog](https://learn.chatgpt.com/docs/changelog), 15 December).
 
 ## Sources

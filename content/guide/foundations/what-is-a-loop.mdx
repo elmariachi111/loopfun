@@ -42,15 +42,9 @@ Critics are right that the `while` is trivial ([the hype debate](/guide/shortcom
 
 ### Example: Anthropic's planner, generator and evaluator [#harness-design]
 
-Anthropic's [Harness design for long-running apps](https://www.anthropic.com/research/harness-design-long-running-apps) (March 2026) shows how much of a loop lives in the wrappers. It built full-stack apps over multi-hour runs with three roles: <Evidence level="primary" />
+How much of a loop lives in the wrappers shows in [Anthropic's long-running harness](/guide/field-reports/anthropic-harnesses): a **planner** writes the spec, a **generator** builds the app and a separate **evaluator** clicks through it and can fail the work. Before each chunk the last two agree on a **sprint contract**, which is a goal with acceptance criteria, negotiated inside the loop.
 
-- A **planner** expands a prompt of one to four sentences into a product spec. Without it, the generator under-scoped the app.
-- A **generator** builds it, originally one feature at a time.
-- An **evaluator** clicks through the running app with Playwright and fails the work if any criterion falls below its threshold. The agents tended to praise their own output, and tuning a separate sceptical evaluator proved easier than making the generator self-critical.
-
-Before each chunk, generator and evaluator agreed on a **sprint contract**: what "done" means, settled before any code was written. That is a goal with acceptance criteria, negotiated inside the loop.
-
-The post's wider lesson is that every harness component "encodes an assumption about what the model can't do on its own". With a stronger model, the author dropped the sprints and moved the evaluator to a single pass at the end. [Maker/checker](/guide/patterns/maker-checker) generalises the pattern, and [Cost](/guide/shortcomings/cost) has what it costs.
+Every component of a harness "encodes an assumption about what the model can't do on its own", so parts of it become unnecessary as models improve. The case file has the numbers, and [Maker/checker](/guide/patterns/maker-checker) generalises the pattern.
 
 ## Four layers of loops [#four-layers]
 
@@ -83,7 +77,7 @@ Andrew Ng's [June 2026 letter](https://www.deeplearning.ai/the-batch/issue-359) 
 
 ### Harness, loop and graph: which part broke? [#harness-loop-graph]
 
-A practitioner's split for debugging: the **harness** is what the agent can see and touch, the **loop** is how it proves the work, and the **graph** is what runs next. Ask in that order, and the first "no" is the next fix. <Evidence level="anecdotal" /> See [Harness, loop and graph](/guide/foundations/harness-loop-graph) for the diagnostic and [Graphs and teams](/guide/patterns/graphs-and-teams#graph-engineering) for the graph.
+A practitioner's split for debugging: the **harness** is what the agent can see and touch, the **loop** is how it proves the work, and the **graph** is what runs next. Ask in that order, and the first "no" is the next fix. <Evidence level="anecdotal" /> See [Graphs and teams](/guide/patterns/graphs-and-teams#graph-engineering) for when the graph is worth building.
 
 ### Guides and sensors: steer before or correct after? [#guides-and-sensors]
 

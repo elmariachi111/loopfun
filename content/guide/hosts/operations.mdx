@@ -41,12 +41,12 @@ Loops [fail quietly](/guide/shortcomings/reliability), and sleeping loops fail e
 
 - **Wakes per day, and why** (webhook, schedule, manual). A sudden drop usually means a broken trigger, not a quiet week.
 - **Busy time per wake.** A creeping increase is an early sign of a goal going stale or a context growing without bound.
-- **Prompt-cache hit rate per wake**, if your provider reports it. See [Cost](/guide/shortcomings/cost#levers-that-help).
+- **Prompt-cache hit rate per wake**, if your provider reports it. It can decide [most of the token bill](/guide/factories/tokens-and-cost#monthly-estimate).
 - **Machines awake with nothing running.** This is the forgotten keep-alive, or a [long idle timer](/guide/hosts/fleet-economics#the-meters-people-miss).
 
 ## Cleaning up
 
-Sleeping machines are cheap enough to forget about. A fleet of abandoned agents with 100 GB disks still bills for storage, and their snapshots still hold whatever secrets they had. Give every machine an owner and a goal label (most hosts support labels or names), review the list monthly, and delete machines whose goal has been retired. [Standing goals go stale](/guide/goals/standing-goals#standing-goals-go-stale), and so do their machines.
+Sleeping machines are cheap enough to forget about. A fleet of abandoned agents with 100 GB disks still bills for storage, and their snapshots still hold whatever secrets they had. Give every machine an owner and a goal label (most hosts support labels or names), review the list monthly, and delete machines whose goal has been retired. [Standing goals go stale](/guide/patterns/ambient-loops#stale-goals), and so do their machines.
 
 ## Further reading
 
