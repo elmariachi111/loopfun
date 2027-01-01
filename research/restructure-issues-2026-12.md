@@ -13,13 +13,9 @@ These drafts were filed as GitHub issues #22 to #40, with #41 as the tracking is
 - [x] #25 Canonical-facts registry and page templates (`restructure/25-registry`)
 
 **Open follow-ups** (fix in the run that owns the fact)
-- `/guide/what-to-loop` is linked from Start here in a sentence; consider a card when the cards are renumbered. Owner: #38.
-- `/guide/factories/shipping#rollback` says Anthropic has no circuit breaker that tightens approvals when reverts climb. That dates from October 2026, so recheck it. Owner: #39.
-- Over budget and worth a trim: `factories/tokens-and-cost`, `factories/models`, `factories/shipping`, the case files. Owner: #40.
-- The field-report issue form works only once it's on `main`. After the merge, test the "Share your story" button and check that "Disagree? Discuss" still opens a blank issue. Owner: whoever merges wave 2.
-- The Claude Code with Ollama example on `/guide/factories/models#local-inference` is assembled from the docs and hasn't been run. Owner: #40.
-- Licences and statuses in the `versioning/index.mdx` tool tables date from November 2026. Owner: #39.
-- Unopened sources, now listed only in `sources.mdx` or as further reading: the developersdigest GLM and software-factories pages, the gateway comparisons (futureagi, Eden AI, dupple), agentconn's loop-engineering page, the morphllm agent-observability page (blocked) and the remaining MindStudio pages. Owner: #40.
+- The "Share your story" form and "Disagree? Discuss" are on `main` but haven't been tried on GitHub. Owner: a maintainer.
+- The Claude Code with Ollama example on `/guide/factories/models#local-inference` is assembled from the docs and hasn't been run. Owner: whoever has the hardware.
+- Eight pages have no "Sources checked" date, because each rests partly on X posts that can't be opened without an account: `goals/index`, `goals/judges`, `goals/budgets-and-lifecycle`, `patterns/graphs-and-teams`, `factories/reliability`, `versioning/guardrails-in-code`, `field-reports/humanlayer`, `shortcomings/the-debate`. Someone with an account can check them. `npm run review:overdue` lists them.
 
 **Resolved**
 - Phase 0: Stripe's "1,300+ PRs per week" is Stripe's own figure (part 2, 19 Feb 2026) and is cited there. The Ralph plugin's Stop hook blocks with a JSON block decision and exit 0; the glossary names both ways.
@@ -35,6 +31,9 @@ These drafts were filed as GitHub issues #22 to #40, with #41 as the tracking is
 - #37: HumanLayer is described as part of Factory, flex as winding down at OpenAI, and the honest summary links `/guide/what-to-loop#task-types`. The Thoughtworks up-front-spec claim and Ona are gone from the merged page.
 - #37: `humans` no longer has the "2 a.m. incident" image, links the review gates, and cites the right paper for the 38% of rejected agent PRs nobody reviewed (arXiv 2601.15195; the 33,707 PRs belong to 2601.00753). CodeRabbit's "10x review capacity" claim is gone because its page doesn't contain it.
 - #37: the 40 to 60% savings claimed for inference marketplaces are gone: the source that could be opened doesn't give them.
+- #38: `/guide/what-to-loop` has a button and a card link on the home page and a place in a reading path.
+- #39: Anthropic's post still describes no circuit breaker for approvals, so the sentence on `/guide/factories/shipping#rollback` stands. Licences and statuses in `versioning/index.mdx` were rechecked on 1 January 2027: lakeFS is BSL 1.1, container-use is archived, Morph Git is gone.
+- #40: no page cites the unopened sources (developersdigest, the gateway comparisons, morphllm and others), so they left the source library. `factories/tokens-and-cost`, `factories/models` and `factories/shipping` were reread and left at 1,300 to 1,700 words: the length target isn't critical and they don't ramble.
 - `research/canonical-facts.md`: rows for built pages use anchors instead of line numbers. Re-grep before relying on any remaining line number.
 
 **Phase 1**
@@ -52,9 +51,9 @@ These drafts were filed as GitHub issues #22 to #40, with #41 as the tracking is
 
 **Phase 2 and 3**
 - [x] #37 What's still open (`c726080`)
-- [ ] #38 Start here and home page
-- [ ] #39 Freshness fields
-- [ ] #40 Final pass and word-count report
+- [x] #38 Start here and home page (`a94af84`)
+- [x] #39 Freshness fields (`3d93b0b`)
+- [x] #40 Final pass and word-count report (`7dafa3a`)
 
 | Phase | Pages | Words | Note |
 |---|---:|---:|---|
@@ -64,6 +63,7 @@ These drafts were filed as GitHub issues #22 to #40, with #41 as the tracking is
 | After Phase 1, wave 2 (25 Dec 2026) | 58 | 57,294 | #27, #29, #34, #35 merged. Two new pages and eight case files. |
 | After Phase 1, wave 3 (25 Dec 2026) | 58 | 57,682 | #30, #33, #36 merged. Phase 1 is complete. |
 | After Phase 2 (1 Jan 2027) | 54 | 53,783 | #37. Eleven pages became seven, 9,297 words became 5,370. |
+| After Phase 3 (1 Jan 2027) | 54 | 52,982 | #38, #39, #40. The target of about 50 pages and 47,000 words was dropped as a goal. |
 
 Suggested labels: `hygiene`, `structure`, `merge`, `new-page`, `sources`, `tooling`, `good first issue`.
 
