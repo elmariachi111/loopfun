@@ -1,19 +1,5 @@
 import Link from 'next/link';
-import {
-  ArrowRight,
-  BookOpenText,
-  Boxes,
-  Compass,
-  Cpu,
-  Crosshair,
-  Factory,
-  GitBranch,
-  GitFork,
-  NotebookPen,
-  Server,
-  ShieldCheck,
-  TriangleAlert,
-} from 'lucide-react';
+import { ArrowRight, Compass, Factory, GitBranch, GitFork, TriangleAlert } from 'lucide-react';
 import type { Metadata } from 'next';
 import { docsRoute, formatDate, starterRepoUrl } from '@/lib/shared';
 import { siteJsonLd } from '@/lib/seo';
@@ -25,78 +11,72 @@ export const metadata: Metadata = {
   alternates: { canonical: '/' },
 };
 
-const sections = [
+// The four parts of the guide with the pages to highlight. Every name matches the sidebar.
+const parts = [
   {
     href: `${docsRoute}/foundations/what-is-a-loop`,
     icon: Compass,
-    title: 'Foundations',
-    body: 'What a loop is: one cycle with a goal and a harness around it, and the building blocks inside.',
+    title: 'Why loop',
+    body: 'What a loop is, goals that end, the patterns that recur and the work that suits them.',
+    sections: [
+      { title: 'Foundations', href: `${docsRoute}/foundations/what-is-a-loop` },
+      { title: 'Goals that end', href: `${docsRoute}/goals` },
+      { title: 'Patterns', href: `${docsRoute}/patterns` },
+      { title: 'What to loop', href: `${docsRoute}/what-to-loop` },
+      { title: 'State of the art', href: `${docsRoute}/environments` },
+      { title: 'Stories from the trenches', href: `${docsRoute}/field-reports` },
+    ],
   },
   {
-    href: `${docsRoute}/goals`,
-    icon: Crosshair,
-    title: 'Goals that end',
-    body: 'Write goals a machine can check, pick who judges them, and set budgets and lifecycles before the loop starts.',
-  },
-  {
-    href: `${docsRoute}/patterns`,
-    icon: Boxes,
-    title: 'Patterns',
-    body: 'Ralph loops, maker/checker, metric loops, heartbeats and graphs: shapes to borrow and recombine.',
-  },
-  {
-    href: `${docsRoute}/environments`,
-    icon: BookOpenText,
-    title: 'State of the art',
-    body: 'Claude Code, Codex, Hermes, Antigravity, OpenClaw and the SDKs side by side, who uses loops, and how the practice got here.',
-  },
-  {
-    href: `${docsRoute}/hosts`,
-    icon: Server,
-    title: 'Hosting',
-    body: 'Where loops run: machines that sleep between tasks, what survives, runtime caps, fleet costs, self-hosting and how to put a harness on one.',
+    href: `${docsRoute}/versioning`,
+    icon: GitBranch,
+    title: 'Repos and code',
+    body: 'What a repo needs when agents write most of it: history, memory and checks in code.',
+    sections: [
+      { title: 'Versioning and guardrails', href: `${docsRoute}/versioning` },
+      { title: 'Context, memory and skills', href: `${docsRoute}/versioning/skills-and-memory` },
+      { title: 'Forges at agent scale', href: `${docsRoute}/versioning/forges` },
+      { title: 'Guardrails in code', href: `${docsRoute}/versioning/guardrails-in-code` },
+      { title: 'A factory starter repo', href: `${docsRoute}/versioning/starter-repo` },
+    ],
   },
   {
     href: `${docsRoute}/factories`,
     icon: Factory,
-    title: 'Software factories',
-    body: 'Loops as infrastructure: triggers, stations, leverage, tools, cost, security and shipping.',
+    title: 'Running factories',
+    body: 'Loops as infrastructure: triggers, models, cost, security, shipping and the machines they run on.',
+    sections: [
+      { title: 'Software factories', href: `${docsRoute}/factories` },
+      { title: 'Models and local inference', href: `${docsRoute}/factories/models` },
+      { title: 'Tokens, plans and cost', href: `${docsRoute}/factories/tokens-and-cost` },
+      { title: 'Shipping agent changes', href: `${docsRoute}/factories/shipping` },
+      { title: 'Hosting', href: `${docsRoute}/hosts` },
+    ],
   },
   {
     href: `${docsRoute}/shortcomings`,
     icon: TriangleAlert,
-    title: 'Shortcomings',
-    body: 'How loops fail, what helps today and what is still open, plus the human bottleneck and the debate.',
+    title: "What's still open",
+    body: 'How loops fail, the human bottleneck, the debate and the problems nobody has solved.',
+    sections: [
+      { title: 'Shortcomings', href: `${docsRoute}/shortcomings` },
+      { title: 'The human bottleneck', href: `${docsRoute}/shortcomings/humans` },
+      { title: 'The debate', href: `${docsRoute}/shortcomings/the-debate` },
+      { title: 'Research agenda', href: `${docsRoute}/research-agenda` },
+      { title: 'Proposals', href: `${docsRoute}/remedies/control-plane` },
+    ],
   },
-  {
-    href: `${docsRoute}/field-reports`,
-    icon: NotebookPen,
-    title: 'Stories from the trenches',
-    body: 'Real loops, told once each: what worked, what broke, what it cost.',
-  },
-];
-
-// The five large links in the hero: the parts of the knowledge base people come for.
-const heroLinks = [
-  {
-    href: `${docsRoute}/factories`,
-    icon: Factory,
-    title: 'Software factories',
-    body: 'Loops as infrastructure, started by events',
-  },
-  { href: `${docsRoute}/hosts`, icon: Server, title: 'Hosting', body: 'Machines that sleep between tasks' },
-  {
-    href: `${docsRoute}/versioning/guardrails-in-code`,
-    icon: ShieldCheck,
-    title: 'Guardrails',
-    body: "Rules in code an agent can't talk past",
-  },
-  { href: `${docsRoute}/versioning`, icon: GitBranch, title: 'Versioning and guardrails', body: 'When git stops capturing agent work' },
-  { href: `${docsRoute}/factories/models`, icon: Cpu, title: 'Models', body: 'Which model for which step, hosted or local' },
 ];
 
 // Newest first. Add an entry when a page is added or substantially rewritten; keep it to the last few.
 const recentlyUpdated = [
+  {
+    date: '2027-01-01',
+    href: docsRoute,
+    section: 'Guide',
+    title: 'Start here',
+    body: 'Three reading paths: for a first loop, for running agents at scale and for following the field.',
+  },
   {
     date: '2027-01-01',
     href: `${docsRoute}/research-agenda`,
@@ -111,13 +91,6 @@ const recentlyUpdated = [
     title: 'The debate',
     body: 'Discipline or buzzword, and do lights-off factories work? The claims for and against.',
   },
-  {
-    date: '2027-01-01',
-    href: `${docsRoute}/shortcomings`,
-    section: "What's still open",
-    title: 'Shortcomings',
-    body: 'Seventeen ways loops fail, what each looks like, what helps today and which are still open.',
-  },
 ];
 
 // What the starter repo gives you, in the home page callout. Details on the guide page.
@@ -130,7 +103,7 @@ const starterFeatures = [
 
 function StarterRepo() {
   return (
-    <section className="mx-auto w-full max-w-6xl px-4 pt-14 sm:px-6">
+    <section className="mx-auto w-full max-w-6xl px-4 py-14 sm:px-6">
       <div className="grid gap-8 rounded-2xl bg-fd-foreground p-6 text-fd-background shadow-lg md:grid-cols-[1fr_auto] md:items-center md:p-8">
         <div>
           <p className="mb-2 flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-fd-background/75">
@@ -169,49 +142,6 @@ function StarterRepo() {
   );
 }
 
-const concepts = [
-  {
-    term: 'Loop',
-    href: `${docsRoute}/foundations/what-is-a-loop`,
-    body: 'The mechanism: run the agent, check the result, decide whether to go again.',
-  },
-  {
-    term: 'Goal',
-    href: `${docsRoute}/goals`,
-    body: "What the loop is for, written so a machine can tell when it's met.",
-  },
-  {
-    term: 'Judge',
-    href: `${docsRoute}/goals/judges`,
-    body: 'Whatever decides the goal is met: a test, a second model or a person.',
-  },
-  {
-    term: 'Harness',
-    href: `${docsRoute}/environments`,
-    body: 'The runtime around the model: tools, hooks, budgets, sandbox and schedule.',
-  },
-  {
-    term: 'State',
-    href: `${docsRoute}/versioning/skills-and-memory`,
-    body: 'What survives between iterations: files, git and logs, not the context window.',
-  },
-  {
-    term: 'Host',
-    href: `${docsRoute}/hosts`,
-    body: 'Where a loop runs, often a microVM that sleeps between tasks.',
-  },
-  {
-    term: 'Factory',
-    href: `${docsRoute}/factories`,
-    body: 'Loops wired together and left running, started by events instead of people.',
-  },
-  {
-    term: 'Guardrail',
-    href: `${docsRoute}/versioning/guardrails-in-code`,
-    body: "A rule enforced in code, like a type, lint or test, that the agent can't talk its way past.",
-  },
-];
-
 export default function HomePage() {
   return (
     <main className="flex flex-1 flex-col">
@@ -227,33 +157,20 @@ export default function HomePage() {
             <p className="mb-8 max-w-2xl text-lg text-fd-muted-foreground text-pretty">
               A sourced knowledge base on keeping coding agents working toward a goal, and on where it breaks.
             </p>
-            <ul className="grid max-w-2xl grid-cols-2 gap-3 lg:grid-cols-3">
-              {heroLinks.map(({ href, icon: Icon, title, body }) => (
-                <li key={title}>
-                  <Link
-                    href={href}
-                    className="group flex h-full flex-col rounded-xl border bg-fd-card p-3 transition-colors sm:p-4 hover:border-fd-primary/50 hover:bg-fd-accent"
-                  >
-                    <span className="flex items-center gap-2 font-semibold tracking-tight sm:mb-1 sm:text-lg">
-                      <Icon className="size-5 shrink-0 text-fd-primary" aria-hidden="true" />
-                      {title}
-                    </span>
-                    <span className="hidden text-sm text-fd-muted-foreground sm:block">{body}</span>
-                  </Link>
-                </li>
-              ))}
-              <li>
-                <Link
-                  href={docsRoute}
-                  className="flex h-full flex-col justify-between rounded-xl bg-fd-primary p-3 text-fd-primary-foreground sm:p-4 transition-opacity hover:opacity-90"
-                >
-                  <span className="flex items-center gap-2 font-semibold tracking-tight sm:mb-1 sm:text-lg">
-                    Start here <ArrowRight className="size-5" aria-hidden="true" />
-                  </span>
-                  <span className="hidden text-sm opacity-85 sm:block">The whole guide, section by section</span>
-                </Link>
-              </li>
-            </ul>
+            <div className="flex flex-wrap gap-3">
+              <Link
+                href={docsRoute}
+                className="inline-flex items-center gap-2 rounded-lg bg-fd-primary px-6 py-3 text-lg font-semibold text-fd-primary-foreground transition-opacity hover:opacity-90"
+              >
+                Start here <ArrowRight className="size-5" aria-hidden="true" />
+              </Link>
+              <Link
+                href={`${docsRoute}/what-to-loop`}
+                className="inline-flex items-center rounded-lg border bg-fd-card px-6 py-3 text-lg font-semibold transition-colors hover:border-fd-primary/50 hover:bg-fd-accent"
+              >
+                What to loop
+              </Link>
+            </div>
           </div>
           <div className="flex shrink-0 justify-center">
             <HeroSpiral />
@@ -261,7 +178,34 @@ export default function HomePage() {
         </div>
       </section>
 
-      <StarterRepo />
+      <section className="mx-auto w-full max-w-6xl px-4 pt-14 sm:px-6">
+        <h2 className="sr-only">The four parts of the guide</h2>
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {parts.map(({ href, icon: Icon, title, body, sections }) => (
+            <div key={title} className="flex flex-col rounded-xl border bg-fd-card p-5">
+              <Icon className="mb-3 size-5 text-fd-primary" aria-hidden="true" />
+              <h3 className="mb-1 text-lg font-semibold tracking-tight">
+                <Link href={href} className="underline-offset-4 hover:underline">
+                  {title}
+                </Link>
+              </h3>
+              <p className="mb-4 text-sm text-fd-muted-foreground">{body}</p>
+              <ul className="border-t pt-3 text-sm">
+                {sections.map((section) => (
+                  <li key={section.title}>
+                    <Link
+                      href={section.href}
+                      className="block py-1 font-medium underline-offset-4 hover:text-fd-primary hover:underline"
+                    >
+                      {section.title}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </section>
 
       <section className="mx-auto w-full max-w-6xl px-4 pt-14 sm:px-6">
         <h2 className="mb-2 text-2xl font-semibold tracking-tight">Recently updated</h2>
@@ -289,58 +233,7 @@ export default function HomePage() {
         </ul>
       </section>
 
-      <section className="mx-auto w-full max-w-6xl px-4 py-14 sm:px-6">
-        <h2 className="mb-2 text-2xl font-semibold tracking-tight">Concepts</h2>
-        <p className="mb-6 max-w-2xl text-fd-muted-foreground">
-          The building blocks the guide is organised around. Most confusion about loops comes from blending them.
-        </p>
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          {concepts.map(({ term, href, body }) => (
-            <Link
-              key={term}
-              href={href}
-              className="rounded-xl border bg-fd-card p-4 transition-colors hover:border-fd-primary/50 hover:bg-fd-accent"
-            >
-              <span className="mb-1 block font-mono text-sm font-semibold text-fd-primary">{term}</span>
-              <span className="block text-sm text-fd-muted-foreground">{body}</span>
-            </Link>
-          ))}
-        </div>
-      </section>
-
-      <section className="mx-auto w-full max-w-6xl px-4 pb-6 sm:px-6">
-        <h2 className="mb-6 text-2xl font-semibold tracking-tight">Explore</h2>
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {sections.map(({ href, icon: Icon, title, body }) => (
-            <Link
-              key={title}
-              href={href}
-              className="group flex flex-col rounded-xl border bg-fd-card p-5 transition-colors hover:border-fd-primary/50 hover:bg-fd-accent"
-            >
-              <Icon className="mb-3 size-5 text-fd-primary" />
-              <span className="mb-1 flex items-center gap-1 font-semibold">
-                {title}
-                <ArrowRight className="size-4 opacity-0 transition-opacity group-hover:opacity-100" />
-              </span>
-              <span className="text-sm text-fd-muted-foreground">{body}</span>
-            </Link>
-          ))}
-        </div>
-      </section>
-
-      <section className="mx-auto w-full max-w-6xl px-4 py-14 sm:px-6">
-        <p className="text-center text-xs text-fd-muted-foreground">
-          Every claim links to its source. Browse the{' '}
-          <Link href={`${docsRoute}/sources`} className="underline underline-offset-2">
-            full source library
-          </Link>
-          , or see{' '}
-          <Link href={`${docsRoute}/environments#timeline`} className="underline underline-offset-2">
-            how the practice got here
-          </Link>
-          .
-        </p>
-      </section>
+      <StarterRepo />
     </main>
   );
 }

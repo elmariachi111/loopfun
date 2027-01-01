@@ -17,7 +17,7 @@ The guide's intent:
 ```
 content/guide/                 all guide pages (MDX) + meta.json per folder (sidebar order)
   meta.json                    top-level sidebar: sections and "---Group---" separators
-  index.mdx                    "Start here": landing cards for every section (numbered ①②…)
+  index.mdx                    "Start here": three reading paths, the evidence legend, what "sources checked" means
   foundations/ goals/ patterns/ what-to-loop.mdx environments/ field-reports/   "Why loop" group
   versioning/                  "Repos and code" group
   factories/ hosts/            "Running factories" group
@@ -51,14 +51,14 @@ There are no tests. `npm run build` fails on broken MDX or frontmatter, so it is
 1. **Frontmatter is required:** `title` (keep under ~45 chars, it's the OG card), `description` (one or two sentences, ideally under 125 chars, **never over 160**: search engines cut it there), `icon` and `status` (`snapshot` for products, prices and anything that drifts within months; `evergreen` for concepts and stories). `sourcesChecked` is a date with a strict meaning: see "Checking sources" below. Optional `seoTitle` replaces only the `<title>` tag, for pages whose sidebar title is too short or playful to be found in search (e.g. "Start here"). Keep it plain and under ~50 chars.
    Case files under `field-reports/` also set `caseFile: true`; pages there without it are listed as community reports.
    SEO plumbing (canonical URLs, sitemap, robots.txt, JSON-LD) is generated from this frontmatter in `lib/seo.ts`, `app/sitemap.ts` and `app/robots.ts`; new pages need nothing extra.
-2. **List the page in its folder's `meta.json`**, or it won't appear in the sidebar. A new section also goes in `content/guide/meta.json`, needs its own `meta.json` with `title` and `icon`, a card on `content/guide/index.mdx` (renumber the cards after it), and a line in the README's structure block.
+2. **List the page in its folder's `meta.json`**, or it won't appear in the sidebar. A new section also goes in `content/guide/meta.json`, needs its own `meta.json` with `title` and `icon`, an entry in its part's card on the home page (`parts` in `app/(home)/page.tsx`), and a line in the README's structure block. Add it to a reading path on `content/guide/index.mdx` only if it belongs in that path's five to seven pages.
 3. **Icons must exist in `lucide-react`'s `icons` map**, or they silently render as nothing. Some names exported by the package (e.g. `Fingerprint`, `History`) are *not* in the map. Check every icon:
    ```sh
    node -e "const l=require('lucide-react');for(const f of require('child_process').execSync('grep -rh \"^icon:\" content/guide').toString().trim().split('\n')){const i=f.split(': ')[1];if(!l.icons[i])console.log('MISSING',i)}"
    ```
 4. **Add new sources to `content/guide/sources.mdx`**, in a section for the topic (see the existing "… research" sections near the end).
 5. Link generously to other guide pages (`/guide/goals/judges` etc.); cross-links are a big part of the value.
-6. **Moving, renaming or merging a page:** add `old path → new path` to `lib/redirects.ts` (the build renders a `noindex` meta-refresh stub there, kept out of the sitemap and llms.txt; it fails if the old path is still a live page), update `meta.json`, and fix inbound links: `grep -rn "/guide/<old-path>" content app lib`. One name per section: the folder `meta.json` title, the index page `title`, the home page and the "Start here" card all use it.
+6. **Moving, renaming or merging a page:** add `old path → new path` to `lib/redirects.ts` (the build renders a `noindex` meta-refresh stub there, kept out of the sitemap and llms.txt; it fails if the old path is still a live page), update `meta.json`, and fix inbound links: `grep -rn "/guide/<old-path>" content app lib`. One name per section: the folder `meta.json` title, the index page `title`, the home page and the "Start here" paths all use it.
 7. **Add new or substantially rewritten pages to "Recently updated"** on the home page: the `recentlyUpdated` array in `app/(home)/page.tsx`, newest first. Keep the last three or so and drop the oldest.
 
 ## Checking sources
