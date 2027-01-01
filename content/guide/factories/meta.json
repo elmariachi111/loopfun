@@ -11,9 +11,6 @@
     "tools",
     "factory-as-code",
     "pitfalls",
-    "why-factories-fail",
-    "guardrails-in-code",
-    "starter-repo",
-    "languages"
+    "why-factories-fail"
   ]
 }

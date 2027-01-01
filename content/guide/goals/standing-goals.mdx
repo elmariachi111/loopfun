@@ -15,7 +15,7 @@ Most `/goal` discussion assumes **task goals**: a finish line, after which the l
 
 ## How standing goals are implemented today
 
-Standing goals live in [Layer 3](/guide/foundations/four-layers#layer-3--the-scheduled-or-ambient-loop): scheduled and ambient loops.
+Standing goals live in [Layer 3](/guide/foundations/what-is-a-loop#four-layers): scheduled and ambient loops.
 
 - **OpenClaw** keeps them in plain files. Every heartbeat (30 minutes by default) the agent reads `HEARTBEAT.md`, a checklist of things to keep an eye on. A sample checklist even includes reviewing `memory/goals.md` and suggesting outdated goals to remove ([guide](https://launchmyopenclaw.com/openclaw-heartbeat-guide/), [HEARTBEAT.md explainer](https://openclawconsult.com/lab/openclaw-heartbeat-md)).
 - **Claude Code** uses `/loop` for intervals, plus routines and scheduled tasks. Per Anthropic's team, the first routines were code review, PR babysitting, CI fixes and rebasing ([The Neuron](https://www.theneuron.ai/explainer-articles/claude-code-creators-boris-cherny-and-cat-wu-explain-how-to-use-agent-loops/)).

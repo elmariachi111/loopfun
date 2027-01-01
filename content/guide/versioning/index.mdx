@@ -1,12 +1,12 @@
 ---
-title: Versioning agent work
-description: Self-improving loops rewrite their code, skills and memory all day. Why git alone no longer captures that, and the new tools that do.
+title: Versioning and guardrails
+description: What a repo needs when agents write most of it. History that keeps the reasons, memory you can review, and checks an agent can't argue with.
 icon: GitBranch
 ---
 
-A goal loop that improves itself is a **machine for producing diffs**. It edits code, rewrites its own skills, adjusts its memory and tries again, often hundreds of times before a human looks. Each of those changes was made for a reason: a failing test, a judge's verdict, a lesson from the last run. Plain git records **what** changed. It does not record **why**, **who** (which agent, which model, which prompt) or **what was tried and thrown away**. For a loop, that missing context is the part you most need when something goes wrong.
+A goal loop that improves itself is a **machine for producing diffs**. It edits code, rewrites its own skills, adjusts its memory and tries again, often hundreds of times before a human looks. The repository it works in needs two things it didn't need before: **history that keeps the reasons**, not just the changes, and **guardrails in code**, so most mistakes are caught before anyone reads the diff.
 
-In 2026 this stopped being a theoretical complaint. GitHub reported **7.38 billion commits in September 2026, more than five times the year before**, and says agents "commit or checkpoint after nearly every action" ([GitHub engineering](https://github.blog/engineering/architecture-optimization/building-git-infrastructure-for-agent-scale-development/)). <Evidence level="primary" /> Anthropic and OpenAI both rebuilt the server side of source control for their own monorepos, and a wave of startups now sells version control **for agents**: Entire, GitButler, Pierre, Freestyle, Zed's Delta and more.
+Plain git records **what** changed. It doesn't record **why**, **who** (which agent, which model, which prompt) or **what was tried and thrown away**. In 2026 that stopped being a theoretical complaint. GitHub reported **7.38 billion commits in September 2026, more than five times the year before**, and says agents "commit or checkpoint after nearly every action" ([GitHub engineering](https://github.blog/engineering/architecture-optimization/building-git-infrastructure-for-agent-scale-development/)). <Evidence level="primary" /> Anthropic and OpenAI rebuilt the server side of source control for their own monorepos, and a wave of startups now sells version control **for agents**.
 
 <Flow
   steps={['Goal', 'Attempt', 'Judge', 'Lesson', 'Skill or code change']}
@@ -18,31 +18,87 @@ In 2026 this stopped being a theoretical complaint. GitHub reported **7.38 billi
 
 No single product covers everything. The tools fall into four layers, and most real setups pick one from each.
 
-| Layer | What it versions | Examples | Page |
-|---|---|---|---|
-| **Provenance** | The session, prompt, reasoning and agent behind each commit or line | Entire Checkpoints, git-ai, Agent Trace, re_gent, GitHub's `Agent-Logs-Url` trailer | [Sessions and provenance](/guide/versioning/provenance) |
-| **Local history** | Every intermediate state of the working copy, with undo and parallel branches | Jujutsu, GitButler, Sapling, worktrees, AgentFS, Zed Delta | [Local history](/guide/versioning/local-history) |
-| **Forges and storage** | The shared, hosted copy, at agent write volume | GitHub's new storage, Entire forge, Cursor Origin, Pierre, Freestyle, Tangled | [Forges at agent scale](/guide/versioning/forges) |
-| **Skills, memory and state** | What the agent has learned, plus the data it changes | Agent Skills, Letta context repositories, Hermes skills, Dolt, lakeFS, Neon | [Skills, memory and state](/guide/versioning/skills-and-memory) |
+| Layer | What it versions | Page |
+|---|---|---|
+| **Provenance** | The session, prompt, reasoning and agent behind each commit or line | [Local history and provenance](/guide/versioning/local-history#provenance) |
+| **Local history** | Every intermediate state of the working copy, with undo and parallel branches | [Local history and provenance](/guide/versioning/local-history#operation-logs) |
+| **Forges and storage** | The shared, hosted copy, at agent write volume | [Forges at agent scale](/guide/versioning/forges) |
+| **Skills, memory and state** | What the agent has learned, plus the data it changes | [Context, memory and skills](/guide/versioning/skills-and-memory) |
 
-<Callout title="Git isn't going away">
-  Almost every tool on these pages keeps **git as the interchange format**. They add a layer on top (session refs,
-  notes, an operation log) or rebuild the server underneath while keeping the protocol. Even Anthropic, which replaced
-  git internally, says its system "is by no means a suitable replacement for git for general use"
-  ([Anthropic](https://www.anthropic.com/engineering/redesigning-source-control)). The question is not *whether* to use
-  git, but what to keep **next to** it.
+Almost every tool here keeps **git as the interchange format**. They add a layer on top (session refs, notes, an operation log) or rebuild the server underneath while keeping the protocol. The question is not *whether* to use git, but what to keep **next to** it.
+
+## Every tool, by how you can run it
+
+<Callout type="warn" title="Snapshot, November 2026">
+  Most of these products launched, pivoted or were acquired in 2026, and statuses and licences change fast. "GA" means the vendor calls it generally available, or open to everyone without a waitlist. Check each vendor's docs before you build on a detail.
 </Callout>
+
+<Tabs items={['Self-hosted and open source', 'Hosted, generally available', 'Preview and internal']}>
+<Tab value="Self-hosted and open source">
+
+Run these entirely on your own machines. The safest place to start if sessions, code or memory must stay inside your network.
+
+| Tool | Layer | What it gives a loop | Licence |
+|---|---|---|---|
+| [**Entire CLI**](https://github.com/entireio/cli) | Provenance | Sessions as git refs in your own repo, linked by a commit trailer. Works with any git host | MIT |
+| [**git-ai**](https://github.com/git-ai-project/git-ai) | Provenance | Line-level AI authorship in git notes | Apache-2.0 (paid Teams tier, self-hostable) |
+| [**re_gent**](https://github.com/regent-vcs/re_gent) | Provenance | Every agent step in a content-addressed store next to git | Apache-2.0 |
+| [**Agent Trace**](https://agent-trace.dev/) | Provenance (spec) | A JSON schema for attribution, storage left to you | CC BY 4.0 |
+| [**Jujutsu**](https://github.com/jj-vcs/jj) | Local history | Working copy as commit, undo for anything, stored conflicts | Apache-2.0 |
+| [**GitButler**](https://gitbutler.com) | Local history | Parallel and stacked branches in one folder, agent-friendly CLI | FSL-1.1-MIT (source-available) |
+| [**Sapling**](https://sapling-scm.com) | Local history | Stacks of draft commits without branch names | GPL-2.0 |
+| [**Mergiraf**](https://mergiraf.org) | Local history | Syntax-aware merge driver for many parallel branches | Open source |
+| [**Turso AgentFS**](https://docs.turso.tech/agentfs/introduction) | Local history | Copy-on-write session filesystem in one SQLite file | Open source |
+| [**container-use**](https://github.com/dagger/container-use) | Local history | Container plus git branch per agent | Apache-2.0 |
+| [**Forgejo / Gitea**](https://forgejo.org) | Forge | A plain self-hosted forge; agents via community MCP servers | GPL-3.0+ / MIT |
+| [**GitLab Duo Agent Platform**](https://about.gitlab.com/blog/gitlab-duo-agent-platform-is-generally-available/) | Forge | Agent flows on a self-managed GitLab | Commercial (Premium/Ultimate) |
+| [**Tangled**](https://tangled.org/), [**Radicle**](https://radicle.xyz) | Forge | Federated and peer-to-peer forges | Open source |
+| [**Hermes Agent**](https://hermes-agent.nousresearch.com/docs/user-guide/features/skills) | Skills | Self-editing Agent Skills with an approval gate and locks | MIT |
+| [**gitagent**](https://github.com/open-gitagent/gitagent) | Skills and memory | The agent as a git repository | MIT |
+| [**Dolt / Doltgres**](https://www.dolthub.com), [**lakeFS**](https://lakefs.io) | State | Branches and merges for SQL data and object storage | Apache-2.0 (lakeFS agent features are Enterprise) |
+| [**E2B runtime**](https://github.com/e2b-dev/infra) | Environment | Self-hosted microVMs with snapshot and fork (see [Self-hosted](/guide/hosts/self-hosted)) | Apache-2.0 |
+| **Claude Managed Agents, self-hosted** | Sessions | Agent sessions and history on your own infrastructure ([release notes](https://platform.claude.com/docs/en/release-notes/overview)) | Commercial, on request |
+
+</Tab>
+<Tab value="Hosted, generally available">
+
+| Service | Layer | What it gives a loop |
+|---|---|---|
+| [**Entire forge**](https://entire.com) | Forge and provenance | Git hosting with Trails (eval-scored, replaces PRs), session storage and shared memory |
+| [**GitHub**](https://github.com) | Forge | Native stacked PRs, session links on agent commits, custom agents in the repo, Copilot Memory |
+| [**GitLab.com**](https://about.gitlab.com) | Forge | Duo Agent Platform with composite identity |
+| [**Graphite**](https://graphite.com) | Forge add-on | Stacked PRs, merge queue, Cursor cloud agents |
+| [**Pierre Code Storage**](https://code.storage/) | Git API | Unlimited repos by API for platforms. Being acquired by OpenAI |
+| [**Freestyle Git**](https://docs.freestyle.sh), [**Relace Repos**](https://relace.ai/blog/relace-repos), [**Morph Git**](https://docs.morphllm.com/sdk/components/repos/git) | Git API | Repos by API, next to sandboxes (Freestyle) or with built-in code search (Relace, Morph) |
+| [**Claude Skills API**](https://platform.claude.com/docs/en/build-with-claude/skills-guide) | Skills | Immutable, pinnable skill versions |
+| [**Claude Code**](https://code.claude.com/docs/en/checkpointing) | Sessions | Checkpoints and rewind, session resume and fork, session trailers from cloud sessions |
+| [**Letta**](https://www.letta.com/blog/context-repositories/) | Memory | Memory as an auto-committed git repo |
+| [**Neon / Lakebase**](https://neon.com/branching/branching-for-agents) | State | Postgres branch per agent attempt |
+
+</Tab>
+<Tab value="Preview and internal">
+
+Worth watching, not yet something to build a loop on.
+
+| Thing | Status | Why it matters |
+|---|---|---|
+| [**GitHub's new git storage**](https://github.blog/engineering/architecture-optimization/inside-githubs-new-git-storage-architecture/) | Limited private preview, broader rollout early 2027 | Per-branch writes and clone-free work for agents |
+| [**Cursor Origin**](https://cursor.com/changelog/origin-code-hosting) | Early beta (paid plans) | Cursor's own forge with GitHub sync |
+| [**Zed Delta**](https://zed.dev/blog/delta-public-beta) | Public beta | Fine-grained, forkable history between commits, per agent thread |
+| [**Copilot Dreaming**](https://github.blog/changelog/2026-10-28-github-intelligence-puts-your-code-context-and-history-to-work/), [**Claude Dreams**](https://platform.claude.com/docs/en/managed-agents/dreams) | Previews | Learned behaviour proposed as PRs, or as a new, reorganised memory store |
+| [**Anthropic Scion**](https://www.anthropic.com/engineering/redesigning-source-control), [**OpenAI Pando**](https://openai.com/index/scaling-git-at-openai/) | Internal only | What the labs built for their own monorepos |
+| [**Manyana**](https://bramcohen.com/p/manyana), [**Pijul**](https://pijul.org) | Demo / beta | Merges that never block |
+| [**AVCS**](https://github.com/izagood/avcs) | Research prototype | Intent, session and decision as first-class objects; code as a projection |
+
+</Tab>
+</Tabs>
 
 ## Where to go next
 
 <Cards>
-  <Card title="Why git stops being enough" href="/guide/versioning/why-git-breaks" description="The primer: six ways goal-driven, self-modifying agents break the assumptions git was built on." />
-  <Card title="Landscape" href="/guide/versioning/landscape" description="Every tool in one place, split into self-hosted and open source, generally available, and preview." />
-  <Card title="Versioning a goal loop" href="/guide/versioning/goal-loops" description="How the new tools fit a goal-driven, self-improving loop, with a reference setup you can copy." />
+  <Card title="Why git stops being enough" href="/guide/versioning/why-git-breaks" description="Six ways goal-driven, self-modifying agents break the assumptions git was built on." />
+  <Card title="Versioning a goal loop" href="/guide/versioning/goal-loops" description="Which tool helps at which step of a loop, and a reference setup from open-source parts." />
+  <Card title="Guardrails in code" href="/guide/versioning/guardrails-in-code" description="Seven layers that push agent judgment into code you own, from types and lints to formal proofs." />
+  <Card title="A factory starter repo" href="/guide/versioning/starter-repo" description="Those guardrails as a forkable web app, with an eval that measures whether they help." />
+  <Card title="Languages for agents" href="/guide/versioning/languages" description="What a stricter, faster compiler buys a loop, and which experiments to watch." />
 </Cards>
-
-<Callout type="warn" title="A market a few months old">
-  Most of these products launched, pivoted or were acquired in 2026. OpenAI agreed to buy Pierre in November, Cursor
-  bought Graphite and launched its own forge, and Entire went from a CLI to a full forge in eight months. This is a
-  snapshot from November 2026. Check each vendor's docs before you build on a detail.
-</Callout>

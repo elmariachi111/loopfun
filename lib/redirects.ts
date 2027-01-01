@@ -14,6 +14,26 @@ import { docsRoute } from './shared';
  */
 export const redirects: Record<string, string> = {
   '/guide/foundations/glossary': '/guide/glossary',
+  '/guide/foundations/four-layers': '/guide/foundations/what-is-a-loop',
+  '/guide/foundations/three-loops': '/guide/foundations/what-is-a-loop',
+  '/guide/goals/writing-goals': '/guide/goals',
+  '/guide/factories/guardrails-in-code': '/guide/versioning/guardrails-in-code',
+  '/guide/factories/languages': '/guide/versioning/languages',
+  '/guide/factories/starter-repo': '/guide/versioning/starter-repo',
+  '/guide/shortcomings/context-and-memory': '/guide/versioning/skills-and-memory',
+  '/guide/versioning/landscape': '/guide/versioning',
+  '/guide/versioning/provenance': '/guide/versioning/local-history',
+  '/guide/hosts/firecracker': '/guide/hosts',
+  '/guide/hosts/custom-stacks': '/guide/hosts',
+  '/guide/hosts/gvisor-and-kubernetes': '/guide/hosts',
+  '/guide/hosts/costs': '/guide/hosts/fleet-economics',
+  '/guide/foundations/timeline': '/guide/environments#timeline',
+  '/guide/environments/claude-code': '/guide/environments#claude-code',
+  '/guide/environments/codex': '/guide/environments#codex',
+  '/guide/environments/hermes': '/guide/environments#hermes',
+  '/guide/environments/google': '/guide/environments#google',
+  '/guide/environments/openclaw': '/guide/environments#openclaw',
+  '/guide/environments/frameworks': '/guide/environments#sdks',
 };
 
 /** The redirect target for a guide slug, or undefined when the slug is not an old path. */

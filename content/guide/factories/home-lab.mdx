@@ -75,7 +75,7 @@ He's candid about the gap that remains: agents "can still slip a poisoned code t
 
 **His approach** ([Control center](https://kudmitry.com/articles/self-hosted-software-development-factory/#control-center-and-vm-provisioning), [Knowledge](https://kudmitry.com/articles/self-hosted-software-development-factory/#knowledge)): a CLI on his laptop creates a VM from a template, runs cloud-init and Ansible, adds a bot user to the forge with access to the chosen repos, loads the credential proxy from his password manager and copies in his dotfiles. A nightly job re-applies dotfiles and playbooks on every VM.
 
-Because VMs get recreated, the agent's built-in memory ("good, but it's fragile") is lost with them. So the learning moves **into the repo**: short notes in `AGENTS.md`, longer ones under `docs/`. That is the [context as a maintained artifact](/guide/factories/leverage#4-context-as-a-maintained-artifact) lesson, arrived at by losing memory a few times ([Context and memory](/guide/shortcomings/context-and-memory)).
+Because VMs get recreated, the agent's built-in memory ("good, but it's fragile") is lost with them. So the learning moves **into the repo**: short notes in `AGENTS.md`, longer ones under `docs/`. That is the [context as a maintained artifact](/guide/factories/leverage#4-context-as-a-maintained-artifact) lesson, arrived at by losing memory a few times ([Context, memory and skills](/guide/versioning/skills-and-memory)).
 
 ## The tools he picked
 
@@ -133,7 +133,7 @@ Even if you never buy a mini PC, five ideas carry over to any factory:
 4. **Sessions are keyed to issues**, so a machine can die without losing the work.
 5. **Machines are rebuilt from code, and knowledge lives in the repo.**
 
-His setup covers the machines and the forge. For the repository the agents work in, the [starter repo](/guide/factories/starter-repo) is a complement: checks an agent can run in seconds, the same in its VM as in CI.
+His setup covers the machines and the forge. For the repository the agents work in, the [starter repo](/guide/versioning/starter-repo) is a complement: checks an agent can run in seconds, the same in its VM as in CI.
 
 ## Read the original
 

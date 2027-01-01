@@ -1,0 +1,60 @@
+---
+title: Languages for agents
+seoTitle: Programming languages for AI agents
+description: What a strict, fast compiler buys an agent loop, and where the Rust forks and agent-built languages stand in December 2026.
+icon: Braces
+---
+
+**The compiler is the cheapest, most deterministic verifier a loop has.** A strict one gives the agent more verdicts before the program runs; a fast one gives them more often. That's why teams are moving agent-written code to strict languages, and why people have started to rebuild compilers, and whole languages, around agents. For work that ships, the choice is still a mainstream strict language. The rest is worth watching, or using inside the loop only.
+
+<Callout type="info" title="Snapshot: December 2026">
+  Outside the first section, almost everything here is **weeks old, experimental and self-reported**. Check the repositories before you quote anything.
+</Callout>
+
+## What works now: a strict mainstream language
+
+Anthropic moved its Messages API from Python to Rust, with Claude writing the code. The service now uses about **70% less CPU per request**, with a median time to first token about 20% lower ([Anthropic](https://www.anthropic.com/research/migrating-api-to-rust)). <Evidence level="primary" />
+
+The part to copy is how it was checked: **"Verification, not generation, had become the bottleneck."** The Rust version passed about 98% of its tests, yet only about a quarter of inputs matched on production traffic. An audit found **more than 100 weakened assertions** in the ported tests. The gap closed once agents worked against shadowed production traffic, with the old service as the reference: a [metric loop](/guide/patterns/metric-loops) with a very good metric.
+
+Armin Ronacher sees the same pull in general. Rust gives agents more verification up front than Go, but its slow builds and huge disk use are becoming "a major source of pain for high concurrency agentic workflows" ([A language for nobody](https://lucumr.pocoo.org/2026/12/13/a-language-for-nobody/)). <Evidence level="anecdotal" />
+
+## Faster compilers for the inner loop [#check-latency]
+
+**Check latency is throughput:** a loop runs as fast as its slowest check. So people pointed agents at the compiler itself. Ronacher calls the results **slopforks**: recreations of existing software built with a model. All numbers below come from the projects' own READMEs. <Evidence level="anecdotal" />
+
+| Project | What it is | Claim | Warning |
+|---|---|---|---|
+| [Ohm](https://github.com/astral-experiments/ohm) (Astral) | Fork of the Rust toolchain, code written by GPT in Codex | About 2.3× faster development sessions; ten worktrees of one project shrink from 79 to 32 GiB | Optimisations "may be unsound"; keep CI and production on the normal toolchain |
+| [Relax](https://github.com/makepad/relax) (Makepad) | AI-generated reimplementation of Rust with a JIT | A large 3D game to its first frame in 11 s instead of about 3 min | "Build anything you release with Rust itself" |
+| [rustd](https://github.com/DioxusLabs/rustd) (Dioxus Labs) | Daemon that recompiles only the functions an edit touched | Rebuilds without running cargo or rustc | "Nobody outside the project has used it"; its fast builds skip the borrow checker; a fuzzer found 21 problems, mostly miscompiles |
+
+They all point to one safe pattern: **fast unofficial toolchain inside the loop, upstream toolchain at the gate.**
+
+## Languages built by or for agents
+
+- **[Blood](https://github.com/anomalyco/blood)** (Anomaly) is the example Ronacher gives of a language built mostly by agents. Functions declare the services they use (files, clock, network), so tests can replace them, and `blood test` skips tests whose results can't have changed. Its README calls it "early pre-alpha", with known gaps in the ownership checker. <Evidence level="anecdotal" />
+- **[MoonBit](https://www.moonbitlang.com/blog/moonbit-1-0-rc)** is designed by people for agent coding: fast compilation, and an experimental command that proves properties of your code. A 1.0 release candidate is out, with the final release targeted for February 2027. <Evidence level="primary" />
+
+The cost shows up later: who fixes the compiler in two years? Ronacher warns that adopters may end up as "a language community of one".
+
+## What to look for in any language
+
+| Property | Why agents benefit |
+|---|---|
+| **Per-edit checking in seconds or less** | More attempts, and more verdicts, per hour |
+| **Strict types, errors as values** | More mistakes surface before the program runs, and none hide in an uncaught exception |
+| **Explicit effects** | The agent sees what a function touches without reading everything it calls |
+| **Local, greppable code** | Agents search with grep; macros, re-exports and aliases hide things from it |
+
+Most of these criteria come from Ronacher's [A language for agents](https://lucumr.pocoo.org/2026/2/9/a-language-for-agents/).
+
+## What this changes for a loop
+
+**Prefer the strictest checker your team can live with.** Everything the compiler rejects is something no [judge](/guide/goals/judges) or reviewer has to catch.
+
+**Use a reference implementation as the goal** when you have one. "Behave exactly like this existing service" is about as [checkable](/guide/goals) as a goal gets, which is why rewrites suit agents so well.
+
+**Borrow the ideas without the language.** A lint rule that bans network calls and clock reads in core modules gives you a cheap version of declared effects. The [starter repo](/guide/versioning/starter-repo) does this for its domain module.
+
+**Don't expect design judgment.** A compiler checks behaviour, not structure, so [code quality can still decay](/guide/factories/why-factories-fail) while every check is green.

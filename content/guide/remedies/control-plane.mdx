@@ -101,7 +101,7 @@ Hold selected intents (outbound calls, payments, messages to new recipients) for
 
 - **One egress is one target.** Concentrating every credential a loop uses in one service is a security trade-off, not a free win. It needs the same scrutiny as any [secrets store](/guide/shortcomings/security).
 - **Latency.** Gateways add milliseconds per call; vendor benchmarks claim anywhere from 1 to 40 ms <Evidence level="contested" />. Negligible for loops, but it adds up for chatty inner tool loops.
-- **The harnesses may absorb it.** Hermes has gateway spending limits and Codex has per-goal token budgets. If harness vendors add idempotency and wake-on-event, the standalone case shrinks to cross-harness and multi-tool users.
+- **The harnesses may absorb it.** Hermes can cap the cost of a [delegation call](/guide/environments#hermes) and Codex has per-goal token budgets. If harness vendors add idempotency and wake-on-event, the standalone case shrinks to cross-harness and multi-tool users.
 - **Crowded market, thin moat.** Routing and auth are commodities. If loop semantics aren't clearly valuable, this is just another gateway.
 
 ## Further reading

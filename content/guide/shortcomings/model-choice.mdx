@@ -43,7 +43,7 @@ Cheap open-weight models are a natural fit for high-volume loop steps. Mid-2026 
 
 ## Model upgrades change the harness
 
-A good harness for one model generation can be overbuilt for the next. Anthropic simplified its planner/generator/evaluator harness when moving to a stronger model, dropping the per-sprint evaluator ([Anthropic](https://www.anthropic.com/research/harness-design-long-running-apps)). The reverse also happens: fallbacks to an older model can bring back weaknesses. Notebookcheck reported that, per the Claude Fable 5.2 system card, requests handed to an older fallback model were more vulnerable to prompt injection ([Notebookcheck](https://notebookcheck.net/Claude-Fable-5-2-fallbacks-make-AI-agents-more-vulnerable.1446771.0.html)). <Evidence level="secondary" />
+A good harness for one model generation can be overbuilt for the next. Anthropic simplified its planner/generator/evaluator harness when moving to a stronger model, dropping the per-sprint evaluator ([Anthropic's harness design](/guide/foundations/what-is-a-loop#harness-design)). The reverse also happens: fallbacks to an older model can bring back weaknesses. Notebookcheck reported that, per the Claude Fable 5.2 system card, requests handed to an older fallback model were more vulnerable to prompt injection ([Notebookcheck](https://notebookcheck.net/Claude-Fable-5-2-fallbacks-make-AI-agents-more-vulnerable.1446771.0.html)). <Evidence level="secondary" />
 
 ## Further reading
 

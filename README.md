@@ -18,7 +18,7 @@ You can also fix any page with its "Improve this page" link, or argue with it vi
 
 Patterns, hints and tools for designing agentic loops: goals that can be checked, the harnesses that run them (Claude Code, Codex, Hermes, Antigravity, OpenClaw), microVM hosts that sleep between tasks, software factories and the coding guardrails behind them, model choice, how to version what self-improving agents change, and the failure modes to plan for. Every claim links to its source.
 
-Want to start from code? **[loopfun-software-factory-template](https://github.com/elmariachi111/loopfun-software-factory-template)** turns the guide's lessons into a forkable web app with quality gates an agent can't talk its way past, explained at [loop.fun/guide/factories/starter-repo](https://loop.fun/guide/factories/starter-repo).
+Want to start from code? **[loopfun-software-factory-template](https://github.com/elmariachi111/loopfun-software-factory-template)** turns the guide's lessons into a forkable web app with quality gates an agent can't talk its way past, explained at [loop.fun/guide/versioning/starter-repo](https://loop.fun/guide/versioning/starter-repo).
 
 Built with [Fumadocs](https://fumadocs.dev) on Next.js and exported as a static site.
 
@@ -37,18 +37,18 @@ npm start        # serve out/ locally
 content/guide/            # all guide pages (MDX) + meta.json sidebar order
   meta.json               # sidebar groups: Why loop, Repos and code, Running factories, What's still open, Reference
   # Why loop
-  foundations/            # what a loop is, layers, anatomy, timeline
+  foundations/            # what a loop is, layers, anatomy
   goals/                  # goals, judges, budgets, standing goals, open questions
   patterns/               # Ralph, maker/checker, metric, ambient, graphs
-  environments/           # Claude Code, Codex, Hermes, Google, OpenClaw, SDKs
+  environments/           # State of the art: tool comparison, adoption study, timeline (one page)
   field-reports/          # community stories + summaries of public ones
   # Repos and code
-  versioning/             # versioning agent work: provenance, local history, forges, skills and memory
+  versioning/             # versioning and guardrails: history, provenance, memory and skills, forges, guardrails, starter repo, languages
   # Running factories
-  factories/              # software factories: triggers, stations, leverage, cases, tools, factories as code, guardrails, starter repo, pitfalls
-  hosts/                  # microVM hosts: Firecracker, custom stacks, gVisor/k8s, self-hosted, harnesses, costs, fleet economics, ops
+  factories/              # software factories: triggers, stations, leverage, cases, tools, factories as code, pitfalls
+  hosts/                  # hosting: choosing a host, fleet economics, harnesses, operations, self-hosted
   # What's still open
-  shortcomings/           # verification, cost, memory, models, security, humans…
+  shortcomings/           # verification, cost, models, security, humans…
   remedies/               # speculative service proposals (collapsed)
   idea-board.mdx          # open problems waiting for someone to try them
   # Reference

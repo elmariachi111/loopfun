@@ -30,12 +30,12 @@ const sections = [
     href: `${docsRoute}/foundations/what-is-a-loop`,
     icon: Compass,
     title: 'Foundations',
-    body: 'The vocabulary for designing a loop: the four layers, the building blocks and how the practice got here.',
+    body: 'What a loop is: one cycle with a goal and a harness around it, and the building blocks inside.',
   },
   {
     href: `${docsRoute}/goals`,
     icon: Crosshair,
-    title: 'Goals',
+    title: 'Goals that end',
     body: 'Write goals a machine can check, pick who judges them, and set budgets and lifecycles before the loop starts.',
   },
   {
@@ -47,20 +47,20 @@ const sections = [
   {
     href: `${docsRoute}/environments`,
     icon: BookOpenText,
-    title: 'Environments',
-    body: 'Which harness to run a loop in: Claude Code, Codex, Hermes, Antigravity, OpenClaw and the SDKs, side by side.',
+    title: 'State of the art',
+    body: 'Claude Code, Codex, Hermes, Antigravity, OpenClaw and the SDKs side by side, who uses loops, and how the practice got here.',
   },
   {
     href: `${docsRoute}/hosts`,
     icon: Server,
-    title: 'MicroVM hosts',
-    body: 'Where loops run: Firecracker-style microVMs that sleep between tasks, providers, costs, self-hosting and how to put a harness on one.',
+    title: 'Hosting',
+    body: 'Where loops run: machines that sleep between tasks, what survives, runtime caps, fleet costs, self-hosting and how to put a harness on one.',
   },
   {
     href: `${docsRoute}/factories`,
     icon: Factory,
     title: 'Software factories',
-    body: 'Loops as infrastructure: triggers, stations, leverage, who runs them, why they fail, and the coding guardrails that let a codebase govern itself.',
+    body: 'Loops as infrastructure: triggers, stations, leverage, who runs them, and why they fail.',
   },
   {
     href: `${docsRoute}/shortcomings`,
@@ -84,39 +84,39 @@ const heroLinks = [
     title: 'Software factories',
     body: 'Loops as infrastructure, started by events',
   },
-  { href: `${docsRoute}/hosts`, icon: Server, title: 'MicroVM hosts', body: 'Machines that sleep between tasks' },
+  { href: `${docsRoute}/hosts`, icon: Server, title: 'Hosting', body: 'Machines that sleep between tasks' },
   {
-    href: `${docsRoute}/factories/guardrails-in-code`,
+    href: `${docsRoute}/versioning/guardrails-in-code`,
     icon: ShieldCheck,
     title: 'Guardrails',
     body: "Rules in code an agent can't talk past",
   },
-  { href: `${docsRoute}/versioning`, icon: GitBranch, title: 'Versioning', body: 'When git stops capturing agent work' },
+  { href: `${docsRoute}/versioning`, icon: GitBranch, title: 'Versioning and guardrails', body: 'When git stops capturing agent work' },
   { href: `${docsRoute}/shortcomings/model-choice`, icon: Cpu, title: 'Models', body: 'Which model for which step' },
 ];
 
 // Newest first. Add an entry when a page is added or substantially rewritten; keep it to the last few.
 const recentlyUpdated = [
   {
-    date: '2026-12-14',
-    href: `${docsRoute}/foundations/harness-loop-graph`,
+    date: '2026-12-25',
+    href: `${docsRoute}/foundations/what-is-a-loop`,
     section: 'Foundations',
-    title: 'Harness, loop and graph',
-    body: 'Space, time and route: a three-layer split for finding which layer broke before you blame the model.',
+    title: 'What is an agentic loop?',
+    body: 'One model for the whole guide: plan, act, check, decide, wrapped by a goal and a harness.',
   },
   {
-    date: '2026-12-14',
-    href: `${docsRoute}/factories/starter-repo`,
-    section: 'Software factories',
-    title: 'A factory starter repo',
-    body: 'A forkable web app whose quality gates are code you own: what it does, how to use it, what it leaves out.',
+    date: '2026-12-25',
+    href: `${docsRoute}/environments`,
+    section: 'Why loop',
+    title: 'State of the art',
+    body: 'Six ways to run a goal loop in one dated comparison, plus the adoption study and a single timeline.',
   },
   {
-    date: '2026-12-14',
-    href: `${docsRoute}/factories/languages`,
-    section: 'Software factories',
-    title: 'Languages for nobody',
-    body: 'Languages and Rust toolchains built by or for agents, where each stands, and what a stricter compiler buys a factory.',
+    date: '2026-12-25',
+    href: `${docsRoute}/hosts`,
+    section: 'Hosting',
+    title: 'Hosting',
+    body: 'One table of what survives sleep, how long hosts keep it and when they cut a loop off, plus which host fits which loop.',
   },
 ];
 
@@ -158,7 +158,7 @@ function StarterRepo() {
             <GitHubMark className="size-5" /> Use the template
           </a>
           <Link
-            href={`${docsRoute}/factories/starter-repo`}
+            href={`${docsRoute}/versioning/starter-repo`}
             className="inline-flex items-center justify-center gap-1.5 rounded-md border border-fd-background/40 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-fd-background/10"
           >
             How it works <ArrowRight className="size-3.5" />
@@ -201,7 +201,7 @@ const concepts = [
   },
   {
     term: 'State',
-    href: `${docsRoute}/shortcomings/context-and-memory`,
+    href: `${docsRoute}/versioning/skills-and-memory`,
     body: 'What survives between iterations: files, git and logs, not the context window.',
   },
   {
@@ -216,67 +216,8 @@ const concepts = [
   },
   {
     term: 'Guardrail',
-    href: `${docsRoute}/factories/guardrails-in-code`,
+    href: `${docsRoute}/versioning/guardrails-in-code`,
     body: "A rule enforced in code, like a type, lint or test, that the agent can't talk its way past.",
-  },
-];
-
-// Milestones for the home page timeline. Each links to the guide page that covers the idea.
-// The full, sourced history is in foundations/timeline.
-const milestones = [
-  {
-    month: 'Jul 2025',
-    title: 'The Ralph loop',
-    body: 'Geoffrey Huntley runs a coding agent in an endless shell loop, with progress kept in files.',
-    href: `${docsRoute}/patterns/ralph`,
-  },
-  {
-    month: 'Jan 2026',
-    title: 'Software factories',
-    body: "Dan Shapiro's five levels and StrongDM's factory, where nobody reads the code, give an old word a new meaning.",
-    href: `${docsRoute}/factories`,
-  },
-  {
-    month: 'Mar 2026',
-    title: 'Planner, generator, evaluator',
-    body: "Anthropic splits the agent that builds from the one that checks. Karpathy's autoresearch runs about 700 experiments in two days.",
-    href: `${docsRoute}/patterns/maker-checker`,
-  },
-  {
-    month: 'Apr 2026',
-    title: 'Goals in the harness',
-    body: 'Codex CLI ships /goal: an objective the agent keeps pursuing until it is met or a budget runs out.',
-    href: `${docsRoute}/goals`,
-  },
-  {
-    month: 'May 2026',
-    title: 'Independent judges',
-    body: "Claude Code's /goal checks completion with a separate evaluator model instead of the agent's own word.",
-    href: `${docsRoute}/goals/judges`,
-  },
-  {
-    month: 'Jun 2026',
-    title: '"Loop engineering" gets a name',
-    body: 'Peter Steinberger, Addy Osmani and Boris Cherny argue for designing the loops that prompt agents.',
-    href: `${docsRoute}/foundations/what-is-a-loop`,
-  },
-  {
-    month: 'Jul 2026',
-    title: 'The backlash',
-    body: 'Critics call it a buzzword for a while loop, and "graph engineering" briefly trends.',
-    href: `${docsRoute}/shortcomings/the-hype-debate`,
-  },
-  {
-    month: 'Oct 2026',
-    title: 'Continuous AI',
-    body: 'GitHub Agentic Workflows reach general availability: agent tasks written in Markdown, run as Actions.',
-    href: `${docsRoute}/factories/tools`,
-  },
-  {
-    month: 'Dec 2026',
-    title: 'Factories as code',
-    body: "Warp's Open Factory Spec describes a whole factory, from workers to benchmarks, as versioned files.",
-    href: `${docsRoute}/factories/factory-as-code`,
   },
 ];
 
@@ -397,32 +338,14 @@ export default function HomePage() {
       </section>
 
       <section className="mx-auto w-full max-w-6xl px-4 py-14 sm:px-6">
-        <div className="mb-8 rounded-2xl border bg-fd-card p-6 md:p-8">
-          <p className="mb-2 font-mono text-xs uppercase tracking-widest text-loop-blue">july 2025 to today</p>
-          <h2 className="mb-2 text-2xl font-semibold tracking-tight">How we got here</h2>
-          <p className="mb-6 max-w-2xl text-sm text-fd-muted-foreground">
-            When the ideas in this guide appeared. The{' '}
-            <Link href={`${docsRoute}/foundations/timeline`} className="underline underline-offset-2">
-              full timeline
-            </Link>{' '}
-            has the sources.
-          </p>
-          <ol className="grid gap-x-8 gap-y-5 sm:grid-cols-2 lg:grid-cols-3">
-            {milestones.map(({ month, title, body, href }) => (
-              <li key={title} className="border-l-2 border-fd-primary/40 pl-4">
-                <p className="mb-1 font-mono text-xs uppercase tracking-wider text-fd-primary">{month}</p>
-                <Link href={href} className="font-semibold underline-offset-2 hover:underline">
-                  {title}
-                </Link>
-                <p className="mt-1 text-sm text-fd-muted-foreground">{body}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
         <p className="text-center text-xs text-fd-muted-foreground">
           Every claim links to its source. Browse the{' '}
           <Link href={`${docsRoute}/sources`} className="underline underline-offset-2">
             full source library
+          </Link>
+          , or see{' '}
+          <Link href={`${docsRoute}/environments#timeline`} className="underline underline-offset-2">
+            how the practice got here
           </Link>
           .
         </p>

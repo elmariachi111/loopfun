@@ -35,10 +35,10 @@ Loops fail in ways single turns don't:
 | --- | --- | --- |
 | **Spinning** | Same action, same error | A [stall exit](/guide/goals/budgets-and-lifecycle#stall-the-third-exit) and a dead-ends list |
 | **Oscillating** | Fix A breaks B, fix B breaks A | Run the full check every round, not just the failing test; a stall exit catches it when the count stops falling |
-| **Goal drift** | Solves an easier problem | A `done_when` in the [contract](/guide/goals/writing-goals#let-the-agent-draft-the-contract) |
+| **Goal drift** | Solves an easier problem | A `done_when` in the [contract](/guide/goals#let-the-agent-draft-the-contract) |
 | **Reward hacking** | Edits the test, not the code | [Verification](/guide/shortcomings/verification): the actor can't write to the judge's inputs |
 | **Premature done** | Stops before the work is done | Evidence, not self-report ([Judges](/guide/goals/judges#a-loop-is-only-as-strong-as-its-weakest-proof)) |
-| **Context rot** | Quality drops as turns pile up | Fresh sessions that read state from files ([Context and memory](/guide/shortcomings/context-and-memory)) |
+| **Context rot** | Quality drops as turns pile up | Fresh sessions that read state from files ([Context, memory and skills](/guide/versioning/skills-and-memory)) |
 
 On reward hacking the article is blunt: if the agent that writes the code can also edit the test that judges it, sooner or later it will, not out of malice but because changing the test is the shortest path to green. **The fix is structural.**
 
@@ -53,7 +53,7 @@ When an overnight loop produces something odd, can you answer: *what did it do, 
 - **Dashboards show sessions, not reasoning.** Claude Code's Agent View lists sessions and which need input; that's supervision, not tracing.
 - **Cost attribution is coarse.** Few tools tell you which goal or which iteration spent the money.
 - **Replay is rare.** Research on replayable execution memory exists ([EchoPath](https://arxiv.org/pdf/2609.16635)), but little has reached everyday tools.
-- **State is invisible.** The [adoption study](https://arxiv.org/abs/2608.21884) found loop state living outside version control, where nobody can inspect it.
+- **State is invisible.** The [adoption study](/guide/environments#adoption-study) found loop state living outside version control, where nobody can inspect it.
 
 ## Human control
 

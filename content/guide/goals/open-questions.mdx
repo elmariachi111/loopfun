@@ -28,7 +28,7 @@ Goals are where loop design gets genuinely hard. Below are the open problems as 
 1. **Can we predict when a loop has stopped making progress?** The September 2026 paper [AgentLoop: Runtime Control of Slot-closed Execution Loops](https://arxiv.org/abs/2609.33315) tracks which information requirements have enough evidence and stops when further iterations add nothing new. It reports up to 88% fewer tokens against its baselines. <Evidence level="primary" /> That points toward loops that are aware of their own state rather than driven only by the model.
 2. **Can goal evaluation be separated from execution without excessive overhead?** Anthropic found a per-sprint evaluator stopped paying for itself once the model improved, but still helped on the hardest parts ([Anthropic](https://www.anthropic.com/research/harness-design-long-running-apps)).
 3. **What is the right balance between model intelligence, number of iterations and total cost?** A cheap model that needs 30 tries can cost more than a strong one that needs 3.
-4. **What is the minimum state needed to reliably resume after any interruption?** The [arXiv adoption study](https://arxiv.org/abs/2608.21884) found almost no loop state files committed to repositories. In practice, state lives outside version control.
+4. **What is the minimum state needed to reliably resume after any interruption?** The [adoption study](/guide/environments#adoption-study) found no loop state files on the default branches it scanned. In practice, state lives outside version control.
 5. **Can autonomous task completion be measured objectively,** rather than by the agent's own declaration? This is the core of [Judges](/guide/goals/judges).
 
 ## Related reading

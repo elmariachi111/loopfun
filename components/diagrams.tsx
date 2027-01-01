@@ -137,7 +137,7 @@ const layers = [
   {
     n: 3,
     name: 'Scheduled & ambient loops',
-    desc: 'Something wakes the agent: a timer, a cron line, a heartbeat, a webhook. /loop, routines, HEARTBEAT.md.',
+    desc: 'Something wakes the agent: a timer, a cron line, a heartbeat, a webhook. /loop, routines, /schedule.',
   },
   {
     n: 2,

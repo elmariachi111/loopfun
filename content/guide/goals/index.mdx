@@ -1,75 +1,95 @@
 ---
-title: What is a goal?
-description: A goal is not a prompt that gets repeated. It is a persistent control object, and most of the open problems with loops live here.
+title: Goals that end
+seoTitle: "How to write goals for AI agent loops"
+description: What a goal consists of, how to write one a machine can check, and which tasks can be looped at all.
 icon: Crosshair
 ---
 
-Every serious loop discussion ends up talking about **goals**. Since spring 2026 the word has a concrete meaning in the tools: `/goal` in [Codex](/guide/environments/codex), [Claude Code](/guide/environments/claude-code), [Hermes Agent](/guide/environments/hermes) and [Antigravity CLI](/guide/environments/google). But the concept is broader than any one command.
+A goal is a **persistent statement of what "done" means**, checked every time the agent tries to stop. A prompt is used up once it's answered; a goal sits outside the conversation and outlives single turns. This page is about goals with a finish line. "Keep CI green" has none, and needs triggers and silence rules instead: see [Standing goals](/guide/goals/standing-goals).
 
-## A prompt vs. a goal
+## The five parts of a goal [#five-parts]
 
-A prompt is consumed: the agent reads it, works, answers, and the prompt has done its job. A goal **persists**. It sits outside the conversation, survives individual turns, and is consulted every time the agent tries to stop.
+The built-in `/goal` commands in [today's harnesses](/guide/environments) use different names for the same five parts. If one is missing, the loop is fragile:
 
-<Tabs items={['Ordinary agent turn', 'Goal-driven loop']}>
-<Tab value="Ordinary agent turn">
+| Part | What it is | Without it |
+|---|---|---|
+| **Condition** | What "done" means, ideally pointing at a command, an output or a file | The loop never ends |
+| **Judge** | Who decides it's met: a check, another model, the worker itself or a person. See [Judges](/guide/goals/judges) | It ends too early |
+| **Budget** | A cap on turns, tokens, money or time. See [Budgets and lifecycle](/guide/goals/budgets-and-lifecycle) | It runs up a bill |
+| **Lifecycle** | States such as pursuing, paused, achieved and unmet | You can't pause it |
+| **State** | Where the goal and its progress live: thread, session, files, git | It can't resume |
 
-1. Receive the task
-2. Reason and call tools
-3. The model decides it's finished
-4. Return a response; the human decides what's next
+In terms of the [cycle](/guide/foundations/what-is-a-loop#cycle), the condition and judge drive Check and Decide, the budget and lifecycle limit Decide, and the state feeds the next Plan.
 
-The only judge of "done" is the model, and the only budget is your patience.
+## What makes a goal checkable [#checkable]
 
-</Tab>
-<Tab value="Goal-driven loop">
+**If the condition can't be checked, the loop can't stop.** Hermes's docs name the most common `/goal` failure as "premature completion or endless over-continuation on an underspecified objective". Guidance from [Claude Code](https://code.claude.com/docs/en/goal), [Codex](https://developers.openai.com/codex/use-cases/follow-goals) and [Hermes](https://hermes-agent.nousresearch.com/docs/user-guide/features/goals) comes down to a few rules: <Evidence level="primary" />
 
-1. Establish a persistent goal **and acceptance criteria**
-2. Run one iteration of work
-3. **Evaluate** progress against the goal, ideally by something other than the worker
-4. **Persist** state and remaining work
-5. Continue, escalate, or terminate (met, impossible, or out of budget)
+1. **Describe a state of the world, not an activity.** "All tests in `test/auth` pass and `npm run build` exits 0", not "work on the auth tests".
+2. **Name the command or output that proves it.** Claude Code's evaluator reads only the conversation and runs nothing itself, so the proof has to show up in the agent's own output.
+3. **Say what must not change.** "…without modifying files under `test/`" closes the most common loophole ([reward hacking](/guide/shortcomings/verification)).
+4. **Avoid conditions that need taste.** "The UI looks good" needs a person or a carefully designed rubric.
+5. **One goal, one end state.** Codex's docs want a goal "bigger than one prompt but smaller than an open-ended backlog". Split anything larger into parts you can check separately.
+6. **Say when to give up and ask.**
 
-The goal, the judge, the budget and the state are now separate, explicit things.
+The same task, three ways:
 
-</Tab>
-</Tabs>
+| | Goal | Problem |
+|---|---|---|
+| **Weak** | "make the checkout flow production ready" | No observable end state: the judge accepts the agent's claim or is never satisfied |
+| **Better** | "checkout tests pass and there are no TypeScript errors" | Checkable, but the agent can weaken the tests or add `// @ts-ignore` |
+| **Strong** | The version below | Names commands, scope, guards against gaming and a way out |
 
-## The anatomy every harness converged on
+```text
+/goal `npm test -- checkout` exits 0, `tsc --noEmit` exits 0,
+no files under test/ or *.d.ts were modified, and no new ts-ignore
+or eslint-disable comments were added. Stop and report if a fix
+requires changing the public API of src/payments.
+```
 
-Look at how the four major `/goal` implementations work and the same five parts appear, under different names:
+## Let the agent draft the contract
 
-<Defs
-  items={[
-    ['Condition', 'A natural-language statement of what "done" means. Ideally points at something checkable: a command, an output, a file.'],
-    ['Judge', <>Who decides it's met. Claude Code uses a separate evaluator model (Haiku by default); Hermes uses a judge model that defaults to the main model but can be routed to a cheap one; Codex relies on the model itself, prompted by a continuation template. <Evidence level="primary" /></>],
-    ['Budget', 'Turns (Hermes: 20 by default), tokens (Codex: optional), or the evaluator judging the goal impossible (Claude Code).'],
-    ['Lifecycle', 'States like pursuing, paused, achieved, unmet and budget-limited (Codex), with pause, resume and clear commands.'],
-    ['State', 'Where the goal and its progress live: the thread (Codex), the session (Claude Code), config and session store (Hermes), files and git (Ralph).'],
-  ]}
-/>
+You don't have to write all of that yourself. Give the agent one line, let it draft a fuller **contract**, and review that before any work starts. Hermes has this built in as `/goal draft`, with five optional fields ([docs](https://hermes-agent.nousresearch.com/docs/user-guide/features/goals)):
 
-<Callout title="Goal = condition + judge + budget + lifecycle + state">
-  If one of the five is missing, the loop is fragile. With no condition it never ends, with no independent judge it ends too
-  early, with no budget it runs up a bill, with no lifecycle you can't pause it, and with no state it can't resume.
+| Field | What it holds |
+|---|---|
+| `outcome` | The single end state that must be true |
+| `verification` | The test, command or artifact that proves it |
+| `constraints` | What must not change or regress |
+| `boundaries` | Which files, directories and tools are in scope |
+| `stop_when` | When to stop and ask a person |
+
+**The proof is the field that matters.** Without it, the agent can solve an easier version of the task and call it done. Some practitioners name that field `done_when` ([Harness, loop and graph](/guide/foundations/harness-loop-graph)). A contract is also what one agent hands to the next, and code can refuse one with no proof before spending a token ([Graphs and teams](/guide/patterns/graphs-and-teams#designing-the-graph)).
+
+Anthropic's harness goes a step further: a generator and an evaluator [negotiate a sprint contract](/guide/foundations/what-is-a-loop#harness-design) with each other.
+
+## Write the check before the code
+
+Before the agent changes a file, write down what green means, and **include a test that fails on the current code**. A test that already passes proves nothing about the fix. Run it, watch it fail, then start the loop. <Evidence level="anecdotal" />
+
+This also tests the goal: **if you can't write the check, you don't understand the task yet.** And it blunts reward hacking a little, because the test exists before the agent has a reason to weaken it. Something outside the agent still has to stop it editing that test later, such as a scope clause in the goal or a [gate guard](/guide/versioning/starter-repo).
+
+## Which tasks can be looped? [#loopable]
+
+The dividing line is **whether a reproducible check exists to stop on**. The arXiv paper [Stop Hand-Holding Your Coding Agent](https://arxiv.org/pdf/2607.00038) draws it at "write a Nobel-worthy novel", which is pure judgment and so "not loopable at all". Everyday tasks fall along a range (these examples are illustrative):
+
+| Task | Loopable? | Why |
+|---|---|---|
+| Make the failing CI job green | Yes | Exit codes are a deterministic check |
+| Reduce p95 latency of endpoint X below 200 ms | Yes | A metric with a threshold |
+| Migrate all callers from API v1 to v2 | Mostly | A grep plus the test suite gets close |
+| Improve the onboarding UX | Partly | Needs a rubric, a model judge or a human checkpoint |
+| Write a Nobel-worthy novel | No | No reproducible check to stop on |
+
+<Callout type="warn" title="Checkable doesn't mean worth it">
+  A loop also has to repay the effort of designing it. Firecrawl's test is that the task is repetitive, reviewable and
+  valuable, because loops have "a floor cost in time and money" that trivial work doesn't clear
+  ([Firecrawl](https://www.firecrawl.dev/blog/loop-engineering)). Hermes's docs agree: a task the agent finishes in one
+  turn doesn't need `/goal`.
 </Callout>
 
-## Why goals are the interesting part
+## Sources
 
-Running a loop is trivial. The engineering work has moved to questions about goals:
-
-- **Specification.** How do you turn "make the auth flow robust" into something a machine can check? See [Writing goals](/guide/goals/writing-goals).
-- **Verification.** Is the agent grading its own homework? Does the judge look at the transcript or at the world? See [Judges](/guide/goals/judges).
-- **Economics.** What happens when the goal can't be met within budget? What does a goal cost while it is *waiting* for something? See [Budgets and lifecycle](/guide/goals/budgets-and-lifecycle).
-- **Persistence.** Where does the goal live when the session restarts, the laptop sleeps or you switch tools?
-- **Standing goals.** Some goals never end: "keep CI green", "watch my inbox". See [Standing goals](/guide/goals/standing-goals).
-- **Integrity.** How do you stop the goal drifting, being gamed, or being rewritten by injected text?
-
-These are collected as research questions in [Open questions](/guide/goals/open-questions).
-
-## Further reading
-
-- Claude Code docs: [Keep Claude working toward a goal](https://code.claude.com/docs/en/goal)
-- Hermes Agent docs: [Persistent Goals](https://hermes-agent.nousresearch.com/docs/user-guide/features/goals) ([source on GitHub](https://github.com/nousresearch/hermes-agent/blob/main/website/docs/user-guide/features/goals.md))
-- Codex: [Goal mode, persistent objectives and token budgets](https://codex.danielvaughan.com/2026/05/03/codex-cli-goal-mode-persistent-objectives-token-budgets-agentic-loops/) and [Using goals in Codex](https://codexinsider.com/guides/codex-goals/)
-- Antigravity: [/goal, run to completion](https://neurals.ca/tech/gemini/antigravity/goal-mode/)
-- Anthropic: [Getting started with loops](https://claude.com/resources/articles/getting-started-with-loops), covering goal-based, time-based and proactive loops
+- Vendor docs: [Claude Code](https://code.claude.com/docs/en/goal), [Codex](https://developers.openai.com/codex/use-cases/follow-goals), [Hermes Agent](https://hermes-agent.nousresearch.com/docs/user-guide/features/goals), and Anthropic's [Getting started with loops](https://claude.com/resources/articles/getting-started-with-loops)
+- [Stop Hand-Holding Your Coding Agent](https://arxiv.org/pdf/2607.00038) (arXiv)
+- Further reading: [Agentic loop design: goals and verification criteria](https://www.mindstudio.ai/blog/agentic-loop-design-goals-verification-criteria), [What Is Your Agent's GPA?](https://arxiv.org/pdf/2510.08847) on goal, plan and action alignment (arXiv)
