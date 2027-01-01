@@ -1,0 +1,127 @@
+---
+title: Research agenda
+seoTitle: "Open problems in AI agent loops: a research agenda"
+description: "The open problems around loops in one list: why each matters, what has been tried and where it stands."
+icon: Telescope
+---
+
+Every harness now has a goal loop and a scheduler. What's missing is around them: knowing when to stop, what a run cost, how to resume it and who can still review it. This page lists those problems once, each with its known attempts and a status as of January 2027. Pick one up, or argue with it.
+
+## Goals
+
+### Turning a vague intention into a checkable goal [#vague-goals]
+
+"Make checkout robust" isn't something a loop can finish. Someone has to turn it into commands that pass, files that stay untouched, an escalation rule and a budget.
+
+- **Why it matters.** Writing the goal can take longer than the task, and a loose goal invites the agent to solve an easier problem.
+- **Known attempts.** Hermes drafts a [contract from one line](/guide/goals#let-the-agent-draft-the-contract). Anthropic's harness has two agents [negotiate one](/guide/field-reports/anthropic-harnesses#the-loop). Both are tied to their harness.
+- **Status: partly solved.** A person still has to check that the contract says what they meant. [Discuss →](https://github.com/elmariachi111/loopfun/issues/new?title=Idea%3A%20goal%20compiler)
+
+### Changing a goal while it runs [#editing-goals]
+
+Scope changes halfway. Can you change the goal, its subgoals or their order without losing the judge's sense of progress?
+
+- **Why it matters.** Restarting throws away context you paid for. Not restarting leaves the loop chasing the old target.
+- **Known attempts.** Codex can edit a goal, Hermes can add criteria, Claude Code [replaces the goal](/guide/goals/budgets-and-lifecycle#lifecycle-goals-have-states). Dependencies between subgoals live on [boards outside the goal](/guide/patterns/graphs-and-teams).
+- **Status: partly solved,** differently in every tool. [Discuss →](https://github.com/elmariachi111/loopfun/issues/new?title=Idea%3A%20goal%20editing%20mid-flight)
+
+### A goal that moves between tools [#portable-goals]
+
+Could a goal (condition, judge, budget, state, history) be one file that works in Claude Code, Codex, Hermes and Antigravity, on a laptop or in the cloud?
+
+- **Why it matters.** Today each tool [stores goals its own way](/guide/goals/budgets-and-lifecycle#persistence-where-does-the-goal-live), so switching tools means starting over.
+- **Known attempts.** Ralph loops come closest, because everything is files. The [Open Factory Spec](/guide/factories/tools#open-factory-spec) describes factories, a level above single goals.
+- **Status: open.** [Discuss →](https://github.com/elmariachi111/loopfun/issues/new?title=Idea%3A%20portable%20goal%20format)
+
+### Retiring goals nobody needs [#stale-goals]
+
+Standing goals [pile up](/guide/patterns/ambient-loops#stale-goals): checks that haven't triggered anything useful in weeks still run and still cost money.
+
+- **Why it matters.** Each one spends tokens and attention, and may hold credentials.
+- **Known attempts.** Expiry dates on [recurring tasks](/guide/patterns/ambient-loops#when-it-stops), which retire useful goals as readily as useless ones.
+- **Status: open.** [Discuss →](https://github.com/elmariachi111/loopfun/issues/new?title=Idea%3A%20standing-goal%20hygiene)
+
+## Knowing when to stop
+
+### Measuring completion without the agent's word [#completion]
+
+The judge should inspect the system (re-run the tests, query the service, look at the screen), and the agent shouldn't be able to edit it.
+
+- **Why it matters.** A [false "done"](/guide/goals/judges#false-done) costs more than a failed run, because someone builds on it.
+- **Known attempts.** [Holdout scenarios](/guide/goals/judges#holdout-scenarios) and [evaluators that click through the app](/guide/field-reports/anthropic-harnesses). They add cost: Anthropic dropped its per-sprint evaluator when a stronger model made it unnecessary for most work.
+- **Status: partly solved** where behaviour can be tested, open where quality is a matter of judgment. [Discuss →](https://github.com/elmariachi111/loopfun/issues/new?title=Idea%3A%20world-state%20judges)
+
+### Predicting that a loop has stopped making progress [#agentloop]
+
+A budget ends a hopeless loop only after spending all of it. Can cheap signals, such as repeated errors, unchanged diffs or flat metrics, end it earlier?
+
+- **Why it matters.** Iterations that change nothing are pure waste, and nobody is watching an overnight run to end it.
+- **Known attempts.** [AgentLoop](https://arxiv.org/abs/2609.33315) (September 2026) tracks which pieces of required information have enough evidence and stops when rounds add none. It reports up to 88% fewer tokens and 77% fewer service calls than its baselines. <Evidence level="primary" /> In practice, people write [stall rules](/guide/goals/budgets-and-lifecycle#stall-the-third-exit) by hand.
+- **Status: partly solved.** AgentLoop fits requests that break down into pieces of information to find. What the equivalent is for a code change is unanswered. [Discuss →](https://github.com/elmariachi111/loopfun/issues/new?title=Idea%3A%20progress%20detectors)
+
+## Running it
+
+### The smallest state that survives an interruption [#resumable-state]
+
+What must a loop write down so that any other session can pick it up after a crash, a compaction or a move?
+
+- **Why it matters.** Without it, a restart repeats work or [loses the thread](/guide/versioning/skills-and-memory#state-on-disk).
+- **Known attempts.** Progress files and git, [durable execution](/guide/remedies/control-plane#known-attempts) for workflows written as code. The [adoption study](/guide/environments#adoption-study) found no loop state files in the repositories it scanned.
+- **Status: open.** A useful experiment: kill loops at random and check what resumes. [Discuss →](https://github.com/elmariachi111/loopfun/issues/new?title=Idea%3A%20minimum%20resumable%20state)
+
+### Waiting without spending [#waiting]
+
+A goal needs a way to say "not done, nothing to do until CI finishes".
+
+- **Why it matters.** One goal [burned 149 million input tokens](/guide/factories/tokens-and-cost#codex-goal-burn) in 48 minutes, mostly waiting.
+- **Known attempts.** [Each harness paces differently](/guide/goals/budgets-and-lifecycle#pacing-what-a-goal-costs-while-it-waits), from holding the next turn to sleeping until a process exits.
+- **Status: partly solved** for processes on the same machine. Waiting for a customer's reply still needs your own plumbing. [Discuss →](https://github.com/elmariachi111/loopfun/issues/new?title=Idea%3A%20pacing%20for%20waiting%20goals)
+
+### Three problems with a proposal [#proposals]
+
+These have a page each, with a sketch of what a fix could look like. None of it is built.
+
+- **[Side effects that repeat](/guide/remedies/control-plane):** how does a restarted loop know the email already went out?
+- **[Reporting by goal](/guide/remedies/loop-reporting):** what did this goal cost, and was it really achieved? [Discuss →](https://github.com/elmariachi111/loopfun/issues/new?title=Idea%3A%20per-goal%20cost%20accounting)
+- **[Cheaper tokens for work that can wait](/guide/remedies/off-peak-tokens):** how does a loop get the discount and still finish by 7 a.m.?
+
+### Keeping injected text out of stored goals [#goal-integrity]
+
+Goals and memory live in files and databases the agent can write to. Anything that reaches the agent may end up there.
+
+- **Why it matters.** An injection that lands in a standing goal or a memory [keeps working in later sessions](/guide/factories/security#memory-injection).
+- **Known attempts.** [Eval-gated changes and read-only rules](/guide/versioning/skills-and-memory#governing) for skills and memory. They shrink the risk.
+- **Status: open,** like [prompt injection](/guide/factories/security#prompt-injection) itself.
+
+## People and code
+
+### Reviewing as fast as loops produce [#review]
+
+Review built for loop output would sort by risk, tie every summary to evidence and say what the loop tried and abandoned.
+
+- **Why it matters.** Review is where [the gains get stuck](/guide/shortcomings/humans#the-review-bottleneck).
+- **Known attempts.** [Gates sized to the risk](/guide/factories/shipping#gates), reviewer agents, and models that predict from a PR's first version how much review it will need ([arXiv 2601.00753](https://arxiv.org/abs/2601.00753)). <Evidence level="primary" />
+- **Status: partly solved** for [low-risk changes](/guide/factories/shipping#gates), which Anthropic and Meta approve automatically. Open for everything a person still has to understand. [Discuss →](https://github.com/elmariachi111/loopfun/issues/new?title=Idea%3A%20review%20for%20loop%20output)
+
+### Keeping code easy to change [#code-decay]
+
+Agents' code [gets worse over many changes](/guide/goals/judges#slopcodebench) while every test passes.
+
+- **Why it matters.** A factory can look great for a quarter while making its own next quarter harder.
+- **Known attempts.** Asking for clean code doesn't slow the decline. [Agreeing on the design first](/guide/shortcomings/the-debate#design-first) is the common advice, from one team's experience.
+- **Status: open and [contested](/guide/shortcomings/the-debate#lights-off-decay).** Complexity gates, duplication gates and adversarial review are untested on this benchmark. The [starter repo's evals](/guide/versioning/starter-repo#measuring-it-the-evals) could be extended to try them.
+
+### Which questions belong to git [#version-control]
+
+How to attribute agent commits, how much of a session to keep and whether git is the end state are discussed under [Versioning goal loops](/guide/versioning/goal-loops#open-questions).
+
+## Sources
+
+- [Failure Modes in Agentic AI](https://aclanthology.org/2026.emnlp-tutorials.1/), EMNLP 2026 tutorial: error cascades, reward hacking, memory drift
+- [What agents need from infrastructure](https://www.loams.dev/blog/what-agents-need-from-infrastructure), Loams
+- [Defining AI Agents: criteria, metrics and benchmarks](https://arxiv.org/pdf/2609.11018) (arXiv)
+- [Awesome Agent Loop Papers](https://github.com/js-lee-AI/awesome-agent-loop-papers), an index of papers and implementations
+
+<Callout type="idea" title="Tried one of these?">
+  [Share how it went](/guide/field-reports), including when it didn't work. To add a problem, use "Improve this page".
+</Callout>

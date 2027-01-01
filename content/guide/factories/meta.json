@@ -10,8 +10,6 @@
     "tokens-and-cost",
     "security",
     "reliability",
-    "shipping",
-    "pitfalls",
-    "why-factories-fail"
+    "shipping"
   ]
 }

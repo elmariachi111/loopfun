@@ -27,14 +27,14 @@ Three more shapes don't fit the table:
 
 ## Runtime control [#runtime-control]
 
-The research direction is to decide from the loop's state, not the model's opinion, whether another iteration is worth it. [AgentLoop](https://arxiv.org/abs/2609.33315) tracks which pieces of required information have enough evidence, and stops when rounds stop adding any. It reports up to 88% fewer tokens and 77% fewer service calls than its baselines. <Evidence level="primary" />
+The research direction is to decide from the loop's state, not the model's opinion, whether another iteration is worth it. The [AgentLoop paper](/guide/research-agenda#agentloop) does this by tracking which information is still missing, and stops when rounds add none.
 
 ## Observability is thin [#observability-is-thin]
 
 When an overnight loop produces something odd, can you say what it did, in what order, why, and what it cost? Usually not easily.
 
 - **Dashboards show sessions, not reasoning.** Claude Code's Agent View lists sessions and which ones need input. That's supervision, not tracing.
-- **Cost attribution is coarse.** Few tools tell you which goal or which iteration spent the money. [Loop-native reporting](/guide/remedies/loop-reporting) sketches what that would take.
+- **Cost attribution is coarse.** Few tools tell you which goal or which iteration spent the money. [Reporting by goal](/guide/remedies/loop-reporting) sketches what that would take.
 - **State is invisible.** The [adoption study](/guide/environments#adoption-study) found loop state living outside version control, where nobody can inspect it.
 
 For agents that sleep between tasks, [track wakes and busy time](/guide/hosts/operations#observability) as well: one that never wakes looks exactly like one with nothing to do.

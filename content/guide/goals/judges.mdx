@@ -28,7 +28,7 @@ So a separate judge is a trade-off:
 - **It catches** self-flattery. Anthropic found that agents reliably overrate their own output, and that a separate evaluator is still lenient but far easier to tune towards scepticism ([Anthropic](https://www.anthropic.com/research/harness-design-long-running-apps)).
 - **It costs** a model call per turn. Hermes puts that at about 200 output tokens and suggests a cheap, fast model.
 - **It can't see** what the transcript leaves out, unless it inspects the system itself.
-- **It shares blind spots** with the maker when both were trained the same way ([Why factories fail](/guide/factories/why-factories-fail#1-lights-off-factories-decay)).
+- **It shares blind spots** with the maker when both were trained the same way ([The debate](/guide/shortcomings/the-debate#lights-off-decay)).
 
 Whichever you pick, run the deterministic checks first. A red test settles the question without asking a model.
 
@@ -58,7 +58,7 @@ A check can pass honestly while the code gets harder to change. [SlopCodeBench](
 - **Quality fell in about three quarters of runs:** complexity piled up in 77%, redundant code in 75.5%.
 - **Asking for clean code** made the first version up to a third better but didn't slow the decline.
 
-If maintainability matters, a green suite isn't enough evidence. Dex Horthy's argument that people still have to judge design is in [Why factories fail](/guide/factories/why-factories-fail).
+If maintainability matters, a green suite isn't enough evidence. Dex Horthy's argument that people still have to judge design is in [The debate](/guide/shortcomings/the-debate#lights-off-decay).
 
 ## Defences
 

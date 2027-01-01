@@ -1,6 +1,6 @@
 {
-  "title": "Remedies",
+  "title": "Proposals",
   "icon": "FlaskConical",
   "defaultOpen": false,
-  "pages": ["index", "control-plane", "off-peak-tokens", "loop-reporting"]
+  "pages": ["control-plane", "loop-reporting", "off-peak-tokens"]
 }

@@ -76,7 +76,7 @@ Work that can wait costs less. Prices are relative to the same vendor's standard
 | **Cheapest provider** | [OpenRouter `:floor`](https://openrouter.ai/docs/guides/routing/model-variants/floor) | Varies | Sorts by price and admits flex endpoints. Changing provider can lose the cache |
 | **Fast or priority** (the inverse) | [OpenAI](https://developers.openai.com/api/docs/pricing.md), [Anthropic](https://platform.claude.com/docs/en/about-claude/pricing), [Gemini](https://ai.google.dev/gemini-api/docs/priority-inference), [Bedrock](https://aws.amazon.com/bedrock/pricing/) | 2× on current OpenAI and Anthropic models that offer it, 1.75 to 2× on Gemini, 1.75× on Bedrock | Only for steps that block a person |
 
-**Batch fits single calls,** such as judges, evals and nightly sweeps. A loop that needs a tool result before its next call would wait for a new batch every turn. Flex and completion windows suit those better. [Off-peak tokens](/guide/remedies/off-peak-tokens) proposes a router that picks the tier from a deadline.
+**Batch fits single calls,** such as judges, evals and nightly sweeps. A loop that needs a tool result before its next call would wait for a new batch every turn. Flex and completion windows suit those better. None of them [promises when a whole loop will finish](/guide/remedies/off-peak-tokens).
 
 ## A worked monthly estimate [#monthly-estimate]
 

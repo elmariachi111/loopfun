@@ -60,13 +60,13 @@ const sections = [
     href: `${docsRoute}/factories`,
     icon: Factory,
     title: 'Software factories',
-    body: 'Loops as infrastructure: triggers, stations, leverage, tools, security, and why they fail.',
+    body: 'Loops as infrastructure: triggers, stations, leverage, tools, cost, security and shipping.',
   },
   {
     href: `${docsRoute}/shortcomings`,
     icon: TriangleAlert,
     title: 'Shortcomings',
-    body: 'Which model for which step, plus the failure modes to design around: verification, cost, memory, security and review load.',
+    body: 'How loops fail, what helps today and what is still open, plus the human bottleneck and the debate.',
   },
   {
     href: `${docsRoute}/field-reports`,
@@ -98,25 +98,25 @@ const heroLinks = [
 // Newest first. Add an entry when a page is added or substantially rewritten; keep it to the last few.
 const recentlyUpdated = [
   {
-    date: '2026-12-25',
-    href: `${docsRoute}/factories/shipping`,
-    section: 'Software factories',
-    title: 'Shipping agent changes',
-    body: 'Why CI should not hold deploy keys, review sized to the risk, staged releases and fast undo.',
+    date: '2027-01-01',
+    href: `${docsRoute}/research-agenda`,
+    section: "What's still open",
+    title: 'Research agenda',
+    body: 'Every open problem around loops in one list: why it matters, what has been tried, where it stands.',
   },
   {
-    date: '2026-12-25',
-    href: `${docsRoute}/what-to-loop`,
-    section: 'Why loop',
-    title: 'What to loop',
-    body: 'Nine kinds of work teams have handed to loops, the evidence for each, and how it typically fails.',
+    date: '2027-01-01',
+    href: `${docsRoute}/shortcomings/the-debate`,
+    section: "What's still open",
+    title: 'The debate',
+    body: 'Discipline or buzzword, and do lights-off factories work? The claims for and against.',
   },
   {
-    date: '2026-12-25',
-    href: `${docsRoute}/factories/security`,
-    section: 'Software factories',
-    title: 'Security of unattended loops',
-    body: 'How often prompt injection works, what the 17% sandbox-escape figure measures, and a checklist that limits the damage.',
+    date: '2027-01-01',
+    href: `${docsRoute}/shortcomings`,
+    section: "What's still open",
+    title: 'Shortcomings',
+    body: 'Seventeen ways loops fail, what each looks like, what helps today and which are still open.',
   },
 ];
 
