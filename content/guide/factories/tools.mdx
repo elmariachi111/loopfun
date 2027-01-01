@@ -2,9 +2,11 @@
 title: Tools and vendors
 description: Factory platforms, open-source orchestrators, Warp's Open Factory Spec, and the parts every factory is assembled from.
 icon: Hammer
+status: snapshot
+sourcesChecked: 2027-01-01
 ---
 
-<Callout type="warn" title="Snapshot: December 2026">
+<Callout type="warn" title="Snapshot: January 2027">
   Most of these products launched or renamed themselves in 2026, and several are in preview. This is a map, not a
   recommendation. Check each vendor's docs, and check funding figures, before you rely on them.
 </Callout>
@@ -19,7 +21,7 @@ There are three ways to get a factory:
 
 | Platform | What it is | Notable | Evidence |
 |---|---|---|---|
-| **[Factory](https://factory.ai/news/software-factory)** | "Droids" across the lifecycle. Factory 2.0 (June 2026) covers signals to monitoring | **Missions**: several Droids plan, execute and verify an outcome over hours or days. Reported $200M raised at $5B in September 2026 ([DevOps.com](https://devops.com/factory-raises-200m-as-it-builds-agents-across-the-software-lifecycle/)) | <Evidence level="primary" /> |
+| **[Factory](https://factory.ai/news/software-factory)** | "Droids" across the lifecycle. Factory 2.0 (June 2026) covers signals to monitoring | **Missions**: several Droids plan, execute and verify an outcome over hours or days. Reported $200M raised at $5B in September 2026 ([TNW](https://thenextweb.com/news/factory-200m-5bn-valuation-ai-coding-agents)) | <Evidence level="primary" /> |
 | **[8090 Software Factory](https://rywalker.com/research/8090-software-factory)** | A shared workspace for requirements, architecture blueprints, work orders, tests and feedback | Bring your own coding agent over MCP. Announced $135M in June 2026, seed funding included | <Evidence level="secondary" /> |
 | **[Warp Factories](https://docs.warp.dev/factories/)** | A team product on Warp's cloud agents, launched in August 2026 | [Triggers](https://docs.warp.dev/platform/triggers/) from schedules, Slack, Linear, Jira, GitHub and webhooks. Runs Warp's agent or [Claude Code](https://docs.warp.dev/factories/harnesses/claude-code) | <Evidence level="primary" /> |
 | **[Ona](https://githits.com/software-factories/ona/)** (formerly Gitpod) | Background agents in full dev environments inside your own cloud network | **Now part of OpenAI**, which [announced the deal](https://openai.com/index/openai-to-acquire-ona/) to extend Codex. New sessions on Ona Cloud use the Codex agent | <Evidence level="secondary" /> |
@@ -32,9 +34,9 @@ Claude Code, Codex, Devin, Jules and Cursor's background agents are better under
 
 - **OpenAI Symphony.** A specification, with an Elixir reference implementation, that turns an issue tracker into a [control plane](/guide/factories/leverage#5-the-tracker-as-the-control-plane) for Codex. OpenAI doesn't plan to maintain it as a product: fork it or rebuild it ([Help Net Security](https://www.helpnetsecurity.com/2026/04/28/openai-symphony-codex-orchestration-linear/)). <Evidence level="secondary" />
 - **GitHub Agentic Workflows.** Generally available since 28 October 2026. You write automations in Markdown, and a CLI compiles them to Actions YAML. The agent is read-only by default, and its changes are checked before they're applied. Works with Copilot or your own coding agent ([GitHub](https://github.blog/changelog/2026-10-28-github-agentic-workflows-generally-available/)). <Evidence level="primary" />
-- **Gas Town and Beads.** Steve Yegge's multi-agent orchestrator for Claude Code (January 2026), with a "Mayor" that dispatches work, short-lived workers, monitors and a merge role. Work lives in **Beads**, a git-backed ledger you can use on its own ([Yegge](https://steve-yegge.medium.com/welcome-to-gas-town-4f25ee16dd04)). One account puts the burn at $100 an hour at peak ([paddo.dev](https://paddo.dev/blog/gastown-two-kinds-of-multi-agent/)). <Evidence level="anecdotal" />
+- **Gas Town and Beads.** Steve Yegge's multi-agent orchestrator for Claude Code and other agents (January 2026), with a "Mayor" that dispatches work, short-lived workers, monitors and a merge role. Work lives in **Beads**, an [issue tracker on Dolt](https://github.com/gastownhall/beads) you can use on its own. New work now goes to its successor, Gas City ([README](https://github.com/gastownhall/gastown)). One account puts the burn at $100 an hour at peak ([paddo.dev](https://paddo.dev/blog/gastown-two-kinds-of-multi-agent/)). <Evidence level="anecdotal" />
 - **Vercel's eve template.** Built on [eve](https://vercel.com/blog/eve-is-now-generally-available), Vercel's agent framework. It turns a labelled issue into a reviewed **draft** PR and never merges ([Zentor](https://zentor.ai/blog/vercel-eve-software-factory)). <Evidence level="secondary" />
-- **Cloudflare triagebot-action.** The [Astro triage factory](/guide/factories/anatomy#the-stations) as a GitHub Action ([ai-tldr](https://ai-tldr.dev/releases/astro-triagebot-action/)). <Evidence level="secondary" />
+- **Cloudflare triagebot-action.** The [Astro triage factory](/guide/factories/anatomy#the-stations) as a GitHub Action ([repo](https://github.com/withastro/triagebot-action), [Cloudflare](https://blog.cloudflare.com/astro-issue-triage/)). <Evidence level="primary" />
 
 Spec Kit, OpenSpec and BMAD structure the step before the factory, turning intent into specs that agents can execute. [awesome-software-factories](https://github.com/varun1505/awesome-software-factories) tracks the long tail.
 

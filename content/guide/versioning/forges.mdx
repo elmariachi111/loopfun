@@ -2,6 +2,8 @@
 title: Forges at agent scale
 description: GitHub's storage rebuild, Anthropic's Scion, OpenAI's Pando, agent forges from Entire and Cursor, and git-as-an-API services.
 icon: Warehouse
+status: snapshot
+sourcesChecked: 2027-01-01
 ---
 
 A forge holds the shared copy: where code is hosted, reviewed and merged. In 2026 two things changed here. The incumbents found that their storage **couldn't keep up with agent write volume**, and a set of new services appeared that treat **repositories as a programmable resource**, created by the thousand for agents rather than by hand for people.
@@ -24,7 +26,7 @@ Around it, GitHub reshaped the product for agents through 2026:
 |---|---|---|
 | [**Agent HQ**](https://github.blog/news-insights/company-news/pick-your-agent-use-claude-and-codex-on-agent-hq/) | Run Copilot, Claude and Codex agents on GitHub. Sessions show up in a repository's Agents tab | Public preview since February 2026, widened since |
 | [**Stacked pull requests**](https://github.blog/changelog/2026-10-06-stacked-pull-requests-generally-available/) | Native stacks via `gh stack`, the web UI and Copilot agents. Approvals survive restacks. Pitched as the way to make big agent diffs reviewable | GA 6 October 2026 |
-| [**Custom agents**](https://docs.github.com/en/copilot/concepts/agents/cloud-agent/about-custom-agents) | Agent profiles as Markdown in `.github/agents/`, versioned with the code; admins can protect the path with a push rule | GA |
+| [**Custom agents**](https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/create-custom-agents) | Agent profiles as Markdown in `.github/agents/`, versioned with the code; enterprise admins can keep shared profiles in a governance repository and [protect them with rulesets](https://docs.github.com/en/copilot/how-tos/administer-copilot/manage-for-enterprise/manage-agents/prepare-for-custom-agents) | GA |
 | [**Enterprise AI Controls**](https://github.blog/changelog/2026-02-26-enterprise-ai-controls-agent-control-plane-now-generally-available/) | Agent control plane and agent activity in audit logs | GA February 2026 |
 | [**Copilot Memory and Dreaming**](https://github.blog/changelog/2026-10-28-github-intelligence-puts-your-code-context-and-history-to-work/) | Memories stored by GitHub, and learned behaviour proposed as PRs (see [Skills as files](/guide/versioning/skills-and-memory#skills-as-files)) | Memory GA October 2026, Dreaming in preview |
 | [**Agentic Workflows**](https://github.blog/changelog/2026-10-28-github-agentic-workflows-generally-available/) | Markdown-defined agent automations compiled to Actions (see [Software factories](/guide/factories/tools)) | GA October 2026 |
@@ -63,6 +65,5 @@ App builders like Lovable and Bolt create a repository for every app a user make
 | [**Pierre Code Storage**](https://code.storage/) | Unlimited repos behind an API key, native clone and push endpoints, SDKs, webhooks, grep and glob over files, GitHub sync. Customers include Lovable, Bolt and Amp. Public usage pricing (storage per GB-hour, ingress and egress per GB) | GA. **OpenAI agreed to acquire Pierre on 4 November 2026**; existing customers continue and Code Storage moves into Codex ([OpenAI](https://openai.com/index/openai-to-acquire-pierre/)) |
 | [**Freestyle Git**](https://www.freestyle.sh/blog/engineering/version-control-for-ai-agents) | API-first repos next to Freestyle's microVM sandboxes: scoped tokens, branch compare without checkout, push webhooks, GitHub sync | GA, pricing not published for git |
 | [**Relace Repos**](https://relace.ai/blog/relace-repos) | Git-compatible repos created by API, scoped keys for short-lived sandboxes, automatic code indexing for retrieval | Available since late 2025 |
-| [**Morph Git**](https://docs.morphllm.com/sdk/components/repos/git) | Git hosting for coding agents with GitHub mirroring and fast code search on push | Available, free tier |
 
 Freestyle's write-up names the pattern most of them share: **a repo per app or tenant, a branch per agent attempt, commits as snapshots**, and rollback by revert, reset or abandoning the branch ([Freestyle](https://www.freestyle.sh/blog/engineering/version-control-for-ai-agents)). The same pattern works on any forge at a smaller scale.

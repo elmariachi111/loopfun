@@ -2,6 +2,8 @@
 title: Running a harness on a host
 description: How to put Claude Code, Codex, Hermes, OpenClaw, Kimi or DeepSeek on a sleeping microVM, and what makes a harness sleep well.
 icon: PlugZap
+status: snapshot
+sourcesChecked: 2027-01-01
 ---
 
 Most [hosts](/guide/hosts) give you a Linux machine, a way to run commands on it, a URL and a pause button. Turning that into a standing agent is a recipe that barely changes from host to host. What does change is **how well your harness tolerates being put to sleep**.
@@ -81,12 +83,12 @@ Take a snapshot before a large refactor, a dependency upgrade or a run with perm
 | **DeepSeek Harness** (official, MIT) and **DeepSeek-TUI** (community) | Plugin-based loop with a swappable model adapter ([The New Stack](https://thenewstack.io/deepseek-harness-open-source-plugins/)) <Evidence level="secondary" /> | Any Linux host | **Yes**, for the harness. If you also self-host DeepSeek's open-weight models, keep model serving on separate GPU machines: no host here can snapshot a GPU. |
 | **OpenCode, Gemini CLI, Copilot CLI, Kiro, Droid, Docker Agent** | Headless modes | Docker Sandboxes, E2B guides | Generally yes. Check where each keeps its state. |
 
-<Callout type="info" title="Two always-on assistants you can't host">
-  **Claude Duet** (Anthropic, research preview since October 21, 2026) and **dots** (OpenAI, announced at DevDay on
+<Callout type="info" title="Two vendor-run always-on assistants">
+  **Claude Duet** (Anthropic, announced on October 21, 2026, out of research preview since December 10) and **dots** (OpenAI, announced at DevDay on
   September 29, 2026) are consumer and workplace assistants that each get **their own cloud computer and browser**,
   keep working after you close the app, and check in on a cadence or when something needs you
   ([Claude Duet](https://claude.com/blog/claude-duet), [VentureBeat on dots](https://venturebeat.com/ai/openai-launches-dots-always-on-ai-agent-coworkers-and-chatgpt-space-where-they-can-collaborate-with-human-teams)).
-  They are vendor-run versions of the setup on this page, and neither lets you bring your own harness or runtime.
+  They are vendor-run versions of the setup on this page: you use the vendor's machine, not your own.
 </Callout>
 
 ## Further reading

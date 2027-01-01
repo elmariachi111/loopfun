@@ -30,6 +30,7 @@ research/                      working research notes (not published). Put long 
 lib/shared.ts                  site config, GitHub links
 .github/ISSUE_TEMPLATE/        the field-report form behind every "Share your story" button
 lib/redirects.ts               moved pages: old path → new path
+scripts/review-overdue.mjs     lists pages whose sources are due for a check
 app/                           Next.js routes (home, guide renderer, OG images, llms.txt)
 ```
 
@@ -40,13 +41,14 @@ npm ci            # Node 20+; no other setup, no env vars needed
 npm run dev       # http://localhost:3000
 npm run build     # static export to out/. ALWAYS run before committing: it's the only check.
 npm run types:check
+npm run review:overdue   # pages whose sources need a check; see "Checking sources"
 ```
 
 There are no tests. `npm run build` fails on broken MDX or frontmatter, so it is the gate. For a visual check, serve `out/` (`npx serve out`) and screenshot with Playwright.
 
 ## Adding or changing pages
 
-1. **Frontmatter is required:** `title` (keep under ~45 chars, it's the OG card), `description` (one or two sentences, ideally under 125 chars, **never over 160**: search engines cut it there) and `icon`. Optional `seoTitle` replaces only the `<title>` tag, for pages whose sidebar title is too short or playful to be found in search (e.g. "Start here"). Keep it plain and under ~50 chars.
+1. **Frontmatter is required:** `title` (keep under ~45 chars, it's the OG card), `description` (one or two sentences, ideally under 125 chars, **never over 160**: search engines cut it there), `icon` and `status` (`snapshot` for products, prices and anything that drifts within months; `evergreen` for concepts and stories). `sourcesChecked` is a date with a strict meaning: see "Checking sources" below. Optional `seoTitle` replaces only the `<title>` tag, for pages whose sidebar title is too short or playful to be found in search (e.g. "Start here"). Keep it plain and under ~50 chars.
    Case files under `field-reports/` also set `caseFile: true`; pages there without it are listed as community reports.
    SEO plumbing (canonical URLs, sitemap, robots.txt, JSON-LD) is generated from this frontmatter in `lib/seo.ts`, `app/sitemap.ts` and `app/robots.ts`; new pages need nothing extra.
 2. **List the page in its folder's `meta.json`**, or it won't appear in the sidebar. A new section also goes in `content/guide/meta.json`, needs its own `meta.json` with `title` and `icon`, a card on `content/guide/index.mdx` (renumber the cards after it), and a line in the README's structure block.
@@ -58,6 +60,21 @@ There are no tests. `npm run build` fails on broken MDX or frontmatter, so it is
 5. Link generously to other guide pages (`/guide/goals/judges` etc.); cross-links are a big part of the value.
 6. **Moving, renaming or merging a page:** add `old path → new path` to `lib/redirects.ts` (the build renders a `noindex` meta-refresh stub there, kept out of the sitemap and llms.txt; it fails if the old path is still a live page), update `meta.json`, and fix inbound links: `grep -rn "/guide/<old-path>" content app lib`. One name per section: the folder `meta.json` title, the index page `title`, the home page and the "Start here" card all use it.
 7. **Add new or substantially rewritten pages to "Recently updated"** on the home page: the `recentlyUpdated` array in `app/(home)/page.tsx`, newest first. Keep the last three or so and drop the oldest.
+
+## Checking sources
+
+`sourcesChecked: YYYY-MM-DD` in the frontmatter shows readers "Sources checked <date>" under the title. It's a statement about the **claims**, not about the file, so it isn't a "last updated" date.
+
+**Set or move the date only when, on that day, someone:**
+1. opened every source the page's claims rest on (a search snippet or a summary doesn't count),
+2. compared the page's figures, quotes, dates, licences and statuses with what the source says now, and
+3. fixed or removed what no longer matched.
+
+**Don't touch it** for copy edits, rewrites, moved sections, link fixes, formatting or a green build. Adding one new, checked claim doesn't move the date either: the rest of the page is as old as before.
+
+**If a source can't be opened** (paywall, login, blocked), replace it with one that can, drop the claim, or leave the date as it was. A page that has never been fully checked has no date, and nothing is shown.
+
+On `snapshot` pages older than 90 days, readers also see that the page may be out of date. `npm run review:overdue` lists those pages, plus every page with sources that has never been fully checked. When you check a page with a "Snapshot: <Month YYYY>" callout, update its month too.
 
 ## MDX components (from `components/mdx.tsx`)
 

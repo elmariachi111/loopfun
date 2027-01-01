@@ -17,6 +17,7 @@ import { JsonLd } from '@/components/json-ld';
 import { PageContribute } from '@/components/contribute';
 import { SiteFooter } from '@/components/site-footer';
 import { FieldReports } from '@/components/field-reports';
+import { SourcesChecked } from '@/components/sources-checked';
 import { redirectFor, redirectSlugs } from '@/lib/redirects';
 
 export default async function Page(props: PageProps<'/guide/[[...slug]]'>) {
@@ -36,6 +37,9 @@ export default async function Page(props: PageProps<'/guide/[[...slug]]'>) {
       <JsonLd data={guidePageJsonLd(page, getPageImageUrl(page).url)} />
       <DocsTitle>{page.data.title}</DocsTitle>
       <DocsDescription className="mb-0">{page.data.description}</DocsDescription>
+      {page.data.sourcesChecked && (
+        <SourcesChecked date={page.data.sourcesChecked} snapshot={page.data.status === 'snapshot'} />
+      )}
       <div className="flex flex-row gap-2 items-center border-b pb-6">
         <MarkdownCopyButton markdownUrl={markdownUrl} />
         <ViewOptionsPopover

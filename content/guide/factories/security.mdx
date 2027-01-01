@@ -2,6 +2,8 @@
 title: Security of unattended loops
 description: Prompt injection, sandbox escape and poisoned memory when nobody is watching, plus a checklist that limits the damage.
 icon: ShieldX
+status: evergreen
+sourcesChecked: 2027-01-01
 ---
 
 **Assume that some text the agent reads will take it over, and limit what it can reach when that happens.** Defences against injected instructions help, but none holds for every model and every attack. Loops raise the stakes: they read text written by strangers, hold real tools, remember things between runs, and nobody is watching.

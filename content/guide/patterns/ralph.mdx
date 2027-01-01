@@ -2,6 +2,8 @@
 title: The Ralph loop
 description: Feed the same prompt to an agent forever, with progress kept in files. The bash one-liner that started the loop discourse.
 icon: RefreshCw
+status: evergreen
+sourcesChecked: 2027-01-01
 ---
 
 The same prompt goes to a coding agent again and again. Every pass starts with an empty context window, and the files carry the progress.
@@ -29,7 +31,7 @@ while :; do cat PROMPT.md | claude-code ; done
 The rest of the field grew out of that line:
 
 1. **Hardened scripts** added exit detection, rate limits and circuit breakers ([ralph-claude-code](https://github.com/frankbria/ralph-claude-code)) or support for several agents ([open-ralph-wiggum](https://github.com/Th0rgal/open-ralph-wiggum)).
-2. **Anthropic's plugin** (November 2025) moved the loop inside a session: a [Stop hook](/guide/environments#claude-code) catches the attempt to finish and feeds the same prompt back ([plugin](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/ralph-loop)).
+2. **Anthropic's plugin** (December 2025) moved the loop inside a session: a [Stop hook](/guide/environments#claude-code) catches the attempt to finish and feeds the same prompt back ([plugin](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/ralph-loop)).
 3. **`/goal`** made it a harness feature. Simon Willison called Codex's "their own version of the Ralph loop" ([blog](https://simonwillison.net/2026/Apr/30/codex-goals/)).
 
 **The later versions changed one thing that matters.** The plugin and most `/goal` modes continue in the same session, so the context grows. Only the shell loop starts fresh each time, and it pays for that by re-reading its state on every pass.

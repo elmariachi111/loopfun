@@ -29,6 +29,7 @@ npm install
 npm run dev      # local dev server on http://localhost:3000
 npm run build    # static export into out/
 npm start        # serve out/ locally
+npm run review:overdue # pages whose sources are due for a check
 ```
 
 ## Structure
@@ -63,6 +64,7 @@ components/field-reports.tsx # auto-generated list of community reports
 app/global.css            # silver / graphite theme, lobster red + hermes blue
 lib/shared.ts             # site config, GitHub links
 lib/redirects.ts          # old path → new path for moved pages (rendered as static redirect stubs)
+scripts/review-overdue.mjs # npm run review:overdue: pages whose sources are due for a check
 brand/STYLEGUIDE.md       # self-contained style guide (incl. logo SVGs) for content authors
 ```
 

@@ -2,11 +2,13 @@
 title: Versioning and guardrails
 description: What a repo needs when agents write most of it. History that keeps the reasons, memory you can review, and checks an agent can't argue with.
 icon: GitBranch
+status: snapshot
+sourcesChecked: 2027-01-01
 ---
 
 A goal loop that improves itself is a **machine for producing diffs**. It edits code, rewrites its own skills, adjusts its memory and tries again, often hundreds of times before a human looks. The repository it works in needs two things it didn't need before: **history that keeps the reasons**, not just the changes, and **guardrails in code**, so most mistakes are caught before anyone reads the diff.
 
-Plain git records **what** changed. It doesn't record **why**, **who** (which agent, which model, which prompt) or **what was tried and thrown away**. In 2026 that stopped being a theoretical complaint. GitHub reported **7.38 billion commits in September 2026, more than five times the year before**, and says agents "commit or checkpoint after nearly every action" ([GitHub engineering](https://github.blog/engineering/architecture-optimization/building-git-infrastructure-for-agent-scale-development/)). <Evidence level="primary" /> Anthropic and OpenAI rebuilt the server side of source control for their own monorepos, and a wave of startups now sells version control **for agents**.
+Plain git records **what** changed. It doesn't record **why**, **who** (which agent, which model, which prompt) or **what was tried and thrown away**. In 2026 that stopped being a theoretical complaint. GitHub reported **7.38 billion commits in September 2026, more than five times the year before**, and says an agent in a tight loop "commits or checkpoints after nearly every action" ([GitHub engineering](https://github.blog/engineering/architecture-optimization/building-git-infrastructure-for-agent-scale-development/)). <Evidence level="primary" /> Anthropic and OpenAI rebuilt the server side of source control for their own monorepos, and a wave of startups now sells version control **for agents**.
 
 <Flow
   steps={['Goal', 'Attempt', 'Judge', 'Lesson', 'Skill or code change']}
@@ -29,7 +31,7 @@ Almost every tool here keeps **git as the interchange format**. They add a layer
 
 ## Every tool, by how you can run it
 
-<Callout type="warn" title="Snapshot, November 2026">
+<Callout type="warn" title="Snapshot: January 2027">
   Most of these products launched, pivoted or were acquired in 2026, and statuses and licences change fast. "GA" means the vendor calls it generally available, or open to everyone without a waitlist. Check each vendor's docs before you build on a detail.
 </Callout>
 
@@ -48,14 +50,14 @@ Run these entirely on your own machines. The safest place to start if sessions, 
 | [**GitButler**](https://gitbutler.com) | Local history | Parallel and stacked branches in one folder, agent-friendly CLI | FSL-1.1-MIT (source-available) |
 | [**Sapling**](https://sapling-scm.com) | Local history | Stacks of draft commits without branch names | GPL-2.0 |
 | [**Mergiraf**](https://mergiraf.org) | Local history | Syntax-aware merge driver for many parallel branches | Open source |
-| [**Turso AgentFS**](https://docs.turso.tech/agentfs/introduction) | Local history | Copy-on-write session filesystem in one SQLite file | Open source |
-| [**container-use**](https://github.com/dagger/container-use) | Local history | Container plus git branch per agent | Apache-2.0 |
+| [**Turso AgentFS**](https://docs.turso.tech/agentfs/introduction) | Local history | Copy-on-write session filesystem in one SQLite file | MIT (beta) |
+| [**container-use**](https://github.com/dagger/container-use) | Local history | Container plus git branch per agent | Apache-2.0 (archived, no longer maintained) |
 | [**Forgejo / Gitea**](https://forgejo.org) | Forge | A plain self-hosted forge; agents via community MCP servers | GPL-3.0+ / MIT |
 | [**GitLab Duo Agent Platform**](https://about.gitlab.com/blog/gitlab-duo-agent-platform-is-generally-available/) | Forge | Agent flows on a self-managed GitLab | Commercial (Premium/Ultimate) |
 | [**Tangled**](https://tangled.org/), [**Radicle**](https://radicle.xyz) | Forge | Federated and peer-to-peer forges | Open source |
 | [**Hermes Agent**](https://hermes-agent.nousresearch.com/docs/user-guide/features/skills) | Skills | Self-editing Agent Skills with an approval gate and locks | MIT |
 | [**gitagent**](https://github.com/open-gitagent/gitagent) | Skills and memory | The agent as a git repository | MIT |
-| [**Dolt / Doltgres**](https://www.dolthub.com), [**lakeFS**](https://lakefs.io) | State | Branches and merges for SQL data and object storage | Apache-2.0 (lakeFS agent features are Enterprise) |
+| [**Dolt / Doltgres**](https://www.dolthub.com), [**lakeFS**](https://lakefs.io) | State | Branches and merges for SQL data and object storage | Dolt: Apache-2.0. lakeFS: [BSL 1.1](https://github.com/treeverse/lakeFS/blob/master/LICENSE) (source-available), agent features are Enterprise |
 | [**E2B runtime**](https://github.com/e2b-dev/infra) | Environment | Self-hosted microVMs with snapshot and fork (see [Self-hosting](/guide/factories/models#self-hosting)) | Apache-2.0 |
 | **Claude Managed Agents, self-hosted** | Sessions | Agent sessions and history on your own infrastructure ([release notes](https://platform.claude.com/docs/en/release-notes/overview)) | Commercial, on request |
 
@@ -69,7 +71,7 @@ Run these entirely on your own machines. The safest place to start if sessions, 
 | [**GitLab.com**](https://about.gitlab.com) | Forge | Duo Agent Platform with composite identity |
 | [**Graphite**](https://graphite.com) | Forge add-on | Stacked PRs, merge queue, Cursor cloud agents |
 | [**Pierre Code Storage**](https://code.storage/) | Git API | Unlimited repos by API for platforms. Being acquired by OpenAI |
-| [**Freestyle Git**](https://docs.freestyle.sh), [**Relace Repos**](https://relace.ai/blog/relace-repos), [**Morph Git**](https://docs.morphllm.com/sdk/components/repos/git) | Git API | Repos by API, next to sandboxes (Freestyle) or with built-in code search (Relace, Morph) |
+| [**Freestyle Git**](https://docs.freestyle.sh), [**Relace Repos**](https://relace.ai/blog/relace-repos) | Git API | Repos by API, next to sandboxes (Freestyle) or with built-in code search (Relace) |
 | [**Claude Skills API**](https://platform.claude.com/docs/en/build-with-claude/skills-guide) | Skills | Immutable, pinnable skill versions |
 | [**Claude Code**](https://code.claude.com/docs/en/checkpointing) | Sessions | Checkpoints and rewind, session resume and fork, session trailers from cloud sessions |
 | [**Letta**](https://www.letta.com/blog/context-repositories/) | Memory | Memory as an auto-committed git repo |

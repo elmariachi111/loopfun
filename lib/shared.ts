@@ -57,3 +57,16 @@ export function getPageImageUrl(page: { slugs: string[]; locale?: string }) {
 
   return { segments, url: getImageUrl(segments, page.locale) };
 }
+
+/** `2027-01-01` → `1 Jan 2027`. */
+export function formatDate(iso: string) {
+  return new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-GB', {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+    timeZone: 'UTC',
+  });
+}
+
+/** A snapshot page older than this gets a "may be out of date" note. Also used by scripts/review-overdue.mjs. */
+export const snapshotMaxAgeDays = 90;

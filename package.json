@@ -6,7 +6,8 @@
     "build": "next build",
     "dev": "next dev",
     "start": "serve out",
-    "types:check": "next typegen && tsc --noEmit"
+    "types:check": "next typegen && tsc --noEmit",
+    "review:overdue": "node scripts/review-overdue.mjs"
   },
   "dependencies": {
     "@fontsource/inter": "^5.3.0",

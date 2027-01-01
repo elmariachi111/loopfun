@@ -3,6 +3,8 @@ title: Side effects that repeat
 seoTitle: "Side effects and idempotency in AI agent loops"
 description: "A restarted loop can send the same email twice. Why retries are unsafe, what exists and what a fix could look like."
 icon: Network
+status: evergreen
+sourcesChecked: 2027-01-01
 ---
 
 **A loop that only edits files can be thrown away and re-run. A loop that emails customers can't.** If a run crashes after sending the message but before recording it, the next iteration has no way to know. This page is a proposal, as of January 2027. Nothing here is built.

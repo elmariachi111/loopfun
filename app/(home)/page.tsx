@@ -15,7 +15,7 @@ import {
   TriangleAlert,
 } from 'lucide-react';
 import type { Metadata } from 'next';
-import { docsRoute, starterRepoUrl } from '@/lib/shared';
+import { docsRoute, formatDate, starterRepoUrl } from '@/lib/shared';
 import { siteJsonLd } from '@/lib/seo';
 import { JsonLd } from '@/components/json-ld';
 import { GitHubMark } from '@/components/github-mark';
@@ -167,15 +167,6 @@ function StarterRepo() {
       </div>
     </section>
   );
-}
-
-function formatDate(iso: string) {
-  return new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-GB', {
-    day: 'numeric',
-    month: 'short',
-    year: 'numeric',
-    timeZone: 'UTC',
-  });
 }
 
 const concepts = [

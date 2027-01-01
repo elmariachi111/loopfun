@@ -2,13 +2,15 @@
 title: Context, memory and skills
 description: Long runs collect noise and compaction loses detail. Keep state on disk, and version what the agent learns like code.
 icon: BrainCircuit
+status: snapshot
+sourcesChecked: 2027-01-01
 ---
 
 An agent forgets in two ways. **Within a run**, quality drops as the context window fills with stale output. **Between runs**, everything not written down is gone. The fix for both is the same: put what matters in files. That raises the next question. Once an agent keeps its own memory and skills in files, those files **are its behaviour**, and they need history, review and rollback like any other code.
 
 ## Context rot [#context-rot]
 
-The context window is not a hard drive. Models get worse at using what's in it **as it grows, well before it is full** ([Hamza Shabbir](https://hamzashabbir.dev/article/context-rot-compaction-playbook-long-running-agent), [Blake Crosley](https://blakecrosley.com/blog/agent-memory-degradation)). A loop that keeps one session alive for hours accumulates old tool output, abandoned plans and contradicting notes. There are three ways to deal with it.
+The context window is not a hard drive. Models get worse at using what's in it **as it grows, well before it is full** ([Blake Crosley](https://blakecrosley.com/blog/agent-memory-degradation)). A loop that keeps one session alive for hours accumulates old tool output, abandoned plans and contradicting notes. There are three ways to deal with it.
 
 | Strategy | How it works | What it costs |
 |---|---|---|
@@ -76,7 +78,7 @@ Loops also change **data**: tables they migrate, datasets they clean, eval sets 
 | Tool | What it versions | Agent angle | Self-host |
 |---|---|---|---|
 | [**Dolt / Doltgres**](https://www.dolthub.com/blog/2025-10-31-agentic-systems-need-version-control/) | SQL databases with branch, diff and merge (MySQL- or Postgres-compatible) | Each agent writes on a branch; a human or CI reviews the diff | Yes, Apache-2.0 |
-| [**lakeFS**](https://lakefs.io/agentic-ai/) | Zero-copy branches over object storage | A data branch per agent with scoped tokens; merges are policy-gated | Core yes (Apache-2.0); agent features are Enterprise |
+| [**lakeFS**](https://lakefs.io/agentic-ai/) | Zero-copy branches over object storage | A data branch per agent with scoped tokens; merges are policy-gated | Core yes, source-available ([BSL 1.1](https://github.com/treeverse/lakeFS/blob/master/LICENSE)); agent features are Enterprise |
 | [**Neon / Databricks Lakebase**](https://neon.com/branching/branching-for-agents) | Copy-on-write Postgres branches | Branch per attempt, snapshot as checkpoint | Storage engine Apache-2.0 |
 | [**Oxen**](https://github.com/Oxen-AI/Oxen) | Large datasets | Eval sets and agent trajectories | Yes, Apache-2.0 |
 
