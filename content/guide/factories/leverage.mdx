@@ -14,7 +14,7 @@ Here are the levers practitioners point to, roughly in the order they cite them.
 
 At factory scale, two controls work together. Birgitta Böckeler calls them **guides**, which steer the agent before it acts (conventions, skills, specs), and **sensors**, which observe afterwards and let it correct itself (tests, linters, review agents) ([Harness engineering for coding agent users](https://www.martinfowler.com/articles/harness-engineering.html); [summary](/guide/foundations/what-is-a-loop#guides-and-sensors)). Her advice for sensors: write their output for the agent, for example a linter message that says how to fix the problem. Thoughtworks' November 2026 radar has feedback sensors for coding agents at Trial ([radar](https://www.thoughtworks.com/radar/techniques)). <Evidence level="primary" />
 
-One limit: tests and linters check behaviour and structure, not whether the design is good. For that, [a human reviewer is still the check that works](/guide/factories/why-factories-fail).
+One limit: tests and linters check behaviour and structure, not whether the design is good. For that, [a human reviewer is still the check that works](/guide/shortcomings/the-debate#lights-off-decay).
 
 ## 2. Environments that are ready before the agent is [#2-environments-that-are-ready-before-the-agent-is]
 
@@ -56,4 +56,4 @@ StrongDM's rule of thumb is [$1,000 a day in tokens per engineer](/guide/field-r
 
 Underneath all seven is one habit. When a run fails, the fix goes into the factory (an eval case, a better prompt, a missing permission) and not into a hand-edited PR. Vercel's [four run outcomes](/guide/factories/anatomy#how-a-run-ends) formalise it. It's what makes the 1,000th run better than the 10th.
 
-This improves only what the checks can see. Telling agents to write clean code [doesn't slow how fast quality declines](/guide/goals/judges#slopcodebench), and whether complexity or duplication gates do better is [untested](/guide/factories/why-factories-fail#open-questions).
+This improves only what the checks can see. Telling agents to write clean code [doesn't slow how fast quality declines](/guide/goals/judges#slopcodebench), and whether complexity or duplication gates do better is [untested](/guide/research-agenda#code-decay).

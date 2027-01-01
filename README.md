@@ -38,7 +38,7 @@ content/guide/            # all guide pages (MDX) + meta.json sidebar order
   meta.json               # sidebar groups: Why loop, Repos and code, Running factories, What's still open, Reference
   # Why loop
   foundations/            # what a loop is, layers, anatomy
-  goals/                  # goals, judges, budgets, standing goals, open questions
+  goals/                  # goals, judges, budgets, standing goals
   patterns/               # Ralph, maker/checker, metric, ambient, graphs
   what-to-loop.mdx        # nine task types: evidence and typical failure for each
   environments/           # State of the art: tool comparison, adoption study, timeline (one page)
@@ -46,12 +46,12 @@ content/guide/            # all guide pages (MDX) + meta.json sidebar order
   # Repos and code
   versioning/             # versioning and guardrails: history, provenance, memory and skills, forges, guardrails, starter repo, languages
   # Running factories
-  factories/              # software factories: triggers and stations, leverage, tools, models and local inference, tokens and cost, security, reliability, shipping, pitfalls
+  factories/              # software factories: triggers and stations, leverage, tools, models and local inference, tokens and cost, security, reliability, shipping
   hosts/                  # hosting: choosing a host, fleet economics, harnesses, operations
   # What's still open
-  shortcomings/           # problem map, human bottleneck, hype debate
-  remedies/               # speculative service proposals (collapsed)
-  idea-board.mdx          # open problems waiting for someone to try them
+  shortcomings/           # failure-mode map, human bottleneck, the debate
+  research-agenda.mdx     # every open problem: why it matters, known attempts, status
+  remedies/               # Proposals: three problems with a sketched fix (collapsed)
   # Reference
   glossary.mdx            # the vocabulary of agentic loops
   sources.mdx             # every source, grouped

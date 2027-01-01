@@ -1,55 +1,46 @@
 ---
 title: Shortcomings
 seoTitle: "Shortcomings and failure modes of AI agent loops"
-description: People are embracing agentic loops but haven't yet solved the discipline that makes them dependable. A map of the problems.
+description: "How loops fail, what each failure looks like, what helps today and which ones are still open. One table."
 icon: TriangleExclamationPoint
 ---
 
-## Are people still embracing loops?
-
-**Yes, but less naively.** Every major harness shipped a goal loop within about six months. Google is consolidating its async agent into its loop-centric Antigravity, and Anthropic's Ultra plan drops the five-hour wall that long runs kept hitting. The June 2026 hype wave was followed by a July backlash, and what survived is a more modest practice: **bounded loops with hard checks**.
-
-Two caveats keep this honest:
-
-- **Enthusiasm isn't adoption.** The [August 2026 adoption study](/guide/environments#adoption-study) confirmed autonomous loops in well under 1% of the open-source repositories it scanned. Loops are used, but mostly privately and without measurement.
-- **The evidence is thin.** The same study found "no systematic evidence" for the claimed benefits; claims rest "almost entirely on anecdotes and self-reported productivity numbers."
-
-## The problem map
-
-| Domain | The fundamental issue | Read more |
-|---|---|---|
-| **Verification** | Self-reported success isn't success. Agents declare victory early or game the check. | [Judges and verification](/guide/goals/judges) |
-| **Termination** | The loop doesn't know when it's genuinely finished, or that it has stopped making progress. | [Judges and verification](/guide/goals/judges), [Reliability](/guide/factories/reliability) |
-| **Cost** | Context is re-read on every turn, poll loops spin, idle wake-ups add up, and quotas run out. | [Tokens, plans and cost](/guide/factories/tokens-and-cost) |
-| **Context and memory** | Long runs collect noise; compaction is lossy; handoffs between sessions are conventions, not standards. | [Context, memory and skills](/guide/versioning/skills-and-memory) |
-| **Model choice** | Different steps need different capability and cost; cheap per token isn't cheap per task. | [Models and local inference](/guide/factories/models) |
-| **Security** | Unattended runs, plus tools, plus untrusted input, plus persistent memory, give prompt injection room to act. | [Security](/guide/factories/security) |
-| **Humans** | Review capacity, comprehension debt, fatigue, and the effort of writing specs. | [The human bottleneck](/guide/shortcomings/humans) |
-| **Reliability and observability** | Errors compound across iterations; operators can't see what happened or why. | [Reliability](/guide/factories/reliability) |
-| **Credibility** | Is "loop engineering" a discipline or a buzzword? | [The hype debate](/guide/shortcomings/the-hype-debate) |
-
-## They're connected
-
-These problems don't sit in neat boxes. Fixing one tends to move the bottleneck to another:
-
-- A stronger **judge** reduces false "done" but adds **cost** per turn.
-- A tighter **budget** controls cost but leaves more half-finished work for **humans** to review.
-- **Fresh context** fixes context rot but adds orientation overhead and depends on good **state** files.
-- More **autonomy** reduces human effort but enlarges the **security** blast radius.
-- A cheap **model** lowers cost per token but may raise cost per task through retries, which hurts **reliability**.
+Most ways a loop fails are known by now, and several have a fix you can apply this week. This page is the map: find the symptom, follow the link. What nobody has solved is collected in the [research agenda](/guide/research-agenda).
 
 <Callout title="If you only fix one thing">
   Make completion **checkable without trusting the agent**. A cheap loop that never finishes isn't efficient, and an
-  expensive loop that falsely reports success is worse. Verification is upstream of almost everything else on this
-  list.
+  expensive loop that falsely reports success is worse. Most other rows on this page get easier once that holds.
 </Callout>
 
-## Three kinds of cost
+## Failure-mode map [#map]
 
-It helps to split "cost" in three, because they have different fixes:
+**Manageable** means known practice keeps it small. **Partly solved** means the fix covers some cases or needs building yourself. **Open** means there's no dependable fix yet.
 
-1. **Iteration cost.** The model calls themselves.
-2. **Context cost.** Repeatedly re-supplying history, instructions, tool descriptions and state.
-3. **Failure cost.** Iterations that produce no useful progress, plus recovering from mistakes.
+| Failure | Symptom | What helps today | Status |
+|---|---|---|---|
+| **False "done"** | The agent reports success; the work isn't finished | A [separate judge](/guide/goals/judges#who-judges) that checks [the world, not the transcript](/guide/goals/judges#transcript-vs-world); [holdout scenarios](/guide/goals/judges#holdout-scenarios) | [Partly solved](/guide/research-agenda#completion) |
+| **Weakened checks** | A rule is disabled, a test skipped, and everything is green | [Gate files the agent can't edit](/guide/versioning/guardrails-in-code), with a [CI guard](/guide/versioning/starter-repo) on changes to them | Manageable |
+| **Stuck loop** | Same error, or two fixes undoing each other | A [stall exit](/guide/goals/budgets-and-lifecycle#stall-the-third-exit), [bounded CI rounds](/guide/field-reports/stripe-minions#ci-rounds) | [Partly solved](/guide/research-agenda#agentloop) |
+| **Goal drift** | It solves an easier problem than the one you set | A [drafted contract](/guide/goals#let-the-agent-draft-the-contract) you review first | [Partly solved](/guide/research-agenda#vague-goals) |
+| **Work on problems that don't exist** | A confident fix for a bug nobody can reproduce | [Classify at intake](/guide/factories/anatomy#intake-filter), reproduce before implementing | Manageable |
+| **Runaway cost** | The bill arrives before the result | [Hard caps and a second cap at the provider](/guide/factories/tokens-and-cost#controls-that-work) | Manageable |
+| **Paying to wait** | Context is re-read every few seconds while CI runs | [Pacing](/guide/goals/budgets-and-lifecycle#pacing-what-a-goal-costs-while-it-waits), wake on events | [Partly solved](/guide/research-agenda#waiting) |
+| **Wrong model for the step** | Cheap tokens, many retries | [Match the model to the step](/guide/factories/models#routing) | Manageable |
+| **Context rot** | Quality drops as turns pile up | [Fresh sessions that read state from files](/guide/versioning/skills-and-memory#context-rot) | [Partly solved](/guide/research-agenda#resumable-state) |
+| **Repeated side effects** | A restarted run sends the second email | Idempotency keys, where the service has them | [Open](/guide/remedies/control-plane) |
+| **Injected instructions** | Text in an issue, page or email steers the agent | [Less access, isolation](/guide/factories/security#checklist): limits damage, doesn't prevent it | [Open](/guide/research-agenda#goal-integrity) |
+| **Borrowed credentials** | The agent can do whatever its owner can | [Separate, scoped credentials](/guide/factories/shipping#credentials) | Manageable |
+| **Poor test environments** | Slow, flaky, or rate-limited by real services | [Ready-made sandboxes](/guide/factories/leverage#2-environments-that-are-ready-before-the-agent-is), [clones of dependencies](/guide/field-reports/strongdm#digital-twins) | Manageable |
+| **Invisible runs** | Nobody can say what it did or what the goal cost | [Traces per session](/guide/factories/reliability#observability-is-thin) | [Open](/guide/remedies/loop-reporting) |
+| **Stale standing goals** | Checks nobody needs keep running | [An owner and a review date](/guide/patterns/ambient-loops#stale-goals) | [Open](/guide/research-agenda#stale-goals) |
+| **Review overload** | PRs merge unread, or wait for days | [Risk-sized gates](/guide/factories/shipping#gates), [smaller output](/guide/shortcomings/humans#what-helps) | [Partly solved](/guide/research-agenda#review) |
+| **Code decay** | Every check passes and each change gets harder | [Agree on the design first](/guide/shortcomings/the-debate#design-first) | [Open, contested](/guide/research-agenda#code-decay) |
 
-A 30-iteration loop isn't necessarily more productive than a 5-iteration one. The third kind is the one that hurts most and is measured least.
+## Fixing one moves another
+
+- A stronger **judge** catches more false "done" and adds **cost** to every turn.
+- A tighter **budget** controls cost and leaves more half-finished work for **people** to sort out.
+- **Fresh context** fixes context rot, and then depends on good **state** files.
+- More **autonomy** saves effort and widens what an **injection** can reach.
+
+Whether all this adds up to a discipline or a buzzword is a separate argument: [The debate](/guide/shortcomings/the-debate).

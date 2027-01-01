@@ -21,7 +21,7 @@ content/guide/                 all guide pages (MDX) + meta.json per folder (sid
   foundations/ goals/ patterns/ what-to-loop.mdx environments/ field-reports/   "Why loop" group
   versioning/                  "Repos and code" group
   factories/ hosts/            "Running factories" group
-  shortcomings/ remedies/ idea-board.mdx   "What's still open" group
+  shortcomings/ research-agenda.mdx remedies/   "What's still open" group
   glossary.mdx, sources.mdx    "Reference" group: vocabulary; the source library (every source, grouped)
 components/diagrams.tsx        Cycle, Flow, LoopLayers, Quote, Evidence, Defs
 components/mdx.tsx             which components MDX pages can use (registry)

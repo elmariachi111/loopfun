@@ -1,0 +1,71 @@
+---
+title: The debate
+seoTitle: "Loop engineering and factories: the debate"
+description: "Discipline or buzzword? Do lights-off factories work? The claims for and against, with the evidence for each."
+icon: Scale
+---
+
+<Callout title="The honest summary">
+  **Loops and factories work for scoped, checkable, high-volume work.** That's where the documented successes sit, and
+  [What to loop](/guide/what-to-loop#task-types) lists them by task. **Lights-off factories for open-ended product work
+  are unproven:** [StrongDM](/guide/field-reports/strongdm) runs one and publishes no defect rates.
+  [HumanLayer](/guide/field-reports/humanlayer) tried one and ended up rewriting the code. Most other published factories
+  have agents writing and people approving.
+</Callout>
+
+## The scorecard [#scorecard]
+
+| Claim | For | Against | Where it stands |
+|---|---|---|---|
+| **Loop engineering is a real discipline** | Practitioners converged on [the same building blocks](/guide/environments#adoption-study): triggers, checks, state, budgets <Evidence level="primary" /> | The mechanism is an old one: call a model, check a condition, repeat ([FutureAGI](https://futureagi.com/blog/loop-engineering/is-loop-engineering-real/)) <Evidence level="secondary" /> | The loop is trivial. The practice around it isn't |
+| **It's vendor hype** | More autonomous runs means more tokens sold ([The Register](https://www.theregister.com/ai-and-ml/2026/06/24/loop-engineering-latest-ai-buzzword-still-needs-humans-in-the-loop/5261735)) <Evidence level="secondary" /> | Results outside the vendors' sales pages, such as [autoresearch](/guide/field-reports/autoresearch) <Evidence level="anecdotal" /> | A reason to check numbers, not to dismiss the practice |
+| **Loops save time** | [Published cases](/guide/what-to-loop#task-types) for migrations, cleanups and test repair <Evidence level="primary" /> | Specifying the work takes time too ([HN](https://news.ycombinator.com/item?id=48643180)), and benefits rest on [self-reports](/guide/environments#adoption-study) <Evidence level="contested" /> | Shown per task, not in general |
+| **Factories multiply output** | BCG reports 3 to 5x productivity for organisations running one ([BCG Platinion](https://www.bcgplatinion.com/insights/the-agentic-software-factory)) <Evidence level="contested" /> | More output also brings longer reviews and [more PRs merged unread](/guide/shortcomings/humans#the-review-bottleneck) <Evidence level="secondary" /> | Output rises. Delivery may not |
+| **A factory pays for itself** | StrongDM treats [$1,000 a day per engineer](/guide/field-reports/strongdm#numbers) in tokens as a floor <Evidence level="contested" /> | DoltHub's Gas Town run burned $100 an hour at peak ([paddo.dev](https://paddo.dev/blog/gastown-two-kinds-of-multi-agent/)) <Evidence level="anecdotal" /> | Unknown: factories publish PR share, not [cost per verified change](/guide/remedies/loop-reporting) |
+| **Nobody needs to read the code** | [StrongDM](/guide/field-reports/strongdm) judges behaviour through holdout scenarios <Evidence level="anecdotal" /> | Quality [falls over many changes](/guide/goals/judges#slopcodebench) even when tests pass <Evidence level="primary" /> | The sharpest disagreement. See below |
+
+## Do lights-off factories decay? [#lights-off-decay]
+
+The most detailed case against is Dex Horthy's three-part series from July 2026, "Why Software Factories Fail". His claim: **agents make a codebase harder to change over time, and a better harness can't fix that.** <Evidence level="contested" />
+
+- **The cause he names is training.** Models are rewarded for passing tests, and nothing in that reward penalises poor design. Tests answer in seconds; bad architecture shows its cost months later.
+- **More review agents don't solve it.** They "raise the floor", catching the obvious mistakes, but a model trained the same way shares the blind spot. For maintainability, a person is still the verifier that works.
+- **His timescale** for an agent-built codebase that "starts to struggle": "maybe three to six months". <Evidence level="anecdotal" />
+
+Horthy says he can't prove the training explanation, and that he may be biased: he co-founded HumanLayer, which built tools for people working alongside agents and [joined Factory](https://factory.ai/news/humanlayer) in November 2026. What doesn't depend on his explanation is [SlopCodeBench](/guide/goals/judges#slopcodebench), which measured the decline, and [HumanLayer's own rewrite](/guide/field-reports/humanlayer).
+
+The counter-example is StrongDM, whose team reports that it works and hasn't published the data that would settle it. Horthy's own bar for changing his mind is a very high score on a benchmark like SlopCodeBench that is properly held out from training.
+
+### Put people before the code, not after [#design-first]
+
+His remedy is to **agree on the design while it's cheap**: a short product review, then architecture, then types and call stacks, then building in thin vertical slices reviewed as they land. Small fixes skip all of it. He expects two to three times the speed, safely, in place of the promised 10 to 100. <Evidence level="anecdotal" />
+
+PostHog objects to the split itself. Most factories have people decide what to build and agents build it, so **the agent sees a ticket and none of the context behind it**. PostHog wants agents to work from the usage data, logs and traces an engineer would use ([PostHog](https://newsletter.posthog.com/p/software-factories)). Its own agents write about 70% of its PRs, and people still skim at least 80% of those. <Evidence level="primary" />
+
+## Is "factory" the wrong word? [#the-word]
+
+- **Rob West:** software is design work, and the build was automated decades ago. Agents make design cheaper; they don't turn it into manufacturing ([Rob West](https://robwest.info/articles/the-agentic-software-factory-is-the-wrong-metaphor/)).
+- **Antony Marcano:** the factory already exists. It's the CI/CD pipeline ([Substack](https://antonymarcano.substack.com/p/what-everyone-gets-wrong-about-ai)).
+- **Noah Brier:** closer to Andy Warhol's Factory than Ford's, because the hard part is keeping work aligned with one vision ([Every](https://every.to/thesis-statements/noah-brier)).
+- **Sawyer Middeleer,** in favour: "most companies in the knowledge economy will turn themselves into factories over the next couple years" ([Exponential Operator](https://exponentialoperator.substack.com/p/you-should-take-software-factories)).
+
+"Loop engineering" had the same treatment within weeks of being named, and "[graph engineering](/guide/patterns/graphs-and-teams#graph-engineering)" followed a month later. The names may not last. Writing checkable goals, separating maker from checker, setting budgets and limiting damage will still need doing.
+
+<Callout type="idea" title="What would settle it">
+  If you run a factory: what does a merged change cost you in tokens and review time, and how many did you revert
+  later? A [field report](/guide/field-reports) with those two numbers is worth more than another opinion piece.
+</Callout>
+
+## Sources
+
+**Horthy's series**, for the full argument, charts and data:
+
+- [Part 1: the harness is not enough](https://x.com/dexhorthy/status/2080697380379427275), [part 2: turning the lights back on](https://x.com/dexhorthy/status/2081058573556306030), [part 3: benchmarking the new frontier](https://x.com/dexhorthy/status/2081797628552270027) (24 to 27 July 2026)
+- [Parts 1 and 2 as Markdown](https://github.com/humanlayer/advanced-context-engineering-for-coding-agents/blob/main/wsff.md), and [the talk](https://www.youtube.com/watch?v=Ib5GBkD555M)
+- [Dex still thinks long-running coding agents stink](https://aaif.io/blog/dex-still-thinks-long-running-coding-agents-stink), Agentic AI Foundation (September 2026)
+
+**Middle ground:**
+
+- [Loop engineering minus the hype](https://dev.to/isaachagoel/loop-engineering-minus-the-hype-4ibn), Isaac Hagoel
+- [An honest verdict from someone who actually runs agent loops](https://blackmatter.vc/lab/loop-engineering-an-honest-verdict-from-someone-who-actually-runs-agent-loops), Black Matter
+- [Why AI software factories won't always look like factories](https://launchdarkly.com/blog/why-ai-software-factories-wont-always-look-like-factories/), LaunchDarkly

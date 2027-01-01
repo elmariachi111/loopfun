@@ -1,98 +1,47 @@
 ---
-title: Off-peak tokens and arbitrage
-description: Much of a loop's work could wait. Why loops suit cheaper token tiers, what breaks the saving, and a deadline-aware router to use them.
+title: Cheaper tokens for work that can wait
+seoTitle: "Flex, batch and off-peak tokens for AI agent loops"
+description: "Discounts of 30 to 50% exist for work that can wait. Why a loop struggles to use them, and what a fix could look like."
 icon: Clock
 ---
 
-## The problem
+**Loops pay interactive prices for work nobody is waiting for.** Overnight goals, judges, compaction, evals and scheduled sweeps usually run on the same tier as a chat reply. This page is a proposal, as of January 2027. Nothing here is built.
 
-Loops pay **interactive prices for non-interactive work**. A lot of what a loop does has no human waiting on the other end:
+## Why it matters
 
-- overnight goal runs and backlog burn-downs
-- judges and evaluators checked at the end of an iteration
-- compaction and summarization of long histories
-- [ambient](/guide/patterns/ambient-loops) heartbeats and scheduled sweeps
-- evals, backfills and re-processing jobs
+Providers sell slower tokens at [30 to 50% off](/guide/factories/tokens-and-cost#cheaper-tiers). For a loop that runs all night, that could be the largest saving that doesn't touch the work itself. Three things get in the way:
 
-All of it typically runs on the same standard tier as a chat reply. Meanwhile providers have spare capacity at night and between traffic peaks, and are increasingly willing to sell it cheaper. The question is how a loop can buy it without anyone hand-tuning each call.
+- **No tier promises when a loop will finish.** OpenAI's 2- and 8-hour completion windows set a target for the first response of an agent run. Follow-up requests keep the discount and can qualify for higher queue priority, but have no target of their own ([docs](https://developers.openai.com/api/docs/guides/background.md)). <Evidence level="primary" /> A 30-turn loop is mostly follow-ups.
+- **A discount can cost you the cache.** Loops live on [cached prefixes](/guide/factories/tokens-and-cost#monthly-estimate). Changing provider usually loses that cache, and OpenAI's windows keep a separate one. Half price on a request that misses a 90% cache discount is a loss.
+- **Tiers come and go.** Flex used to look like the natural fit, because loops already wait and retry. OpenAI is now [winding its version down](https://developers.openai.com/api/docs/guides/flex-processing.md) in favour of completion windows. <Evidence level="primary" /> Gemini and Bedrock still offer one.
 
-## Who sells cheaper tokens today
+## Known attempts
 
-**Nobody major sells a true, market-clearing token spot price.** What exists is a set of flat discounts in exchange for latency or pre-emption: batch, completion windows, flex and off-peak hours, at 30 to 50% off. [Tokens, plans and cost](/guide/factories/tokens-and-cost#cheaper-tiers) compares who sells what, at which price and with which catch.
+- **Choose per job, by hand.** Batch suits single calls such as judges and evals. Flex and completion windows suit runs with several turns. This works today, and it's extra code for each provider.
+- **[OpenRouter's `:floor`](https://openrouter.ai/docs/guides/routing/model-variants/floor)** picks the cheapest endpoint and includes flex tiers. It doesn't know whether your request can wait. <Evidence level="primary" />
+- **Markets for spare capacity.** On Surplus Intelligence, sellers list unused model capacity and buyers get the cheapest offer, settled in crypto ([Alea Research](https://alearesearch.substack.com/p/surplus-intelligence-an-order-book)). Your prompts then run on whichever seller wins. <Evidence level="secondary" />
 
-Two kinds of real market sit around those tiers:
+## What a fix could look like
 
-- **Open inference marketplaces.** Surplus Intelligence (an order book for spare capacity, launched May 2026, settles in USDC on Base) and Chutes (Bittensor subnet 64) claim savings of 40 to 60%. The figures are self-reported, settlement is in crypto, and it's harder to know who serves your data ([Alea Research](https://alearesearch.substack.com/p/surplus-intelligence-an-order-book), [Crypto Briefing](https://cryptobriefing.com/chutes-surplus-onchain-inference-growth/)). <Evidence level="anecdotal" />
-- **GPU spot and futures,** one layer below tokens. SF Compute runs an hourly H100/H200 market, AWS and GCP sell spot VMs (up to 90%+ off), and CME and Silicon Data offer compute futures. You run the model yourself, and capacity can be reclaimed at any time ([Latent Space](https://latent.space/wiki/sf-compute-0739be6d/)). <Evidence level="secondary" />
+**Let the goal state a deadline, and let something else pick the tier.** "Finish by 7 a.m., under $20" is a natural way to write a goal. A scheduler could then:
 
-Two notes on OpenRouter, the closest thing to a ready-made pass-through:
+1. **Take the cheapest tier that fits** the time left, using your own keys and the providers' own terms.
+2. **Move up as time runs out.** When the slack is gone, the rest of the run goes to the standard tier.
+3. **Stay where the cache is,** unless the saving is larger than the cache it gives up.
+4. **Report the real saving** [per goal](/guide/remedies/loop-reporting), against what the standard tier would have cost.
 
-- Its `:floor` variant already does the "use the flex tier when it happens to be cheapest" part. What it doesn't know is **whether your request can afford to wait**.
-- Third-party posts report that on **October 28, 2026** OpenRouter changed its default routing to optimize a "Routing Cost" (price plus waiting plus retries) rather than raw price, with requests about 6% more expensive and far fewer 429s ([AIREITER](https://aireiter.com/blog/openrouter-provider-routing-explained)). OpenRouter's own docs don't describe the change. <Evidence level="anecdotal" /> It would be the market moving toward exactly the cost-versus-latency trade-off this page is about.
+Your own unused quota is a related case. Running deferrable work before a [weekly limit](/guide/factories/tokens-and-cost#plan-limits) resets is plain scheduling. Reselling that quota is another matter, and depends on the provider's terms.
 
-## Why loops are the ideal flex customer
+## Status
 
-Flex and off-peak tiers suit loops better than they suit almost anything else:
+**Partly solved.** The discounts are real and the deadline logic is missing. Two questions decide whether it's worth building:
 
-- **Loops already wait.** A goal waiting on CI for ten minutes doesn't notice a flex request that takes one to fifteen minutes (Gemini's target).
-- **Loops already retry.** A flex 429 is one more retry, which the loop (or [its control plane](/guide/remedies/control-plane)) handles anyway.
-- **Loops already have budgets.** "Finish by 7am for under $20" is a natural way to state a goal, and a natural input for a scheduler.
+- **How much loop work can wait?** One loop's measured split between urgent and deferrable tokens would be a start.
+- **Will time-of-day prices spread?** [DeepSeek](/guide/factories/tokens-and-cost#cheaper-tiers) charges half outside its peak hours. Most others discount by delay, whatever the hour.
 
-<Callout type="warn" title="The catch: prompt caching">
-  Loop economics are dominated by **cache hits**: every iteration re-sends a long, mostly stable prefix (see
-  [the worked estimate](/guide/factories/tokens-and-cost#monthly-estimate)). Moving a running conversation to a different provider, or sometimes a different
-  tier, can throw that cache away. A 50% discount on a request that loses a 90% cache discount is a loss. OpenAI's flex
-  keeps prompt-caching discounts, though its newer completion windows keep a cache of their own, and Bedrock's Flex reportedly supports explicit caching ([re:Post](https://repost.aws/questions/QUBuhKumN7Qsm6Whi0HaeJuw/flex-service-tier-for-bedrock-models)), but
-  provider hopping almost never does. Any "arbitrage" has to price this in.
-</Callout>
+Moved a loop to a cheaper tier? [Share what you saved](/guide/field-reports), and what broke.
 
-## The proposal: a deadline-aware router
+## Sources
 
-Most of the "arbitrage" here is really **scheduling**: matching each piece of work to the cheapest tier that still meets its deadline.
-
-<Steps>
-<Step>
-**Declare deadlines, not tiers.** A goal or step says *when* it needs an answer ("now", "within 15 minutes", "by 7am"). The loop author shouldn't need to know which provider calls that flex, batch or off-peak.
-</Step>
-<Step>
-**Route to the cheapest tier that fits.** Standard for "now", flex for minutes, completion windows, batch or off-peak hours for the rest.
-</Step>
-<Step>
-**Escalate as slack runs out.** On flex rejection, back off and retry; when the remaining slack drops below a threshold, promote to standard (or priority) so the deadline still holds.
-</Step>
-<Step>
-**Keep cache affinity.** Stick with the provider and tier that holds the conversation's cache unless the saving beats the cache loss.
-</Step>
-<Step>
-**Report realized savings per goal.** "This goal cost $8.40; at standard rates it would have been $15.10." That number is what makes anyone trust the router, and it feeds [loop-native reporting](/guide/remedies/loop-reporting).
-</Step>
-</Steps>
-
-## Two meanings of "idle capacity"
-
-"Use capacity when utilization is low" can mean two quite different things:
-
-1. **The provider's idle capacity.** That's what flex, batch and off-peak pricing *are*: providers selling their troughs. Routing into them is straightforward and within everyone's terms.
-2. **Your own idle capacity.** Subscription plans and daily allowances that reset whether you use them or not. Using what's left of **your own** weekly quota for deferrable loop work before it resets is a legitimate, useful scheduling trick. **Reselling** it is something else: a community Hermes plugin, for example, lists a user's unused Venice daily allowance for sale on Surplus Intelligence ([plugin docs](https://hermes-agent.nousresearch.com/docs/plugins/surplus-intelligence-seller)). Whether that's allowed depends entirely on the provider's terms. Most subscription plans are licensed for the subscriber's own use, which puts resale out of scope here.
-
-## Partner, pass through or build?
-
-| Option | What it means | For | Against |
-|---|---|---|---|
-| **Partner** | Recommend or integrate an aggregator (OpenRouter with `:floor`) and add deadline logic on top | Fast; no capital; broad model coverage | Thin margin; the aggregator can ship deadline routing itself |
-| **Pass through** | Route over each provider's own batch and flex APIs, using the customer's own keys | No resale; transparent pricing; keeps provider caches and data terms intact | Every provider's tier semantics differ and keep changing |
-| **Build a market** | Run an order book for spare capacity, or rent spot GPUs and serve open-weight models | Real spread to capture | Capital, compliance, settlement, model provenance and data-handling questions. Not low-hanging. |
-
-**Pass through, with the customer's keys, plus the deadline scheduler** is the strongest option. It's the version that needs no capital, takes no position on pricing, and is useful on day one. The market-building version is interesting, but it would be a business of its own, not a shared service.
-
-## Open questions
-
-- How much loop work is actually deferrable? It needs [field reports](/guide/field-reports) with real splits before believing "most of it".
-- Do flex tiers last? OpenAI is [winding its flex tier down](https://developers.openai.com/api/docs/guides/flex-processing.md) in favour of completion windows, so a router has to expect tiers to come and go. <Evidence level="primary" />
-- Is time-of-day pricing a trend or a one-provider experiment?
-
-## Further reading
-
-- [Temporal token routing: batch and flex tiers for non-urgent work](https://agentpatterns.ai/token-engineering/temporal-token-routing/) (Agent Patterns)
-- [Surplus Intelligence: an order book for AI inference](https://alearesearch.substack.com/p/surplus-intelligence-an-order-book) (Alea Research)
-- [The rise of onchain inference markets](https://www.bankless.com/read/the-rise-of-onchain-inference-markets) (Bankless)
+- OpenAI: [background mode and completion windows](https://developers.openai.com/api/docs/guides/background.md), [flex processing](https://developers.openai.com/api/docs/guides/flex-processing.md)
+- [Gemini Flex inference](https://ai.google.dev/gemini-api/docs/flex-inference), [Bedrock service tiers](https://docs.aws.amazon.com/bedrock/latest/userguide/service-tiers-inference.md)
