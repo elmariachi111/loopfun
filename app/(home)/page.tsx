@@ -156,7 +156,7 @@ export default function HomePage() {
               <span className="text-fd-primary">software factories.</span>
             </h1>
             <p className="mb-8 max-w-2xl text-lg text-fd-muted-foreground text-pretty">
-              A sourced knowledge base on keeping coding agents working toward a goal, and on where it breaks.
+              A knowledge base on keeping coding agents working toward a goal, and on where it breaks.
             </p>
             <div className="flex flex-wrap gap-3">
               <Link

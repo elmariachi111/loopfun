@@ -4,7 +4,7 @@ export const appName = 'loop.fun';
 export const appTagline = 'A knowledge base on agent loops and software factories';
 /** One-line mission, repeated in the site footer. */
 export const missionStatement =
-  'A sourced knowledge base on keeping coding agents working toward a goal: goals, judges, model choice, hosting, software factories and coding guardrails.';
+  'A knowledge base on keeping coding agents working toward a goal: goals, judges, model choice, hosting, software factories and coding guardrails.';
 export const socialLinks = [
   { label: 'Bluesky', href: 'https://bsky.app/profile/loopfun.bsky.social' },
   { label: 'X', href: 'https://x.com/loop_dot_fun' },

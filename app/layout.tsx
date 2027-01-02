@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     template: `%s | ${appName}`,
   },
   description:
-    'A sourced knowledge base on agent loops and software factories: checkable goals, judges, harnesses, hosting, model choice and the failure modes to plan for.',
+    'A knowledge base on agent loops and software factories: checkable goals, judges, harnesses, hosting, model choice and the failure modes to plan for.',
   applicationName: appName,
   openGraph: {
     type: 'website',

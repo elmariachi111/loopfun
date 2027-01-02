@@ -6,7 +6,7 @@ export const revalidate = false;
 export function GET() {
   return renderOgImage({
     title: 'Agent loops and software factories',
-    description: 'A sourced knowledge base on keeping coding agents working toward a goal, and on where it breaks.',
+    description: 'A knowledge base on keeping coding agents that work towards a goal, and on where it breaks.',
   });
 }
 
