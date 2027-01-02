@@ -32,10 +32,20 @@ export const starterRepoUrl = `https://github.com/${gitConfig.user}/loopfun-soft
  */
 export const newFieldReportUrl = `${repoUrl}/issues/new?template=field-report.yml`;
 
-/** Opens a GitHub issue, optionally about a specific page. */
-export function discussUrl(topic?: string) {
-  const title = topic ? `Discussion: ${topic}` : 'Idea / correction';
-  return `${repoUrl}/issues/new?title=${encodeURIComponent(title)}`;
+export const contributingUrl = `${repoUrl}/blob/${gitConfig.branch}/CONTRIBUTING.md`;
+
+/** Opens a blank GitHub issue with a short outline, optionally about a specific page. */
+export function newIssueUrl(page?: { title: string; url: string }) {
+  const title = page ? `${page.title}: ` : 'Guide: ';
+  const body = [
+    ...(page ? [`Page: ${new URL(page.url, siteUrl)}`, ''] : []),
+    "**What's missing, wrong or out of date?**",
+    '',
+    '',
+    '**Source** (a link, or "my own experience")',
+    '',
+  ].join('\n');
+  return `${repoUrl}/issues/new?title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`;
 }
 
 export function editUrl(path: string) {

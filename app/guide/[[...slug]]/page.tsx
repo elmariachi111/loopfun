@@ -55,7 +55,7 @@ export default async function Page(props: PageProps<'/guide/[[...slug]]'>) {
             FieldReports,
           })}
         />
-        <PageContribute path={page.path} title={page.data.title} />
+        <PageContribute path={page.path} title={page.data.title} url={page.url} />
       </DocsBody>
     </DocsPage>
   );

@@ -12,7 +12,11 @@ Ran a loop? Write a field report. Wins and failures are both welcome, and rough 
 
 Good reports are turned into pages under [`content/guide/field-reports/`](content/guide/field-reports), with credit. Please skim the short [ground rules](CONTRIBUTING.md) first: no secrets, failures welcome, disclose interests.
 
-You can also fix any page with its "Improve this page" link, or argue with it via "Disagree? Discuss".
+## Extend the guide
+
+Something missing, wrong or out of date? [Open an issue](https://github.com/elmariachi111/loopfun/issues/new) or send a pull request. Every page has links for both at the bottom.
+
+**If the guide helps you, star this repo.** It's how other people, and their agents, find it.
 
 ## What's in the guide
 
@@ -60,10 +64,11 @@ content/guide/            # all guide pages (MDX) + meta.json sidebar order
 app/(home)/page.tsx       # landing page
 app/guide/                # guide layout and page renderer
 components/diagrams.tsx   # Cycle, Flow, LoopLayers, Quote, Evidence, Defs
-components/contribute.tsx # "share your story" CTA and per-page links
+components/contribute.tsx # star, issue, pull request and "share your story" links
 components/field-reports.tsx # auto-generated list of community reports
 app/global.css            # silver / graphite theme, lobster red + hermes blue
 lib/shared.ts             # site config, GitHub links
+lib/llms.ts               # intro and footer for llms.txt and the Markdown pages agents read
 lib/redirects.ts          # old path → new path for moved pages (rendered as static redirect stubs)
 scripts/check-links.mjs  # npm run check:links: internal links, anchors, redirects
 scripts/review-overdue.mjs # npm run review:overdue: pages whose sources are due for a check

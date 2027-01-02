@@ -4,6 +4,7 @@ import type { Metadata } from 'next';
 import { docsRoute, formatDate, starterRepoUrl } from '@/lib/shared';
 import { siteJsonLd } from '@/lib/seo';
 import { JsonLd } from '@/components/json-ld';
+import { HomeContribute } from '@/components/contribute';
 import { GitHubMark } from '@/components/github-mark';
 import { HeroSpiral } from '@/components/hero-spiral';
 
@@ -234,6 +235,8 @@ export default function HomePage() {
       </section>
 
       <StarterRepo />
+
+      <HomeContribute />
     </main>
   );
 }
