@@ -1,6 +1,6 @@
 import { llms, loader } from 'fumadocs-core/source';
 import { lucideIconsPlugin } from 'fumadocs-core/source/plugins/lucide-icons';
-import { docsRoute } from './shared';
+import { docsRoute, siteUrl } from './shared';
 import { defineDocs } from 'fumadocs-mdx/macro';
 import { metaSchema, pageSchema } from 'fumadocs-core/source/schema';
 import { z } from 'zod';
@@ -45,7 +45,8 @@ export const source = loader({
 });
 
 export const docsLlms = llms(source, {
-  renderPage: async (page) => `# ${page.data.title} (${page.url})
+  // Absolute links, so the text still works once an agent has copied it somewhere else.
+  renderPage: async (page) => `# ${page.data.title} (${siteUrl}${page.url})
 
-${await page.data.getText('processed')}`,
+${(await page.data.getText('processed')).replaceAll(`](${docsRoute}`, `](${siteUrl}${docsRoute}`)}`,
 });

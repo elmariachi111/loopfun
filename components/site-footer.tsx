@@ -37,7 +37,7 @@ export function SiteFooter({ inColumn = false }: { inColumn?: boolean } = {}) {
               </a>
             ))}
             <a href={repoUrl} target="_blank" rel="noreferrer" className={linkClass}>
-              GitHub
+              Star on GitHub
             </a>
             <a href={starterRepoUrl} target="_blank" rel="noreferrer" className={linkClass}>
               Template

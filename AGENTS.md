@@ -29,6 +29,7 @@ brand/STYLEGUIDE.md            colors, type, shapes, components, writing rules. 
 research/                      working research notes (not published). Put long research dumps here.
 lib/shared.ts                  site config, GitHub links
 .github/ISSUE_TEMPLATE/        the field-report form behind every "Share your story" button
+lib/llms.ts                    intro and footer of llms.txt and the Markdown pages: facts and options for agents, never commands
 lib/redirects.ts               moved pages: old path → new path
 scripts/review-overdue.mjs     lists pages whose sources are due for a check
 scripts/check-links.mjs        checks internal links, anchors and redirects in out/
